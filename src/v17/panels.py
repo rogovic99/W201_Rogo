@@ -1,5 +1,6 @@
 """Învelișuri Sacco. Secțiuni în mm, în ordinea X longitudinal, Y înălțime, Z lateral."""
 import numpy as np
+from corner import joint
 
 
 def curve(x, pairs):
@@ -81,6 +82,7 @@ def tail_grid():
         lo, hi = bounds('coadă', h)
         x = np.linspace(lo, hi, 36)
         y = h + (x-lo)/(hi-lo)*max(0, 1-(h-245)/120)*55
+        x += (joint(y)-2.5-hi)*np.linspace(0,1,len(x))
         z = curve(x, [(1490,819),(1550,804),(1650,783),(1800,758),(1950,735),(1975,731)])
         y += 7*np.clip((300-h)/55,0,1)*np.clip((1750-x)/100,0,1)
         z += 7*np.clip((1610-x)/50,0,1)*np.clip((500-h)/60,0,1)
@@ -89,7 +91,31 @@ def tail_grid():
         y -= (ledge-531)*np.clip((h-533)/14,0,1)
         z += relief + curve(h, [(245,5),(300,5),(420,4),(519,4),(525,4),(527,4),(529,9),(531,9),(547,8)])
         z += curve(x, [(1500,8),(1550,7),(1650,5),(1800,0)])
-        rows.append(np.column_stack((x, y, z)))
+        # Buza anterioară se întoarce spre pasaj, peste peretele 1112.
+        # Urmărim muchia exterioară a bordurii 1110, fără a dubla relieful ei.
+        if h >= 525:
+            cap = curve(x, [(1490,826),(1515,835),(1530,835),(1550,831),
+                            (1600,821),(1650,811),(1700,801),(1800,785),
+                            (1900,769),(1975,758)])
+            cap += curve(h, [(525,-10),(527,-6),(529,-1),(533,1),(544,1),(547,-.4)])
+            z = np.minimum(z,cap)
+        edge = curve(h, [(245,1571),(300,1561),(340,1551),(380,1543),(420,1528),
+                         (460,1513),(490,1500),(519,1491),(529,1493),(538,1491),(547,1487)])
+        # Trei secțiuni scurte rotunjesc capătul. Grosimea este deja în shell.
+        x[0] = max(edge+6,min(x[0],edge+12))
+        end_z = curve(h, [(245,797),(260,803),(300,811),(340,816.5),(380,820),
+                         (420,822),(460,823),(519,825),(527,828),(540,829),(547,829)])
+        z[0] = max(z[0],end_z+1.5)
+        rounded = [(edge,y[0],end_z),(edge+1.2,y[0],end_z+1.3),
+                   (edge+3.4,y[0],end_z+.65*(z[0]-end_z))]
+        rows.append(np.vstack([rounded,np.column_stack((x, y, z))]))
+    # Racord superior până la tabla aripii, peste muchia piesei 1110.
+    rim = rows[-1].copy()
+    rim[:,1] += 1.8
+    rim[:,2] = curve(rim[:,0], [(1487,829),(1495,828),(1500,824),(1510,819),(1520,816),
+                               (1550,810),(1600,800),(1650,790),(1700,781),
+                               (1800,764),(1900,749),(1975,737)])
+    rows.append(rim)
     return np.array(rows)
 
 

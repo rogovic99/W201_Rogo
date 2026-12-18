@@ -2,7 +2,7 @@
 import numpy as np
 
 # Domenii pe care există suport continuu, în coordonatele atlasului.
-LIMITS = {137: (-1110, -868), 141: (-834, 163), 143: (190, 837), 139: (1518, 1964)}
+LIMITS = {137: (-1110, -868), 141: (-834, 163), 143: (190, 837), 139: (1518, 1956)}
 
 
 def surface(triangles, x, y):

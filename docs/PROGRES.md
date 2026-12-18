@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V17 • racord bară spate • 19 decembrie 2026
+
+Codex • codex/sacco • de la 2113ec0. ID 139 și 140, panouri de aripă spate cu retur rotunjit lângă pasaj. ID 150, bandă față retrasă pe ambele laturi. ID 152 și 153, finisaj Sacco și rost oblic spre roată. Au rămas intacte aripile, bordura 1110, peretele 1112 și prinderile V16. Vezi [cotele și fotografiile](V17.md), [sursele](SURSE.md) și [indexul](Surse.csv). Pantele, retragerile și culorile sunt estimări, fără măsurători fizice.
+
+Cod în src/v17 la corner.py, panels.py, geometry.py, bumper.py, rebuild.py, usd.py și studio.py. Inventar actualizat în generated/Geometrie_V17.csv. Atlasul și pachetul USDZ au 1.252 de poziții în inventar și 2.542.504 triunghiuri. Testele V13–V16 și check.py au trecut. Am verificat proiecția rostului, simetria, retragerile, conturul superior și integritatea USDZ. În Chrome am verificat selecția ambelor bare și a panoului dreapta. În Blender, check_blender.py a confirmat materialele și lipsa intersecțiilor pentru cele opt panouri și cele două praguri cu 157 de vecini. Randările de detaliu sunt în scenele 56–63. Nu am verificat pe iPhone sau pe mașină.
+
 ## V17 • bară spate • 18 decembrie 2026
 
 Codex • codex/sacco • continuare de la 7cd276f, ID 152 și 153. Am separat banda neagră de suprafețele în vopseaua 355 după planșa 88/075 și două galerii W201 facelift. Comparația din [V17](V17.md) nu justifică redimensionarea. Limitele de 388 și 530 mm sunt estimate. Cod în src/v17/bumper.py, rebuild.py, studio.py, usd.py și teste. Inventar actualizat în generated, referințe în SURSE.md și Surse.csv.

@@ -8,14 +8,14 @@ old = Atlas(BASE/'W201_V16.html')
 new = Atlas(OUT/'W201_V17.html')
 assert old.g['nodes'] == new.g['nodes'][:1407]
 assert new.g['scenes'][0]['nodes'] == old.g['scenes'][0]['nodes']+[1407,1408]
-changed = set(range(137,145)) | {1407,1408,152,153}
+changed = set(range(137,145)) | {1407,1408,150,152,153}
 assert new.buf[:len(old.buf)] == old.buf
 assert len(new.data['registry']) == 184
 assert 'EXTERIOR V17' in new.post and 'W201 Atlas V17' in new.pre
 with (OUT/'Geometrie_V17.csv').open(encoding='utf-8-sig') as file:
     header, *rows = csv.reader(file, delimiter=';')
 assert len(rows) == len(set(r[0] for r in rows)) == 1252
-assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2541124
+assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2542504
 assert {int(r[0]) for r in rows if r[-1]=='V17'} == changed
 for i, node in enumerate(new.g['nodes']):
     if 'mesh' in node and i not in changed:
@@ -27,6 +27,12 @@ for row in rows[:10]:
 
     panel, indices = new.mesh(parts[0])
     triangles = panel[indices]*[1000,1000,side*1000]
+    if i in (139,140):
+        # Capătul rotunjit rămâne aproape de bordura 1110, inclusiv în colț.
+        x,h,z = (panel*[1000,1000,side*1000]).T
+        lip = (x>1450)&(x<1550)&(h>520)
+        assert lip.any() and z[lip].max() < 837
+        assert x[lip].min() < 1490 and h[lip].max()>548
     if i >= 1407:
         assert len(parts) == 1 and not row[4]
         assert panel[:,1].max() < .234 and np.ptp(panel[:,0]) > 1.62
@@ -85,18 +91,21 @@ for shift in (0,1):
         if height > 312:
             gaps.append(section(139+shift,height)[0]-rear[1])
         assert all(2 < gap < 6 for gap in gaps), (height,gaps)
-# Tăierea pe conturul benzii păstrează gabaritul și aria învelișului.
-assert [p['material'] for p in new.parts(152)] == [15]
-assert [p['material'] for p in new.parts(153)] == [15,185,178,185]
-for i in [152,153]:
+# Materiale și geometrie după reîncărcarea atlasului.
+assert [p['material'] for p in new.parts(152)] == [22]
+for i in [150,152,153]:
     before = np.vstack([old.mesh(p)[0] for p in old.parts(i)])
     after = np.vstack([new.mesh(p)[0] for p in new.parts(i)])
-    assert np.array_equal(before.min(0), after.min(0))
-    assert np.array_equal(before.max(0), after.max(0))
     row = next(r for r in rows if int(r[0])==i)
     assert int(row[11]) == sum(len(new.mesh(p)[1]) for p in new.parts(i))
-    assert new.data['geo9']['Bară spate'][i-152][4]==17
-
+    assert np.allclose(np.ptp(after,axis=0)[[0,2,1]]*1000,list(map(float,row[8:11])),atol=.0051)
+    if i == 153:
+        assert np.isclose(after[:,0].max(),before[:,0].max())
+        assert np.allclose(np.ptp(after,axis=0)*1000,[324.84,238.43,1518.37],atol=.01)
+    else:
+        assert np.array_equal(before.min(0), after.min(0))
+        assert np.array_equal(before.max(0), after.max(0))
+    assert new.data['geo9'][row[2]][5 if i==150 else i-152][4]==17
 
 def area(atlas, part):
     v, f = atlas.mesh(part)
@@ -107,8 +116,33 @@ def area(atlas, part):
     return sizes.sum()/2
 
 
-paint, black = new.parts(153)[:2]
-assert np.isclose(area(old,old.parts(153)[0]),area(new,paint)+area(new,black),rtol=1e-6)
-assert np.allclose(np.array([new.mesh(black)[0][:,1].min(),new.mesh(black)[0][:,1].max()]),[.388,.530])
-assert not np.any((new.mesh(paint)[0][:,1]>.388) & (new.mesh(paint)[0][:,1]<.530))
-print('V17 OK • 8 bandouri, 2 praguri și bara spate • 1252 poziții • 2541124 triunghiuri')
+for i, lower in [(150,.396),(153,.388)]:
+    assert [p['material'] for p in new.parts(i)] == [22,185,178,185]
+    paint, black = new.parts(i)[:2]
+    for part in new.parts(i):
+        assert area(new,part)>0
+        assert np.isfinite(new.read(part['attributes']['NORMAL'])).all()
+    if i == 150:
+        assert np.isclose(area(old,old.parts(i)[0]),area(new,paint)+area(new,black),rtol=1e-6)
+    x,y,z = new.mesh(black)[0].T
+    assert np.allclose([y.min(),y.max()],[lower,.530])
+    for side in (-1,1):
+        mask = z*side > .65
+        if i==150:
+            assert np.max(x[mask]-.35*(y[mask]-.39)) <= -1.80599
+        else:
+            assert np.min(x[mask]-.35*(y[mask]-.533)) >= 1.98799
+
+# Verificarea rostului oblic pe ambele părți în secțiuni orizontale.
+for i, side in [(139,-1),(140,1)]:
+    for height in range(302,529,2):
+        v,f = new.mesh(new.parts(153)[0])
+        t = v[f].astype(float)*1000
+        a = t.reshape(-1,3)
+        b = np.roll(t,-1,axis=1).reshape(-1,3)
+        mask = (a[:,1]<height)&(b[:,1]>=height)&(a[:,2]*side>650)
+        a,b = a[mask],b[mask]
+        x = a[:,0]+(height-a[:,1])*(b[:,0]-a[:,0])/(b[:,1]-a[:,1])
+        gap = x.min()-section(i,height)[1]
+        assert 3<gap<8, (i,height,gap)
+print('V17 OK • 8 bandouri, 2 praguri și ambele bare • 1252 poziții • 2542504 triunghiuri')

@@ -36,9 +36,19 @@ assert not collisions, collisions
 print('OK • 10 piese și', len(trees)-10, 'vecini • fără intersecții')
 
 bumper = next(o for o in scene.objects if o.name.startswith('Bară spate · 01'))
-assert len(bumper.data.polygons) == 13046
-assert bumper.data.materials[0] == bpy.data.materials['Vopsea 355']
+assert len(bumper.data.polygons) == 13194
+assert bumper.data.materials[0] == bpy.data.materials['Bandouri și bare']
 assert bumper.data.materials[1] == bumper.data.materials[3]
 assert not bumper.data.validate()
-assert bumper.data.color_attributes.active_color.data[0].color[0] > .99
-print('OK • bară spate • vopsea 355 și bandă neagră')
+assert bumper.data.materials[0] == scene.objects["Bandou aripă spate stânga"].data.materials[0]
+print('OK • bară spate • nuanță Sacco și bandă neagră')
+front = next(o for o in scene.objects if o.name.startswith('Bară față · 05'))
+assert len(front.data.polygons) == 15384
+for obj in (front,bumper):
+    assert obj.data.materials[0] == scene.objects['Bandou aripă spate stânga'].data.materials[0]
+    assert obj.data.color_attributes.active_color.data[0].color[0] > .99
+    assert not obj.data.validate()
+    for neighbor in trees:
+        if neighbor.name.startswith('Anvelopă'):
+            assert not trees[obj].overlap(trees[neighbor])
+print('OK • bandă față și margini Sacco')
