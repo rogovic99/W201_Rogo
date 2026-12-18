@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V17 • 18 decembrie 2026
+
+Codex • codex/sacco • bază V16 (9d09d45) • ID-uri rezervate 137–144 • [prima etapă V17](V17.md), în lucru.
+
+Am adaptat suporturile și inserțiile bandourilor laterale la suprafețele V16. Planșa 69/060 indică pozițiile EPC. Toate cotele sunt estimate. Codul și testele sunt în src/v17, referințele în docs/Surse.csv și docs/SURSE.md, iar atlasul, inventarul, Blender, USDZ și două randări în src/v17/generated. Livrările anterioare rămân intacte.
+
+Au trecut tests/current.py (V13–V16), check.py (1.250 poziții, 182 ansambluri, 2.502.202 triunghiuri, indici, orientare, gabarite, simetrie și contact) și test_mobile.py în Chrome la 430 × 932. USDZ redeschis fără dependențe lipsă. Blender 5.3.1 redeschis cu 43.446 triunghiuri pe cele opt obiecte. Am inspectat randările scenelor 51 și 52. Rămân de verificat pe mașină varianta, prinderile și traseul exact. Pragul este încă inclus în bandoul ușii față. Fără probă pe iPhone.
+
 ## V16 • 18 decembrie 2026
 
 Versiunea de lucru este V16. Codex și Claude pornesc de la aceeași stare pe main. Folosiți ramuri de tip codex/ansamblu și claude/ansamblu și notați ID-urile rezervate înainte de editare. Nu există rezervări inițiale. Exteriorul și panourile Sacco sunt o propunere pentru V17.

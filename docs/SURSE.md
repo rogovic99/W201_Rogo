@@ -17,6 +17,8 @@
 * [V15](V15.md) descrie accesoriile și răcirea.
 * [V16](V16.md) documentează frânele, butucii, suspensia și direcția.
 
+* [V17 în lucru](V17.md) documentează profilele bandourilor laterale pe baza suprafețelor V16 și a planșei 69/060.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
