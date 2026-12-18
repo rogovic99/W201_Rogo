@@ -2,19 +2,38 @@
 
 Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga • cutie manuală cu cinci trepte • ABS și ASD • fără climatizare.
 
-[Atlas V12](releases/v12/W201_V12.html) · [Galerie offline](Galerie.html) · [Blender](releases/v12/W201_V12.blend) · [iPhone](releases/v12/W201_V12.usdz) · [Inventar](releases/v12/Geometrie_V12.csv)
+[Atlas interactiv](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [Inventar](releases/v16/Geometrie_V16.csv)
 
-V12 include 182 de ansambluri în registru, 1.081 de intrări pentru componente și 1.981.090 de triunghiuri. Dintre componente, 214 au fost revizuite în V9 până la V12. O intrare poate grupa mai multe elemente, de exemplu șuruburile unei flanșe. O revizie geometrică nu înseamnă validare dimensională.
+**V16** include 1.250 de poziții, 182 de ansambluri și 2.492.786 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Descarcă fișierele înainte de a le deschide. Folosește Chrome sau Edge cu WebGL 2 pentru atlas și Fișiere pentru USDZ pe iPhone.
 
-## Deschidere
+| Motor | Tren de rulare |
+| --- | --- |
+| ![Distribuție](releases/v13/Distributie_V13.jpg) | ![Suspensie](releases/v16/SuspensieFata_V16.jpg) |
+| ![Injecție](releases/v14/Injectie_V14.jpg) | ![Rulment](releases/v16/Rulment_V16.jpg) |
 
-Descarcă local fișierele complete înainte de utilizare. Pentru o clonă viitoare, instalează Git LFS și rulează `git lfs pull` dacă fișierele mari sunt doar pointeri. Deschide HTML în Chrome sau Edge cu WebGL 2. Pe iPhone deschide USDZ în Fișiere. Pentru lucru în Blender folosește scenele 01 până la 25. Subansamblurile V12 au și fișiere USDZ individuale în releases/v12.
+## Colaborare
+
+Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
+
+Cu Python 3.12 și Blender 4.3.2 în PATH, din rădăcina proiectului poți verifica livrările și reconstrui V16 din V15.
+
+```sh
+python -m pip install -r requirements.txt
+python tests/current.py
+python src/v16/rebuild.py
+```
+
+[Motor V13](docs/V13.md) · [Injecție V14](docs/V14.md) · [Accesorii V15](docs/V15.md) · [Tren de rulare V16](docs/V16.md)
+
+## Arhiva și instrumentele pentru V12
+
+Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v16 și releases/v16.
 
 ## Structură
 
 | Director | Rol |
 | --- | --- |
-| releases/v12 | Livrare curentă și șase randări |
+| releases/v12 | Livrare V12 și șase randări |
 | releases/v9 | Baza de reconstrucție completă |
 | releases/v10 și v11 | Tabele de control și randări pentru reconstrucția incrementală |
 | src/common | Citirea atlasului și scrierea noilor primitive |
@@ -47,7 +66,7 @@ Dacă Blender nu este în PATH, folosește calea absolută între ghilimele dup�
 ## Alegerea fluxului
 
 * Pentru interfață, editează viewer/head.html, viewer/body.html sau JSON din viewer. Rulează `python tools/viewer.py pack`. Rezultatul este build/atlas.html. Codul JavaScript recuperat este deja compilat. Păstrează notificările de licență.
-* Pentru geometrie nouă extrage datele cu `python tools/viewer.py extract`. În build/assets găsești W201_V12.glb, datele EPC, HDRI brut, texturi și JSON. Folosește [metoda](docs/MODELARE.md) și [regulile comune](AGENTS.md). O modificare doar în Blender nu ajunge automat în atlas sau în USDZ.
+* Pentru geometria V12 extrage datele cu `python tools/viewer.py extract`. În build/assets găsești W201_V12.glb, datele EPC, HDRI brut, texturi și JSON. Folosește [metoda](docs/MODELARE.md) și [regulile comune](AGENTS.md). O modificare doar în Blender nu ajunge automat în atlas sau în USDZ.
 * Pentru regenerare istorică editează doar într-o copie de lucru. Rezultatele apar în build/replay. Schimbările din viewer nu se aplică automat acestui flux.
 * Pentru istoricul anterior V9 vezi [proveniența](docs/SURSE.md). Livrările vechi sunt păstrate și în afara directorului repo, în ZIP.
 

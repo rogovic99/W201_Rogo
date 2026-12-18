@@ -1,8 +1,21 @@
 # Jurnal de predare
 
+## V16 • 18 decembrie 2026
+
+Versiunea de lucru este V16. Codex și Claude pornesc de la aceeași stare pe main. Folosiți ramuri de tip codex/ansamblu și claude/ansamblu și notați ID-urile rezervate înainte de editare. Nu există rezervări inițiale. Exteriorul și panourile Sacco sunt o propunere pentru V17.
+
+| Etapă | Noi | Revizuite | Surse și teste |
+| --- | ---: | ---: | --- |
+| Motor | 63 | 6 | [V13](V13.md) |
+| Injecție | 42 | 11 | [V14](V14.md) |
+| Accesorii | 16 | 17 | [V15](V15.md) |
+| Tren de rulare | 48 | 44 | [V16](V16.md) |
+
+Fiecare etapă conține identificatorii în parts.json și inventarul în releases. Pentru noile noduri, ID-urile merg de la 1238 la 1406. Vezi și [indexul](Surse.csv).
+
 ## V12 • 18 decembrie 2026
 
-Starea curentă este livrarea V12. Nu există modificări V13 incluse. Propunerea pentru etapa următoare este OM602.911, începând cu blocul motor, chiulasa, arborele cotit, pistoanele, distribuția și baia de ulei. Proprietarul preferă acuratețea geometrică și acceptă folosirea fotografiilor externe.
+Punctul de plecare al arhivei a fost V12. Propunerea pentru etapa următoare este OM602.911, începând cu blocul motor, chiulasa, arborele cotit, pistoanele, distribuția și baia de ulei. Proprietarul preferă acuratețea geometrică și acceptă folosirea fotografiilor externe.
 
 | Versiune | Componente revizuite în etapă | Obiectiv |
 | --- | ---: | --- |

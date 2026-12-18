@@ -1,6 +1,6 @@
 # Surse și acoperire
 
-[Surse.csv](Surse.csv) este indexul de lucru pentru toate cele 1.081 de intrări. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
+[Surse.csv](Surse.csv) este indexul de lucru pentru toate cele 1.250 de intrări. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
 
 ## Repere principale
 
@@ -11,6 +11,11 @@
 * V10 folosește catalogul Brembo pentru 201.126 și schemele 32 și 42. SUPLEX 19046, SACHS 115 071 și SACHS 996 069 sunt repere pentru profil, cu echipare exactă neconfirmată.
 * V11 folosește planșele 33/030, 35/075 și 46/120. Manualul suplimentar pentru 201.034 ilustrează arhitectura comună a punții. Pozițiile și profilele sunt estimări.
 * V12 folosește 26/517, 26/530, 26/545, 26/560, 26/590, 35/015, 35/030 și 41/015. Schema hidraulică ASD pentru alte modele este o analogie funcțională. Transmisia 717.412 este varianta moștenită din proiect. Codul exact, raportul final și dantura mașinii nu au fost măsurate. Geometria roților dințate ilustrează ansamblul și nu este un calcul de angrenare.
+
+* [V13](V13.md) include mecanismul motor și distribuția.
+* [V14](V14.md) documentează injecția și admisia.
+* [V15](V15.md) descrie accesoriile și răcirea.
+* [V16](V16.md) documentează frânele, butucii, suspensia și direcția.
 
 ## Ce s-a recuperat
 

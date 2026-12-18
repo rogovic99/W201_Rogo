@@ -31,9 +31,9 @@ Pentru discul față vezi nodurile 583 și 592, funcția disc din V10 și planș
 
 ### Cum se creează o revizie nouă
 
-Copiază structura src/v12 într-un director nou. Păstrează funcțiile necesare, elimină apelurile care generează piesele din V12 și pornește cu dicționarele D și desc goale. Fiecare nod refăcut are descrierea desc[id] și una sau mai multe geometrii adăugate prin put(id, material, solid). Un nod absent din desc rămâne neschimbat. Nu importa geometry.py ca simplă bibliotecă, deoarece conține cod executat la nivel de modul.
+Pentru V17 urmează src/v16 și [notele de reconstrucție](V16.md). Copiază structura src/v16 într-un director nou. Păstrează funcțiile necesare, elimină apelurile care generează piesele din V16 și pornește cu dicționarele D și desc goale. Fiecare nod refăcut are descrierea desc[id] și una sau mai multe geometrii adăugate prin put(id, material, solid). Un nod absent din desc rămâne neschimbat. Nu importa geometry.py ca simplă bibliotecă, deoarece conține cod executat la nivel de modul.
 
-Actualizează versiunea de intrare și ieșire în loader, atlas, USD, Blender, test și tools/build.py. Înlocuiește listele de selecție și camerele V12. Nu copia automat valorile 66, 214 sau intervalele de noduri. Nu folosi fișiere pickle externe. Etapele rulează local, generează delta și finaldata și le consumă în aceeași reconstrucție.
+Actualizează versiunea de intrare și ieșire în loader, atlas, USD, Blender, test și tools/build.py. Înlocuiește listele de selecție și camerele V16. Nu copia automat valorile 66, 214 sau intervalele de noduri. Nu folosi fișiere pickle externe. Etapele rulează local, generează delta și finaldata și le consumă în aceeași reconstrucție.
 
 ### Verificare
 
