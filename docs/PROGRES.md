@@ -2,9 +2,16 @@
 
 ## V17 • ornament sub faruri • 19 decembrie 2026
 
-Claude • claude/pensive-rubin-dq60uh • de la 0e4d5d9 (main după integrarea codex/sacco). ID rezervat 147, Bară față, ornament superior sub faruri. Fanta de 21–23 mm dintre bara 150 și faruri, semnalizări și garniturile 633/649 este închisă de o fâșie continuă calculată din secțiunile V16. Nu au fost modificate 146, 150, farurile, aripile sau 1098. Vezi [cotele](V17.md#ornament-sub-faruri--147), [sursele](SURSE.md) și [indexul](Surse.csv). Valorile sunt estimate, fără măsurători pe mașină.
+Claude • claude/pensive-rubin-dq60uh • de la 0e4d5d9 (main după integrarea codex/sacco). ID-uri rezervate 147 (Bară față, ornament superior sub faruri) și 1098 (Structură față, doar colțul din fața roților). Fanta de 21–23 mm dintre bara 150 și faruri, semnalizări și garniturile 633/649 este închisă. Fâșia în vopseaua 355 continuă la nivel cu aripa până la pasaj. Cutia de colț din 1098, în nuanța Sacco și cu căptușeala neagră vizibilă, a fost eliminată. Nu au fost modificate 146, 150, farurile sau aripile. Vezi [cotele](V17.md#ornament-sub-faruri--147-și-colțul-1098), [sursele](SURSE.md) și [indexul](Surse.csv). Valorile sunt estimate, fără măsurători pe mașină.
 
-Cod în src/v17/trim.py, rebuild.py, check.py și test_mobile.py. Au trecut tests/current.py și check.py (1.252 de poziții, 2.544.600 de triunghiuri, corp închis și simetric, rost de cel mult 3,5 mm față de bară, fără intersecții cu cei 29 de vecini). USDZ a fost regenerat cu usd-core 26.x, cu 2.544.600 de triunghiuri. Selecția din Chrome la 430 × 932 a fost verificată printr-o variantă Node a test_mobile.py, deoarece Playwright pentru Python nu era instalat. Randările au fost făcute cu un rasterizator propriu, din afara repo-ului. Blender nu era disponibil, deci studio.py și check_blender.py nu au fost rulate. Rămân deschise nuanța fâșiei (fotografiile arată culoarea caroseriei, modelul păstrează materialul 22), crestătura buzei 1098 spre pasaj, corespondența EPC 88/030:29 și verificarea pe iPhone.
+Cod în src/v17/trim.py, rebuild.py, usd.py (grupurile 15 și 135), studio.py (vopseaua 355 pentru 147, sloturile 1098, scena 64), check.py, check_blender.py și test_mobile.py. Au trecut următoarele:
+
+* tests/current.py;
+* check.py, cu 1.252 de poziții și 2.545.176 de triunghiuri. Fâșia este un corp închis și simetric, cu rost de cel mult 3,5 mm față de bară și fără intersecții cu 74 de vecini. Din 1098 lipsește doar colțul, restul triunghiurilor sunt cele din V16;
+* usd.py, cu usd-core 26.x;
+* studio.py și check_blender.py, cu modulul bpy 5.3.1, cu 157 de vecini fără intersecții și materialul Vopsea 355 pe 147.
+
+Selecția în Chrome la 430 × 932 a fost verificată printr-o variantă Node a test_mobile.py, deoarece Playwright pentru Python nu era instalat. Am inspectat scena Cycles 64 și randări proprii, inclusiv interiorul pasajului. Rămân deschise ondularea ușoară a muchiei inferioare, corespondența EPC 88/030:29 și verificarea pe iPhone.
 
 ## V17 • racord bară spate • 19 decembrie 2026
 

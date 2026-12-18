@@ -8,14 +8,14 @@ old = Atlas(BASE/'W201_V16.html')
 new = Atlas(OUT/'W201_V17.html')
 assert old.g['nodes'] == new.g['nodes'][:1407]
 assert new.g['scenes'][0]['nodes'] == old.g['scenes'][0]['nodes']+[1407,1408]
-changed = set(range(137,145)) | {1407,1408,147,150,152,153}
+changed = set(range(137,145)) | {1407,1408,147,150,152,153,1098}
 assert new.buf[:len(old.buf)] == old.buf
 assert len(new.data['registry']) == 184
 assert 'EXTERIOR V17' in new.post and 'W201 Atlas V17' in new.pre
 with (OUT/'Geometrie_V17.csv').open(encoding='utf-8-sig') as file:
     header, *rows = csv.reader(file, delimiter=';')
 assert len(rows) == len(set(r[0] for r in rows)) == 1252
-assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2544600
+assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2545176
 assert {int(r[0]) for r in rows if r[-1]=='V17'} == changed
 for i, node in enumerate(new.g['nodes']):
     if 'mesh' in node and i not in changed:
@@ -147,6 +147,11 @@ for i, side in [(139,-1),(140,1)]:
         assert 3<gap<8, (i,height,gap)
 
 # Ornamentul de sub faruri, ID 147: fâșie închisă, simetrică, fără intersecții cu vecinii.
+def triangles_of(atlas, part):
+    v, f = atlas.mesh(part)
+    return v[f]
+
+
 def triangles(atlas, i):
     return np.vstack([atlas.mesh(p)[0][atlas.mesh(p)[1]] for p in atlas.parts(i)]).astype(float)
 
@@ -175,7 +180,7 @@ def crossings(segments, t):
 
 
 (trim,) = new.parts(147)
-assert trim['material'] == 22
+assert trim['material'] == 15 == new.parts(77)[0]['material']
 v, f = new.mesh(trim)
 n = new.read(trim['attributes']['NORMAL'])
 assert np.isfinite(v).all() and np.allclose(np.linalg.norm(n,axis=1), 1) and f.max() < len(v)
@@ -187,9 +192,12 @@ assert np.allclose(np.ptp(v,axis=0)[[0,2,1]]*1000, list(map(float,row[8:11])), a
 assert new.data['geo9']['Bară față'][2][4] == 17
 for side in (1,-1):
     half = v[v[:,2]*side > 0]
-    # Între grila 709 (Z 353 mm) și buza nodului 1098 de sub semnalizare.
-    assert .355 < abs(half[:,2]).min() < .362 and .70 < abs(half[:,2]).max() < .73
-    assert np.isclose(half[:,1].min(), .544, atol=1e-6) and half[:,1].max() <= .5636
+    # De la grila 709 (Z 353 mm) până la buza verticală a pasajului din aripa 77 (X −1.7637 m).
+    assert .355 < abs(half[:,2]).min() < .362 and .785 < abs(half[:,2]).max() < .795
+    assert -1.7650 < half[:,0].max() < -1.7640
+    assert np.isclose(half[:,1].min(), .544, atol=1e-6) and half[:,1].max() <= .5715
+    # Sub far rămâne sub dispersor (564 mm), sub aripă urcă până sub marginea ei (566–572 mm).
+    assert half[abs(half[:,2]) < .69][:,1].max() <= .5636
 assert np.allclose(np.sort(v[v[:,2]>0],axis=0), np.sort(v[v[:,2]<0]*[1,1,-1],axis=0), atol=1e-6)
 # Volume închise: fiecare muchie aparține la două fețe, orientate spre exterior.
 corners = np.unique(v.round(7), axis=0, return_inverse=True)[1].ravel()[f]
@@ -232,5 +240,15 @@ for i, node in enumerate(new.g['nodes']):
         other = np.vstack([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]])
         assert crossings(own,t) == crossings(other,mesh) == 0, node['name']
 assert near >= 25
-print('V17 OK • 8 bandouri, 2 praguri, ambele bare și ornamentul sub faruri •', near,
-      'vecini fără intersecții • 1252 poziții • 2544600 triunghiuri')
+# Nodul 1098: lipsește doar cutia de colț din fața roților, restul triunghiurilor sunt cele din V16.
+assert [p['material'] for p in new.parts(1098)] == [135,15]
+for before, after in zip(old.parts(1098)[1:], new.parts(1098)):
+    a, b = triangles_of(old, before), triangles_of(new, after)
+    c = a.mean(1)
+    corner = (c[:,0] < -1.757) & (c[:,1] > .536) & (abs(c[:,2]) > .68)
+    assert np.array_equal(np.sort(a[~corner].reshape(len(b),-1),axis=0), np.sort(b.reshape(len(b),-1),axis=0))
+row = next(r for r in rows if r[0]=='1098')
+assert int(row[11]) == 82 == sum(len(new.mesh(p)[1]) for p in new.parts(1098)) and row[-1] == 'V17'
+assert new.data['geo9']['Structură față'][0][4] == 17
+print('V17 OK • 8 bandouri, 2 praguri, ambele bare, ornamentul sub faruri și colțul 1098 •', near,
+      'vecini fără intersecții • 1252 poziții • 2545176 triunghiuri')

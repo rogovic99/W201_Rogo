@@ -1,11 +1,13 @@
-"""Ornamentul de sub faruri, ID 147, refăcut ca fâșie continuă sub far și semnalizare.
+"""Ornamentul de sub faruri, ID 147, refăcut ca fâșie continuă de la grilă până la pasajul roții.
 
 Pe fotografiile W201 facelift, sub far și sub semnalizare se vede o fâșie vopsită,
 apoi rostul spre muchia barei. În V16 rămânea un gol de 16–31 mm între bara 150
 (sus la Y 541 mm) și faruri (Y 564 mm), iar la colț aripa coboară doar până la 566–572 mm.
 Traseul în plan se calculează la reconstrucție din secțiunile V16 ale farului,
-semnalizării, garniturii inferioare și aripii. Fâșia se oprește înaintea buzei din V16
-a nodului 1098, care acoperă deja colțul sub aripă până la pasaj. Coordonatele sunt în metri, axele glTF.
+semnalizării, garniturii inferioare și aripii. Pe colț, V16 avea în nodul 1098 o cutie
+în nuanța Sacco, cu circa 14 mm în afara aripii și cu căptușeala neagră vizibilă printre fețe.
+Fotografiile arată aripa coborând până la fâșie, deci acele triunghiuri din fața roții se elimină,
+iar fâșia continuă la 1 mm în afara aripii. Coordonatele sunt în metri, axele glTF.
 """
 import numpy as np
 
@@ -17,11 +19,15 @@ FENDER = 77
 MIRROR = {635: 619, 636: 620, 637: 621, 646: 630, 647: 631, 649: 633, 77: 76}
 CENTER = np.array([-1.70, .40])    # pol pentru razele în plan (X, Z)
 START = (-2.09, .356)              # lângă rama grilei 709, care se termină la Z 353 mm
-STOP_X = -1.776                    # înaintea buzei pasajului, care coboară sub 548 mm la X −1.762 m
+HULL_X = -1.90
+STOP_X = -1.772                    # capătul conturului; după el aripa coboară în pasaj la X −1.762 m
+END_X = -1.7648                    # prelungire dreaptă până la 0,6 mm de buza verticală a pasajului din aripa 77 (X −1.7637 m)
 CUT_LAMP, CUT_FENDER, CUT_SEAL = .567, .578, .556   # înălțimile secțiunilor orizontale
 BOTTOM = .5440                     # rost estimat de 1,5 mm minim peste bara 150, sus la 541–543 mm
 SEAM = .0015
-LIP = 1098                         # carcase roți față, cu buza vopsită de sub semnalizare
+LIP = 1098                         # carcase roți față, cu buza de colț din V16
+PAINT = 15                         # Vopsea 355, ca aripa 77
+CORNER_X, CORNER_Y, CORNER_Z = -1.757, .536, .68   # colțul din fața roții, după centrul triunghiului
 TOP = .5635                        # sub farul și semnalizarea de la 564 mm
 CLEAR = .0006                      # joc sub aripă și față de garnitura farului
 THICK = .003                       # grosime estimată
@@ -60,6 +66,11 @@ def reach(segments, direction):
     return t[hit].max() if hit.any() else np.nan
 
 
+def turn(a, b, c):
+    """Produsul vectorial în plan (X, Z) al segmentelor a–b și a–c."""
+    return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+
+
 def outline(atlas):
     # Aripa coboară doar la 566–572 mm pe colț, deci se taie puțin mai sus.
     lamp = np.vstack([section(triangles(atlas, LAMP+(FENDER,)), CUT_LAMP),
@@ -77,11 +88,29 @@ def outline(atlas):
         # Fața exterioară: cu 0,5 mm + grosimea în fața garniturii farului, cu 1 mm în afara farului și aripii.
         rows.append((angle, np.nanmax([t_seal+PROUD_FRONT+THICK, t_lamp+PROUD_SIDE])))
     angle, radius = np.array(rows).T
-    # Maxim pe 81 de raze, apoi medie: traseu neted, niciodată în interiorul pieselor.
-    radius = np.max([np.pad(radius, 40, mode='edge')[k:k+len(radius)] for k in range(81)], 0)
-    radius = np.convolve(np.pad(radius, 40, mode='edge'), np.ones(81)/81, 'valid')
+    # Maxim pe 41 de raze, apoi două medii pe 21: elimină zgomotul secțiunilor, fără să intre în piese.
+    radius = np.max([np.pad(radius, 20, mode='edge')[k:k+len(radius)] for k in range(41)], 0)
+    for _ in range(2):
+        radius = np.convolve(np.pad(radius, 10, mode='edge'), np.ones(21)/21, 'valid')
     points = CENTER+np.column_stack([-np.cos(angle), np.sin(angle)])*radius[:, None]
     points = points[points[:, 0] <= STOP_X]
+    # Conturul din plan al colțului este convex: până la X −1,90 m, învelitoarea convexă elimină
+    # ondulările dintre garnitura farului și semnalizare și rămâne în exteriorul tuturor punctelor.
+    # Pe lateral rămâne traseul de la 1 mm de aripă.
+    hull = []
+    for k, p in enumerate(points):
+        while len(hull) > 1 and turn(points[hull[-2]], points[hull[-1]], p) > 0:
+            hull.pop()
+        hull.append(k)
+    # Racord pe un vârf al învelitorii, unde traseul inițial și învelitoarea coincid.
+    join = next(k for k in hull if points[k, 0] >= HULL_X)
+    hull = np.vstack([points[[k for k in hull if k < join]], points[join:]])
+    length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(hull, axis=0), axis=1))]
+    s = np.arange(0, length[-1], .001)
+    points = np.column_stack([np.interp(s, length, hull[:, k]) for k in (0, 1)])
+    # Rotunjire ușoară a vârfurilor învelitoarii, pe 9 mm.
+    pad = np.pad(points, ((4, 4), (0, 0)), mode='edge')
+    points = np.mean([pad[k:k+len(points)] for k in range(9)], 0)
     length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
     s = np.linspace(0, length[-1], int(length[-1]/STEP)+2)
     return np.column_stack([np.interp(s, length, points[:, k]) for k in (0, 1)])
@@ -147,13 +176,21 @@ def ceiling(atlas, path, normal):
                 if ac[i]*ac[j] < 0:
                     f = ac[i]/(ac[i]-ac[j])
                     y, depth = tri[i, 1]+f*(tri[j, 1]-tri[i, 1]), al[i]+f*(al[j]-al[i])
-                    if -.008 < depth < .002 and y > .5515:
+                    if -.008 < depth < .0005 and y > .5515:
                         lowest = min(lowest, y)
-        top.append(TOP if np.isinf(lowest) else min(lowest-CLEAR, .575))
+        top.append(np.nan if np.isinf(lowest) else min(lowest-CLEAR, .575))
     top = np.array(top)
+    # Fără piesă deasupra: sub faruri înălțimea nominală, la capătul din spate ultima valoare găsită.
+    for k in range(len(top)):
+        if np.isnan(top[k]):
+            top[k] = top[k-1] if k and path[k, 0] > STOP_X else TOP
     # Minim pe 9 puncte, apoi medie: muchia rămâne dreaptă și sub toate obstacolele.
+    # Pe prelungire, după STOP_X, muchia urmează direct buza oblică a pasajului.
+    main = path[:, 0] <= STOP_X
+    raw, top = top.copy(), top[main]
     top = np.min([np.pad(top, 4, mode='edge')[k:k+len(top)] for k in range(9)], 0)
-    return np.minimum(top, np.convolve(np.pad(top, 4, mode='edge'), np.ones(9)/9, 'valid'))
+    top = np.minimum(top, np.convolve(np.pad(top, 4, mode='edge'), np.ones(9)/9, 'valid'))
+    return np.r_[top, np.minimum.accumulate(np.r_[top[-1], raw[~main]])[1:]]
 
 
 def solid(path, normal, top, bottom, side):
@@ -201,24 +238,20 @@ def build(atlas):
         a, b = a.reshape(-1, 3)*[1, 1, -1], b.reshape(-1, 3)
         assert np.allclose([a.min(0), a.max(0)], [b.min(0), b.max(0)], atol=.002), left
     path = outline(atlas)
+    # Prelungire în linie dreaptă după ultimul segment, până în spatele buzei pasajului.
+    step = (path[-1]-path[-4])/np.linalg.norm(path[-1]-path[-4])
+    reach_end = (END_X-path[-1, 0])/step[0]
+    extra = np.r_[np.arange(STEP, reach_end-STEP/2, STEP), reach_end]
+    path = np.vstack([path, path[-1]+extra[:, None]*step])
     tangent = np.gradient(path, axis=0)
     tangent /= np.linalg.norm(tangent, axis=1)[:, None]
     normal = np.column_stack([-tangent[:, 1], tangent[:, 0]])
     normal *= np.sign((normal*(path-CENTER)).sum(1))[:, None]
-    # Capătul: primul punct unde buza 1098 iese în exteriorul spatelui fâșiei, minus 2 mm.
-    lip = section(triangles(atlas, (LIP,)), CUT_SEAL)
-    lip = lip[(lip[:, :, 0] < -1.88).all(1) & (lip[:, :, 1] > .68).all(1)]
-    for k, p in enumerate(path):
-        d = (p-CENTER)/np.linalg.norm(p-CENTER)
-        if reach(lip, d) > np.linalg.norm(p-CENTER)-THICK-.001:
-            break
-    length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    end = length[k]-.002
-    s = np.r_[np.arange(0, end, STEP), end]
-    path, normal = [np.column_stack([np.interp(s, length, a[:, j]) for j in (0, 1)]) for a in (path, normal)]
-    normal /= np.linalg.norm(normal, axis=1)[:, None]
     top, bottom = ceiling(atlas, path, normal), floor(atlas, path, normal)
-    assert (top-bottom > .012).all()
+    # Capătul se oprește unde buza pasajului ajunge la 4 mm deasupra marginii inferioare.
+    end = np.argmax((top-bottom < .004) & (path[:, 0] > STOP_X)) or len(path)
+    path, normal, top, bottom = path[:end], normal[:end], top[:end], bottom[:end]
+    assert (top[path[:, 0] <= STOP_X]-bottom[path[:, 0] <= STOP_X] > .012).all()
     parts = [solid(path, normal, top, bottom, side) for side in (1, -1)]
     offset = len(parts[0][0])
     verts = np.vstack([parts[0][0], parts[1][0]])
@@ -226,17 +259,64 @@ def build(atlas):
     return verts, normals(verts, faces), faces, path, top, bottom
 
 
-def update(atlas, rows, studio):
+def corner(t):
+    c = t.mean(1)
+    return (c[:, 0] < CORNER_X) & (c[:, 1] > CORNER_Y) & (abs(c[:, 2]) > CORNER_Z)
+
+
+def clear(atlas, rows, studio, registry):
+    """Elimină din 1098 cutia de colț: buza 22 întreagă, căptușeala 135 și fâșia 15 din fața roții."""
+    parts = atlas.parts(LIP)
+    assert [p['material'] for p in parts] == [22, 135, 15]
+    kept, meshes = [], []
+    for p in parts:
+        v, f = atlas.mesh(p)
+        n = atlas.read(p['attributes']['NORMAL'])
+        drop = corner(v[f])
+        if p['material'] == 22:
+            assert drop.all()
+        else:
+            # Restul căptușelii și al vopselei rămân neschimbate.
+            assert v[f][drop][:, :, 1].max() < .575 and drop.sum() < len(f)
+        f = f[~drop]
+        if not len(f):
+            meshes.append(([], [], []))
+            continue
+        used, f = np.unique(f, return_inverse=True)
+        f = f.reshape(-1, 3)
+        p.update(attributes=dict(POSITION=atlas.append(v[used]), NORMAL=atlas.append(n[used])),
+                 indices=atlas.append(f.ravel(), True))
+        kept.append(p)
+        meshes.append((v[used].tolist(), f.tolist(), n[used].tolist()))
+    parts[:] = kept
+    name = atlas.g['nodes'][LIP]['name']
+    # Blender păstrează cele trei sloturi de material, cu primul gol.
+    studio[name] = meshes
+    v = np.vstack([atlas.mesh(p)[0] for p in kept]).astype(float)
+    size = np.ptp(v, axis=0)[[0, 2, 1]]*1000
+    count = sum(len(m[1]) for m in meshes)
+    row = next(r for r in rows if int(r[0]) == LIP)
+    old = int(row[11])
+    label = 'Carcase roți față fără cutia de colț din fața roții, preluată de ornamentul 147'
+    row[5:12] = [label, row[6], row[7], *size.round(2), count]
+    row[-1] = 'V17'
+    registry['Structură față']['faces'] += count-old
+    atlas.data['geo9']['Structură față'][0] = [*size.round(2), label, 17, 'Structură față']
+
+
+def update(atlas, rows, studio, registry):
+    clear(atlas, rows, studio, registry)
     verts, n, faces, path, top, bottom = build(atlas)
     (part,) = atlas.parts(147)
     assert part['material'] == 22
+    part['material'] = PAINT
     part.update(attributes=dict(POSITION=atlas.append(verts), NORMAL=atlas.append(n)),
                 indices=atlas.append(faces.ravel(), True))
     v, f = atlas.mesh(part)
     name = atlas.g['nodes'][147]['name']
     studio[name] = [(v.tolist(), f.tolist(), atlas.read(part['attributes']['NORMAL']).tolist())]
     size = np.ptp(v.astype(float), axis=0)[[0, 2, 1]]*1000
-    label = 'Fâșie vopsită continuă sub far și semnalizare, până la buza aripii interioare'
+    label = 'Fâșie în culoarea caroseriei sub far și semnalizare, continuată sub aripă până la pasaj'
     row = next(r for r in rows if int(r[0]) == 147)
     row[5:12] = [label, 'EPC 88/030 și W201 facelift • traseu din farurile și aripile V16',
                  'Delimitare estimată', *size.round(2), len(f)]
