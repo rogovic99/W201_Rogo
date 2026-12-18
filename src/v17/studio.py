@@ -15,6 +15,27 @@ for name, meshes in json.loads((out/'panouri.json').read_text()).items():
         obj['grupa'] = 'Caroserie'
         for collection in bpy.data.objects['Bandou ușă față '+name.split()[-1]].users_collection:
             collection.objects.link(obj)
+    elif name.startswith('Aripă față'):
+        # Buza de sub semnalizare se unește cu aripa, fără să se refacă restul obiectului.
+        obj = bpy.data.objects[name]
+        (v, f, n, rgba), = meshes
+        lip = bpy.data.meshes.new(name+' • buză')
+        lip.from_pydata([(x, -z, y) for x, y, z in v], [], f)
+        lip.materials.append(obj.data.materials[0])
+        assert obj.data.materials[0].name == 'Vopsea 355'
+        lip.polygons.foreach_set('use_smooth', [True]*len(f))
+        lip.normals_split_custom_set_from_vertices([Vector((x, -z, y)).normalized() for x, y, z in n])
+        colors = lip.color_attributes.new(name='Color', type='BYTE_COLOR', domain='CORNER')
+        colors.data.foreach_set('color', [k for loop in lip.loops for k in rgba[loop.vertex_index]])
+        part = bpy.data.objects.new(lip.name, lip)
+        for collection in obj.users_collection:
+            collection.objects.link(part)
+        count = len(obj.data.polygons)
+        with bpy.context.temp_override(active_object=obj, object=obj, selected_editable_objects=[obj, part],
+                                       selected_objects=[obj, part]):
+            bpy.ops.object.join()
+        assert len(obj.data.polygons) == count+len(f)
+        continue
     else:
         obj = bpy.data.objects[name]
     materials = list(obj.data.materials)

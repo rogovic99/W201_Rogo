@@ -450,8 +450,8 @@
 72;Compartiment motor;Aripi interioare și lonjeroane față;Suport arc față dreapta;V8;62/030:44;references/epc/Planse/62/030_B62030000181.950928.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 73;Compartiment motor;Aripi interioare și lonjeroane față;Lonjeron față dreapta;V8;62/030:29, 62/030:41;references/epc/Planse/62/030_B62030000181.950928.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 74;Compartiment motor;Aripi interioare și lonjeroane față;Ochi remorcare;V8;62/030:26;references/epc/Planse/62/030_B62030000181.950928.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-76;Caroserie;Aripă față dreapta;Aripă față;V8;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-77;Caroserie;Aripă față stânga;Aripă față;V8;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
+76;Caroserie;Aripă față dreapta;Aripă față;V17;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;V16 cu buza de sub semnalizare din secțiunile farului și aripii;https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto;;Buză estimată;src/v17/trim.py
+77;Caroserie;Aripă față stânga;Aripă față;V17;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;V16 cu buza de sub semnalizare din secțiunile farului și aripii;https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto;;Buză estimată;src/v17/trim.py
 78;Caroserie;Aripă spate dreapta;Aripă spate;V8;63/075:8;references/epc/Planse/63/075_B63075000003.920605.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 79;Caroserie;Aripă spate stânga;Aripă spate;V8;63/075:8;references/epc/Planse/63/075_B63075000003.920605.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 80;Electrice;Ax flexibil vitezometru;Ax flexibil kilometraj (2000 mm);V8;54/630:26;references/epc/Planse/54/630_B54630000016.920227.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9

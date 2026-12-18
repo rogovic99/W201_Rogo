@@ -1,5 +1,18 @@
 # Jurnal de predare
 
+## V17 • rost far–semnalizare și buzele aripilor • 19 decembrie 2026
+
+Claude • claude/pensive-rubin-dq60uh • de la fb635c4 (main după PR 2). ID-uri rezervate 147, 76 și 77, cu 1098 neschimbat față de PR 2. După fotografia colțului mașinii proprietarului, fâșia 147 se oprește la rostul de sub îmbinarea far–semnalizare (Z ±693,5 mm). Buza de sub semnalizare, până la pasaj, se adaugă în geometria aripilor 76/77, în vopseaua 355, cu culorile pe vârfuri preluate din V16. Fâșia 147 primește o față superioară înclinată sub far, iar jocul față de aripă scade la 0,4–0,9 mm. Vezi [cotele](V17.md#ornament-sub-faruri-147-buzele-aripilor-7677-și-colțul-1098).
+
+Cod în src/v17/trim.py, rebuild.py, studio.py (unirea buzei cu aripa în Blender), check.py și check_blender.py. Au trecut următoarele:
+
+* tests/current.py;
+* check.py, cu 1.252 de poziții și 2.545.856 de triunghiuri. Geometria V16 a aripilor e păstrată ca prefix. Buzele nu au intersecții, nici cu restul aripii. Rostul dintre buză și 147 este de cel puțin 1 mm;
+* usd.py;
+* studio.py și check_blender.py, cu bpy 5.3.1. Cei 157 de vecini nu au intersecții, iar aripile au normale personalizate și materialul Vopsea 355.
+
+Am inspectat scena Cycles 64. Nu s-a verificat pe iPhone.
+
 ## V17 • ornament sub faruri • 19 decembrie 2026
 
 Claude • claude/pensive-rubin-dq60uh • de la 0e4d5d9 (main după integrarea codex/sacco). ID-uri rezervate 147 (Bară față, ornament superior sub faruri) și 1098 (Structură față, doar colțul din fața roților). Fanta de 21–23 mm dintre bara 150 și faruri, semnalizări și garniturile 633/649 este închisă. Fâșia în vopseaua 355 continuă la nivel cu aripa până la pasaj. Cutia de colț din 1098, în nuanța Sacco și cu căptușeala neagră vizibilă, a fost eliminată. Nu au fost modificate 146, 150, farurile sau aripile. Vezi [cotele](V17.md#ornament-sub-faruri--147-și-colțul-1098), [sursele](SURSE.md) și [indexul](Surse.csv). Valorile sunt estimate, fără măsurători pe mașină.
