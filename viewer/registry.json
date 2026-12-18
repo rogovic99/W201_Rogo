@@ -1,0 +1,10368 @@
+[
+  {
+    "name": "Aripă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "88/015"
+    ],
+    "offset": [
+      -0.15,
+      0.6,
+      0
+    ],
+    "faces": 8360,
+    "subs": [
+      {
+        "name": "Aripă față",
+        "pos": [
+          "88/015:5"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Aripă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "88/015"
+    ],
+    "offset": [
+      -0.15,
+      -0.6,
+      0
+    ],
+    "faces": 8266,
+    "subs": [
+      {
+        "name": "Aripă față",
+        "pos": [
+          "88/015:5"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Aripă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "63/075",
+      "63/015"
+    ],
+    "offset": [
+      0.15,
+      0.55,
+      0
+    ],
+    "faces": 8279,
+    "subs": [
+      {
+        "name": "Aripă spate",
+        "pos": [
+          "63/075:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Aripă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "63/075",
+      "63/015"
+    ],
+    "offset": [
+      0.15,
+      -0.55,
+      0
+    ],
+    "faces": 8292,
+    "subs": [
+      {
+        "name": "Aripă spate",
+        "pos": [
+          "63/075:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Balamale și arcuri capac portbagaj",
+    "group": "Caroserie",
+    "epc": [
+      "75/015"
+    ],
+    "offset": [
+      0.2,
+      0.0,
+      0.3
+    ],
+    "faces": 1446,
+    "subs": [
+      {
+        "name": "Pârghie balama capac cu bolț, siguranță și șuruburi stânga",
+        "pos": [
+          "75/015:17",
+          "75/015:20",
+          "75/015:23",
+          "75/015:26"
+        ]
+      },
+      {
+        "name": "Arc capac portbagaj (cu burduf) stânga",
+        "pos": [
+          "75/015:29"
+        ]
+      },
+      {
+        "name": "Tampon cauciuc capac stânga",
+        "pos": [
+          "75/015:14"
+        ]
+      },
+      {
+        "name": "Pârghie balama capac cu bolț, siguranță și șuruburi dreapta",
+        "pos": [
+          "75/015:17",
+          "75/015:20",
+          "75/015:23",
+          "75/015:26"
+        ]
+      },
+      {
+        "name": "Arc capac portbagaj (cu burduf) dreapta",
+        "pos": [
+          "75/015:29"
+        ]
+      },
+      {
+        "name": "Tampon cauciuc capac dreapta",
+        "pos": [
+          "75/015:14"
+        ]
+      },
+      {
+        "name": "Garnitură capac portbagaj",
+        "pos": [
+          "75/015:11"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Balamale și opritor ușă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "72/015"
+    ],
+    "offset": [
+      -0.04,
+      0.55,
+      0.0
+    ],
+    "faces": 3980,
+    "subs": [
+      {
+        "name": "Tablă montant A (fața balamalelor)",
+        "pos": []
+      },
+      {
+        "name": "Balamale ușă față (sus și jos)",
+        "pos": [
+          "72/015:41"
+        ]
+      },
+      {
+        "name": "Șuruburi balamale (pe ușă și pe montantul A)",
+        "pos": [
+          "72/015:44",
+          "72/015:47"
+        ]
+      },
+      {
+        "name": "Opritor ușă (limitator) cu suport, capac și garnitură",
+        "pos": [
+          "72/015:20",
+          "72/015:21",
+          "72/015:50"
+        ]
+      },
+      {
+        "name": "Bolț, siguranță, șaibă și șuruburi opritor",
+        "pos": [
+          "72/015:23",
+          "72/015:26",
+          "72/015:29",
+          "72/015:32",
+          "72/015:35",
+          "72/015:38"
+        ]
+      },
+      {
+        "name": "Garnitură etanșare ușă (cadru) cu cleme",
+        "pos": [
+          "72/015:17",
+          "72/015:53"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Balamale și opritor ușă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "72/015"
+    ],
+    "offset": [
+      -0.04,
+      -0.55,
+      0.0
+    ],
+    "faces": 3860,
+    "subs": [
+      {
+        "name": "Tablă montant A (fața balamalelor)",
+        "pos": []
+      },
+      {
+        "name": "Balamale ușă față (sus și jos)",
+        "pos": [
+          "72/015:41"
+        ]
+      },
+      {
+        "name": "Șuruburi balamale (pe ușă și pe montantul A)",
+        "pos": [
+          "72/015:44",
+          "72/015:47"
+        ]
+      },
+      {
+        "name": "Opritor ușă (limitator) cu suport, capac și garnitură",
+        "pos": [
+          "72/015:20",
+          "72/015:21",
+          "72/015:50"
+        ]
+      },
+      {
+        "name": "Bolț, siguranță, șaibă și șuruburi opritor",
+        "pos": [
+          "72/015:23",
+          "72/015:26",
+          "72/015:29",
+          "72/015:32",
+          "72/015:35",
+          "72/015:38"
+        ]
+      },
+      {
+        "name": "Garnitură etanșare ușă (cadru) cu cleme",
+        "pos": [
+          "72/015:17",
+          "72/015:53"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Balamale și opritor ușă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "73/015"
+    ],
+    "offset": [
+      0.04,
+      0.55,
+      0.0
+    ],
+    "faces": 3684,
+    "subs": [
+      {
+        "name": "Balamale ușă spate (sudate pe stâlpul B)",
+        "pos": [
+          "63/015:41",
+          "63/015:44"
+        ]
+      },
+      {
+        "name": "Șuruburi ușă spate pe balamale",
+        "pos": [
+          "73/015:44"
+        ]
+      },
+      {
+        "name": "Opritor ușă (limitator) cu suport și capac",
+        "pos": [
+          "73/015:20",
+          "73/015:21"
+        ]
+      },
+      {
+        "name": "Bolț, siguranță, șaibă și șuruburi opritor",
+        "pos": [
+          "73/015:23",
+          "73/015:26",
+          "73/015:29",
+          "73/015:32",
+          "73/015:35",
+          "73/015:38"
+        ]
+      },
+      {
+        "name": "Garnitură etanșare ușă cu cleme",
+        "pos": [
+          "73/015:17",
+          "73/015:18"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Balamale și opritor ușă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "73/015"
+    ],
+    "offset": [
+      0.04,
+      -0.55,
+      0.0
+    ],
+    "faces": 3684,
+    "subs": [
+      {
+        "name": "Balamale ușă spate (sudate pe stâlpul B)",
+        "pos": [
+          "63/015:41",
+          "63/015:44"
+        ]
+      },
+      {
+        "name": "Șuruburi ușă spate pe balamale",
+        "pos": [
+          "73/015:44"
+        ]
+      },
+      {
+        "name": "Opritor ușă (limitator) cu suport și capac",
+        "pos": [
+          "73/015:20",
+          "73/015:21"
+        ]
+      },
+      {
+        "name": "Bolț, siguranță, șaibă și șuruburi opritor",
+        "pos": [
+          "73/015:23",
+          "73/015:26",
+          "73/015:29",
+          "73/015:32",
+          "73/015:35",
+          "73/015:38"
+        ]
+      },
+      {
+        "name": "Garnitură etanșare ușă cu cleme",
+        "pos": [
+          "73/015:17",
+          "73/015:18"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou aripă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      0.9,
+      -0.1
+    ],
+    "faces": 2384,
+    "subs": [
+      {
+        "name": "Bandă protecție și ornament aripă față",
+        "pos": [
+          "69/060:53",
+          "69/060:80"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou aripă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      -0.9,
+      -0.1
+    ],
+    "faces": 2384,
+    "subs": [
+      {
+        "name": "Bandă protecție și ornament aripă față",
+        "pos": [
+          "69/060:53",
+          "69/060:80"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou aripă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      0.9,
+      -0.1
+    ],
+    "faces": 3224,
+    "subs": [
+      {
+        "name": "Benzi protecție și ornament aripă spate",
+        "pos": [
+          "69/060:65",
+          "69/060:68",
+          "69/060:89",
+          "69/060:101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou aripă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      -0.9,
+      -0.1
+    ],
+    "faces": 3202,
+    "subs": [
+      {
+        "name": "Benzi protecție și ornament aripă spate",
+        "pos": [
+          "69/060:65",
+          "69/060:68",
+          "69/060:89",
+          "69/060:101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou ușă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      0.9,
+      -0.1
+    ],
+    "faces": 6261,
+    "subs": [
+      {
+        "name": "Bandă protecție și ornament ușă față",
+        "pos": [
+          "69/060:56",
+          "69/060:83"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou ușă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      -0.9,
+      -0.1
+    ],
+    "faces": 6261,
+    "subs": [
+      {
+        "name": "Bandă protecție și ornament ușă față",
+        "pos": [
+          "69/060:56",
+          "69/060:83"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou ușă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      0.9,
+      -0.1
+    ],
+    "faces": 5157,
+    "subs": [
+      {
+        "name": "Bandă protecție și ornament ușă spate",
+        "pos": [
+          "69/060:59",
+          "69/060:86"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandou ușă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0,
+      -0.9,
+      -0.1
+    ],
+    "faces": 5157,
+    "subs": [
+      {
+        "name": "Bandă protecție și ornament ușă spate",
+        "pos": [
+          "69/060:59",
+          "69/060:86"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Broască și tije ușă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "72/030"
+    ],
+    "offset": [
+      0.05,
+      0.69,
+      0.0
+    ],
+    "faces": 1268,
+    "subs": [
+      {
+        "name": "Broască ușă",
+        "pos": [
+          "72/030:5",
+          "72/030:14",
+          "72/030:17"
+        ]
+      },
+      {
+        "name": "Capac (deflector apă) broască",
+        "pos": [
+          "72/030:8"
+        ]
+      },
+      {
+        "name": "Tijă blocare",
+        "pos": [
+          "72/030:47",
+          "72/030:50"
+        ]
+      },
+      {
+        "name": "Tijă mâner interior",
+        "pos": [
+          "72/030:56",
+          "72/030:57",
+          "72/030:59"
+        ]
+      },
+      {
+        "name": "Ochi de închidere (pe stâlp)",
+        "pos": [
+          "72/030:20",
+          "72/030:26"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Broască și tije ușă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "72/030"
+    ],
+    "offset": [
+      0.05,
+      -0.69,
+      0.0
+    ],
+    "faces": 1268,
+    "subs": [
+      {
+        "name": "Broască ușă",
+        "pos": [
+          "72/030:5",
+          "72/030:14",
+          "72/030:17"
+        ]
+      },
+      {
+        "name": "Capac (deflector apă) broască",
+        "pos": [
+          "72/030:8"
+        ]
+      },
+      {
+        "name": "Tijă blocare",
+        "pos": [
+          "72/030:47",
+          "72/030:50"
+        ]
+      },
+      {
+        "name": "Tijă mâner interior",
+        "pos": [
+          "72/030:56",
+          "72/030:57",
+          "72/030:59"
+        ]
+      },
+      {
+        "name": "Ochi de închidere (pe stâlp)",
+        "pos": [
+          "72/030:20",
+          "72/030:26"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Broască și tije ușă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "73/030"
+    ],
+    "offset": [
+      0.05,
+      0.69,
+      0.0
+    ],
+    "faces": 972,
+    "subs": [
+      {
+        "name": "Broască ușă",
+        "pos": [
+          "73/030:5",
+          "73/030:14",
+          "73/030:17"
+        ]
+      },
+      {
+        "name": "Tijă blocare",
+        "pos": [
+          "73/030:53",
+          "73/030:56",
+          "73/030:68",
+          "73/030:77",
+          "73/030:80"
+        ]
+      },
+      {
+        "name": "Tijă mâner interior",
+        "pos": [
+          "73/030:83",
+          "73/030:84",
+          "73/030:86"
+        ]
+      },
+      {
+        "name": "Ochi de închidere (pe stâlp)",
+        "pos": [
+          "73/030:20",
+          "73/030:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Broască și tije ușă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "73/030"
+    ],
+    "offset": [
+      0.05,
+      -0.69,
+      0.0
+    ],
+    "faces": 972,
+    "subs": [
+      {
+        "name": "Broască ușă",
+        "pos": [
+          "73/030:5",
+          "73/030:14",
+          "73/030:17"
+        ]
+      },
+      {
+        "name": "Tijă blocare",
+        "pos": [
+          "73/030:53",
+          "73/030:56",
+          "73/030:68",
+          "73/030:77",
+          "73/030:80"
+        ]
+      },
+      {
+        "name": "Tijă mâner interior",
+        "pos": [
+          "73/030:83",
+          "73/030:84",
+          "73/030:86"
+        ]
+      },
+      {
+        "name": "Ochi de închidere (pe stâlp)",
+        "pos": [
+          "73/030:20",
+          "73/030:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cadru deschideri uși dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "63/015",
+      "72/015",
+      "73/015"
+    ],
+    "offset": [
+      0.0,
+      0.45,
+      0.02
+    ],
+    "faces": 6414,
+    "subs": [
+      {
+        "name": "Montant A și lonjeron plafon – fețe deschidere ușă față",
+        "pos": [
+          "63/015:11",
+          "63/015:14"
+        ]
+      },
+      {
+        "name": "Lonjeron plafon și montant C – fețe deschidere ușă spate",
+        "pos": [
+          "63/015:14",
+          "63/015:17",
+          "63/015:26"
+        ]
+      },
+      {
+        "name": "Montant B (fața față, fața spate și interior)",
+        "pos": [
+          "63/015:38"
+        ]
+      },
+      {
+        "name": "Prag – fața superioară și exterioară în deschideri",
+        "pos": [
+          "63/015:53"
+        ]
+      },
+      {
+        "name": "Plăci ochi închidere (stâlp B, montant C)",
+        "pos": []
+      },
+      {
+        "name": "Garnitură etanșare deschidere ușă față (pe caroserie)",
+        "pos": [
+          "72/015:17"
+        ]
+      },
+      {
+        "name": "Garnitură etanșare deschidere ușă spate (pe caroserie)",
+        "pos": [
+          "73/015:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cadru deschideri uși stânga",
+    "group": "Caroserie",
+    "epc": [
+      "63/015",
+      "72/015",
+      "73/015"
+    ],
+    "offset": [
+      0.0,
+      -0.45,
+      0.02
+    ],
+    "faces": 6152,
+    "subs": [
+      {
+        "name": "Montant A și lonjeron plafon – fețe deschidere ușă față",
+        "pos": [
+          "63/015:11",
+          "63/015:14"
+        ]
+      },
+      {
+        "name": "Lonjeron plafon și montant C – fețe deschidere ușă spate",
+        "pos": [
+          "63/015:14",
+          "63/015:17",
+          "63/015:26"
+        ]
+      },
+      {
+        "name": "Montant B (fața față, fața spate și interior)",
+        "pos": [
+          "63/015:38"
+        ]
+      },
+      {
+        "name": "Prag – fața superioară și exterioară în deschideri",
+        "pos": [
+          "63/015:53"
+        ]
+      },
+      {
+        "name": "Plăci ochi închidere (stâlp B, montant C)",
+        "pos": []
+      },
+      {
+        "name": "Garnitură etanșare deschidere ușă față (pe caroserie)",
+        "pos": [
+          "72/015:17"
+        ]
+      },
+      {
+        "name": "Garnitură etanșare deschidere ușă spate (pe caroserie)",
+        "pos": [
+          "73/015:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Canal ghidaj geam ușă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "72/060"
+    ],
+    "offset": [
+      0.0,
+      0.75,
+      0.0
+    ],
+    "faces": 2012,
+    "subs": [
+      {
+        "name": "Canal ghidaj geam în rama ușii (cauciuc cu flocaj)",
+        "pos": [
+          "72/060:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Canal ghidaj geam ușă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "72/060"
+    ],
+    "offset": [
+      0.0,
+      -0.75,
+      0.0
+    ],
+    "faces": 2024,
+    "subs": [
+      {
+        "name": "Canal ghidaj geam în rama ușii (cauciuc cu flocaj)",
+        "pos": [
+          "72/060:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Canal ghidaj geam ușă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "73/060"
+    ],
+    "offset": [
+      0.0,
+      0.75,
+      0.0
+    ],
+    "faces": 2076,
+    "subs": [
+      {
+        "name": "Canal ghidaj geam în rama ușii (cauciuc cu flocaj)",
+        "pos": [
+          "73/060:29",
+          "73/060:11"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Canal ghidaj geam ușă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "73/060"
+    ],
+    "offset": [
+      0.0,
+      -0.75,
+      0.0
+    ],
+    "faces": 2076,
+    "subs": [
+      {
+        "name": "Canal ghidaj geam în rama ușii (cauciuc cu flocaj)",
+        "pos": [
+          "73/060:29",
+          "73/060:11"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Capac portbagaj",
+    "group": "Caroserie",
+    "epc": [
+      "75/015",
+      "75/030"
+    ],
+    "offset": [
+      0.3,
+      0,
+      0.55
+    ],
+    "faces": 805,
+    "subs": [
+      {
+        "name": "Stea Mercedes și buton încuietoare",
+        "pos": [
+          "75/030:53",
+          "75/030:56",
+          "75/030:44"
+        ]
+      },
+      {
+        "name": "Capete pârghii balama",
+        "pos": [
+          "75/015:17",
+          "75/015:20"
+        ]
+      },
+      {
+        "name": "Capac portbagaj",
+        "pos": [
+          "75/015:5",
+          "75/015:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Capotă",
+    "group": "Caroserie",
+    "epc": [
+      "88/120"
+    ],
+    "offset": [
+      -0.25,
+      0,
+      0.6
+    ],
+    "faces": 1259,
+    "subs": [
+      {
+        "name": "Capotă motor",
+        "pos": [
+          "88/120:5"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Clapetă rezervor (aripă spate dreapta)",
+    "group": "Caroserie",
+    "epc": [
+      "63/075"
+    ],
+    "offset": [
+      0.0,
+      0.35,
+      0.05
+    ],
+    "faces": 430,
+    "subs": [
+      {
+        "name": "Clapetă gură alimentare cu balama",
+        "pos": [
+          "63/075:14"
+        ]
+      },
+      {
+        "name": "Arc, tampon, șuruburi și manșon clapetă",
+        "pos": [
+          "63/075:17",
+          "63/075:20",
+          "63/075:23",
+          "63/075:26"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Căptușeală și prinderi aripă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "88/015"
+    ],
+    "offset": [
+      -0.05,
+      0.45,
+      0.0
+    ],
+    "faces": 398,
+    "subs": [
+      {
+        "name": "Panou despărțitor pasaj roată (plastic)",
+        "pos": [
+          "88/015:41"
+        ]
+      },
+      {
+        "name": "Garnitură, piulițe plastic și șuruburi panou despărțitor",
+        "pos": [
+          "88/015:53",
+          "88/015:56",
+          "88/015:59"
+        ]
+      },
+      {
+        "name": "Șuruburi aripă pe pasajul roții (sus)",
+        "pos": [
+          "88/015:26",
+          "88/015:23"
+        ]
+      },
+      {
+        "name": "Șuruburi aripă pe montantul A",
+        "pos": [
+          "88/015:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Căptușeală și prinderi aripă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "88/015"
+    ],
+    "offset": [
+      -0.05,
+      -0.45,
+      0.0
+    ],
+    "faces": 398,
+    "subs": [
+      {
+        "name": "Panou despărțitor pasaj roată (plastic)",
+        "pos": [
+          "88/015:41"
+        ]
+      },
+      {
+        "name": "Garnitură, piulițe plastic și șuruburi panou despărțitor",
+        "pos": [
+          "88/015:53",
+          "88/015:56",
+          "88/015:59"
+        ]
+      },
+      {
+        "name": "Șuruburi aripă pe pasajul roții (sus)",
+        "pos": [
+          "88/015:26",
+          "88/015:23"
+        ]
+      },
+      {
+        "name": "Șuruburi aripă pe montantul A",
+        "pos": [
+          "88/015:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Macara geam electrică ușă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "72/045",
+      "82/405"
+    ],
+    "offset": [
+      0.0,
+      0.69,
+      0.0
+    ],
+    "faces": 2444,
+    "subs": [
+      {
+        "name": "Macara geam cu brațe în X (electrică)",
+        "pos": [
+          "72/045:8",
+          "72/045:11"
+        ]
+      },
+      {
+        "name": "Șină ghidare inferioară și patină",
+        "pos": [
+          "72/045:14",
+          "72/045:23"
+        ]
+      },
+      {
+        "name": "Șuruburi și piulițe macara",
+        "pos": [
+          "72/045:17",
+          "72/045:20"
+        ]
+      },
+      {
+        "name": "Motor macara geam (Brose)",
+        "pos": [
+          "82/405:47",
+          "82/405:50",
+          "82/405:53"
+        ]
+      },
+      {
+        "name": "Cablaj motor macara",
+        "pos": [
+          "82/405:35",
+          "82/405:38"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Macara geam electrică ușă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "72/045",
+      "82/405"
+    ],
+    "offset": [
+      0.0,
+      -0.69,
+      0.0
+    ],
+    "faces": 2444,
+    "subs": [
+      {
+        "name": "Macara geam cu brațe în X (electrică)",
+        "pos": [
+          "72/045:8",
+          "72/045:11"
+        ]
+      },
+      {
+        "name": "Șină ghidare inferioară și patină",
+        "pos": [
+          "72/045:14",
+          "72/045:23"
+        ]
+      },
+      {
+        "name": "Șuruburi și piulițe macara",
+        "pos": [
+          "72/045:17",
+          "72/045:20"
+        ]
+      },
+      {
+        "name": "Motor macara geam (Brose)",
+        "pos": [
+          "82/405:47",
+          "82/405:50",
+          "82/405:53"
+        ]
+      },
+      {
+        "name": "Cablaj motor macara",
+        "pos": [
+          "82/405:35",
+          "82/405:38"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Macara geam electrică ușă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "73/045",
+      "82/405"
+    ],
+    "offset": [
+      0.0,
+      0.69,
+      0.0
+    ],
+    "faces": 976,
+    "subs": [
+      {
+        "name": "Macara geam electrică (șină, scripeți, cablu)",
+        "pos": [
+          "73/045:8"
+        ]
+      },
+      {
+        "name": "Glisieră geam (patină)",
+        "pos": [
+          "73/045:23",
+          "73/045:26"
+        ]
+      },
+      {
+        "name": "Tampoane macara",
+        "pos": [
+          "73/045:11",
+          "73/045:14"
+        ]
+      },
+      {
+        "name": "Motor și tambur macara",
+        "pos": [
+          "73/045:8",
+          "73/045:20"
+        ]
+      },
+      {
+        "name": "Cablaj motor macara",
+        "pos": [
+          "82/405:23",
+          "82/405:32"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Macara geam electrică ușă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "73/045",
+      "82/405"
+    ],
+    "offset": [
+      0.0,
+      -0.69,
+      0.0
+    ],
+    "faces": 976,
+    "subs": [
+      {
+        "name": "Macara geam electrică (șină, scripeți, cablu)",
+        "pos": [
+          "73/045:8"
+        ]
+      },
+      {
+        "name": "Glisieră geam (patină)",
+        "pos": [
+          "73/045:23",
+          "73/045:26"
+        ]
+      },
+      {
+        "name": "Tampoane macara",
+        "pos": [
+          "73/045:11",
+          "73/045:14"
+        ]
+      },
+      {
+        "name": "Motor și tambur macara",
+        "pos": [
+          "73/045:8",
+          "73/045:20"
+        ]
+      },
+      {
+        "name": "Cablaj motor macara",
+        "pos": [
+          "82/405:23",
+          "82/405:32"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Montanți și plafon interior",
+    "group": "Caroserie",
+    "epc": [
+      "63/015",
+      "65/015",
+      "69/015"
+    ],
+    "offset": [
+      0,
+      0,
+      0.45
+    ],
+    "faces": 1009,
+    "subs": [
+      {
+        "name": "Traversă plafon spate",
+        "pos": [
+          "65/015:8"
+        ]
+      },
+      {
+        "name": "Ornamente montanți și jgheaburi",
+        "pos": [
+          "69/015:5",
+          "69/015:17",
+          "69/015:86"
+        ]
+      },
+      {
+        "name": "Montanți A (exterior, interior)",
+        "pos": [
+          "63/015:5",
+          "63/015:11"
+        ]
+      },
+      {
+        "name": "Montanți C exteriori",
+        "pos": [
+          "63/015:26"
+        ]
+      },
+      {
+        "name": "Lonjeroane laterale plafon și montanți B",
+        "pos": [
+          "63/015:14",
+          "63/015:38"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ornamente jgheab plafon",
+    "group": "Caroserie",
+    "epc": [
+      "69/060"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.25
+    ],
+    "faces": 1532,
+    "subs": [
+      {
+        "name": "Bandă deflector apă (jgheab plafon, cromată) stânga",
+        "pos": [
+          "69/060:20",
+          "69/060:47",
+          "69/060:50"
+        ]
+      },
+      {
+        "name": "Bandă deflector apă (jgheab plafon, cromată) dreapta",
+        "pos": [
+          "69/060:20",
+          "69/060:47",
+          "69/060:50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Panou spate",
+    "group": "Caroserie",
+    "epc": [
+      "64/015"
+    ],
+    "offset": [
+      0.4,
+      0,
+      0
+    ],
+    "faces": 14806,
+    "subs": [
+      {
+        "name": "Panou spate (cu panouri sus/jos)",
+        "pos": [
+          "64/015:5",
+          "64/015:8",
+          "64/015:14"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Plafon",
+    "group": "Caroserie",
+    "epc": [
+      "65/015",
+      "69/015"
+    ],
+    "offset": [
+      0,
+      0,
+      0.7
+    ],
+    "faces": 1196,
+    "subs": [
+      {
+        "name": "Margine față plafon (pe traversa față)",
+        "pos": [
+          "65/015:5"
+        ]
+      },
+      {
+        "name": "Panou plafon",
+        "pos": [
+          "65/015:11",
+          "65/015:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Podea",
+    "group": "Caroserie",
+    "epc": [
+      "61/015",
+      "61/045",
+      "62/045",
+      "60/015"
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "faces": 1433,
+    "subs": [
+      {
+        "name": "Podea față (sub pedalier)",
+        "pos": [
+          "62/045:8",
+          "62/045:11"
+        ]
+      },
+      {
+        "name": "Lonjeroane interioare față",
+        "pos": [
+          "61/015:14",
+          "61/015:17"
+        ]
+      },
+      {
+        "name": "Traversă scaune spate",
+        "pos": [
+          "61/015:35"
+        ]
+      },
+      {
+        "name": "Capace prindere punte spate",
+        "pos": [
+          "61/045:17",
+          "61/045:20"
+        ]
+      },
+      {
+        "name": "Podea principală stânga",
+        "pos": [
+          "61/015:5"
+        ]
+      },
+      {
+        "name": "Podea principală dreapta",
+        "pos": [
+          "61/015:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Structură față",
+    "group": "Caroserie",
+    "epc": [
+      "62/015",
+      "62/030",
+      "62/045",
+      "62/060",
+      "63/015",
+      "60/015"
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "faces": 2524,
+    "subs": [
+      {
+        "name": "Carcase roți față (aripi interioare)",
+        "pos": [
+          "62/030:5",
+          "62/030:8",
+          "62/030:11"
+        ]
+      },
+      {
+        "name": "Lonjeroane exterioare sub ușile față (praguri)",
+        "pos": [
+          "63/015:53"
+        ]
+      },
+      {
+        "name": "Console braț inferior pe lonjeroane",
+        "pos": [
+          "62/030:35",
+          "62/030:38"
+        ]
+      },
+      {
+        "name": "Panou față superior (traversă între faruri)",
+        "pos": [
+          "62/060:5",
+          "62/015:5"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Structură laterală dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "61/045",
+      "61/015",
+      "60/015"
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "faces": 554,
+    "subs": [
+      {
+        "name": "Perete sub bancheta spate",
+        "pos": [
+          "61/045:5"
+        ]
+      },
+      {
+        "name": "Traversă bancheta spate",
+        "pos": [
+          "61/015:35"
+        ]
+      },
+      {
+        "name": "Console superioare suspensie spate (dreapta)",
+        "pos": []
+      }
+    ]
+  },
+  {
+    "name": "Structură laterală stânga",
+    "group": "Caroserie",
+    "epc": [
+      "61/045",
+      "61/015",
+      "60/015"
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "faces": 40,
+    "subs": [
+      {
+        "name": "Console superioare suspensie spate (stânga)",
+        "pos": []
+      }
+    ]
+  },
+  {
+    "name": "Structură spate",
+    "group": "Caroserie",
+    "epc": [
+      "61/045",
+      "63/015",
+      "64/015",
+      "60/015"
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "faces": 6592,
+    "subs": [
+      {
+        "name": "Montanți C interiori",
+        "pos": [
+          "63/015:17"
+        ]
+      },
+      {
+        "name": "Locașuri lămpi spate (panou spate)",
+        "pos": [
+          "64/015:5",
+          "64/015:11"
+        ]
+      },
+      {
+        "name": "Bordură inferioară aripi spate – panou spate",
+        "pos": []
+      },
+      {
+        "name": "Suporți amortizoare și antenă (caroserie)",
+        "pos": [
+          "61/045:11"
+        ]
+      },
+      {
+        "name": "Lonjeroane spate și pereți laterali portbagaj",
+        "pos": [
+          "61/045:44",
+          "61/045:47",
+          "63/015:50"
+        ]
+      },
+      {
+        "name": "Podea spate peste punte (traversă)",
+        "pos": [
+          "61/045:5",
+          "61/045:26"
+        ]
+      },
+      {
+        "name": "Podea portbagaj cu locaș roată de rezervă",
+        "pos": [
+          "61/045:8",
+          "61/045:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tunel transmisie",
+    "group": "Caroserie",
+    "epc": [
+      "61/015"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.35
+    ],
+    "faces": 1090,
+    "subs": []
+  },
+  {
+    "name": "Ușă față dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "72/015",
+      "72/045"
+    ],
+    "offset": [
+      0,
+      0.75,
+      0
+    ],
+    "faces": 5099,
+    "subs": [
+      {
+        "name": "Carcasă ușă față",
+        "pos": [
+          "72/015:5",
+          "72/015:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ușă față stânga",
+    "group": "Caroserie",
+    "epc": [
+      "72/015",
+      "72/045"
+    ],
+    "offset": [
+      0,
+      -0.75,
+      0
+    ],
+    "faces": 5407,
+    "subs": [
+      {
+        "name": "Carcasă ușă față",
+        "pos": [
+          "72/015:5",
+          "72/015:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ușă spate dreapta",
+    "group": "Caroserie",
+    "epc": [
+      "73/015",
+      "73/045"
+    ],
+    "offset": [
+      0,
+      0.75,
+      0
+    ],
+    "faces": 4273,
+    "subs": [
+      {
+        "name": "Carcasă ușă spate",
+        "pos": [
+          "73/015:5",
+          "73/015:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ușă spate stânga",
+    "group": "Caroserie",
+    "epc": [
+      "73/015",
+      "73/045"
+    ],
+    "offset": [
+      0,
+      -0.75,
+      0
+    ],
+    "faces": 4458,
+    "subs": [
+      {
+        "name": "Carcasă ușă spate",
+        "pos": [
+          "73/015:5",
+          "73/015:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Conducte combustibil",
+    "group": "Combustibil",
+    "epc": [
+      "47/045"
+    ],
+    "offset": [
+      0.0,
+      -0.4,
+      -0.3
+    ],
+    "faces": 7496,
+    "subs": [
+      {
+        "name": "Conductă tur",
+        "pos": [
+          "47/045:11"
+        ]
+      },
+      {
+        "name": "Conductă retur",
+        "pos": [
+          "47/045:41"
+        ]
+      },
+      {
+        "name": "Furtun rezervor – conductă tur",
+        "pos": [
+          "47/045:5"
+        ]
+      },
+      {
+        "name": "Furtun retur – rezervor",
+        "pos": [
+          "47/045:95"
+        ]
+      },
+      {
+        "name": "Colier furtun tur",
+        "pos": [
+          "47/045:8"
+        ]
+      },
+      {
+        "name": "Coliere furtun retur",
+        "pos": [
+          "47/045:98"
+        ]
+      },
+      {
+        "name": "Benzi amortizare conducte (podea)",
+        "pos": [
+          "47/045:101"
+        ]
+      },
+      {
+        "name": "Bride conducte pe podea",
+        "pos": [
+          "47/045:110",
+          "47/045:116"
+        ]
+      },
+      {
+        "name": "Elemente de fixare bride",
+        "pos": [
+          "47/045:113"
+        ]
+      },
+      {
+        "name": "Benzi amortizare și bride (perete frontal)",
+        "pos": [
+          "47/045:119",
+          "47/045:122",
+          "47/045:125"
+        ]
+      },
+      {
+        "name": "Benzi amortizare sub caseta de direcție",
+        "pos": [
+          "47/045:128"
+        ]
+      },
+      {
+        "name": "Furtune tur (cu prefiltru)",
+        "pos": [
+          "47/045:14",
+          "47/045:17"
+        ]
+      },
+      {
+        "name": "Prefiltru combustibil (transparent)",
+        "pos": [
+          "47/045:20"
+        ]
+      },
+      {
+        "name": "Furtun retur pompă injecție",
+        "pos": [
+          "47/045:38"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Filtru combustibil",
+    "group": "Combustibil",
+    "epc": [
+      "47/045"
+    ],
+    "offset": [
+      0.0,
+      -0.3,
+      0.3
+    ],
+    "faces": 6252,
+    "subs": [
+      {
+        "name": "Filtru combustibil",
+        "pos": [
+          "47/045:20"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rezervor combustibil (SA 915)",
+    "group": "Combustibil",
+    "epc": [
+      "47/015",
+      "61/045"
+    ],
+    "offset": [
+      0.3,
+      0.0,
+      0.5
+    ],
+    "faces": 5648,
+    "subs": [
+      {
+        "name": "Rezervor combustibil cu gât de umplere",
+        "pos": [
+          "47/015:5"
+        ]
+      },
+      {
+        "name": "Tampon față rezervor",
+        "pos": [
+          "47/015:44"
+        ]
+      },
+      {
+        "name": "Tampoane sub rezervor",
+        "pos": [
+          "47/015:47"
+        ]
+      },
+      {
+        "name": "Console prindere rezervor (caroserie)",
+        "pos": [
+          "61/045:14"
+        ]
+      },
+      {
+        "name": "Șaibe și piulițe prindere rezervor",
+        "pos": [
+          "47/015:50",
+          "47/015:53"
+        ]
+      },
+      {
+        "name": "Garnituri transmițător",
+        "pos": [
+          "47/015:29",
+          "47/015:32"
+        ]
+      },
+      {
+        "name": "Inel filetat transmițător",
+        "pos": [
+          "47/015:26"
+        ]
+      },
+      {
+        "name": "Transmițător nivel combustibil",
+        "pos": [
+          "47/015:23"
+        ]
+      },
+      {
+        "name": "Capac cauciuc fund rezervor",
+        "pos": [
+          "47/015:41"
+        ]
+      },
+      {
+        "name": "Sită combustibil",
+        "pos": [
+          "47/015:35"
+        ]
+      },
+      {
+        "name": "Inel etanșare sită",
+        "pos": [
+          "47/015:38"
+        ]
+      },
+      {
+        "name": "Furtun aerisire",
+        "pos": [
+          "47/015:65"
+        ]
+      },
+      {
+        "name": "Coliere furtun aerisire",
+        "pos": [
+          "47/015:68"
+        ]
+      },
+      {
+        "name": "Supapă aerisire",
+        "pos": [
+          "47/015:59"
+        ]
+      },
+      {
+        "name": "Burduf supapă aerisire",
+        "pos": [
+          "47/015:62"
+        ]
+      },
+      {
+        "name": "Manșon gât umplere",
+        "pos": [
+          "47/015:71"
+        ]
+      },
+      {
+        "name": "Bușon rezervor",
+        "pos": [
+          "47/015:83",
+          "47/015:86"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Aripi interioare și lonjeroane față",
+    "group": "Compartiment motor",
+    "epc": [
+      "62/030"
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "faces": 9484,
+    "subs": [
+      {
+        "name": "Pasaj roată parte față stânga",
+        "pos": [
+          "62/030:11"
+        ]
+      },
+      {
+        "name": "Pasaj roată stânga",
+        "pos": [
+          "62/030:5",
+          "62/030:8"
+        ]
+      },
+      {
+        "name": "Turn amortizor (dom) stânga",
+        "pos": [
+          "62/030:43"
+        ]
+      },
+      {
+        "name": "Suport arc față stânga",
+        "pos": [
+          "62/030:44"
+        ]
+      },
+      {
+        "name": "Lonjeron față stânga",
+        "pos": [
+          "62/030:29",
+          "62/030:41"
+        ]
+      },
+      {
+        "name": "Pasaj roată parte față dreapta",
+        "pos": [
+          "62/030:11"
+        ]
+      },
+      {
+        "name": "Pasaj roată dreapta",
+        "pos": [
+          "62/030:5",
+          "62/030:8"
+        ]
+      },
+      {
+        "name": "Turn amortizor (dom) dreapta",
+        "pos": [
+          "62/030:43"
+        ]
+      },
+      {
+        "name": "Suport arc față dreapta",
+        "pos": [
+          "62/030:44"
+        ]
+      },
+      {
+        "name": "Lonjeron față dreapta",
+        "pos": [
+          "62/030:29",
+          "62/030:41"
+        ]
+      },
+      {
+        "name": "Ochi remorcare",
+        "pos": [
+          "62/030:26"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Balamale capotă",
+    "group": "Compartiment motor",
+    "epc": [
+      "88/120",
+      "62/090"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "faces": 3560,
+    "subs": [
+      {
+        "name": "Consolă balama stânga",
+        "pos": [
+          "62/090:32"
+        ]
+      },
+      {
+        "name": "Balama capotă stânga",
+        "pos": [
+          "88/120:32",
+          "88/120:35",
+          "88/120:53",
+          "88/120:56",
+          "88/120:65",
+          "88/120:68",
+          "88/120:71"
+        ]
+      },
+      {
+        "name": "Tampon opritor capotă stânga",
+        "pos": [
+          "88/120:74",
+          "88/120:77"
+        ]
+      },
+      {
+        "name": "Consolă balama dreapta",
+        "pos": [
+          "62/090:32"
+        ]
+      },
+      {
+        "name": "Balama capotă dreapta",
+        "pos": [
+          "88/120:32",
+          "88/120:35",
+          "88/120:53",
+          "88/120:56",
+          "88/120:65",
+          "88/120:68",
+          "88/120:71"
+        ]
+      },
+      {
+        "name": "Tampon opritor capotă dreapta",
+        "pos": [
+          "88/120:74",
+          "88/120:77"
+        ]
+      },
+      {
+        "name": "Amortizor gaz capotă (stânga)",
+        "pos": [
+          "88/120:122",
+          "88/120:128",
+          "88/120:131",
+          "88/120:134",
+          "88/120:137"
+        ]
+      },
+      {
+        "name": "Încuietoare capotă",
+        "pos": [
+          "88/120:8",
+          "88/120:20",
+          "88/120:23",
+          "88/120:26"
+        ]
+      },
+      {
+        "name": "Cablu deschidere capotă",
+        "pos": [
+          "88/120:110",
+          "88/120:113",
+          "88/120:116"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Capace admisie aer sub parbriz",
+    "group": "Compartiment motor",
+    "epc": [
+      "83/165"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "faces": 6120,
+    "subs": [
+      {
+        "name": "Capac central admisie aer (grilă)",
+        "pos": [
+          "83/165:68"
+        ]
+      },
+      {
+        "name": "Garnitură capac central",
+        "pos": [
+          "83/165:89"
+        ]
+      },
+      {
+        "name": "Capac lateral admisie aer stânga",
+        "pos": [
+          "83/165:71"
+        ]
+      },
+      {
+        "name": "Capac lateral admisie aer dreapta",
+        "pos": [
+          "83/165:74"
+        ]
+      },
+      {
+        "name": "Șuruburi, șaibe și nituri capace",
+        "pos": [
+          "83/165:77",
+          "83/165:80",
+          "83/165:83",
+          "83/165:86"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Furtune încălzire",
+    "group": "Compartiment motor",
+    "epc": [
+      "83/180"
+    ],
+    "offset": [
+      0.0,
+      0.25,
+      0.2
+    ],
+    "faces": 3320,
+    "subs": [
+      {
+        "name": "Furtun tur încălzire",
+        "pos": [
+          "83/180:9",
+          "83/180:41"
+        ]
+      },
+      {
+        "name": "Furtun retur încălzire",
+        "pos": [
+          "83/180:24",
+          "83/180:44"
+        ]
+      },
+      {
+        "name": "Ștuțuri și pasaje perete despărțitor",
+        "pos": [
+          "83/180:5",
+          "83/180:62",
+          "83/180:65"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Izolație capotă",
+    "group": "Compartiment motor",
+    "epc": [
+      "68/055"
+    ],
+    "offset": [
+      -0.25,
+      0.0,
+      0.58
+    ],
+    "faces": 476,
+    "subs": [
+      {
+        "name": "Izolație capotă",
+        "pos": [
+          "68/055:5"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Motor și mecanism ștergător",
+    "group": "Compartiment motor",
+    "epc": [
+      "82/120"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.35
+    ],
+    "faces": 1276,
+    "subs": [
+      {
+        "name": "Placă montaj și tampoane",
+        "pos": [
+          "82/120:59",
+          "82/120:62",
+          "82/120:65",
+          "82/120:68",
+          "82/120:71",
+          "82/120:74",
+          "82/120:77",
+          "82/120:80",
+          "82/120:83",
+          "82/120:86"
+        ]
+      },
+      {
+        "name": "Motor ștergător",
+        "pos": [
+          "82/120:5",
+          "82/120:32",
+          "82/120:35"
+        ]
+      },
+      {
+        "name": "Conector motor ștergător",
+        "pos": [
+          "82/120:8",
+          "82/120:11",
+          "82/120:14",
+          "82/120:17",
+          "82/120:20",
+          "82/120:23"
+        ]
+      },
+      {
+        "name": "Mecanism ștergător",
+        "pos": [
+          "82/120:38",
+          "82/120:41",
+          "82/120:44",
+          "82/120:47",
+          "82/120:50"
+        ]
+      },
+      {
+        "name": "Angrenaj și lagăr ax ștergător",
+        "pos": [
+          "82/120:53",
+          "82/120:56"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Perete despărțitor și torpedou",
+    "group": "Compartiment motor",
+    "epc": [
+      "62/045",
+      "62/015",
+      "62/090"
+    ],
+    "offset": [
+      0.25,
+      0.0,
+      0.0
+    ],
+    "faces": 7852,
+    "subs": [
+      {
+        "name": "Perete despărțitor central (sus)",
+        "pos": [
+          "62/045:5"
+        ]
+      },
+      {
+        "name": "Perete despărțitor jos stânga",
+        "pos": [
+          "62/045:8",
+          "62/045:26"
+        ]
+      },
+      {
+        "name": "Perete despărțitor jos dreapta",
+        "pos": [
+          "62/045:11",
+          "62/045:29"
+        ]
+      },
+      {
+        "name": "Tunel (întăritură)",
+        "pos": [
+          "62/045:23"
+        ]
+      },
+      {
+        "name": "Traversă sub parbriz (torpedou)",
+        "pos": [
+          "62/045:17",
+          "62/015:5"
+        ]
+      },
+      {
+        "name": "Izolație perete despărțitor",
+        "pos": [
+          "68/055:14"
+        ]
+      },
+      {
+        "name": "Ștuț kick-down / suport",
+        "pos": [
+          "62/045:14"
+        ]
+      },
+      {
+        "name": "Pereți despărțitori laterali (cutie baterie / electronică)",
+        "pos": [
+          "62/105:5",
+          "62/105:14"
+        ]
+      },
+      {
+        "name": "Garnitură etanșare capotă (pereți despărțitori)",
+        "pos": [
+          "68/055:17",
+          "68/055:20"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rezervor spălător parbriz",
+    "group": "Compartiment motor",
+    "epc": [
+      "86/015"
+    ],
+    "offset": [
+      -0.2,
+      0.35,
+      0.3
+    ],
+    "faces": 6658,
+    "subs": [
+      {
+        "name": "Rezervor spălător",
+        "pos": [
+          "86/015:5",
+          "86/015:29",
+          "86/015:32",
+          "86/015:47"
+        ]
+      },
+      {
+        "name": "Buson spălător",
+        "pos": [
+          "86/015:8"
+        ]
+      },
+      {
+        "name": "Senzor nivel spălător",
+        "pos": [
+          "86/015:35",
+          "86/015:38"
+        ]
+      },
+      {
+        "name": "Pompă spălător",
+        "pos": [
+          "86/015:41",
+          "86/015:44"
+        ]
+      },
+      {
+        "name": "Furtune spălător",
+        "pos": [
+          "86/015:59",
+          "86/015:50",
+          "86/015:53",
+          "86/015:110",
+          "86/015:114"
+        ]
+      },
+      {
+        "name": "Duze spălător",
+        "pos": [
+          "86/015:104"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Timonerie accelerație",
+    "group": "Compartiment motor",
+    "epc": [
+      "30/015"
+    ],
+    "offset": [
+      0.0,
+      -0.2,
+      0.25
+    ],
+    "faces": 2212,
+    "subs": [
+      {
+        "name": "Cablu accelerație (capăt motor)",
+        "pos": [
+          "30/015:38",
+          "30/015:39"
+        ]
+      },
+      {
+        "name": "Suport pârghie unghiulară",
+        "pos": []
+      },
+      {
+        "name": "Pârghie unghiulară",
+        "pos": []
+      },
+      {
+        "name": "Tijă cu articulații sferice",
+        "pos": []
+      },
+      {
+        "name": "Pârghie intermediară",
+        "pos": []
+      },
+      {
+        "name": "Tijă spre regulator pompă",
+        "pos": []
+      }
+    ]
+  },
+  {
+    "name": "Traversă radiator (față)",
+    "group": "Compartiment motor",
+    "epc": [
+      "62/060",
+      "62/105"
+    ],
+    "offset": [
+      -0.35,
+      0.0,
+      0.0
+    ],
+    "faces": 4946,
+    "subs": [
+      {
+        "name": "Traversă superioară (întăritură centrală)",
+        "pos": [
+          "62/060:5"
+        ]
+      },
+      {
+        "name": "Ramă far (întăritură)",
+        "pos": [
+          "62/030:23",
+          "62/030:14"
+        ]
+      },
+      {
+        "name": "Traversă inferioară (fixare bară)",
+        "pos": [
+          "62/060:26",
+          "62/060:29"
+        ]
+      },
+      {
+        "name": "Montant central cu suport claxon",
+        "pos": [
+          "62/060:62",
+          "62/060:68"
+        ]
+      },
+      {
+        "name": "Console fixare radiator",
+        "pos": [
+          "62/060:53",
+          "62/060:56",
+          "62/060:59"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bielete și legături direcție",
+    "group": "Direcție",
+    "epc": [
+      "46/120"
+    ],
+    "offset": [
+      -0.15,
+      0.0,
+      -0.55
+    ],
+    "faces": 20640,
+    "subs": [
+      {
+        "name": "Șuruburi casetă pe lonjeron",
+        "pos": [
+          "46/120:5"
+        ]
+      },
+      {
+        "name": "Placă protecție casetă",
+        "pos": [
+          "46/120:47",
+          "46/120:54"
+        ]
+      },
+      {
+        "name": "Bară de direcție (drag link)",
+        "pos": [
+          "46/120:89"
+        ]
+      },
+      {
+        "name": "Bolțuri sferice, burdufuri și piulițe bară direcție",
+        "pos": [
+          "46/120:92",
+          "46/120:95"
+        ]
+      },
+      {
+        "name": "Levier intermediar (pendular)",
+        "pos": [
+          "46/120:8"
+        ]
+      },
+      {
+        "name": "Lagăr levier intermediar cu suport",
+        "pos": [
+          "46/120:11",
+          "46/120:14",
+          "46/120:17",
+          "46/120:20",
+          "46/120:23",
+          "46/120:26"
+        ]
+      },
+      {
+        "name": "Bieletă direcție stânga",
+        "pos": [
+          "46/120:59"
+        ]
+      },
+      {
+        "name": "Coliere reglaj bieletă stânga",
+        "pos": [
+          "46/120:74",
+          "46/120:77",
+          "46/120:80"
+        ]
+      },
+      {
+        "name": "Articulație sferică interioară stânga",
+        "pos": [
+          "46/120:62",
+          "46/120:83",
+          "46/120:86"
+        ]
+      },
+      {
+        "name": "Articulație sferică exterioară stânga",
+        "pos": [
+          "46/120:68",
+          "46/120:83",
+          "46/120:86"
+        ]
+      },
+      {
+        "name": "Bieletă direcție dreapta",
+        "pos": [
+          "46/120:56"
+        ]
+      },
+      {
+        "name": "Coliere reglaj bieletă dreapta",
+        "pos": [
+          "46/120:74",
+          "46/120:77",
+          "46/120:80"
+        ]
+      },
+      {
+        "name": "Articulație sferică interioară dreapta",
+        "pos": [
+          "46/120:62",
+          "46/120:83",
+          "46/120:86"
+        ]
+      },
+      {
+        "name": "Articulație sferică exterioară dreapta",
+        "pos": [
+          "46/120:68",
+          "46/120:83",
+          "46/120:86"
+        ]
+      },
+      {
+        "name": "Amortizor direcție",
+        "pos": [
+          "46/120:107"
+        ]
+      },
+      {
+        "name": "Suport și prindere amortizor",
+        "pos": [
+          "46/120:110",
+          "46/120:114"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Casetă servodirecție",
+    "group": "Direcție",
+    "epc": [
+      "46/030",
+      "46/060"
+    ],
+    "offset": [
+      0.0,
+      -0.3,
+      -0.25
+    ],
+    "faces": 6754,
+    "subs": [
+      {
+        "name": "Pompă servodirecție (cu palete)",
+        "pos": []
+      },
+      {
+        "name": "Rezervor ulei servodirecție cu capac",
+        "pos": []
+      },
+      {
+        "name": "Casetă direcție cu levier (pitman)",
+        "pos": [
+          "46/030:5"
+        ]
+      },
+      {
+        "name": "Piuliță și șaibă levier pitman",
+        "pos": [
+          "46/030:8",
+          "46/030:11",
+          "46/030:14"
+        ]
+      },
+      {
+        "name": "Capac casetă (rulmenți ax melc)",
+        "pos": [
+          "46/030:32",
+          "46/030:35",
+          "46/030:38",
+          "46/030:41",
+          "46/030:44",
+          "46/030:47",
+          "46/030:86",
+          "46/030:89",
+          "46/030:92"
+        ]
+      },
+      {
+        "name": "Capac arbore sector (jos)",
+        "pos": [
+          "46/030:119",
+          "46/030:122",
+          "46/030:125",
+          "46/030:128",
+          "46/030:131",
+          "46/030:134",
+          "46/030:137",
+          "46/030:140"
+        ]
+      },
+      {
+        "name": "Șurub reglaj joc cu contrapiuliță",
+        "pos": [
+          "46/030:95",
+          "46/030:98",
+          "46/030:101",
+          "46/030:104",
+          "46/030:107",
+          "46/030:110",
+          "46/030:113",
+          "46/030:116"
+        ]
+      },
+      {
+        "name": "Dop gaură poziție mijlocie",
+        "pos": [
+          "46/030:143",
+          "46/030:146",
+          "46/030:149",
+          "46/030:152",
+          "46/030:155",
+          "46/030:158",
+          "46/030:161",
+          "46/030:164",
+          "46/030:167",
+          "46/030:170",
+          "46/030:173"
+        ]
+      },
+      {
+        "name": "Supapă de comandă (etanșări)",
+        "pos": [
+          "46/030:26",
+          "46/030:29",
+          "46/030:197",
+          "46/030:200"
+        ]
+      },
+      {
+        "name": "Racord înaltă presiune",
+        "pos": [
+          "46/030:185",
+          "46/030:188"
+        ]
+      },
+      {
+        "name": "Racord joasă presiune",
+        "pos": [
+          "46/030:191",
+          "46/030:194"
+        ]
+      },
+      {
+        "name": "Cuplaj direcție (clemă pe ax melc)",
+        "pos": [
+          "46/030:17",
+          "46/030:20",
+          "46/030:23"
+        ]
+      },
+      {
+        "name": "Furtun presiune de la pompă",
+        "pos": [
+          "46/060:14"
+        ]
+      },
+      {
+        "name": "Conductă presiune",
+        "pos": [
+          "46/060:20"
+        ]
+      },
+      {
+        "name": "Furtun presiune spre casetă",
+        "pos": [
+          "46/060:17"
+        ]
+      },
+      {
+        "name": "Furtun retur de la casetă",
+        "pos": [
+          "46/060:29"
+        ]
+      },
+      {
+        "name": "Conductă retur",
+        "pos": [
+          "46/060:35"
+        ]
+      },
+      {
+        "name": "Furtun retur spre rezervor cu coliere",
+        "pos": [
+          "46/060:23",
+          "46/060:26"
+        ]
+      },
+      {
+        "name": "Inel cauciuc (suport conducte)",
+        "pos": [
+          "46/060:32"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Coloană volan",
+    "group": "Direcție",
+    "epc": [
+      "46/075"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "faces": 2484,
+    "subs": [
+      {
+        "name": "Tub coloană volan (manta)",
+        "pos": [
+          "46/075:5"
+        ]
+      },
+      {
+        "name": "Prindere manta pe caroserie",
+        "pos": [
+          "46/075:8",
+          "46/075:11"
+        ]
+      },
+      {
+        "name": "Ax volan superior",
+        "pos": [
+          "46/075:14"
+        ]
+      },
+      {
+        "name": "Rulmenți și inele ax",
+        "pos": [
+          "46/075:17",
+          "46/075:20",
+          "46/075:23",
+          "46/075:26",
+          "46/075:29",
+          "46/075:32"
+        ]
+      },
+      {
+        "name": "Articulație ax inferior–superior",
+        "pos": [
+          "46/075:35",
+          "46/075:38"
+        ]
+      },
+      {
+        "name": "Ax volan inferior (telescopic)",
+        "pos": [
+          "46/075:41"
+        ]
+      },
+      {
+        "name": "Garnitură și burduf perete despărțitor",
+        "pos": [
+          "46/075:44",
+          "46/075:47"
+        ]
+      },
+      {
+        "name": "Cuplaj elastic (flector)",
+        "pos": [
+          "46/075:50",
+          "46/075:53",
+          "46/075:56"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Volan",
+    "group": "Direcție",
+    "epc": [
+      "46/105"
+    ],
+    "offset": [
+      0.25,
+      0.0,
+      0.45
+    ],
+    "faces": 14330,
+    "subs": [
+      {
+        "name": "Volan cu 4 spițe",
+        "pos": [
+          "46/105:53"
+        ]
+      },
+      {
+        "name": "Inel de contact claxon",
+        "pos": [
+          "46/105:56"
+        ]
+      },
+      {
+        "name": "Șuruburi, arcuri și bucșe pernă",
+        "pos": [
+          "46/105:59",
+          "46/105:65",
+          "46/105:68",
+          "46/105:71",
+          "46/105:74"
+        ]
+      },
+      {
+        "name": "Șurub fixare volan",
+        "pos": [
+          "46/105:92"
+        ]
+      },
+      {
+        "name": "Pernă volan (claxon)",
+        "pos": [
+          "46/105:86"
+        ]
+      },
+      {
+        "name": "Emblemă stea",
+        "pos": [
+          "46/105:89"
+        ]
+      },
+      {
+        "name": "Comutator combinat (semnalizare, faruri, ștergătoare)",
+        "pos": [
+          "46/105:101",
+          "46/105:119",
+          "46/105:125"
+        ]
+      },
+      {
+        "name": "Conector comutator combinat",
+        "pos": [
+          "46/105:104",
+          "46/105:107",
+          "46/105:110"
+        ]
+      },
+      {
+        "name": "Carcasă blocare volan cu clemă",
+        "pos": [
+          "46/105:5",
+          "46/105:32",
+          "46/105:35",
+          "46/105:17",
+          "46/105:20"
+        ]
+      },
+      {
+        "name": "Butuc cilindru (yală) cu capac",
+        "pos": [
+          "46/105:23",
+          "46/105:26",
+          "46/105:29"
+        ]
+      },
+      {
+        "name": "Contact pornire",
+        "pos": [
+          "46/105:8",
+          "46/105:14"
+        ]
+      },
+      {
+        "name": "Supapă oprire motor (vacuum)",
+        "pos": [
+          "46/105:11"
+        ]
+      },
+      {
+        "name": "Conducte vacuum supapă oprire",
+        "pos": [
+          "46/105:38",
+          "46/105:44",
+          "46/105:47"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Antenă",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/345"
+    ],
+    "offset": [
+      0.2,
+      0,
+      0.4
+    ],
+    "faces": 19,
+    "subs": [
+      {
+        "name": "Antenă telescopică",
+        "pos": [
+          "82/345:59"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bară față",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "88/030"
+    ],
+    "offset": [
+      -0.65,
+      0,
+      -0.05
+    ],
+    "faces": 27750,
+    "subs": [
+      {
+        "name": "Ornament cromat bară",
+        "pos": [
+          "88/030:29"
+        ]
+      },
+      {
+        "name": "Garnituri bară – aripă",
+        "pos": [
+          "88/030:101"
+        ]
+      },
+      {
+        "name": "Ornamente superioare sub faruri",
+        "pos": [
+          "88/030:29"
+        ]
+      },
+      {
+        "name": "Suport număr înmatriculare față",
+        "pos": []
+      },
+      {
+        "name": "Înveliș inferior bară (spoiler)",
+        "pos": [
+          "88/030:5"
+        ]
+      },
+      {
+        "name": "Bară față cu bandă protecție",
+        "pos": [
+          "88/030:5",
+          "88/030:83"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bară spate",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "88/075"
+    ],
+    "offset": [
+      0.65,
+      0,
+      -0.05
+    ],
+    "faces": 13046,
+    "subs": [
+      {
+        "name": "Ornament superior bară spate",
+        "pos": [
+          "88/075:26"
+        ]
+      },
+      {
+        "name": "Bară spate cu bandă protecție",
+        "pos": [
+          "88/075:5",
+          "88/075:62"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Far dreapta",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/180"
+    ],
+    "offset": [
+      -0.5,
+      0.15,
+      0.05
+    ],
+    "faces": 36078,
+    "subs": [
+      {
+        "name": "Dispersor far (geam cu striații)",
+        "pos": [
+          "82/180:5",
+          "82/180:11"
+        ]
+      },
+      {
+        "name": "Garnitură dispersor",
+        "pos": [
+          "82/180:32"
+        ]
+      },
+      {
+        "name": "Carcasă far",
+        "pos": [
+          "82/180:5"
+        ]
+      },
+      {
+        "name": "Reflector far principal",
+        "pos": [
+          "82/180:5",
+          "82/180:20"
+        ]
+      },
+      {
+        "name": "Reflector proiector ceață",
+        "pos": [
+          "82/180:29"
+        ]
+      },
+      {
+        "name": "Bec H4 faza lungă/scurtă 60/55 W",
+        "pos": [
+          "82/180:53"
+        ]
+      },
+      {
+        "name": "Bec proiector ceață H3 55 W",
+        "pos": [
+          "82/180:56"
+        ]
+      },
+      {
+        "name": "Bec și dulie lumină poziție",
+        "pos": [
+          "82/180:23",
+          "82/180:59"
+        ]
+      },
+      {
+        "name": "Capac protecție spate, garnitură, arc",
+        "pos": [
+          "82/180:26",
+          "82/180:35",
+          "82/180:50"
+        ]
+      },
+      {
+        "name": "Element reglaj far (corector)",
+        "pos": [
+          "82/180:38"
+        ]
+      },
+      {
+        "name": "Elemente fixare și reglaj far",
+        "pos": [
+          "82/180:71",
+          "82/180:74",
+          "82/180:77",
+          "82/180:80",
+          "82/180:83",
+          "82/180:86"
+        ]
+      },
+      {
+        "name": "Lampă semnalizare (dispersor)",
+        "pos": [
+          "82/180:41"
+        ]
+      },
+      {
+        "name": "Garnitură semnalizare",
+        "pos": [
+          "82/180:44"
+        ]
+      },
+      {
+        "name": "Bec și dulie semnalizare",
+        "pos": [
+          "82/180:47",
+          "82/180:62",
+          "82/180:89"
+        ]
+      },
+      {
+        "name": "Garnitură inferioară far",
+        "pos": [
+          "82/180:68"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Far stânga",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/180"
+    ],
+    "offset": [
+      -0.5,
+      -0.15,
+      0.05
+    ],
+    "faces": 36081,
+    "subs": [
+      {
+        "name": "Dispersor far (geam cu striații)",
+        "pos": [
+          "82/180:5",
+          "82/180:11"
+        ]
+      },
+      {
+        "name": "Garnitură dispersor",
+        "pos": [
+          "82/180:32"
+        ]
+      },
+      {
+        "name": "Carcasă far",
+        "pos": [
+          "82/180:5"
+        ]
+      },
+      {
+        "name": "Reflector far principal",
+        "pos": [
+          "82/180:5",
+          "82/180:20"
+        ]
+      },
+      {
+        "name": "Reflector proiector ceață",
+        "pos": [
+          "82/180:29"
+        ]
+      },
+      {
+        "name": "Bec H4 faza lungă/scurtă 60/55 W",
+        "pos": [
+          "82/180:53"
+        ]
+      },
+      {
+        "name": "Bec proiector ceață H3 55 W",
+        "pos": [
+          "82/180:56"
+        ]
+      },
+      {
+        "name": "Bec și dulie lumină poziție",
+        "pos": [
+          "82/180:23",
+          "82/180:59"
+        ]
+      },
+      {
+        "name": "Capac protecție spate, garnitură, arc",
+        "pos": [
+          "82/180:26",
+          "82/180:35",
+          "82/180:50"
+        ]
+      },
+      {
+        "name": "Element reglaj far (corector)",
+        "pos": [
+          "82/180:38"
+        ]
+      },
+      {
+        "name": "Elemente fixare și reglaj far",
+        "pos": [
+          "82/180:71",
+          "82/180:74",
+          "82/180:77",
+          "82/180:80",
+          "82/180:83",
+          "82/180:86"
+        ]
+      },
+      {
+        "name": "Lampă semnalizare (dispersor)",
+        "pos": [
+          "82/180:41"
+        ]
+      },
+      {
+        "name": "Garnitură semnalizare",
+        "pos": [
+          "82/180:44"
+        ]
+      },
+      {
+        "name": "Bec și dulie semnalizare",
+        "pos": [
+          "82/180:47",
+          "82/180:62",
+          "82/180:89"
+        ]
+      },
+      {
+        "name": "Garnitură inferioară far",
+        "pos": [
+          "82/180:68"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Grilă radiator",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "88/135"
+    ],
+    "offset": [
+      -0.55,
+      0.0,
+      0.1
+    ],
+    "faces": 9882,
+    "subs": [
+      {
+        "name": "Ramă grilă (cromată)",
+        "pos": [
+          "88/135:8"
+        ]
+      },
+      {
+        "name": "Grilă (inserție neagră cu lamele)",
+        "pos": [
+          "88/135:11"
+        ]
+      },
+      {
+        "name": "Ornament transversal stânga",
+        "pos": [
+          "88/135:26"
+        ]
+      },
+      {
+        "name": "Ornament transversal dreapta",
+        "pos": [
+          "88/135:29"
+        ]
+      },
+      {
+        "name": "Ornament vertical central",
+        "pos": [
+          "88/135:23"
+        ]
+      },
+      {
+        "name": "Stea Mercedes",
+        "pos": [
+          "88/135:53"
+        ]
+      },
+      {
+        "name": "Strat intermediar grilă–capotă",
+        "pos": [
+          "88/135:56"
+        ]
+      },
+      {
+        "name": "Elemente fixare grilă",
+        "pos": [
+          "88/135:5",
+          "88/135:14",
+          "88/135:17",
+          "88/135:20",
+          "88/135:38",
+          "88/135:59"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lămpi număr înmatriculare",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/225"
+    ],
+    "offset": [
+      0.25,
+      0.0,
+      -0.08
+    ],
+    "faces": 208,
+    "subs": [
+      {
+        "name": "Lampă număr stânga (carcasă, dispersor, garnitură, bec, fixare)",
+        "pos": [
+          "82/225:38",
+          "82/225:41",
+          "82/225:44",
+          "82/225:47",
+          "82/225:50",
+          "82/225:53"
+        ]
+      },
+      {
+        "name": "Lampă număr dreapta (carcasă, dispersor, garnitură, bec, fixare)",
+        "pos": [
+          "82/225:38",
+          "82/225:41",
+          "82/225:44",
+          "82/225:47",
+          "82/225:50",
+          "82/225:53"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mâner ușă față dreapta",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "72/030"
+    ],
+    "offset": [
+      0.0,
+      1.05,
+      0.0
+    ],
+    "faces": 3052,
+    "subs": [
+      {
+        "name": "Mâner exterior ușă față",
+        "pos": [
+          "72/030:62"
+        ]
+      },
+      {
+        "name": "Capăt față mâner (lagăr, tampon)",
+        "pos": [
+          "72/030:71",
+          "72/030:68"
+        ]
+      },
+      {
+        "name": "Capăt spate mâner (cilindru yală, tampon)",
+        "pos": [
+          "72/030:86",
+          "72/030:89",
+          "72/030:65"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mâner ușă față stânga",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "72/030"
+    ],
+    "offset": [
+      0.0,
+      -1.05,
+      0.0
+    ],
+    "faces": 3052,
+    "subs": [
+      {
+        "name": "Mâner exterior ușă față",
+        "pos": [
+          "72/030:62"
+        ]
+      },
+      {
+        "name": "Capăt față mâner (lagăr, tampon)",
+        "pos": [
+          "72/030:71",
+          "72/030:68"
+        ]
+      },
+      {
+        "name": "Capăt spate mâner (cilindru yală, tampon)",
+        "pos": [
+          "72/030:86",
+          "72/030:89",
+          "72/030:65"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mâner ușă spate dreapta",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "73/030"
+    ],
+    "offset": [
+      0.0,
+      1.05,
+      0.0
+    ],
+    "faces": 2120,
+    "subs": [
+      {
+        "name": "Mâner exterior ușă spate",
+        "pos": [
+          "73/030:95"
+        ]
+      },
+      {
+        "name": "Capăt față mâner (lagăr, tampon)",
+        "pos": [
+          "73/030:113",
+          "73/030:107"
+        ]
+      },
+      {
+        "name": "Capăt spate mâner (lagăr, tampon)",
+        "pos": [
+          "73/030:113",
+          "73/030:101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mâner ușă spate stânga",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "73/030"
+    ],
+    "offset": [
+      0.0,
+      -1.05,
+      0.0
+    ],
+    "faces": 2120,
+    "subs": [
+      {
+        "name": "Mâner exterior ușă spate",
+        "pos": [
+          "73/030:95"
+        ]
+      },
+      {
+        "name": "Capăt față mâner (lagăr, tampon)",
+        "pos": [
+          "73/030:113",
+          "73/030:107"
+        ]
+      },
+      {
+        "name": "Capăt spate mâner (lagăr, tampon)",
+        "pos": [
+          "73/030:113",
+          "73/030:101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Oglindă dreapta",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "72/175",
+      "82/360"
+    ],
+    "offset": [
+      0.0,
+      0.5,
+      0.2
+    ],
+    "faces": 1052,
+    "subs": [
+      {
+        "name": "Carcasă oglindă",
+        "pos": [
+          "72/175:5",
+          "72/175:23",
+          "72/175:17"
+        ]
+      },
+      {
+        "name": "Sticlă oglindă",
+        "pos": [
+          "72/175:8"
+        ]
+      },
+      {
+        "name": "Bază oglindă, capac și cablaj",
+        "pos": [
+          "72/175:11",
+          "72/175:14",
+          "72/175:26",
+          "72/175:29",
+          "82/360:5",
+          "82/360:23"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Oglindă stânga",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "72/150",
+      "82/360"
+    ],
+    "offset": [
+      0.0,
+      -0.5,
+      0.2
+    ],
+    "faces": 1052,
+    "subs": [
+      {
+        "name": "Carcasă oglindă",
+        "pos": [
+          "72/150:5",
+          "72/150:23"
+        ]
+      },
+      {
+        "name": "Sticlă oglindă",
+        "pos": [
+          "72/150:8"
+        ]
+      },
+      {
+        "name": "Bază oglindă, capac și cablaj",
+        "pos": [
+          "72/150:11",
+          "72/150:14",
+          "72/150:26",
+          "72/150:29",
+          "82/360:5",
+          "82/360:23"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stop dreapta",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/225"
+    ],
+    "offset": [
+      0.5,
+      0.15,
+      0.05
+    ],
+    "faces": 54842,
+    "subs": [
+      {
+        "name": "Dispersor lampă spate",
+        "pos": [
+          "82/225:8"
+        ]
+      },
+      {
+        "name": "Ramă etanșare",
+        "pos": [
+          "82/225:9"
+        ]
+      },
+      {
+        "name": "Carcasă lampă spate",
+        "pos": [
+          "82/225:5",
+          "82/225:11"
+        ]
+      },
+      {
+        "name": "Reflectoare și suport becuri",
+        "pos": [
+          "82/225:14",
+          "82/225:17"
+        ]
+      },
+      {
+        "name": "Becuri lampă spate",
+        "pos": [
+          "82/225:23",
+          "82/225:26"
+        ]
+      },
+      {
+        "name": "Piulițe fixare lampă spate",
+        "pos": [
+          "82/225:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stop stânga",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/225"
+    ],
+    "offset": [
+      0.5,
+      -0.15,
+      0.05
+    ],
+    "faces": 54828,
+    "subs": [
+      {
+        "name": "Dispersor lampă spate",
+        "pos": [
+          "82/225:8"
+        ]
+      },
+      {
+        "name": "Ramă etanșare",
+        "pos": [
+          "82/225:9"
+        ]
+      },
+      {
+        "name": "Carcasă lampă spate",
+        "pos": [
+          "82/225:5",
+          "82/225:11"
+        ]
+      },
+      {
+        "name": "Reflectoare și suport becuri",
+        "pos": [
+          "82/225:14",
+          "82/225:17"
+        ]
+      },
+      {
+        "name": "Becuri lampă spate",
+        "pos": [
+          "82/225:23",
+          "82/225:26"
+        ]
+      },
+      {
+        "name": "Piulițe fixare lampă spate",
+        "pos": [
+          "82/225:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Suporți și traversă bară față",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "88/030"
+    ],
+    "offset": [
+      -0.5,
+      0.0,
+      -0.05
+    ],
+    "faces": 1056,
+    "subs": [
+      {
+        "name": "Traversă bară față (armătură)",
+        "pos": [
+          "88/030:11"
+        ]
+      },
+      {
+        "name": "Absorbant șoc bară față",
+        "pos": [
+          "88/030:80"
+        ]
+      },
+      {
+        "name": "Suport bară față cu tampon și ghidaj lateral stânga",
+        "pos": [
+          "88/030:14",
+          "88/030:26",
+          "88/030:98",
+          "88/030:122"
+        ]
+      },
+      {
+        "name": "Șuruburi suport bară și piulițe pe lonjeron stânga",
+        "pos": [
+          "88/030:17",
+          "88/030:20",
+          "88/030:23",
+          "88/030:116",
+          "88/030:119"
+        ]
+      },
+      {
+        "name": "Suport bară față cu tampon și ghidaj lateral dreapta",
+        "pos": [
+          "88/030:14",
+          "88/030:26",
+          "88/030:98",
+          "88/030:122"
+        ]
+      },
+      {
+        "name": "Șuruburi suport bară și piulițe pe lonjeron dreapta",
+        "pos": [
+          "88/030:17",
+          "88/030:20",
+          "88/030:23",
+          "88/030:116",
+          "88/030:119"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Suporți și traversă bară spate",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "88/075"
+    ],
+    "offset": [
+      0.5,
+      0.0,
+      -0.05
+    ],
+    "faces": 1032,
+    "subs": [
+      {
+        "name": "Traversă bară spate (armătură)",
+        "pos": [
+          "88/075:11"
+        ]
+      },
+      {
+        "name": "Absorbant șoc bară spate",
+        "pos": [
+          "88/075:53"
+        ]
+      },
+      {
+        "name": "Suport lateral bară spate și clemă înveliș stânga",
+        "pos": [
+          "88/075:14",
+          "88/075:71"
+        ]
+      },
+      {
+        "name": "Șuruburi suport și bară pe traversa panoului spate stânga",
+        "pos": [
+          "88/075:17",
+          "88/075:20",
+          "88/075:23",
+          "88/075:80",
+          "88/075:81",
+          "88/075:83",
+          "88/075:86"
+        ]
+      },
+      {
+        "name": "Suport lateral bară spate și clemă înveliș dreapta",
+        "pos": [
+          "88/075:14",
+          "88/075:71"
+        ]
+      },
+      {
+        "name": "Șuruburi suport și bară pe traversa panoului spate dreapta",
+        "pos": [
+          "88/075:17",
+          "88/075:20",
+          "88/075:23",
+          "88/075:80",
+          "88/075:81",
+          "88/075:83",
+          "88/075:86"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tub și cablu antenă (manuală)",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/345"
+    ],
+    "offset": [
+      0.15,
+      -0.25,
+      0.2
+    ],
+    "faces": 760,
+    "subs": [
+      {
+        "name": "Garnituri, piuliță, șurub și șaibă fixare antenă",
+        "pos": [
+          "82/345:29",
+          "82/345:32",
+          "82/345:38",
+          "82/345:41"
+        ]
+      },
+      {
+        "name": "Antenă (tub telescopic)",
+        "pos": [
+          "82/345:35"
+        ]
+      },
+      {
+        "name": "Clemă și suport antenă cu șuruburi",
+        "pos": [
+          "82/345:44",
+          "82/345:47",
+          "82/345:50",
+          "82/345:53",
+          "82/345:77",
+          "82/345:80",
+          "82/345:83"
+        ]
+      },
+      {
+        "name": "Cablu masă antenă",
+        "pos": [
+          "82/345:20",
+          "82/345:23",
+          "82/345:26"
+        ]
+      },
+      {
+        "name": "Cablu antenă la radio cu mufă",
+        "pos": [
+          "82/345:5",
+          "82/345:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ștergător parbriz",
+    "group": "Echipamente exterioare",
+    "epc": [
+      "82/120"
+    ],
+    "offset": [
+      -0.2,
+      0.0,
+      0.55
+    ],
+    "faces": 5508,
+    "subs": [
+      {
+        "name": "Lamelă ștergător",
+        "pos": [
+          "82/120:95",
+          "82/120:98"
+        ]
+      },
+      {
+        "name": "Braț ștergător",
+        "pos": [
+          "82/120:89"
+        ]
+      },
+      {
+        "name": "Capac și șurub ax ștergător",
+        "pos": [
+          "82/120:92",
+          "82/120:101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Alternator",
+    "group": "Electrice",
+    "epc": [
+      "54/030"
+    ],
+    "offset": [
+      -0.1,
+      0.35,
+      0.25
+    ],
+    "faces": 10396,
+    "subs": [
+      {
+        "name": "Alternator Bosch",
+        "pos": []
+      },
+      {
+        "name": "Fulie și ventilator alternator",
+        "pos": []
+      },
+      {
+        "name": "Regulator tensiune și port-perii",
+        "pos": []
+      },
+      {
+        "name": "Bornă B+ (piuliță, șaibe)",
+        "pos": [
+          "54/030:56",
+          "54/030:59",
+          "54/030:62"
+        ]
+      },
+      {
+        "name": "Conector alternator 3 poli",
+        "pos": [
+          "54/030:119",
+          "54/030:122",
+          "54/030:125"
+        ]
+      },
+      {
+        "name": "Cablu alternator",
+        "pos": [
+          "54/030:116"
+        ]
+      },
+      {
+        "name": "Conector cablu 3 poli pe lonjeron",
+        "pos": [
+          "54/030:161",
+          "54/030:167",
+          "54/030:170",
+          "54/030:173",
+          "54/030:176",
+          "54/030:149",
+          "54/030:152"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ax flexibil vitezometru",
+    "group": "Electrice",
+    "epc": [
+      "54/630"
+    ],
+    "offset": [
+      0.0,
+      -0.15,
+      0.25
+    ],
+    "faces": 902,
+    "subs": [
+      {
+        "name": "Ax flexibil kilometraj (2000 mm)",
+        "pos": [
+          "54/630:26"
+        ]
+      },
+      {
+        "name": "Piuliță racord, șurub și șaibă pe cutie",
+        "pos": [
+          "54/630:32",
+          "54/630:35"
+        ]
+      },
+      {
+        "name": "Suport ax pe carcasa cutiei",
+        "pos": [
+          "54/630:50"
+        ]
+      },
+      {
+        "name": "Burduf trecere prin perete despărțitor (tunel)",
+        "pos": [
+          "54/630:29"
+        ]
+      },
+      {
+        "name": "Traductor Hall semnal viteză",
+        "pos": [
+          "54/630:5"
+        ]
+      },
+      {
+        "name": "Cablu și conector traductor Hall",
+        "pos": [
+          "54/630:8",
+          "54/630:11",
+          "54/630:14"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Baterie",
+    "group": "Electrice",
+    "epc": [
+      "54/030",
+      "62/105"
+    ],
+    "offset": [
+      0.0,
+      0.35,
+      0.45
+    ],
+    "faces": 7624,
+    "subs": [
+      {
+        "name": "Baterie",
+        "pos": [
+          "54/030:8"
+        ]
+      },
+      {
+        "name": "Cablu plus și capac bornă",
+        "pos": [
+          "54/030:14",
+          "54/030:17",
+          "54/030:95",
+          "54/030:98",
+          "54/030:101"
+        ]
+      },
+      {
+        "name": "Cablu masă",
+        "pos": [
+          "54/030:104",
+          "54/030:107",
+          "54/030:110",
+          "54/030:113"
+        ]
+      },
+      {
+        "name": "Cadru baterie și bridă fixare",
+        "pos": [
+          "54/030:20",
+          "62/105:35",
+          "62/105:38",
+          "62/105:47",
+          "62/105:50",
+          "62/105:56"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cablaj habitaclu",
+    "group": "Electrice",
+    "epc": [
+      "54/390",
+      "54/450",
+      "54/555"
+    ],
+    "offset": [
+      0.0,
+      -0.4,
+      0.2
+    ],
+    "faces": 3472,
+    "subs": [
+      {
+        "name": "Cablaj principal planșă bord",
+        "pos": [
+          "54/390:5"
+        ]
+      },
+      {
+        "name": "Conectori bloc instrumente (4 și 15 poli)",
+        "pos": [
+          "54/390:29",
+          "54/390:32",
+          "54/390:26"
+        ]
+      },
+      {
+        "name": "Cablaj contact pornire",
+        "pos": [
+          "54/450:5"
+        ]
+      },
+      {
+        "name": "Conector contact pornire 7 poli",
+        "pos": [
+          "54/450:8",
+          "54/450:11"
+        ]
+      },
+      {
+        "name": "Conector central 16 poli cablaj lămpi spate",
+        "pos": [
+          "54/555:8",
+          "54/555:14"
+        ]
+      },
+      {
+        "name": "Cablaj lămpi spate",
+        "pos": [
+          "54/555:5"
+        ]
+      },
+      {
+        "name": "Pasaj cauciuc prin panoul spate",
+        "pos": [
+          "54/555:110"
+        ]
+      },
+      {
+        "name": "Conectori lămpi spate 6 poli",
+        "pos": [
+          "54/555:29"
+        ]
+      },
+      {
+        "name": "Ramificație transmițător nivel combustibil",
+        "pos": [
+          "54/555:32",
+          "54/555:35",
+          "54/555:41"
+        ]
+      },
+      {
+        "name": "Ramificație lampă portbagaj",
+        "pos": [
+          "54/555:92"
+        ]
+      },
+      {
+        "name": "Masă lămpi spate pe pasaj roată",
+        "pos": [
+          "54/555:138",
+          "54/555:141",
+          "54/555:142"
+        ]
+      },
+      {
+        "name": "Bride cablaj lămpi spate (portbagaj)",
+        "pos": [
+          "54/555:147",
+          "54/555:129"
+        ]
+      },
+      {
+        "name": "Conector comutator lumini stop",
+        "pos": [
+          "54/555:44",
+          "54/555:47"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cablaj motor",
+    "group": "Electrice",
+    "epc": [
+      "54/120",
+      "54/020"
+    ],
+    "offset": [
+      0.0,
+      0.15,
+      0.35
+    ],
+    "faces": 4668,
+    "subs": [
+      {
+        "name": "Cablaj motor (trunchi)",
+        "pos": [
+          "54/120:8"
+        ]
+      },
+      {
+        "name": "Tub riflat trecere perete și manșon",
+        "pos": [
+          "54/120:152",
+          "54/120:59",
+          "54/120:149"
+        ]
+      },
+      {
+        "name": "Conectori senzori temperatură",
+        "pos": [
+          "54/120:56",
+          "54/120:86",
+          "54/120:65"
+        ]
+      },
+      {
+        "name": "Ramificație senzori ulei și electromotor",
+        "pos": [
+          "54/030:41",
+          "54/030:44",
+          "54/030:47",
+          "54/030:50",
+          "54/120:86"
+        ]
+      },
+      {
+        "name": "Ramificație releu preîncălzire",
+        "pos": [
+          "54/120:92",
+          "54/120:95"
+        ]
+      },
+      {
+        "name": "Coliere și bride cablaj",
+        "pos": [
+          "54/020:8",
+          "54/020:11",
+          "54/020:14",
+          "54/120:194"
+        ]
+      },
+      {
+        "name": "Cablu masă motor",
+        "pos": [
+          "54/120:197",
+          "54/120:206"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Claxoane",
+    "group": "Electrice",
+    "epc": [
+      "54/090"
+    ],
+    "offset": [
+      -0.3,
+      0.0,
+      0.0
+    ],
+    "faces": 3816,
+    "subs": [
+      {
+        "name": "Claxoane",
+        "pos": [
+          "54/090:95",
+          "54/090:98",
+          "54/090:101",
+          "54/090:104"
+        ]
+      },
+      {
+        "name": "Cablaj far și claxon",
+        "pos": [
+          "54/090:5",
+          "54/090:8",
+          "54/090:116",
+          "54/090:119"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cutie siguranțe și relee",
+    "group": "Electrice",
+    "epc": [
+      "54/045"
+    ],
+    "offset": [
+      0.0,
+      -0.3,
+      0.4
+    ],
+    "faces": 1516,
+    "subs": [
+      {
+        "name": "Cutie siguranțe (bază)",
+        "pos": [
+          "54/045:5",
+          "54/045:20",
+          "54/045:23"
+        ]
+      },
+      {
+        "name": "Siguranțe",
+        "pos": [
+          "54/045:8",
+          "54/045:41"
+        ]
+      },
+      {
+        "name": "Capac cutie siguranțe",
+        "pos": [
+          "54/045:11",
+          "54/045:14",
+          "54/045:17"
+        ]
+      },
+      {
+        "name": "Borne cabluri 15 / 30",
+        "pos": [
+          "54/045:29",
+          "54/045:32",
+          "54/045:33",
+          "54/045:35",
+          "54/045:38"
+        ]
+      },
+      {
+        "name": "Relee și suport",
+        "pos": [
+          "54/045:146",
+          "54/045:164",
+          "54/045:176",
+          "54/045:134",
+          "54/045:137",
+          "54/045:140",
+          "54/045:143"
+        ]
+      },
+      {
+        "name": "Priză diagnoză",
+        "pos": [
+          "54/045:83",
+          "54/045:86",
+          "54/045:89",
+          "54/045:92",
+          "54/045:95",
+          "54/045:101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Electromotor",
+    "group": "Electrice",
+    "epc": [
+      "54/030"
+    ],
+    "offset": [
+      0.0,
+      -0.35,
+      -0.2
+    ],
+    "faces": 1188,
+    "subs": [
+      {
+        "name": "Electromotor",
+        "pos": []
+      },
+      {
+        "name": "Pinion și roată liberă",
+        "pos": []
+      },
+      {
+        "name": "Solenoid (automat de pornire)",
+        "pos": []
+      },
+      {
+        "name": "Bornă 30 (piuliță, șaibă)",
+        "pos": [
+          "54/030:65",
+          "54/030:68"
+        ]
+      },
+      {
+        "name": "Bornă 50 și conector",
+        "pos": [
+          "54/030:32",
+          "54/030:35",
+          "54/030:38",
+          "54/030:71",
+          "54/030:74"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Releu bujii incandescente",
+    "group": "Electrice",
+    "epc": [
+      "54/330"
+    ],
+    "offset": [
+      0.0,
+      -0.25,
+      0.2
+    ],
+    "faces": 2004,
+    "subs": [
+      {
+        "name": "Releu preîncălzire",
+        "pos": [
+          "54/330:50",
+          "54/330:56",
+          "54/330:62"
+        ]
+      },
+      {
+        "name": "Siguranță și capac",
+        "pos": [
+          "54/330:53",
+          "54/330:59"
+        ]
+      },
+      {
+        "name": "Cablaj preîncălzire",
+        "pos": [
+          "54/330:5",
+          "54/330:8",
+          "54/330:17",
+          "54/330:26",
+          "54/330:65",
+          "54/330:68"
+        ]
+      },
+      {
+        "name": "Senzor temperatură (preîncălzire)",
+        "pos": [
+          "54/330:11",
+          "54/330:14"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Scuturi termice evacuare",
+    "group": "Evacuare",
+    "epc": [
+      "49/300"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.35
+    ],
+    "faces": 424,
+    "subs": [
+      {
+        "name": "Scut termic perete frontal",
+        "pos": [
+          "49/300:14"
+        ]
+      },
+      {
+        "name": "Scut termic podea față dreapta",
+        "pos": [
+          "49/300:23"
+        ]
+      },
+      {
+        "name": "Scut termic podea deasupra catalizatorului",
+        "pos": [
+          "49/300:26"
+        ]
+      },
+      {
+        "name": "Scut termic deasupra tobei finale",
+        "pos": [
+          "49/300:29"
+        ]
+      },
+      {
+        "name": "Șuruburi tablă scuturi termice",
+        "pos": [
+          "49/300:32"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tobă finală",
+    "group": "Evacuare",
+    "epc": [
+      "49/285"
+    ],
+    "offset": [
+      0.2,
+      0.0,
+      -0.6
+    ],
+    "faces": 3464,
+    "subs": [
+      {
+        "name": "Tobă finală cu țeavă evacuare",
+        "pos": [
+          "49/285:26"
+        ]
+      },
+      {
+        "name": "Clemă îmbinare țeavă – tobă finală",
+        "pos": [
+          "49/285:32",
+          "49/285:35",
+          "49/285:38",
+          "49/285:41"
+        ]
+      },
+      {
+        "name": "Inele cauciuc suspensie tobă finală",
+        "pos": [
+          "49/285:110"
+        ]
+      },
+      {
+        "name": "Cârlige suspensie pe podeaua portbagajului",
+        "pos": [
+          "61/045:41"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tobă intermediară",
+    "group": "Evacuare",
+    "epc": [
+      "49/285"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.6
+    ],
+    "faces": 2060,
+    "subs": [
+      {
+        "name": "Tobă centrală",
+        "pos": [
+          "49/285:17"
+        ]
+      },
+      {
+        "name": "Suspensie tobă centrală (plăci, șurub, șaibă)",
+        "pos": [
+          "49/285:98",
+          "49/285:101",
+          "49/285:104",
+          "49/285:107"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Țeavă față eșapament",
+    "group": "Evacuare",
+    "epc": [
+      "49/285"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "faces": 4404,
+    "subs": [
+      {
+        "name": "Țeavă față cu catalizator de oxidare",
+        "pos": [
+          "49/285:8"
+        ]
+      },
+      {
+        "name": "Prezoane și piulițe flanșă galerie",
+        "pos": [
+          "49/285:44",
+          "49/285:50"
+        ]
+      },
+      {
+        "name": "Șuruburi, piulițe și inel etanșare flanșă tobă",
+        "pos": [
+          "49/285:44",
+          "49/285:50",
+          "49/285:53"
+        ]
+      },
+      {
+        "name": "Suport țeavă față pe cutia de viteze",
+        "pos": [
+          "49/285:59",
+          "49/285:80",
+          "49/285:83",
+          "49/285:86",
+          "49/285:89",
+          "49/285:92"
+        ]
+      },
+      {
+        "name": "Bridă (U) țeavă față cu piulițe și arcuri disc",
+        "pos": [
+          "49/285:68",
+          "49/285:74",
+          "49/285:77"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Țeavă intermediară eșapament",
+    "group": "Evacuare",
+    "epc": [
+      "49/285",
+      "49/300"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.6
+    ],
+    "faces": 2040,
+    "subs": [
+      {
+        "name": "Țeavă ieșire tobă centrală (până la clema 32)",
+        "pos": [
+          "49/285:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Conducte și furtune frână",
+    "group": "Frâne",
+    "epc": [
+      "42/090"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.3
+    ],
+    "faces": 9400,
+    "subs": [
+      {
+        "name": "Conducte pompă centrală – ABS",
+        "pos": [
+          "42/090:41",
+          "42/090:44"
+        ]
+      },
+      {
+        "name": "Conducte ABS – roți față",
+        "pos": [
+          "42/090:47",
+          "42/090:50",
+          "42/090:68",
+          "42/090:107",
+          "42/090:110",
+          "42/090:113"
+        ]
+      },
+      {
+        "name": "Furtune frână față",
+        "pos": [
+          "42/090:32",
+          "42/090:38",
+          "42/090:140"
+        ]
+      },
+      {
+        "name": "Conductă spre puntea spate",
+        "pos": [
+          "42/090:53",
+          "42/090:59",
+          "42/090:143"
+        ]
+      },
+      {
+        "name": "Distribuitor punte spate",
+        "pos": [
+          "42/090:20",
+          "42/090:23"
+        ]
+      },
+      {
+        "name": "Conducte distribuitor – roți spate",
+        "pos": [
+          "42/090:26",
+          "42/090:29"
+        ]
+      },
+      {
+        "name": "Furtune frână spate",
+        "pos": [
+          "42/090:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Disc și etrier frână față dreapta",
+    "group": "Frâne",
+    "epc": [
+      "42/030"
+    ],
+    "offset": [
+      0.0,
+      0.45,
+      0.0
+    ],
+    "faces": 28922,
+    "subs": [
+      {
+        "name": "Disc frână față",
+        "pos": [
+          "42/030:83",
+          "42/030:86"
+        ]
+      },
+      {
+        "name": "Etrier (carcasă)",
+        "pos": [
+          "42/030:5",
+          "42/030:14",
+          "42/030:17",
+          "42/030:59"
+        ]
+      },
+      {
+        "name": "Șurub aerisire",
+        "pos": [
+          "42/030:8",
+          "42/030:11"
+        ]
+      },
+      {
+        "name": "Suport etrier",
+        "pos": [
+          "42/030:20",
+          "42/030:26",
+          "42/030:29"
+        ]
+      },
+      {
+        "name": "Bolțuri ghidare și burdufuri",
+        "pos": [
+          "42/030:23",
+          "42/030:56"
+        ]
+      },
+      {
+        "name": "Plăcuțe frână față",
+        "pos": [
+          "42/030:65",
+          "42/030:74"
+        ]
+      },
+      {
+        "name": "Senzor uzură plăcuțe",
+        "pos": [
+          "42/030:71"
+        ]
+      },
+      {
+        "name": "Scut protecție disc",
+        "pos": [
+          "42/030:77",
+          "42/030:80"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Disc și etrier frână față stânga",
+    "group": "Frâne",
+    "epc": [
+      "42/030"
+    ],
+    "offset": [
+      0.0,
+      -0.45,
+      0.0
+    ],
+    "faces": 28922,
+    "subs": [
+      {
+        "name": "Disc frână față",
+        "pos": [
+          "42/030:83",
+          "42/030:86"
+        ]
+      },
+      {
+        "name": "Etrier (carcasă)",
+        "pos": [
+          "42/030:5",
+          "42/030:14",
+          "42/030:17",
+          "42/030:59"
+        ]
+      },
+      {
+        "name": "Șurub aerisire",
+        "pos": [
+          "42/030:8",
+          "42/030:11"
+        ]
+      },
+      {
+        "name": "Suport etrier",
+        "pos": [
+          "42/030:20",
+          "42/030:26",
+          "42/030:29"
+        ]
+      },
+      {
+        "name": "Bolțuri ghidare și burdufuri",
+        "pos": [
+          "42/030:23",
+          "42/030:56"
+        ]
+      },
+      {
+        "name": "Plăcuțe frână față",
+        "pos": [
+          "42/030:65",
+          "42/030:74"
+        ]
+      },
+      {
+        "name": "Senzor uzură plăcuțe",
+        "pos": [
+          "42/030:71"
+        ]
+      },
+      {
+        "name": "Scut protecție disc",
+        "pos": [
+          "42/030:77",
+          "42/030:80"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Disc și etrier frână spate dreapta",
+    "group": "Frâne",
+    "epc": [
+      "42/045"
+    ],
+    "offset": [
+      0.0,
+      0.45,
+      0.0
+    ],
+    "faces": 49802,
+    "subs": [
+      {
+        "name": "Disc frână spate",
+        "pos": [
+          "42/045:29",
+          "42/045:32"
+        ]
+      },
+      {
+        "name": "Saboți frână de mână",
+        "pos": [
+          "42/045:35",
+          "42/045:38",
+          "42/045:41",
+          "42/045:44",
+          "42/045:47",
+          "42/045:50",
+          "42/045:56",
+          "42/045:59"
+        ]
+      },
+      {
+        "name": "Etrier frână spate",
+        "pos": [
+          "42/045:5",
+          "42/045:8",
+          "42/045:11",
+          "42/045:14",
+          "42/045:17",
+          "42/045:20",
+          "42/045:23"
+        ]
+      },
+      {
+        "name": "Plăcuțe frână spate",
+        "pos": [
+          "42/045:26"
+        ]
+      },
+      {
+        "name": "Scut protecție (taler)",
+        "pos": [
+          "42/045:53",
+          "42/045:62",
+          "42/045:65"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Disc și etrier frână spate stânga",
+    "group": "Frâne",
+    "epc": [
+      "42/045"
+    ],
+    "offset": [
+      0.0,
+      -0.45,
+      0.0
+    ],
+    "faces": 49802,
+    "subs": [
+      {
+        "name": "Disc frână spate",
+        "pos": [
+          "42/045:29",
+          "42/045:32"
+        ]
+      },
+      {
+        "name": "Saboți frână de mână",
+        "pos": [
+          "42/045:35",
+          "42/045:38",
+          "42/045:41",
+          "42/045:44",
+          "42/045:47",
+          "42/045:50",
+          "42/045:56",
+          "42/045:59"
+        ]
+      },
+      {
+        "name": "Etrier frână spate",
+        "pos": [
+          "42/045:5",
+          "42/045:8",
+          "42/045:11",
+          "42/045:14",
+          "42/045:17",
+          "42/045:20",
+          "42/045:23"
+        ]
+      },
+      {
+        "name": "Plăcuțe frână spate",
+        "pos": [
+          "42/045:26"
+        ]
+      },
+      {
+        "name": "Scut protecție (taler)",
+        "pos": [
+          "42/045:53",
+          "42/045:62",
+          "42/045:65"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Frână de mână (manetă și cabluri)",
+    "group": "Frâne",
+    "epc": [
+      "42/130",
+      "54/390"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.45
+    ],
+    "faces": 2974,
+    "subs": [
+      {
+        "name": "Manetă frână de mână",
+        "pos": [
+          "42/130:5",
+          "42/130:17"
+        ]
+      },
+      {
+        "name": "Mâner și buton de eliberare",
+        "pos": [
+          "42/130:11",
+          "42/130:8"
+        ]
+      },
+      {
+        "name": "Capac protecție (burduf)",
+        "pos": [
+          "42/130:14"
+        ]
+      },
+      {
+        "name": "Cablu frână de mână față",
+        "pos": [
+          "42/130:20",
+          "42/130:23",
+          "42/130:26"
+        ]
+      },
+      {
+        "name": "Comutator martor frână de mână cu conectori",
+        "pos": [
+          "54/390:137",
+          "54/390:110"
+        ]
+      },
+      {
+        "name": "Egalizator (cârlig reglaj)",
+        "pos": [
+          "42/130:29",
+          "42/130:32",
+          "42/130:35",
+          "42/130:38"
+        ]
+      },
+      {
+        "name": "Cablu frână de mână spate stânga",
+        "pos": [
+          "42/130:41",
+          "42/130:44",
+          "42/130:47",
+          "42/130:50"
+        ]
+      },
+      {
+        "name": "Cablu frână de mână spate dreapta",
+        "pos": [
+          "42/130:41",
+          "42/130:44",
+          "42/130:47",
+          "42/130:50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Senzori turație ABS și indicatori uzură",
+    "group": "Frâne",
+    "epc": [
+      "54/675"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "faces": 3334,
+    "subs": [
+      {
+        "name": "Senzor turație față stânga",
+        "pos": [
+          "54/675:71"
+        ]
+      },
+      {
+        "name": "Șurub senzor pe fuzetă stânga",
+        "pos": [
+          "54/675:74"
+        ]
+      },
+      {
+        "name": "Inel impulsuri pe butuc stânga",
+        "pos": []
+      },
+      {
+        "name": "Cablu senzor față stânga",
+        "pos": [
+          "54/675:71"
+        ]
+      },
+      {
+        "name": "Bridă cablu pe amortizor stânga",
+        "pos": [
+          "54/675:143"
+        ]
+      },
+      {
+        "name": "Cablaj indicator uzură plăcuțe stânga",
+        "pos": [
+          "54/675:119",
+          "54/675:128",
+          "54/675:131"
+        ]
+      },
+      {
+        "name": "Manșon trecere cabluri prin pasaj roată stânga",
+        "pos": [
+          "54/675:62",
+          "54/675:122"
+        ]
+      },
+      {
+        "name": "Conectori senzor și indicator stânga",
+        "pos": [
+          "54/675:68",
+          "54/675:140"
+        ]
+      },
+      {
+        "name": "Suport conectori pe pasaj roată stânga",
+        "pos": [
+          "54/675:133",
+          "54/675:134"
+        ]
+      },
+      {
+        "name": "Cablaj ABS ramificație roată stânga",
+        "pos": [
+          "54/675:5"
+        ]
+      },
+      {
+        "name": "Senzor turație față dreapta",
+        "pos": [
+          "54/675:71"
+        ]
+      },
+      {
+        "name": "Șurub senzor pe fuzetă dreapta",
+        "pos": [
+          "54/675:74"
+        ]
+      },
+      {
+        "name": "Inel impulsuri pe butuc dreapta",
+        "pos": []
+      },
+      {
+        "name": "Cablu senzor față dreapta",
+        "pos": [
+          "54/675:71"
+        ]
+      },
+      {
+        "name": "Bridă cablu pe amortizor dreapta",
+        "pos": [
+          "54/675:143"
+        ]
+      },
+      {
+        "name": "Cablaj indicator uzură plăcuțe dreapta",
+        "pos": [
+          "54/675:119",
+          "54/675:128",
+          "54/675:131"
+        ]
+      },
+      {
+        "name": "Manșon trecere cabluri prin pasaj roată dreapta",
+        "pos": [
+          "54/675:62",
+          "54/675:122"
+        ]
+      },
+      {
+        "name": "Conectori senzor și indicator dreapta",
+        "pos": [
+          "54/675:68",
+          "54/675:140"
+        ]
+      },
+      {
+        "name": "Suport conectori pe pasaj roată dreapta",
+        "pos": [
+          "54/675:133",
+          "54/675:134"
+        ]
+      },
+      {
+        "name": "Cablaj ABS ramificație roată dreapta",
+        "pos": [
+          "54/675:5",
+          "54/675:137"
+        ]
+      },
+      {
+        "name": "Senzor turație punte spate",
+        "pos": [
+          "54/675:77"
+        ]
+      },
+      {
+        "name": "Inel etanșare senzor spate",
+        "pos": [
+          "54/675:83"
+        ]
+      },
+      {
+        "name": "Suport și șuruburi senzor spate",
+        "pos": [
+          "54/675:80",
+          "54/675:92",
+          "54/675:104"
+        ]
+      },
+      {
+        "name": "Cablu senzor spate",
+        "pos": [
+          "54/675:77"
+        ]
+      },
+      {
+        "name": "Conector, suport și trecere prin podea spate",
+        "pos": [
+          "54/675:17",
+          "54/675:86",
+          "54/675:89",
+          "54/675:95",
+          "54/675:98",
+          "54/675:101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Servofrână și pompă centrală",
+    "group": "Frâne",
+    "epc": [
+      "42/060",
+      "42/090"
+    ],
+    "offset": [
+      0.0,
+      -0.35,
+      0.45
+    ],
+    "faces": 10188,
+    "subs": [
+      {
+        "name": "Servofrână",
+        "pos": [
+          "42/060:5",
+          "42/060:38"
+        ]
+      },
+      {
+        "name": "Garnitură servofrână – perete",
+        "pos": [
+          "42/060:41"
+        ]
+      },
+      {
+        "name": "Pompă centrală",
+        "pos": [
+          "42/060:8",
+          "42/060:11",
+          "42/060:14",
+          "42/060:17",
+          "42/060:20",
+          "42/060:23"
+        ]
+      },
+      {
+        "name": "Rezervor lichid frână",
+        "pos": [
+          "42/060:26",
+          "42/060:29",
+          "42/060:32",
+          "42/060:35"
+        ]
+      },
+      {
+        "name": "Conductă vacuum servofrână",
+        "pos": [
+          "42/060:44"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Unitate hidraulică ABS (SA 470)",
+    "group": "Frâne",
+    "epc": [
+      "42/015",
+      "42/060",
+      "54/675",
+      "54/075"
+    ],
+    "offset": [
+      -0.25,
+      -0.35,
+      0.3
+    ],
+    "faces": 5274,
+    "subs": [
+      {
+        "name": "Bloc hidraulic ABS cu electrovalve",
+        "pos": [
+          "42/060:77"
+        ]
+      },
+      {
+        "name": "Capac protecție",
+        "pos": [
+          "42/060:83"
+        ]
+      },
+      {
+        "name": "Relee ABS",
+        "pos": [
+          "42/060:80",
+          "42/060:86"
+        ]
+      },
+      {
+        "name": "Suport și tampoane fixare",
+        "pos": [
+          "42/060:89",
+          "42/060:92",
+          "42/060:95",
+          "42/060:98",
+          "42/060:101",
+          "42/060:104",
+          "42/060:107"
+        ]
+      },
+      {
+        "name": "Conector și cablaj ABS",
+        "pos": [
+          "54/675:5",
+          "54/675:8",
+          "54/675:11",
+          "54/675:14",
+          "54/675:137"
+        ]
+      },
+      {
+        "name": "Cablu masă unitate hidraulică",
+        "pos": [
+          "54/675:107",
+          "54/675:110",
+          "54/675:113",
+          "54/675:116"
+        ]
+      },
+      {
+        "name": "Unitate de comandă ABS și suport",
+        "pos": [
+          "54/075:47",
+          "54/075:5",
+          "54/075:35",
+          "54/075:38",
+          "54/075:41"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Geam ușă față dreapta",
+    "group": "Geamuri",
+    "epc": [
+      "72/060",
+      "72/045"
+    ],
+    "offset": [
+      0,
+      0.95,
+      0.3
+    ],
+    "faces": 417,
+    "subs": [
+      {
+        "name": "Geam ușă față",
+        "pos": [
+          "72/060:5"
+        ]
+      },
+      {
+        "name": "Ghidaj și garnituri geam",
+        "pos": [
+          "72/060:8",
+          "72/060:11",
+          "72/060:14",
+          "72/060:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Geam ușă față stânga",
+    "group": "Geamuri",
+    "epc": [
+      "72/060",
+      "72/045"
+    ],
+    "offset": [
+      0,
+      -0.95,
+      0.3
+    ],
+    "faces": 404,
+    "subs": [
+      {
+        "name": "Geam ușă față",
+        "pos": [
+          "72/060:5"
+        ]
+      },
+      {
+        "name": "Ghidaj și garnituri geam",
+        "pos": [
+          "72/060:8",
+          "72/060:11",
+          "72/060:14",
+          "72/060:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Geam ușă spate dreapta",
+    "group": "Geamuri",
+    "epc": [
+      "73/060",
+      "73/045"
+    ],
+    "offset": [
+      0,
+      0.95,
+      0.3
+    ],
+    "faces": 345,
+    "subs": [
+      {
+        "name": "Geam ușă spate",
+        "pos": [
+          "73/060:23"
+        ]
+      },
+      {
+        "name": "Ghidaje și garnituri geam",
+        "pos": [
+          "73/060:11",
+          "73/060:29",
+          "73/060:32",
+          "73/060:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Geam ușă spate stânga",
+    "group": "Geamuri",
+    "epc": [
+      "73/060",
+      "73/045"
+    ],
+    "offset": [
+      0,
+      -0.95,
+      0.3
+    ],
+    "faces": 364,
+    "subs": [
+      {
+        "name": "Geam ușă spate",
+        "pos": [
+          "73/060:23"
+        ]
+      },
+      {
+        "name": "Ghidaje și garnituri geam",
+        "pos": [
+          "73/060:11",
+          "73/060:29",
+          "73/060:32",
+          "73/060:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lunetă",
+    "group": "Geamuri",
+    "epc": [
+      "67/030",
+      "82/075",
+      "69/060"
+    ],
+    "offset": [
+      0.35,
+      0,
+      0.45
+    ],
+    "faces": 9662,
+    "subs": [
+      {
+        "name": "Lunetă (geam)",
+        "pos": [
+          "67/030:5"
+        ]
+      },
+      {
+        "name": "Ornamente montant C",
+        "pos": [
+          "69/060:5"
+        ]
+      },
+      {
+        "name": "Ramă etanșare și ornamente lunetă",
+        "pos": [
+          "67/030:8",
+          "67/030:11",
+          "67/030:14",
+          "67/030:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Parbriz",
+    "group": "Geamuri",
+    "epc": [
+      "67/015",
+      "86/015",
+      "69/060"
+    ],
+    "offset": [
+      -0.35,
+      0,
+      0.45
+    ],
+    "faces": 2724,
+    "subs": [
+      {
+        "name": "Parbriz (geam)",
+        "pos": [
+          "67/015:5",
+          "67/015:8"
+        ]
+      },
+      {
+        "name": "Deflectoare apă montant A",
+        "pos": [
+          "69/060:20",
+          "69/060:26"
+        ]
+      },
+      {
+        "name": "Ornamente și garnitură parbriz",
+        "pos": [
+          "67/015:26",
+          "67/015:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Banchetă spate",
+    "group": "Interior",
+    "epc": [
+      "92/015"
+    ],
+    "offset": [
+      0.25,
+      0.0,
+      0.9
+    ],
+    "faces": 40288,
+    "subs": [
+      {
+        "name": "Pernă banchetă (burete și husă stofă)",
+        "pos": [
+          "92/015:5",
+          "92/015:11",
+          "92/015:14"
+        ]
+      },
+      {
+        "name": "Cadru pernă cu arcuri",
+        "pos": [
+          "92/015:8"
+        ]
+      },
+      {
+        "name": "Arcuri fixare pernă",
+        "pos": [
+          "92/015:56",
+          "92/015:59"
+        ]
+      },
+      {
+        "name": "Spătar banchetă (burete și husă stofă)",
+        "pos": [
+          "92/015:32",
+          "92/015:35",
+          "92/015:38"
+        ]
+      },
+      {
+        "name": "Fixare spătar de peretele spate",
+        "pos": [
+          "92/015:62",
+          "92/015:65"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bloc instrumente",
+    "group": "Interior",
+    "epc": [
+      "54/585",
+      "54/630"
+    ],
+    "offset": [
+      -0.05,
+      0.0,
+      0.7
+    ],
+    "faces": 2916,
+    "subs": [
+      {
+        "name": "Carcasă bloc instrumente",
+        "pos": [
+          "54/585:35",
+          "54/585:38"
+        ]
+      },
+      {
+        "name": "Placă circuit imprimat",
+        "pos": [
+          "54/585:20"
+        ]
+      },
+      {
+        "name": "Indicator combinat (combustibil, temperatură, presiune ulei)",
+        "pos": [
+          "54/585:14"
+        ]
+      },
+      {
+        "name": "Vitezometru cu contor kilometri",
+        "pos": []
+      },
+      {
+        "name": "Ceas",
+        "pos": [
+          "54/585:23"
+        ]
+      },
+      {
+        "name": "Butoane reglaj ceas și reostat",
+        "pos": [
+          "54/585:44",
+          "54/585:47",
+          "54/585:41"
+        ]
+      },
+      {
+        "name": "Bandă simboluri martori stânga",
+        "pos": [
+          "54/585:83"
+        ]
+      },
+      {
+        "name": "Bandă simboluri martori dreapta (ABS, ASD)",
+        "pos": [
+          "54/585:143"
+        ]
+      },
+      {
+        "name": "Dulii și becuri martori",
+        "pos": [
+          "54/585:56",
+          "54/585:77"
+        ]
+      },
+      {
+        "name": "Dulii și becuri iluminare instrumente",
+        "pos": [
+          "54/585:68",
+          "54/585:71"
+        ]
+      },
+      {
+        "name": "Suport și bec martor preîncălzire",
+        "pos": [
+          "54/585:62",
+          "54/585:65"
+        ]
+      },
+      {
+        "name": "Suport martor nivel lichid spălător",
+        "pos": [
+          "54/585:74"
+        ]
+      },
+      {
+        "name": "Bec control funcționare ASD",
+        "pos": [
+          "54/585:11"
+        ]
+      },
+      {
+        "name": "Placă circuit comutare zi/noapte ASD",
+        "pos": [
+          "54/585:8"
+        ]
+      },
+      {
+        "name": "Siguranță bloc instrumente",
+        "pos": [
+          "54/585:17"
+        ]
+      },
+      {
+        "name": "Șuruburi și șaibe carcasă",
+        "pos": [
+          "54/585:50",
+          "54/585:53"
+        ]
+      },
+      {
+        "name": "Suporturi ghid lumină",
+        "pos": [
+          "54/585:185"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bord (planșă de bord)",
+    "group": "Interior",
+    "epc": [
+      "68/180",
+      "68/420",
+      "62/120",
+      "82/045",
+      "83/165"
+    ],
+    "offset": [
+      -0.35,
+      0.0,
+      0.55
+    ],
+    "faces": 18128,
+    "subs": [
+      {
+        "name": "Planșă de bord (carcasă cu capotă instrumente)",
+        "pos": [
+          "68/180:5"
+        ]
+      },
+      {
+        "name": "Duze dezaburire parbriz",
+        "pos": [
+          "83/165:35",
+          "83/165:38"
+        ]
+      },
+      {
+        "name": "Capace difuzoare față",
+        "pos": [
+          "68/180:41",
+          "68/180:44"
+        ]
+      },
+      {
+        "name": "Comutator lumini cu ramă",
+        "pos": [
+          "68/180:11",
+          "68/180:14"
+        ]
+      },
+      {
+        "name": "Comutator rotativ lumini cu buton și piuliță",
+        "pos": [
+          "54/450:35",
+          "54/450:53",
+          "54/450:56",
+          "54/450:59"
+        ]
+      },
+      {
+        "name": "Papuci cablu și capace comutator lumini",
+        "pos": [
+          "54/450:44",
+          "54/450:47",
+          "54/450:50",
+          "54/450:38",
+          "54/450:41"
+        ]
+      },
+      {
+        "name": "Inel ornament contact",
+        "pos": [
+          "68/180:17"
+        ]
+      },
+      {
+        "name": "Capac inferior planșă stânga",
+        "pos": [
+          "68/180:53",
+          "68/180:59",
+          "68/180:62"
+        ]
+      },
+      {
+        "name": "Duze aer laterale",
+        "pos": [
+          "83/165:56",
+          "83/165:59",
+          "83/165:62",
+          "83/165:65"
+        ]
+      },
+      {
+        "name": "Șurub și piuliță fixare panou lateral dreapta",
+        "pos": [
+          "68/420:26",
+          "68/420:29",
+          "68/420:35"
+        ]
+      },
+      {
+        "name": "Panouri laterale planșă (stâlp A)",
+        "pos": [
+          "68/420:23",
+          "68/420:32"
+        ]
+      },
+      {
+        "name": "Contrafișă stânga pe peretele despărțitor cu șurub",
+        "pos": [
+          "68/420:11",
+          "68/420:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Carcasă coloană volan",
+    "group": "Interior",
+    "epc": [
+      "68/300",
+      "46/075",
+      "46/105"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.35
+    ],
+    "faces": 408,
+    "subs": [
+      {
+        "name": "Carcasă superioară coloană volan",
+        "pos": []
+      },
+      {
+        "name": "Carcasă inferioară coloană volan",
+        "pos": [
+          "46/105:134"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Carcasă încălzire cu ventilator",
+    "group": "Interior",
+    "epc": [
+      "83/045",
+      "82/075"
+    ],
+    "offset": [
+      0.3,
+      0.0,
+      0.22
+    ],
+    "faces": 4072,
+    "subs": [
+      {
+        "name": "Carcasă încălzire",
+        "pos": [
+          "83/045:5"
+        ]
+      },
+      {
+        "name": "Carcasă (capac Behr, partea habitaclu)",
+        "pos": [
+          "83/045:6"
+        ]
+      },
+      {
+        "name": "Garnitură carcasă – perete despărțitor",
+        "pos": [
+          "83/045:68"
+        ]
+      },
+      {
+        "name": "Prezoane, piulițe și șaibe pe perete despărțitor",
+        "pos": [
+          "83/045:62",
+          "83/045:65"
+        ]
+      },
+      {
+        "name": "Ventilator (motor și turbină)",
+        "pos": []
+      },
+      {
+        "name": "Șuruburi carcasă ventilator",
+        "pos": [
+          "83/045:110",
+          "83/045:113"
+        ]
+      },
+      {
+        "name": "Rezistor serie ventilator cu capac",
+        "pos": [
+          "82/075:32",
+          "82/075:35",
+          "82/075:38"
+        ]
+      },
+      {
+        "name": "Schimbător de căldură (radiator încălzire)",
+        "pos": [
+          "83/045:26"
+        ]
+      },
+      {
+        "name": "Conducte schimbător căldură cu inele O",
+        "pos": [
+          "83/045:29",
+          "83/045:30"
+        ]
+      },
+      {
+        "name": "Bridă conducte",
+        "pos": [
+          "83/045:32"
+        ]
+      },
+      {
+        "name": "Manșoane conducte prin carcasă",
+        "pos": [
+          "83/045:71"
+        ]
+      },
+      {
+        "name": "Supapă (vacuum) cu distanțier",
+        "pos": [
+          "83/045:143",
+          "83/045:146"
+        ]
+      },
+      {
+        "name": "Conector picioare stânga",
+        "pos": [
+          "83/045:8"
+        ]
+      },
+      {
+        "name": "Conector picioare dreapta",
+        "pos": [
+          "83/045:11"
+        ]
+      },
+      {
+        "name": "Pârghie clapetă picioare",
+        "pos": [
+          "83/045:17"
+        ]
+      },
+      {
+        "name": "Pârghie clapetă dezaburire",
+        "pos": [
+          "83/045:20"
+        ]
+      },
+      {
+        "name": "Capace comandă clapetă picioare",
+        "pos": [
+          "83/045:74"
+        ]
+      },
+      {
+        "name": "Clipsuri și cleme carcasă",
+        "pos": [
+          "83/045:14",
+          "83/045:35"
+        ]
+      },
+      {
+        "name": "Garnituri ieșiri dezaburire",
+        "pos": [
+          "83/045:23"
+        ]
+      },
+      {
+        "name": "Suporți unități de comandă",
+        "pos": [
+          "83/045:72",
+          "83/045:73"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Centuri de siguranță",
+    "group": "Interior",
+    "epc": [
+      "97/015",
+      "97/045",
+      "91/165",
+      "82/285"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.7
+    ],
+    "faces": 9182,
+    "subs": [
+      {
+        "name": "Centură față stânga: rulou retractor",
+        "pos": [
+          "97/015:5",
+          "97/015:29",
+          "97/015:32"
+        ]
+      },
+      {
+        "name": "Centură față stânga: chingă și limbă",
+        "pos": [
+          "97/015:5"
+        ]
+      },
+      {
+        "name": "Centură față stânga: ghidaj superior (stâlp B)",
+        "pos": [
+          "97/015:8",
+          "97/015:11",
+          "97/015:14",
+          "97/015:17"
+        ]
+      },
+      {
+        "name": "Centură față stânga: ancoraj podea",
+        "pos": [
+          "97/015:20",
+          "97/015:23",
+          "97/015:26",
+          "97/015:35"
+        ]
+      },
+      {
+        "name": "Închizătoare centură față stânga",
+        "pos": [
+          "97/015:38",
+          "97/015:41",
+          "97/015:44",
+          "91/165:5",
+          "91/165:8"
+        ]
+      },
+      {
+        "name": "Centură spate stânga: rulou retractor",
+        "pos": [
+          "97/045:5",
+          "97/045:17",
+          "97/045:20"
+        ]
+      },
+      {
+        "name": "Centură spate stânga: ghidaj superior (stâlp C)",
+        "pos": [
+          "97/045:8",
+          "97/045:11",
+          "97/045:14"
+        ]
+      },
+      {
+        "name": "Centură spate stânga: chingă, limbă și ancoraj",
+        "pos": [
+          "97/045:5",
+          "97/045:17"
+        ]
+      },
+      {
+        "name": "Centură față dreapta: rulou retractor",
+        "pos": [
+          "97/015:5",
+          "97/015:29",
+          "97/015:32"
+        ]
+      },
+      {
+        "name": "Centură față dreapta: chingă și limbă",
+        "pos": [
+          "97/015:5"
+        ]
+      },
+      {
+        "name": "Centură față dreapta: ghidaj superior (stâlp B)",
+        "pos": [
+          "97/015:8",
+          "97/015:11",
+          "97/015:14",
+          "97/015:17"
+        ]
+      },
+      {
+        "name": "Centură față dreapta: ancoraj podea",
+        "pos": [
+          "97/015:20",
+          "97/015:23",
+          "97/015:26",
+          "97/015:35"
+        ]
+      },
+      {
+        "name": "Închizătoare centură față dreapta",
+        "pos": [
+          "97/015:38",
+          "97/015:41",
+          "97/015:44",
+          "91/165:5",
+          "91/165:8"
+        ]
+      },
+      {
+        "name": "Centură spate dreapta: rulou retractor",
+        "pos": [
+          "97/045:5",
+          "97/045:17",
+          "97/045:20"
+        ]
+      },
+      {
+        "name": "Centură spate dreapta: ghidaj superior (stâlp C)",
+        "pos": [
+          "97/045:8",
+          "97/045:11",
+          "97/045:14"
+        ]
+      },
+      {
+        "name": "Centură spate dreapta: chingă, limbă și ancoraj",
+        "pos": [
+          "97/045:5",
+          "97/045:17"
+        ]
+      },
+      {
+        "name": "Dopuri filetate ancoraje scaun copil (poliță)",
+        "pos": [
+          "97/045:56",
+          "97/045:47"
+        ]
+      },
+      {
+        "name": "Închizătoare dublă spate (mijloc și stânga)",
+        "pos": [
+          "97/045:35",
+          "97/045:38",
+          "97/045:41"
+        ]
+      },
+      {
+        "name": "Centură mijloc spate cu închizătoare dreapta",
+        "pos": [
+          "97/045:23",
+          "97/045:26",
+          "97/045:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Comenzi încălzire și ventilație",
+    "group": "Interior",
+    "epc": [
+      "83/150",
+      "83/045",
+      "68/300",
+      "54/390"
+    ],
+    "offset": [
+      -0.1,
+      0.0,
+      0.45
+    ],
+    "faces": 8444,
+    "subs": [
+      {
+        "name": "Unitate comandă încălzire (panou și suport)",
+        "pos": [
+          "83/150:14",
+          "83/150:5"
+        ]
+      },
+      {
+        "name": "Butoane clapetă amestec aer",
+        "pos": [
+          "83/150:29"
+        ]
+      },
+      {
+        "name": "Buton distribuție aer (dezaburire/picioare)",
+        "pos": [
+          "83/150:26"
+        ]
+      },
+      {
+        "name": "Comutator ventilator cu manete",
+        "pos": [
+          "83/150:35",
+          "83/150:38"
+        ]
+      },
+      {
+        "name": "Carcase butoane stânga/dreapta și centrală",
+        "pos": [
+          "68/300:68",
+          "68/300:71"
+        ]
+      },
+      {
+        "name": "Corp unitate comandă cu șuruburi, șaibe și piulițe",
+        "pos": [
+          "83/150:8",
+          "83/150:11",
+          "83/150:20",
+          "83/150:41"
+        ]
+      },
+      {
+        "name": "Pârghii clapetă amestec cu cabluri și cleme",
+        "pos": [
+          "83/150:17",
+          "83/150:23"
+        ]
+      },
+      {
+        "name": "Comutator temperatură cu conector",
+        "pos": [
+          "83/150:44",
+          "83/150:47",
+          "83/150:50",
+          "83/150:53"
+        ]
+      },
+      {
+        "name": "Conector comutator ventilator",
+        "pos": [
+          "54/390:77"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Conducte aer încălzire și ventilație",
+    "group": "Interior",
+    "epc": [
+      "83/165"
+    ],
+    "offset": [
+      0.2,
+      0.0,
+      0.3
+    ],
+    "faces": 1820,
+    "subs": [
+      {
+        "name": "Canale dezaburire parbriz (spre duze)",
+        "pos": [
+          "83/165:35",
+          "83/165:38"
+        ]
+      },
+      {
+        "name": "Conductă aer stânga (cu burduf)",
+        "pos": [
+          "83/165:98"
+        ]
+      },
+      {
+        "name": "Cot conductă dreapta (la carcasă)",
+        "pos": [
+          "83/165:95"
+        ]
+      },
+      {
+        "name": "Furtun aer dreapta",
+        "pos": [
+          "83/165:101"
+        ]
+      },
+      {
+        "name": "Racord duză laterală dreapta",
+        "pos": [
+          "83/165:92"
+        ]
+      },
+      {
+        "name": "Canal aer spate sub scaun față stânga",
+        "pos": [
+          "83/165:8",
+          "83/165:11"
+        ]
+      },
+      {
+        "name": "Canal aer spate sub scaun față dreapta",
+        "pos": [
+          "83/165:14",
+          "83/165:17"
+        ]
+      },
+      {
+        "name": "Șuruburi și dibluri canale spate",
+        "pos": [
+          "83/165:20",
+          "83/165:26",
+          "83/165:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Consolă centrală",
+    "group": "Interior",
+    "epc": [
+      "68/300",
+      "83/165",
+      "82/405",
+      "82/045",
+      "54/390"
+    ],
+    "offset": [
+      -0.25,
+      0.0,
+      0.35
+    ],
+    "faces": 18263,
+    "subs": [
+      {
+        "name": "Ramă consolă centrală",
+        "pos": [
+          "68/300:5"
+        ]
+      },
+      {
+        "name": "Panou tunel (consolă) cu burduf schimbător",
+        "pos": [
+          "68/300:131"
+        ]
+      },
+      {
+        "name": "Ornament manetă frână de mână",
+        "pos": [
+          "68/300:137"
+        ]
+      },
+      {
+        "name": "Căptușeală tunel față (covoraș tavă)",
+        "pos": [
+          "68/300:143"
+        ]
+      },
+      {
+        "name": "Căptușeală tunel spate",
+        "pos": [
+          "68/300:146"
+        ]
+      },
+      {
+        "name": "Scrumieră spate",
+        "pos": [
+          "68/300:164"
+        ]
+      },
+      {
+        "name": "Căptușeală inferioară consolă stânga (mochetă)",
+        "pos": [
+          "68/300:140"
+        ]
+      },
+      {
+        "name": "Șuruburi fixare consolă stânga",
+        "pos": [
+          "68/300:149",
+          "68/300:158",
+          "68/300:152"
+        ]
+      },
+      {
+        "name": "Căptușeală inferioară consolă dreapta (mochetă)",
+        "pos": [
+          "68/300:140"
+        ]
+      },
+      {
+        "name": "Șuruburi fixare consolă dreapta",
+        "pos": [
+          "68/300:155",
+          "68/300:158"
+        ]
+      },
+      {
+        "name": "Suport picior dreapta față cu șuruburi și piuliță",
+        "pos": [
+          "68/300:167",
+          "68/300:170",
+          "68/300:173"
+        ]
+      },
+      {
+        "name": "Piuliță clemă spate consolă",
+        "pos": [
+          "68/300:161"
+        ]
+      },
+      {
+        "name": "Capace laterale cu grile picioare",
+        "pos": [
+          "68/300:11",
+          "68/300:17"
+        ]
+      },
+      {
+        "name": "Duze aer centrale",
+        "pos": [
+          "83/165:41",
+          "83/165:44",
+          "83/165:47"
+        ]
+      },
+      {
+        "name": "Comutator lumini avarie",
+        "pos": [
+          "82/045:29"
+        ]
+      },
+      {
+        "name": "Scrumieră față și brichetă",
+        "pos": [
+          "68/300:83",
+          "68/300:92",
+          "68/300:101"
+        ]
+      },
+      {
+        "name": "Element, soclu și manșon brichetă",
+        "pos": [
+          "68/300:107",
+          "68/300:110",
+          "68/300:113"
+        ]
+      },
+      {
+        "name": "Comutatoare geamuri electrice (SA 584)",
+        "pos": [
+          "82/045:35"
+        ]
+      },
+      {
+        "name": "Comutator încălzire lunetă cu ghid lumină",
+        "pos": [
+          "82/045:5",
+          "82/045:20"
+        ]
+      },
+      {
+        "name": "Comutator aer recirculat",
+        "pos": [
+          "82/045:17"
+        ]
+      },
+      {
+        "name": "Conectori consolă (radio, avarie, brichetă, comutatoare)",
+        "pos": [
+          "54/390:44",
+          "54/390:17",
+          "54/390:56",
+          "54/390:38",
+          "54/390:50",
+          "54/390:119"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cotieră față rabatabilă (SA 570)",
+    "group": "Interior",
+    "epc": [
+      "91/195"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.95
+    ],
+    "faces": 1146,
+    "subs": [
+      {
+        "name": "Cotieră (burete și husă stofă)",
+        "pos": [
+          "91/195:5",
+          "91/195:26"
+        ]
+      },
+      {
+        "name": "Capac și inel articulație",
+        "pos": [
+          "91/195:11",
+          "91/195:29"
+        ]
+      },
+      {
+        "name": "Ax articulație cu arcuri și blocare",
+        "pos": [
+          "91/195:32",
+          "91/195:53",
+          "91/195:47",
+          "91/195:62"
+        ]
+      },
+      {
+        "name": "Placă fixare pe spătar",
+        "pos": [
+          "91/195:65",
+          "91/195:71",
+          "91/195:74"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mochetă și izolație podea",
+    "group": "Interior",
+    "epc": [
+      "68/480",
+      "68/085"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.25
+    ],
+    "faces": 16242,
+    "subs": [
+      {
+        "name": "Mochetă față și tunel",
+        "pos": [
+          "68/480:5",
+          "68/480:8",
+          "68/480:68"
+        ]
+      },
+      {
+        "name": "Mochetă spate",
+        "pos": [
+          "68/480:53"
+        ]
+      },
+      {
+        "name": "Izolație fonică podea și tunel",
+        "pos": [
+          "68/085:38",
+          "68/085:41",
+          "68/085:47",
+          "68/085:59"
+        ]
+      },
+      {
+        "name": "Covoraș textil față stânga",
+        "pos": []
+      },
+      {
+        "name": "Covoraș textil spate stânga",
+        "pos": []
+      },
+      {
+        "name": "Covoraș textil față dreapta",
+        "pos": []
+      },
+      {
+        "name": "Covoraș textil spate dreapta",
+        "pos": []
+      },
+      {
+        "name": "Izolație perete despărțitor stânga",
+        "pos": [
+          "68/085:5"
+        ]
+      },
+      {
+        "name": "Capse fixare izolație perete stânga",
+        "pos": [
+          "68/085:17",
+          "68/085:20"
+        ]
+      },
+      {
+        "name": "Izolație perete despărțitor dreapta",
+        "pos": [
+          "68/085:8"
+        ]
+      },
+      {
+        "name": "Capse fixare izolație perete dreapta",
+        "pos": [
+          "68/085:17",
+          "68/085:20"
+        ]
+      },
+      {
+        "name": "Șină acoperire prag ușă față stânga",
+        "pos": [
+          "68/480:59",
+          "68/480:65"
+        ]
+      },
+      {
+        "name": "Șină acoperire prag ușă spate stânga",
+        "pos": [
+          "68/480:62"
+        ]
+      },
+      {
+        "name": "Șină acoperire prag ușă față dreapta",
+        "pos": [
+          "68/480:59",
+          "68/480:65"
+        ]
+      },
+      {
+        "name": "Șină acoperire prag ușă spate dreapta",
+        "pos": [
+          "68/480:62"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ornamente interioare stâlpi A, B, C",
+    "group": "Interior",
+    "epc": [
+      "69/015"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "faces": 6448,
+    "subs": [
+      {
+        "name": "Ornament stâlp A stânga",
+        "pos": [
+          "69/015:5",
+          "69/015:8",
+          "69/015:14"
+        ]
+      },
+      {
+        "name": "Ornament stâlp B superior stânga",
+        "pos": [
+          "69/015:17",
+          "69/015:23",
+          "69/015:32",
+          "69/015:38"
+        ]
+      },
+      {
+        "name": "Capac inferior stâlp B stânga",
+        "pos": [
+          "69/015:35"
+        ]
+      },
+      {
+        "name": "Ornament stâlp C stânga",
+        "pos": [
+          "69/015:86",
+          "69/015:92"
+        ]
+      },
+      {
+        "name": "Inele ornament centuri stânga",
+        "pos": [
+          "69/015:20",
+          "69/015:89"
+        ]
+      },
+      {
+        "name": "Ornament stâlp A dreapta",
+        "pos": [
+          "69/015:5",
+          "69/015:8",
+          "69/015:14"
+        ]
+      },
+      {
+        "name": "Ornament stâlp B superior dreapta",
+        "pos": [
+          "69/015:17",
+          "69/015:23",
+          "69/015:32",
+          "69/015:38"
+        ]
+      },
+      {
+        "name": "Capac inferior stâlp B dreapta",
+        "pos": [
+          "69/015:35"
+        ]
+      },
+      {
+        "name": "Ornament stâlp C dreapta",
+        "pos": [
+          "69/015:86",
+          "69/015:92"
+        ]
+      },
+      {
+        "name": "Inele ornament centuri dreapta",
+        "pos": [
+          "69/015:20",
+          "69/015:89"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Panou ușă față dreapta",
+    "group": "Interior",
+    "epc": [
+      "72/200",
+      "82/405",
+      "72/030"
+    ],
+    "offset": [
+      0.0,
+      0.62,
+      0.05
+    ],
+    "faces": 8110,
+    "subs": [
+      {
+        "name": "Panou tapițerie ușă",
+        "pos": [
+          "72/200:11"
+        ]
+      },
+      {
+        "name": "Cotieră cu mâner de tragere",
+        "pos": [
+          "72/200:23",
+          "72/200:26",
+          "72/200:29",
+          "72/200:41"
+        ]
+      },
+      {
+        "name": "Buzunar hărți",
+        "pos": [
+          "72/200:17",
+          "72/200:20"
+        ]
+      },
+      {
+        "name": "Mâner interior deschidere cu ramă",
+        "pos": [
+          "72/030:35",
+          "72/030:38",
+          "72/030:44"
+        ]
+      },
+      {
+        "name": "Buton blocare cu ghidaj",
+        "pos": [
+          "72/200:14",
+          "72/030:53"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Panou ușă față stânga",
+    "group": "Interior",
+    "epc": [
+      "72/200",
+      "82/405",
+      "72/030"
+    ],
+    "offset": [
+      0.0,
+      -0.62,
+      0.05
+    ],
+    "faces": 8106,
+    "subs": [
+      {
+        "name": "Panou tapițerie ușă",
+        "pos": [
+          "72/200:11"
+        ]
+      },
+      {
+        "name": "Cotieră cu mâner de tragere",
+        "pos": [
+          "72/200:23",
+          "72/200:26",
+          "72/200:29",
+          "72/200:41"
+        ]
+      },
+      {
+        "name": "Buzunar hărți",
+        "pos": [
+          "72/200:17",
+          "72/200:20"
+        ]
+      },
+      {
+        "name": "Mâner interior deschidere cu ramă",
+        "pos": [
+          "72/030:35",
+          "72/030:38",
+          "72/030:44"
+        ]
+      },
+      {
+        "name": "Buton blocare cu ghidaj",
+        "pos": [
+          "72/200:14",
+          "72/030:53"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Panou ușă spate dreapta",
+    "group": "Interior",
+    "epc": [
+      "73/075",
+      "82/405",
+      "73/030",
+      "82/045"
+    ],
+    "offset": [
+      0.0,
+      0.62,
+      0.05
+    ],
+    "faces": 6728,
+    "subs": [
+      {
+        "name": "Panou tapițerie ușă",
+        "pos": [
+          "73/075:11"
+        ]
+      },
+      {
+        "name": "Cotieră cu mâner de tragere",
+        "pos": [
+          "73/075:23",
+          "73/075:26",
+          "73/075:29",
+          "73/075:41"
+        ]
+      },
+      {
+        "name": "Mâner interior deschidere cu ramă",
+        "pos": [
+          "73/030:41",
+          "73/030:44",
+          "73/030:50"
+        ]
+      },
+      {
+        "name": "Buton blocare cu ghidaj",
+        "pos": [
+          "73/075:14",
+          "73/030:71"
+        ]
+      },
+      {
+        "name": "Comutator geam electric (SA 584)",
+        "pos": [
+          "82/045:44",
+          "82/045:41",
+          "82/045:47"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Panou ușă spate stânga",
+    "group": "Interior",
+    "epc": [
+      "73/075",
+      "82/405",
+      "73/030",
+      "82/045"
+    ],
+    "offset": [
+      0.0,
+      -0.62,
+      0.05
+    ],
+    "faces": 6722,
+    "subs": [
+      {
+        "name": "Panou tapițerie ușă",
+        "pos": [
+          "73/075:11"
+        ]
+      },
+      {
+        "name": "Cotieră cu mâner de tragere",
+        "pos": [
+          "73/075:23",
+          "73/075:26",
+          "73/075:29",
+          "73/075:41"
+        ]
+      },
+      {
+        "name": "Mâner interior deschidere cu ramă",
+        "pos": [
+          "73/030:41",
+          "73/030:44",
+          "73/030:50"
+        ]
+      },
+      {
+        "name": "Buton blocare cu ghidaj",
+        "pos": [
+          "73/075:14",
+          "73/030:71"
+        ]
+      },
+      {
+        "name": "Comutator geam electric (SA 584)",
+        "pos": [
+          "82/045:44",
+          "82/045:41",
+          "82/045:47"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Parasolare, oglindă interioară și plafonieră",
+    "group": "Interior",
+    "epc": [
+      "69/015",
+      "82/165",
+      "82/045"
+    ],
+    "offset": [
+      -0.1,
+      0.0,
+      0.45
+    ],
+    "faces": 16424,
+    "subs": [
+      {
+        "name": "Parasolar stânga",
+        "pos": [
+          "69/015:53"
+        ]
+      },
+      {
+        "name": "Lagăr și clemă parasolar stânga",
+        "pos": [
+          "69/015:65",
+          "69/015:68"
+        ]
+      },
+      {
+        "name": "Parasolar dreapta",
+        "pos": [
+          "69/015:56"
+        ]
+      },
+      {
+        "name": "Lagăr și clemă parasolar dreapta",
+        "pos": [
+          "69/015:65",
+          "69/015:68"
+        ]
+      },
+      {
+        "name": "Ornament traversă plafon față",
+        "pos": [
+          "69/015:44",
+          "69/015:47"
+        ]
+      },
+      {
+        "name": "Suport oglindă cu placă de bază",
+        "pos": [
+          "69/015:77",
+          "69/015:80"
+        ]
+      },
+      {
+        "name": "Oglindă retrovizoare interioară",
+        "pos": [
+          "69/015:74"
+        ]
+      },
+      {
+        "name": "Plafonieră față cu comutator",
+        "pos": [
+          "82/165:5",
+          "82/165:6",
+          "82/165:8",
+          "82/045:11"
+        ]
+      },
+      {
+        "name": "Plafonieră spate",
+        "pos": [
+          "82/165:23",
+          "82/165:24",
+          "82/165:26"
+        ]
+      },
+      {
+        "name": "Cablu plafonieră spate cu conector",
+        "pos": [
+          "82/165:29",
+          "82/165:41",
+          "82/165:44"
+        ]
+      },
+      {
+        "name": "Mânere plafon",
+        "pos": [
+          "69/015:101",
+          "69/015:104"
+        ]
+      },
+      {
+        "name": "Capace și șuruburi mânere plafon",
+        "pos": [
+          "69/015:107",
+          "69/015:110"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pedalier",
+    "group": "Interior",
+    "epc": [
+      "29/015",
+      "29/030",
+      "30/015"
+    ],
+    "offset": [
+      0.0,
+      -0.2,
+      -0.3
+    ],
+    "faces": 20528,
+    "subs": [
+      {
+        "name": "Suport pedalier cu lagăr",
+        "pos": [
+          "29/015:5",
+          "29/015:35",
+          "29/015:38",
+          "29/015:92",
+          "29/015:95"
+        ]
+      },
+      {
+        "name": "Pedală frână",
+        "pos": [
+          "29/015:32"
+        ]
+      },
+      {
+        "name": "Comutator lumini stop",
+        "pos": [
+          "29/015:53"
+        ]
+      },
+      {
+        "name": "Arc revenire pedală",
+        "pos": [
+          "29/015:107"
+        ]
+      },
+      {
+        "name": "Pedală ambreiaj",
+        "pos": [
+          "29/030:53"
+        ]
+      },
+      {
+        "name": "Pompă ambreiaj",
+        "pos": []
+      },
+      {
+        "name": "Pedală accelerație",
+        "pos": [
+          "30/015:5",
+          "30/015:14",
+          "30/015:17",
+          "30/015:20",
+          "30/015:41"
+        ]
+      },
+      {
+        "name": "Cablu accelerație",
+        "pos": [
+          "30/015:38",
+          "30/015:39",
+          "30/015:40"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Plafon interior (căptușeală)",
+    "group": "Interior",
+    "epc": [
+      "69/030"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.55
+    ],
+    "faces": 1710,
+    "subs": [
+      {
+        "name": "Căptușeală plafon",
+        "pos": [
+          "69/030:5"
+        ]
+      },
+      {
+        "name": "Arcuri susținere căptușeală",
+        "pos": [
+          "69/030:26",
+          "69/030:32",
+          "69/030:35",
+          "69/030:41"
+        ]
+      },
+      {
+        "name": "Nituri expandabile și cleme",
+        "pos": [
+          "69/030:23",
+          "69/030:24"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Poliță spate",
+    "group": "Interior",
+    "epc": [
+      "68/480",
+      "99/625"
+    ],
+    "offset": [
+      0.35,
+      0.0,
+      0.6
+    ],
+    "faces": 784,
+    "subs": [
+      {
+        "name": "Poliță spate cu decupaje difuzoare",
+        "pos": [
+          "68/480:80"
+        ]
+      },
+      {
+        "name": "Bandou închidere poliță",
+        "pos": [
+          "68/480:83",
+          "68/480:86"
+        ]
+      },
+      {
+        "name": "Trusă medicală (carcasă și husă)",
+        "pos": [
+          "68/480:89",
+          "68/480:92"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Radio",
+    "group": "Interior",
+    "epc": [
+      "82/300"
+    ],
+    "offset": [
+      -0.1,
+      0.0,
+      0.35
+    ],
+    "faces": 3828,
+    "subs": [
+      {
+        "name": "Radio",
+        "pos": []
+      },
+      {
+        "name": "Control fader",
+        "pos": [
+          "82/300:5"
+        ]
+      },
+      {
+        "name": "Difuzoare față (în planșa de bord)",
+        "pos": [
+          "82/300:29",
+          "82/300:11"
+        ]
+      },
+      {
+        "name": "Difuzoare spate în polița spate (SA 812)",
+        "pos": [
+          "82/300:47",
+          "82/300:69",
+          "82/300:50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Scaun față dreapta",
+    "group": "Interior",
+    "epc": [
+      "91/030",
+      "91/090",
+      "91/165"
+    ],
+    "offset": [
+      0.0,
+      0.35,
+      0.85
+    ],
+    "faces": 45472,
+    "subs": [
+      {
+        "name": "Pernă șezut (burete și husă stofă)",
+        "pos": [
+          "91/030:5",
+          "91/030:11",
+          "91/030:14"
+        ]
+      },
+      {
+        "name": "Cadru șezut",
+        "pos": [
+          "91/030:8"
+        ]
+      },
+      {
+        "name": "Spătar (burete și husă stofă)",
+        "pos": [
+          "91/030:35",
+          "91/030:41",
+          "91/030:47"
+        ]
+      },
+      {
+        "name": "Panou spate spătar",
+        "pos": [
+          "91/030:83",
+          "91/030:89"
+        ]
+      },
+      {
+        "name": "Plasă bagaje spătar",
+        "pos": [
+          "91/030:92",
+          "91/030:95",
+          "91/030:98"
+        ]
+      },
+      {
+        "name": "Tetieră",
+        "pos": [
+          "91/030:101"
+        ]
+      },
+      {
+        "name": "Tije și ghidaje tetieră",
+        "pos": [
+          "91/030:59",
+          "91/030:62",
+          "91/030:65"
+        ]
+      },
+      {
+        "name": "Șine glisare cu mecanism reglaj",
+        "pos": [
+          "91/090:5",
+          "91/090:23",
+          "91/090:59",
+          "91/090:62"
+        ]
+      },
+      {
+        "name": "Manetă reglaj înălțime cu capac",
+        "pos": [
+          "91/090:8",
+          "91/165:38"
+        ]
+      },
+      {
+        "name": "Capace articulații spătar",
+        "pos": [
+          "91/165:32",
+          "91/165:26"
+        ]
+      },
+      {
+        "name": "Rozetă reglaj înclinare spătar",
+        "pos": [
+          "91/090:77",
+          "91/090:80",
+          "91/090:83"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Scaun față stânga",
+    "group": "Interior",
+    "epc": [
+      "91/030",
+      "91/090",
+      "91/165"
+    ],
+    "offset": [
+      0.0,
+      -0.35,
+      0.85
+    ],
+    "faces": 45472,
+    "subs": [
+      {
+        "name": "Pernă șezut (burete și husă stofă)",
+        "pos": [
+          "91/030:5",
+          "91/030:11",
+          "91/030:14"
+        ]
+      },
+      {
+        "name": "Cadru șezut",
+        "pos": [
+          "91/030:8"
+        ]
+      },
+      {
+        "name": "Spătar (burete și husă stofă)",
+        "pos": [
+          "91/030:35",
+          "91/030:41",
+          "91/030:47"
+        ]
+      },
+      {
+        "name": "Panou spate spătar",
+        "pos": [
+          "91/030:83",
+          "91/030:89"
+        ]
+      },
+      {
+        "name": "Plasă bagaje spătar",
+        "pos": [
+          "91/030:92",
+          "91/030:95",
+          "91/030:98"
+        ]
+      },
+      {
+        "name": "Tetieră",
+        "pos": [
+          "91/030:101"
+        ]
+      },
+      {
+        "name": "Tije și ghidaje tetieră",
+        "pos": [
+          "91/030:59",
+          "91/030:62",
+          "91/030:65"
+        ]
+      },
+      {
+        "name": "Șine glisare cu mecanism reglaj",
+        "pos": [
+          "91/090:5",
+          "91/090:23",
+          "91/090:59",
+          "91/090:62"
+        ]
+      },
+      {
+        "name": "Manetă reglaj înălțime cu capac",
+        "pos": [
+          "91/090:8",
+          "91/165:35"
+        ]
+      },
+      {
+        "name": "Capace articulații spătar",
+        "pos": [
+          "91/165:29",
+          "91/165:23"
+        ]
+      },
+      {
+        "name": "Rozetă reglaj înclinare spătar",
+        "pos": [
+          "91/090:77",
+          "91/090:80",
+          "91/090:83"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Torpedo",
+    "group": "Interior",
+    "epc": [
+      "68/210",
+      "82/165",
+      "82/045"
+    ],
+    "offset": [
+      -0.2,
+      0.1,
+      0.3
+    ],
+    "faces": 1736,
+    "subs": [
+      {
+        "name": "Capac torpedo (parte exterioară)",
+        "pos": [
+          "68/210:11"
+        ]
+      },
+      {
+        "name": "Capac torpedo (parte interioară)",
+        "pos": [
+          "68/210:14"
+        ]
+      },
+      {
+        "name": "Bandă protecție cu încuietoare și cheie",
+        "pos": [
+          "68/210:20",
+          "68/210:44"
+        ]
+      },
+      {
+        "name": "Balamale capac",
+        "pos": [
+          "68/210:38"
+        ]
+      },
+      {
+        "name": "Opritoare capac",
+        "pos": [
+          "68/210:65",
+          "68/210:71"
+        ]
+      },
+      {
+        "name": "Cutie torpedo",
+        "pos": [
+          "68/210:5",
+          "68/210:8"
+        ]
+      },
+      {
+        "name": "Mecanism încuietoare: opritoare, știfturi și șuruburi",
+        "pos": [
+          "68/210:29",
+          "68/210:32",
+          "68/210:35"
+        ]
+      },
+      {
+        "name": "Șuruburi mâner și capac interior",
+        "pos": [
+          "68/210:26",
+          "68/210:59",
+          "68/210:62"
+        ]
+      },
+      {
+        "name": "Feronerie balamale (șuruburi, șaibe, piulițe)",
+        "pos": [
+          "68/210:41",
+          "68/210:47",
+          "68/210:50",
+          "68/210:53",
+          "68/210:56"
+        ]
+      },
+      {
+        "name": "Șuruburi opritoare capac",
+        "pos": [
+          "68/210:68"
+        ]
+      },
+      {
+        "name": "Pană închidere cu șuruburi și piuliță",
+        "pos": [
+          "68/210:74",
+          "68/210:77",
+          "68/210:80"
+        ]
+      },
+      {
+        "name": "Bucșe și șuruburi fixare cutie",
+        "pos": [
+          "68/210:83",
+          "68/210:86"
+        ]
+      },
+      {
+        "name": "Lampă torpedo cu bec",
+        "pos": [
+          "82/165:14",
+          "82/165:15"
+        ]
+      },
+      {
+        "name": "Comutator lampă torpedo cu piuliță",
+        "pos": [
+          "82/045:50",
+          "82/045:53"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Traversă sub planșa de bord",
+    "group": "Interior",
+    "epc": [
+      "62/120"
+    ],
+    "offset": [
+      0.25,
+      0.0,
+      0.18
+    ],
+    "faces": 1060,
+    "subs": [
+      {
+        "name": "Suport planșă de bord (tub traversă)",
+        "pos": [
+          "62/120:5"
+        ]
+      },
+      {
+        "name": "Șuruburi traversă pe stâlpul A stâng",
+        "pos": [
+          "62/120:14"
+        ]
+      },
+      {
+        "name": "Piulițe traversă pe stâlpul A drept",
+        "pos": [
+          "62/120:17"
+        ]
+      },
+      {
+        "name": "Suport planșă de bord",
+        "pos": [
+          "62/120:8"
+        ]
+      },
+      {
+        "name": "Placă",
+        "pos": [
+          "62/120:11"
+        ]
+      },
+      {
+        "name": "Placă și contrafișe prindere coloană volan",
+        "pos": [
+          "62/120:20",
+          "62/120:23",
+          "62/120:26",
+          "62/120:29",
+          "62/120:32"
+        ]
+      },
+      {
+        "name": "Contrafișă planșă bord – tunel",
+        "pos": [
+          "62/120:35",
+          "62/120:38"
+        ]
+      },
+      {
+        "name": "Placă și șuruburi pe tunel",
+        "pos": [
+          "62/120:41",
+          "62/120:44",
+          "62/120:47"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Capsulă fonică motor (diesel)",
+    "group": "Motor și răcire",
+    "epc": [
+      "52/045",
+      "52/030",
+      "68/055"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.55
+    ],
+    "faces": 6788,
+    "subs": [
+      {
+        "name": "Capsulă față",
+        "pos": [
+          "52/045:5",
+          "52/045:32",
+          "52/045:41"
+        ]
+      },
+      {
+        "name": "Profil cauciuc etanșare (față)",
+        "pos": [
+          "52/045:8"
+        ]
+      },
+      {
+        "name": "Capsulă laterală stânga",
+        "pos": [
+          "52/045:11",
+          "52/045:26",
+          "52/045:29"
+        ]
+      },
+      {
+        "name": "Element termostatic clapetă stânga",
+        "pos": [
+          "52/045:17",
+          "52/045:20",
+          "52/045:23"
+        ]
+      },
+      {
+        "name": "Suport capsulă fonică stânga",
+        "pos": [
+          "68/055:47",
+          "68/055:50",
+          "68/055:53"
+        ]
+      },
+      {
+        "name": "Capsulă laterală dreapta",
+        "pos": [
+          "52/045:14",
+          "52/045:26",
+          "52/045:29"
+        ]
+      },
+      {
+        "name": "Element termostatic clapetă dreapta",
+        "pos": [
+          "52/045:17",
+          "52/045:20",
+          "52/045:23"
+        ]
+      },
+      {
+        "name": "Suport capsulă fonică dreapta",
+        "pos": [
+          "68/055:47",
+          "68/055:50",
+          "68/055:53"
+        ]
+      },
+      {
+        "name": "Capsulă spate",
+        "pos": [
+          "52/045:35",
+          "52/045:38"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Filtru de aer",
+    "group": "Motor și răcire",
+    "epc": [],
+    "offset": [
+      -0.1,
+      -0.4,
+      0.35
+    ],
+    "faces": 43423,
+    "subs": [
+      {
+        "name": "Carcasă filtru aer",
+        "pos": []
+      },
+      {
+        "name": "Element filtrant",
+        "pos": []
+      },
+      {
+        "name": "Capac filtru cu cleme",
+        "pos": []
+      },
+      {
+        "name": "Tub admisie aer (gât)",
+        "pos": []
+      },
+      {
+        "name": "Furtun aerisire carter",
+        "pos": []
+      },
+      {
+        "name": "Suporți filtru aer",
+        "pos": []
+      }
+    ]
+  },
+  {
+    "name": "Motor OM602.911",
+    "group": "Motor și răcire",
+    "epc": [
+      "24/015"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.42
+    ],
+    "faces": 224194,
+    "subs": [
+      {
+        "name": "Bloc motor",
+        "pos": []
+      },
+      {
+        "name": "Baie de ulei",
+        "pos": []
+      },
+      {
+        "name": "Bușon golire ulei",
+        "pos": []
+      },
+      {
+        "name": "Garnitură chiulasă",
+        "pos": []
+      },
+      {
+        "name": "Chiulasă",
+        "pos": []
+      },
+      {
+        "name": "Capac culbutori",
+        "pos": []
+      },
+      {
+        "name": "Bușon umplere ulei",
+        "pos": []
+      },
+      {
+        "name": "Aerisire carter și furtun",
+        "pos": []
+      },
+      {
+        "name": "Carcasă distribuție (capac lanț)",
+        "pos": []
+      },
+      {
+        "name": "Pompă de apă",
+        "pos": []
+      },
+      {
+        "name": "Termostat și racord",
+        "pos": []
+      },
+      {
+        "name": "Fulie pompă de apă",
+        "pos": []
+      },
+      {
+        "name": "Cuplaj vâscos ventilator",
+        "pos": []
+      },
+      {
+        "name": "Ventilator",
+        "pos": []
+      },
+      {
+        "name": "Amortizor vibrații / fulie arbore cotit",
+        "pos": []
+      },
+      {
+        "name": "Curea Poly-V",
+        "pos": []
+      },
+      {
+        "name": "Întinzător curea cu amortizor",
+        "pos": []
+      },
+      {
+        "name": "Pompă injecție Bosch PES5M",
+        "pos": []
+      },
+      {
+        "name": "Supape refulare (5)",
+        "pos": []
+      },
+      {
+        "name": "Regulator și pârghie accelerație",
+        "pos": []
+      },
+      {
+        "name": "Capsulă vacuum oprire motor",
+        "pos": []
+      },
+      {
+        "name": "Pompă alimentare cu pompă manuală",
+        "pos": []
+      },
+      {
+        "name": "Injectoare",
+        "pos": []
+      },
+      {
+        "name": "Furtune retur injectoare",
+        "pos": []
+      },
+      {
+        "name": "Conducte injecție",
+        "pos": []
+      },
+      {
+        "name": "Coliere conducte injecție",
+        "pos": []
+      },
+      {
+        "name": "Bujii incandescente și bară",
+        "pos": []
+      },
+      {
+        "name": "Galerie admisie",
+        "pos": []
+      },
+      {
+        "name": "Galerie evacuare",
+        "pos": []
+      },
+      {
+        "name": "Scut termic galerie",
+        "pos": []
+      },
+      {
+        "name": "Jojă ulei",
+        "pos": []
+      },
+      {
+        "name": "Filtru ulei (carcasă și capac)",
+        "pos": []
+      },
+      {
+        "name": "Element filtru ulei (hârtie)",
+        "pos": []
+      },
+      {
+        "name": "Senzori presiune ulei și temperatură",
+        "pos": []
+      },
+      {
+        "name": "Suport alternator",
+        "pos": []
+      },
+      {
+        "name": "Placă spate motor",
+        "pos": []
+      }
+    ]
+  },
+  {
+    "name": "Pompă de vacuum",
+    "group": "Motor și răcire",
+    "epc": [
+      "80/015"
+    ],
+    "offset": [
+      -0.2,
+      -0.2,
+      0.0
+    ],
+    "faces": 8612,
+    "subs": [
+      {
+        "name": "Pompă de vacuum",
+        "pos": []
+      },
+      {
+        "name": "Conducte vacuum",
+        "pos": [
+          "80/015:41",
+          "80/015:44",
+          "80/015:47",
+          "80/015:53",
+          "80/015:59",
+          "80/015:65",
+          "80/015:68",
+          "80/015:71"
+        ]
+      },
+      {
+        "name": "Ramificații în T",
+        "pos": [
+          "80/015:32",
+          "80/015:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Radiator",
+    "group": "Motor și răcire",
+    "epc": [
+      "50/015",
+      "50/165"
+    ],
+    "offset": [
+      -0.45,
+      0.0,
+      0.15
+    ],
+    "faces": 15244,
+    "subs": [
+      {
+        "name": "Radiator",
+        "pos": [
+          "50/015:5",
+          "50/015:11"
+        ]
+      },
+      {
+        "name": "Carcasă ventilator",
+        "pos": [
+          "50/015:62",
+          "50/015:71",
+          "50/015:77"
+        ]
+      },
+      {
+        "name": "Tampoane fixare radiator",
+        "pos": [
+          "50/015:26",
+          "50/015:32"
+        ]
+      },
+      {
+        "name": "Profil cauciuc etanșare",
+        "pos": [
+          "50/015:131",
+          "50/015:134"
+        ]
+      },
+      {
+        "name": "Furtun superior radiator",
+        "pos": [
+          "50/165:9",
+          "50/165:11"
+        ]
+      },
+      {
+        "name": "Furtun inferior radiator",
+        "pos": [
+          "50/165:23",
+          "50/165:38"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Suporți motor",
+    "group": "Motor și răcire",
+    "epc": [
+      "24/015"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "faces": 964,
+    "subs": [
+      {
+        "name": "Perne motor față",
+        "pos": [
+          "24/015:5",
+          "24/015:11",
+          "24/015:14"
+        ]
+      },
+      {
+        "name": "Placă protecție termică (suport dreapta)",
+        "pos": [
+          "24/015:8"
+        ]
+      },
+      {
+        "name": "Suport spate (cutie de viteze)",
+        "pos": [
+          "24/015:17",
+          "24/015:41"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Vas de expansiune",
+    "group": "Motor și răcire",
+    "epc": [
+      "50/165"
+    ],
+    "offset": [
+      0.0,
+      0.3,
+      0.5
+    ],
+    "faces": 9994,
+    "subs": [
+      {
+        "name": "Vas de expansiune",
+        "pos": [
+          "50/165:47",
+          "50/165:65",
+          "50/165:74",
+          "50/165:77"
+        ]
+      },
+      {
+        "name": "Capac presiune",
+        "pos": [
+          "50/165:44"
+        ]
+      },
+      {
+        "name": "Senzor nivel lichid răcire",
+        "pos": [
+          "50/165:50",
+          "50/165:53",
+          "50/165:56"
+        ]
+      },
+      {
+        "name": "Furtune vas expansiune",
+        "pos": [
+          "50/165:71",
+          "50/165:83",
+          "50/165:92",
+          "50/165:41"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cric, trusă scule și triunghi reflectorizant",
+    "group": "Portbagaj",
+    "epc": [
+      "58/015"
+    ],
+    "offset": [
+      0.6,
+      0.3,
+      0.3
+    ],
+    "faces": 1440,
+    "subs": [
+      {
+        "name": "Cric",
+        "pos": [
+          "58/015:5",
+          "58/015:14"
+        ]
+      },
+      {
+        "name": "Arc fixare cric și bandă pâslă",
+        "pos": [
+          "58/015:8",
+          "58/015:11"
+        ]
+      },
+      {
+        "name": "Cheie roți",
+        "pos": [
+          "58/015:32"
+        ]
+      },
+      {
+        "name": "Trusă scule (husă rulată)",
+        "pos": [
+          "58/015:23",
+          "58/015:26"
+        ]
+      },
+      {
+        "name": "Șurubelniță și cheie fixă",
+        "pos": [
+          "58/015:29"
+        ]
+      },
+      {
+        "name": "Triunghi reflectorizant (în cutie)",
+        "pos": [
+          "58/015:17"
+        ]
+      },
+      {
+        "name": "Suport triunghi pe capac portbagaj",
+        "pos": [
+          "58/015:20"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Căptușeală portbagaj",
+    "group": "Portbagaj",
+    "epc": [
+      "69/045",
+      "82/165"
+    ],
+    "offset": [
+      0.55,
+      0.0,
+      0.35
+    ],
+    "faces": 11538,
+    "subs": [
+      {
+        "name": "Capac locaș roată rezervă cu covor",
+        "pos": [
+          "69/045:14",
+          "69/045:11"
+        ]
+      },
+      {
+        "name": "Căptușeală laterală portbagaj stânga",
+        "pos": [
+          "69/045:20",
+          "69/045:29",
+          "69/045:32"
+        ]
+      },
+      {
+        "name": "Capac carcasă stop în portbagaj stânga",
+        "pos": [
+          "69/045:20"
+        ]
+      },
+      {
+        "name": "Căptușeală laterală portbagaj dreapta",
+        "pos": [
+          "69/045:23",
+          "69/045:29",
+          "69/045:32"
+        ]
+      },
+      {
+        "name": "Capac carcasă stop în portbagaj dreapta",
+        "pos": [
+          "69/045:23"
+        ]
+      },
+      {
+        "name": "Lampă portbagaj cu bec și bucșă",
+        "pos": [
+          "82/165:17",
+          "82/165:20",
+          "82/165:21"
+        ]
+      },
+      {
+        "name": "Căptușeală perete rezervor (pâslă iută)",
+        "pos": [
+          "69/045:26",
+          "69/045:35"
+        ]
+      },
+      {
+        "name": "Ornament perete spate portbagaj",
+        "pos": [
+          "69/045:47",
+          "69/045:44"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Roată de rezervă",
+    "group": "Portbagaj",
+    "epc": [
+      "40/015",
+      "69/045"
+    ],
+    "offset": [
+      0.75,
+      0.0,
+      0.15
+    ],
+    "faces": 3744,
+    "subs": [
+      {
+        "name": "Anvelopă rezervă 185/65 R15",
+        "pos": []
+      },
+      {
+        "name": "Jantă oțel 6J×15 H2",
+        "pos": [
+          "40/015:5"
+        ]
+      },
+      {
+        "name": "Șurub fixare roată rezervă",
+        "pos": [
+          "69/045:5",
+          "69/045:8"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Încuietoare capac portbagaj",
+    "group": "Portbagaj",
+    "epc": [
+      "75/030"
+    ],
+    "offset": [
+      0.45,
+      0.0,
+      0.3
+    ],
+    "faces": 584,
+    "subs": [
+      {
+        "name": "Încuietoare cu clichet",
+        "pos": [
+          "75/030:5",
+          "75/030:11",
+          "75/030:14"
+        ]
+      },
+      {
+        "name": "Opritor U pe panoul spate",
+        "pos": [
+          "75/030:38",
+          "75/030:41"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Arc și amortizor față dreapta",
+    "group": "Punte față",
+    "epc": [
+      "32/015"
+    ],
+    "offset": [
+      0.0,
+      0.3,
+      0.3
+    ],
+    "faces": 30826,
+    "subs": [
+      {
+        "name": "Arc față",
+        "pos": [
+          "32/015:5"
+        ]
+      },
+      {
+        "name": "Șaibă arc (cu nervuri)",
+        "pos": [
+          "32/015:8"
+        ]
+      },
+      {
+        "name": "Amortizor față",
+        "pos": [
+          "32/015:11"
+        ]
+      },
+      {
+        "name": "Șuruburi amortizor pe fuzetă",
+        "pos": [
+          "32/015:23",
+          "32/015:26",
+          "32/015:29",
+          "32/015:32",
+          "32/015:35"
+        ]
+      },
+      {
+        "name": "Tampon opritor",
+        "pos": [
+          "32/015:14"
+        ]
+      },
+      {
+        "name": "Burduf amortizor",
+        "pos": [
+          "32/015:17"
+        ]
+      },
+      {
+        "name": "Colier burduf",
+        "pos": [
+          "32/015:20"
+        ]
+      },
+      {
+        "name": "Suport cauciuc amortizor (dom)",
+        "pos": [
+          "32/015:38",
+          "32/015:41",
+          "32/015:44"
+        ]
+      },
+      {
+        "name": "Opritor, șaibă și piuliță tijă",
+        "pos": [
+          "32/015:47",
+          "32/015:50",
+          "32/015:53",
+          "32/015:56"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Arc și amortizor față stânga",
+    "group": "Punte față",
+    "epc": [
+      "32/015"
+    ],
+    "offset": [
+      0.0,
+      -0.3,
+      0.3
+    ],
+    "faces": 30826,
+    "subs": [
+      {
+        "name": "Arc față",
+        "pos": [
+          "32/015:5"
+        ]
+      },
+      {
+        "name": "Șaibă arc (cu nervuri)",
+        "pos": [
+          "32/015:8"
+        ]
+      },
+      {
+        "name": "Amortizor față",
+        "pos": [
+          "32/015:11"
+        ]
+      },
+      {
+        "name": "Șuruburi amortizor pe fuzetă",
+        "pos": [
+          "32/015:23",
+          "32/015:26",
+          "32/015:29",
+          "32/015:32",
+          "32/015:35"
+        ]
+      },
+      {
+        "name": "Tampon opritor",
+        "pos": [
+          "32/015:14"
+        ]
+      },
+      {
+        "name": "Burduf amortizor",
+        "pos": [
+          "32/015:17"
+        ]
+      },
+      {
+        "name": "Colier burduf",
+        "pos": [
+          "32/015:20"
+        ]
+      },
+      {
+        "name": "Suport cauciuc amortizor (dom)",
+        "pos": [
+          "32/015:38",
+          "32/015:41",
+          "32/015:44"
+        ]
+      },
+      {
+        "name": "Opritor, șaibă și piuliță tijă",
+        "pos": [
+          "32/015:47",
+          "32/015:50",
+          "32/015:53",
+          "32/015:56"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bară stabilizatoare față",
+    "group": "Punte față",
+    "epc": [
+      "32/060"
+    ],
+    "offset": [
+      -0.2,
+      0.0,
+      -0.45
+    ],
+    "faces": 5806,
+    "subs": [
+      {
+        "name": "Bară stabilizatoare față",
+        "pos": [
+          "32/060:5"
+        ]
+      },
+      {
+        "name": "Suporți și lagăre cauciuc pe lonjeroane",
+        "pos": [
+          "32/060:20",
+          "32/060:23",
+          "32/060:26",
+          "32/060:29",
+          "32/060:32",
+          "32/060:35",
+          "32/060:38",
+          "32/060:44"
+        ]
+      },
+      {
+        "name": "Bucșe și bride pe brațul inferior",
+        "pos": [
+          "32/060:8",
+          "32/060:11",
+          "32/060:17"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fuzetă și brațe punte față dreapta",
+    "group": "Punte față",
+    "epc": [
+      "33/030"
+    ],
+    "offset": [
+      0.0,
+      0.35,
+      -0.35
+    ],
+    "faces": 24410,
+    "subs": [
+      {
+        "name": "Braț inferior",
+        "pos": [
+          "33/030:56",
+          "33/030:59"
+        ]
+      },
+      {
+        "name": "Bucșe braț inferior (cadru)",
+        "pos": [
+          "33/030:74",
+          "33/030:80"
+        ]
+      },
+      {
+        "name": "Bolțuri excentrice și piulițe",
+        "pos": [
+          "33/030:71",
+          "33/030:80"
+        ]
+      },
+      {
+        "name": "Articulație sferică (pivot)",
+        "pos": [
+          "33/030:62",
+          "33/030:77"
+        ]
+      },
+      {
+        "name": "Fuzetă",
+        "pos": [
+          "33/030:5",
+          "33/030:8",
+          "33/030:11"
+        ]
+      },
+      {
+        "name": "Șurub clemă pivot",
+        "pos": [
+          "33/030:65",
+          "33/030:68"
+        ]
+      },
+      {
+        "name": "Levier direcție",
+        "pos": [
+          "33/030:14"
+        ]
+      },
+      {
+        "name": "Șuruburi levier direcție",
+        "pos": [
+          "33/030:17",
+          "33/030:20"
+        ]
+      },
+      {
+        "name": "Butuc roată față",
+        "pos": [
+          "33/030:23",
+          "33/030:26"
+        ]
+      },
+      {
+        "name": "Rulmenți butuc și simering",
+        "pos": [
+          "33/030:29",
+          "33/030:32",
+          "33/030:35",
+          "33/030:53"
+        ]
+      },
+      {
+        "name": "Șaibă, piuliță de strângere și capac",
+        "pos": [
+          "33/030:38",
+          "33/030:41",
+          "33/030:44",
+          "33/030:47",
+          "33/030:50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fuzetă și brațe punte față stânga",
+    "group": "Punte față",
+    "epc": [
+      "33/030"
+    ],
+    "offset": [
+      0.0,
+      -0.35,
+      -0.35
+    ],
+    "faces": 24410,
+    "subs": [
+      {
+        "name": "Braț inferior",
+        "pos": [
+          "33/030:56",
+          "33/030:59"
+        ]
+      },
+      {
+        "name": "Bucșe braț inferior (cadru)",
+        "pos": [
+          "33/030:74",
+          "33/030:80"
+        ]
+      },
+      {
+        "name": "Bolțuri excentrice și piulițe",
+        "pos": [
+          "33/030:71",
+          "33/030:80"
+        ]
+      },
+      {
+        "name": "Articulație sferică (pivot)",
+        "pos": [
+          "33/030:62",
+          "33/030:77"
+        ]
+      },
+      {
+        "name": "Fuzetă",
+        "pos": [
+          "33/030:5",
+          "33/030:8",
+          "33/030:11"
+        ]
+      },
+      {
+        "name": "Șurub clemă pivot",
+        "pos": [
+          "33/030:65",
+          "33/030:68"
+        ]
+      },
+      {
+        "name": "Levier direcție",
+        "pos": [
+          "33/030:14"
+        ]
+      },
+      {
+        "name": "Șuruburi levier direcție",
+        "pos": [
+          "33/030:17",
+          "33/030:20"
+        ]
+      },
+      {
+        "name": "Butuc roată față",
+        "pos": [
+          "33/030:23",
+          "33/030:26"
+        ]
+      },
+      {
+        "name": "Rulmenți butuc și simering",
+        "pos": [
+          "33/030:29",
+          "33/030:32",
+          "33/030:35",
+          "33/030:53"
+        ]
+      },
+      {
+        "name": "Șaibă, piuliță de strângere și capac",
+        "pos": [
+          "33/030:38",
+          "33/030:41",
+          "33/030:44",
+          "33/030:47",
+          "33/030:50"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Traversă punte față",
+    "group": "Punte față",
+    "epc": [
+      "33/030",
+      "62/030"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "faces": 3808,
+    "subs": [
+      {
+        "name": "Traversă punte față",
+        "pos": [
+          "62/030:47"
+        ]
+      },
+      {
+        "name": "Șuruburi traversă pe lonjeroane",
+        "pos": []
+      },
+      {
+        "name": "Console braț inferior (lonjeroane)",
+        "pos": [
+          "62/030:35",
+          "62/030:38"
+        ]
+      },
+      {
+        "name": "Suport arc (dom pe lonjeron)",
+        "pos": [
+          "62/030:44"
+        ]
+      },
+      {
+        "name": "Placă ranforsare lagăr stabilizator",
+        "pos": [
+          "62/030:32"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Arc și amortizor spate dreapta",
+    "group": "Punte spate",
+    "epc": [
+      "32/105"
+    ],
+    "offset": [
+      0.0,
+      0.3,
+      0.25
+    ],
+    "faces": 21192,
+    "subs": [
+      {
+        "name": "Arc spate",
+        "pos": [
+          "32/105:5"
+        ]
+      },
+      {
+        "name": "Tampon arc (sus)",
+        "pos": [
+          "32/105:8"
+        ]
+      },
+      {
+        "name": "Amortizor spate",
+        "pos": [
+          "32/105:11"
+        ]
+      },
+      {
+        "name": "Prindere jos amortizor",
+        "pos": [
+          "32/105:14",
+          "32/105:17",
+          "32/105:20"
+        ]
+      },
+      {
+        "name": "Prindere sus amortizor (caroserie)",
+        "pos": [
+          "32/105:23",
+          "32/105:26",
+          "32/105:29",
+          "32/105:32",
+          "32/105:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Arc și amortizor spate stânga",
+    "group": "Punte spate",
+    "epc": [
+      "32/105"
+    ],
+    "offset": [
+      0.0,
+      -0.3,
+      0.25
+    ],
+    "faces": 21192,
+    "subs": [
+      {
+        "name": "Arc spate",
+        "pos": [
+          "32/105:5"
+        ]
+      },
+      {
+        "name": "Tampon arc (sus)",
+        "pos": [
+          "32/105:8"
+        ]
+      },
+      {
+        "name": "Amortizor spate",
+        "pos": [
+          "32/105:11"
+        ]
+      },
+      {
+        "name": "Prindere jos amortizor",
+        "pos": [
+          "32/105:14",
+          "32/105:17",
+          "32/105:20"
+        ]
+      },
+      {
+        "name": "Prindere sus amortizor (caroserie)",
+        "pos": [
+          "32/105:23",
+          "32/105:26",
+          "32/105:29",
+          "32/105:32",
+          "32/105:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bară stabilizatoare spate",
+    "group": "Punte spate",
+    "epc": [
+      "32/165"
+    ],
+    "offset": [
+      0.15,
+      0.0,
+      -0.5
+    ],
+    "faces": 2638,
+    "subs": [
+      {
+        "name": "Bară stabilizatoare",
+        "pos": [
+          "32/165:5"
+        ]
+      },
+      {
+        "name": "Bucșe și bride de prindere",
+        "pos": [
+          "32/165:8",
+          "32/165:11",
+          "32/165:14"
+        ]
+      },
+      {
+        "name": "Biele stabilizator",
+        "pos": [
+          "32/165:20",
+          "32/165:23",
+          "32/165:26",
+          "32/165:29"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Brațe suspensie spate dreapta",
+    "group": "Punte spate",
+    "epc": [
+      "35/075"
+    ],
+    "offset": [
+      0.0,
+      0.35,
+      -0.35
+    ],
+    "faces": 44464,
+    "subs": [
+      {
+        "name": "Suport roată spate (fuzetă)",
+        "pos": [
+          "35/075:5"
+        ]
+      },
+      {
+        "name": "Rulment roată, flanșă și știfturi",
+        "pos": [
+          "35/075:11",
+          "35/075:14",
+          "35/075:17",
+          "35/075:20"
+        ]
+      },
+      {
+        "name": "Articulație de sprijin (braț arc)",
+        "pos": [
+          "35/075:8"
+        ]
+      },
+      {
+        "name": "Braț arc (braț inferior)",
+        "pos": [
+          "35/075:23",
+          "35/075:24",
+          "35/075:26"
+        ]
+      },
+      {
+        "name": "Șuruburi braț arc",
+        "pos": [
+          "35/075:29",
+          "35/075:32",
+          "35/075:35",
+          "35/075:41",
+          "35/075:44"
+        ]
+      },
+      {
+        "name": "Capac protecție braț arc",
+        "pos": [
+          "35/075:47",
+          "35/075:50",
+          "35/075:51"
+        ]
+      },
+      {
+        "name": "Bară de cambrare (camber strut)",
+        "pos": [
+          "35/075:53",
+          "35/075:54"
+        ]
+      },
+      {
+        "name": "Șuruburi bară cambrare",
+        "pos": [
+          "35/075:56",
+          "35/075:59",
+          "35/075:62",
+          "35/075:65",
+          "35/075:68",
+          "35/075:71"
+        ]
+      },
+      {
+        "name": "Bară de tracțiune (pull strut)",
+        "pos": [
+          "35/075:74",
+          "35/075:75"
+        ]
+      },
+      {
+        "name": "Șuruburi bară tracțiune",
+        "pos": [
+          "35/075:77",
+          "35/075:80",
+          "35/075:83",
+          "35/075:86",
+          "35/075:89",
+          "35/075:92"
+        ]
+      },
+      {
+        "name": "Bieletă convergență (track rod)",
+        "pos": [
+          "35/075:95",
+          "35/075:98",
+          "35/075:104"
+        ]
+      },
+      {
+        "name": "Piulițe bieletă convergență",
+        "pos": [
+          "35/075:101",
+          "35/075:107"
+        ]
+      },
+      {
+        "name": "Bară de împingere (thrust arm)",
+        "pos": [
+          "35/075:110",
+          "35/075:111"
+        ]
+      },
+      {
+        "name": "Șuruburi bară împingere",
+        "pos": [
+          "35/075:113",
+          "35/075:116",
+          "35/075:119",
+          "35/075:122",
+          "35/075:125",
+          "35/075:128"
+        ]
+      },
+      {
+        "name": "Manșon protecție bară împingere",
+        "pos": [
+          "35/075:131"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Brațe suspensie spate stânga",
+    "group": "Punte spate",
+    "epc": [
+      "35/075"
+    ],
+    "offset": [
+      0.0,
+      -0.35,
+      -0.35
+    ],
+    "faces": 44464,
+    "subs": [
+      {
+        "name": "Suport roată spate (fuzetă)",
+        "pos": [
+          "35/075:5"
+        ]
+      },
+      {
+        "name": "Rulment roată, flanșă și știfturi",
+        "pos": [
+          "35/075:11",
+          "35/075:14",
+          "35/075:17",
+          "35/075:20"
+        ]
+      },
+      {
+        "name": "Articulație de sprijin (braț arc)",
+        "pos": [
+          "35/075:8"
+        ]
+      },
+      {
+        "name": "Braț arc (braț inferior)",
+        "pos": [
+          "35/075:23",
+          "35/075:24",
+          "35/075:26"
+        ]
+      },
+      {
+        "name": "Șuruburi braț arc",
+        "pos": [
+          "35/075:29",
+          "35/075:32",
+          "35/075:35",
+          "35/075:41",
+          "35/075:44"
+        ]
+      },
+      {
+        "name": "Capac protecție braț arc",
+        "pos": [
+          "35/075:47",
+          "35/075:50",
+          "35/075:51"
+        ]
+      },
+      {
+        "name": "Bară de cambrare (camber strut)",
+        "pos": [
+          "35/075:53",
+          "35/075:54"
+        ]
+      },
+      {
+        "name": "Șuruburi bară cambrare",
+        "pos": [
+          "35/075:56",
+          "35/075:59",
+          "35/075:62",
+          "35/075:65",
+          "35/075:68",
+          "35/075:71"
+        ]
+      },
+      {
+        "name": "Bară de tracțiune (pull strut)",
+        "pos": [
+          "35/075:74",
+          "35/075:75"
+        ]
+      },
+      {
+        "name": "Șuruburi bară tracțiune",
+        "pos": [
+          "35/075:77",
+          "35/075:80",
+          "35/075:83",
+          "35/075:86",
+          "35/075:89",
+          "35/075:92"
+        ]
+      },
+      {
+        "name": "Bieletă convergență (track rod)",
+        "pos": [
+          "35/075:95",
+          "35/075:98",
+          "35/075:104"
+        ]
+      },
+      {
+        "name": "Piulițe bieletă convergență",
+        "pos": [
+          "35/075:101",
+          "35/075:107"
+        ]
+      },
+      {
+        "name": "Bară de împingere (thrust arm)",
+        "pos": [
+          "35/075:110",
+          "35/075:111"
+        ]
+      },
+      {
+        "name": "Șuruburi bară împingere",
+        "pos": [
+          "35/075:113",
+          "35/075:116",
+          "35/075:119",
+          "35/075:122",
+          "35/075:125",
+          "35/075:128"
+        ]
+      },
+      {
+        "name": "Manșon protecție bară împingere",
+        "pos": [
+          "35/075:131"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cadru auxiliar spate",
+    "group": "Punte spate",
+    "epc": [
+      "35/045"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.4
+    ],
+    "faces": 7864,
+    "subs": [
+      {
+        "name": "Cadru auxiliar (traverse și brațe)",
+        "pos": [
+          "35/045:5"
+        ]
+      },
+      {
+        "name": "Prindere față diferențial",
+        "pos": [
+          "35/045:8",
+          "35/045:11",
+          "35/045:14"
+        ]
+      },
+      {
+        "name": "Prindere spate diferențial",
+        "pos": [
+          "35/045:17",
+          "35/045:20"
+        ]
+      },
+      {
+        "name": "Lagăre elastice față (caroserie)",
+        "pos": [
+          "35/045:23",
+          "35/045:26",
+          "35/045:29"
+        ]
+      },
+      {
+        "name": "Lagăre elastice spate (caroserie)",
+        "pos": [
+          "35/045:33",
+          "35/045:34",
+          "35/045:35",
+          "35/045:38"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Diferențial (ASD, SA 211)",
+    "group": "Punte spate",
+    "epc": [
+      "35/015"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.55
+    ],
+    "faces": 47680,
+    "subs": [
+      {
+        "name": "Carcasă punte (fontă nodulară, nervuri răcire)",
+        "pos": [
+          "35/015:5",
+          "35/015:8",
+          "35/015:176"
+        ]
+      },
+      {
+        "name": "Bușoane umplere și golire",
+        "pos": [
+          "35/015:11"
+        ]
+      },
+      {
+        "name": "Capac spate",
+        "pos": [
+          "35/015:155"
+        ]
+      },
+      {
+        "name": "Șuruburi capac spate",
+        "pos": [
+          "35/015:158",
+          "35/015:161"
+        ]
+      },
+      {
+        "name": "Aerisitor",
+        "pos": [
+          "35/015:167"
+        ]
+      },
+      {
+        "name": "Flanșă cardan și piuliță",
+        "pos": [
+          "35/015:149",
+          "35/015:152"
+        ]
+      },
+      {
+        "name": "Simering pinion",
+        "pos": [
+          "35/015:146"
+        ]
+      },
+      {
+        "name": "Pinion de atac, rulmenți și distanțiere",
+        "pos": [
+          "35/015:128",
+          "35/015:131",
+          "35/015:134",
+          "35/015:137",
+          "35/015:140",
+          "35/015:63"
+        ]
+      },
+      {
+        "name": "Coroană și șuruburi coroană",
+        "pos": [
+          "35/015:50"
+        ]
+      },
+      {
+        "name": "Pinioane diferențial (planetare și sateliți)",
+        "pos": [
+          "35/015:17",
+          "35/015:20",
+          "35/015:23",
+          "35/015:26",
+          "35/015:29",
+          "35/015:32"
+        ]
+      },
+      {
+        "name": "Rulmenți coroană și inele reglaj",
+        "pos": [
+          "35/015:53",
+          "35/015:56"
+        ]
+      },
+      {
+        "name": "Flanșe interioare (ieșiri planetare)",
+        "pos": [
+          "35/015:107",
+          "35/015:116",
+          "35/015:119"
+        ]
+      },
+      {
+        "name": "Simeringuri flanșe",
+        "pos": [
+          "35/015:62",
+          "35/015:179"
+        ]
+      },
+      {
+        "name": "Racord hidraulic ASD",
+        "pos": []
+      }
+    ]
+  },
+  {
+    "name": "Planetară dreapta",
+    "group": "Punte spate",
+    "epc": [
+      "35/030"
+    ],
+    "offset": [
+      0.0,
+      0.25,
+      -0.45
+    ],
+    "faces": 17946,
+    "subs": [
+      {
+        "name": "Articulație interioară (inelară)",
+        "pos": [
+          "35/030:17",
+          "35/030:20",
+          "35/030:23"
+        ]
+      },
+      {
+        "name": "Șuruburi și plăci articulație interioară",
+        "pos": [
+          "35/030:29",
+          "35/030:32"
+        ]
+      },
+      {
+        "name": "Burduf interior cu coliere",
+        "pos": [
+          "35/030:26",
+          "35/030:11",
+          "35/030:14"
+        ]
+      },
+      {
+        "name": "Arbore planetară cu articulație exterioară",
+        "pos": [
+          "35/030:5"
+        ]
+      },
+      {
+        "name": "Burduf exterior cu coliere",
+        "pos": [
+          "35/030:8",
+          "35/030:11",
+          "35/030:14"
+        ]
+      },
+      {
+        "name": "Piuliță guler planetară",
+        "pos": [
+          "35/030:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Planetară stânga",
+    "group": "Punte spate",
+    "epc": [
+      "35/030"
+    ],
+    "offset": [
+      0.0,
+      -0.25,
+      -0.45
+    ],
+    "faces": 17946,
+    "subs": [
+      {
+        "name": "Articulație interioară (inelară)",
+        "pos": [
+          "35/030:17",
+          "35/030:20",
+          "35/030:23"
+        ]
+      },
+      {
+        "name": "Șuruburi și plăci articulație interioară",
+        "pos": [
+          "35/030:29",
+          "35/030:32"
+        ]
+      },
+      {
+        "name": "Burduf interior cu coliere",
+        "pos": [
+          "35/030:26",
+          "35/030:11",
+          "35/030:14"
+        ]
+      },
+      {
+        "name": "Arbore planetară cu articulație exterioară",
+        "pos": [
+          "35/030:5"
+        ]
+      },
+      {
+        "name": "Burduf exterior cu coliere",
+        "pos": [
+          "35/030:8",
+          "35/030:11",
+          "35/030:14"
+        ]
+      },
+      {
+        "name": "Piuliță guler planetară",
+        "pos": [
+          "35/030:35"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Anvelopă față dreapta",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0,
+      0.8,
+      0
+    ],
+    "faces": 1408,
+    "subs": []
+  },
+  {
+    "name": "Anvelopă față stânga",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0,
+      -0.8,
+      0
+    ],
+    "faces": 1408,
+    "subs": []
+  },
+  {
+    "name": "Anvelopă spate dreapta",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0,
+      0.8,
+      0
+    ],
+    "faces": 1408,
+    "subs": []
+  },
+  {
+    "name": "Anvelopă spate stânga",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0,
+      -0.8,
+      0
+    ],
+    "faces": 1408,
+    "subs": []
+  },
+  {
+    "name": "Capac roată față dreapta",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      1.15,
+      0.0
+    ],
+    "faces": 22783,
+    "subs": [
+      {
+        "name": "Capac central cu stea",
+        "pos": [
+          "40/015:60"
+        ]
+      },
+      {
+        "name": "Capac roată 15\"",
+        "pos": [
+          "40/015:25"
+        ]
+      },
+      {
+        "name": "Inel elastic capac",
+        "pos": [
+          "40/015:30"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Capac roată față stânga",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      -1.15,
+      0.0
+    ],
+    "faces": 22783,
+    "subs": [
+      {
+        "name": "Capac central cu stea",
+        "pos": [
+          "40/015:60"
+        ]
+      },
+      {
+        "name": "Capac roată 15\"",
+        "pos": [
+          "40/015:25"
+        ]
+      },
+      {
+        "name": "Inel elastic capac",
+        "pos": [
+          "40/015:30"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Capac roată spate dreapta",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      1.15,
+      0.0
+    ],
+    "faces": 22783,
+    "subs": [
+      {
+        "name": "Capac central cu stea",
+        "pos": [
+          "40/015:60"
+        ]
+      },
+      {
+        "name": "Capac roată 15\"",
+        "pos": [
+          "40/015:25"
+        ]
+      },
+      {
+        "name": "Inel elastic capac",
+        "pos": [
+          "40/015:30"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Capac roată spate stânga",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      -1.15,
+      0.0
+    ],
+    "faces": 22783,
+    "subs": [
+      {
+        "name": "Capac central cu stea",
+        "pos": [
+          "40/015:60"
+        ]
+      },
+      {
+        "name": "Capac roată 15\"",
+        "pos": [
+          "40/015:25"
+        ]
+      },
+      {
+        "name": "Inel elastic capac",
+        "pos": [
+          "40/015:30"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jantă față dreapta",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      0.95,
+      0.0
+    ],
+    "faces": 4136,
+    "subs": [
+      {
+        "name": "Jantă oțel 6J×15 H2",
+        "pos": [
+          "40/015:5"
+        ]
+      },
+      {
+        "name": "Șuruburi roată",
+        "pos": [
+          "40/015:20"
+        ]
+      },
+      {
+        "name": "Supapă",
+        "pos": [
+          "40/015:10",
+          "40/015:15"
+        ]
+      },
+      {
+        "name": "Greutăți echilibrare",
+        "pos": [
+          "40/015:130"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jantă față stânga",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      -0.95,
+      0.0
+    ],
+    "faces": 4136,
+    "subs": [
+      {
+        "name": "Jantă oțel 6J×15 H2",
+        "pos": [
+          "40/015:5"
+        ]
+      },
+      {
+        "name": "Șuruburi roată",
+        "pos": [
+          "40/015:20"
+        ]
+      },
+      {
+        "name": "Supapă",
+        "pos": [
+          "40/015:10",
+          "40/015:15"
+        ]
+      },
+      {
+        "name": "Greutăți echilibrare",
+        "pos": [
+          "40/015:130"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jantă spate dreapta",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      0.95,
+      0.0
+    ],
+    "faces": 4136,
+    "subs": [
+      {
+        "name": "Jantă oțel 6J×15 H2",
+        "pos": [
+          "40/015:5"
+        ]
+      },
+      {
+        "name": "Șuruburi roată",
+        "pos": [
+          "40/015:20"
+        ]
+      },
+      {
+        "name": "Supapă",
+        "pos": [
+          "40/015:10",
+          "40/015:15"
+        ]
+      },
+      {
+        "name": "Greutăți echilibrare",
+        "pos": [
+          "40/015:130"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jantă spate stânga",
+    "group": "Roți",
+    "epc": [
+      "40/015"
+    ],
+    "offset": [
+      0.0,
+      -0.95,
+      0.0
+    ],
+    "faces": 4136,
+    "subs": [
+      {
+        "name": "Jantă oțel 6J×15 H2",
+        "pos": [
+          "40/015:5"
+        ]
+      },
+      {
+        "name": "Șuruburi roată",
+        "pos": [
+          "40/015:20"
+        ]
+      },
+      {
+        "name": "Supapă",
+        "pos": [
+          "40/015:10",
+          "40/015:15"
+        ]
+      },
+      {
+        "name": "Greutăți echilibrare",
+        "pos": [
+          "40/015:130"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ambreiaj și volantă",
+    "group": "Transmisie",
+    "epc": [
+      "25/015"
+    ],
+    "offset": [
+      0.15,
+      0.0,
+      -0.35
+    ],
+    "faces": 6048,
+    "subs": [
+      {
+        "name": "Volantă cu coroană dințată",
+        "pos": []
+      },
+      {
+        "name": "Disc ambreiaj",
+        "pos": []
+      },
+      {
+        "name": "Placă presiune (mecanism ambreiaj)",
+        "pos": []
+      }
+    ]
+  },
+  {
+    "name": "Arbore cardanic",
+    "group": "Transmisie",
+    "epc": [
+      "41/015"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      -0.6
+    ],
+    "faces": 30470,
+    "subs": [
+      {
+        "name": "Disc elastic față",
+        "pos": [
+          "41/015:56"
+        ]
+      },
+      {
+        "name": "Șuruburi disc elastic față (cutie / arbore)",
+        "pos": [
+          "41/015:17",
+          "41/015:20",
+          "41/015:23",
+          "41/015:65",
+          "41/015:71",
+          "41/015:74"
+        ]
+      },
+      {
+        "name": "Bucșă centrare față",
+        "pos": [
+          "41/015:14"
+        ]
+      },
+      {
+        "name": "Arbore cardanic față (cu flanșă și amortizor vibrații)",
+        "pos": [
+          "41/015:26"
+        ]
+      },
+      {
+        "name": "Amortizor vibrații arbore",
+        "pos": []
+      },
+      {
+        "name": "Piuliță îmbinare culisantă",
+        "pos": [
+          "41/015:11"
+        ]
+      },
+      {
+        "name": "Burduf îmbinare culisantă",
+        "pos": [
+          "41/015:53"
+        ]
+      },
+      {
+        "name": "Rulment intermediar cu capace",
+        "pos": [
+          "41/015:35",
+          "41/015:38",
+          "41/015:41",
+          "41/015:54"
+        ]
+      },
+      {
+        "name": "Lagăr cauciuc și suport rulment",
+        "pos": [
+          "41/015:32"
+        ]
+      },
+      {
+        "name": "Prindere suport pe tunel",
+        "pos": [
+          "41/015:77",
+          "41/015:80",
+          "41/015:83",
+          "41/015:86"
+        ]
+      },
+      {
+        "name": "Arbore cardanic spate (cu articulație cardanică)",
+        "pos": [
+          "41/015:26"
+        ]
+      },
+      {
+        "name": "Bucșă centrare spate",
+        "pos": [
+          "41/015:29"
+        ]
+      },
+      {
+        "name": "Disc elastic spate",
+        "pos": [
+          "41/015:59"
+        ]
+      },
+      {
+        "name": "Șuruburi disc elastic spate (arbore / punte)",
+        "pos": [
+          "41/015:44",
+          "41/015:47",
+          "41/015:50",
+          "41/015:68",
+          "41/015:71",
+          "41/015:74"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cutie de viteze 717.412",
+    "group": "Transmisie",
+    "epc": [
+      "26/517",
+      "26/530",
+      "26/545",
+      "26/560",
+      "26/590"
+    ],
+    "offset": [
+      0.3,
+      0.0,
+      -0.5
+    ],
+    "faces": 79498,
+    "subs": [
+      {
+        "name": "Clopot ambreiaj",
+        "pos": [
+          "26/517:5"
+        ]
+      },
+      {
+        "name": "Șuruburi cutie–motor",
+        "pos": [
+          "25/015:20",
+          "25/015:23"
+        ]
+      },
+      {
+        "name": "Carcasă cutie de viteze",
+        "pos": [
+          "26/530:5",
+          "26/530:8",
+          "26/530:11",
+          "26/530:18",
+          "26/530:29"
+        ]
+      },
+      {
+        "name": "Dopuri umplere / golire ulei",
+        "pos": [
+          "26/530:53",
+          "26/530:56"
+        ]
+      },
+      {
+        "name": "Piesă intermediară",
+        "pos": [
+          "26/560:5",
+          "26/560:8",
+          "26/560:41"
+        ]
+      },
+      {
+        "name": "Capac spate",
+        "pos": [
+          "26/560:38",
+          "26/560:35",
+          "26/560:50",
+          "26/560:64"
+        ]
+      },
+      {
+        "name": "Antrenare kilometraj",
+        "pos": [
+          "26/560:44",
+          "26/560:62"
+        ]
+      },
+      {
+        "name": "Flanșă ieșire",
+        "pos": [
+          "26/560:72",
+          "26/560:76",
+          "26/560:80",
+          "26/560:85"
+        ]
+      },
+      {
+        "name": "Cilindru receptor ambreiaj",
+        "pos": [
+          "26/517:21",
+          "26/517:24",
+          "26/517:27",
+          "26/517:30"
+        ]
+      },
+      {
+        "name": "Conductă și furtun cilindru receptor",
+        "pos": [
+          "26/517:33",
+          "26/517:36",
+          "26/517:39"
+        ]
+      },
+      {
+        "name": "Furcă decuplare cu pivot",
+        "pos": [
+          "26/517:8",
+          "26/517:11",
+          "26/517:12"
+        ]
+      },
+      {
+        "name": "Rulment de presiune",
+        "pos": [
+          "26/517:14"
+        ]
+      },
+      {
+        "name": "Pârghii schimbare pe cutie",
+        "pos": [
+          "26/590:2",
+          "26/590:44",
+          "26/590:78",
+          "26/590:63",
+          "26/590:97"
+        ]
+      },
+      {
+        "name": "Arbore primar cu pinion priză directă",
+        "pos": [
+          "26/545:5",
+          "26/545:4",
+          "26/545:3"
+        ]
+      },
+      {
+        "name": "Arbore secundar",
+        "pos": [
+          "26/545:56",
+          "26/545:14",
+          "26/545:136"
+        ]
+      },
+      {
+        "name": "Pinion treapta 3",
+        "pos": [
+          "26/545:62",
+          "26/545:59"
+        ]
+      },
+      {
+        "name": "Pinion treapta 2",
+        "pos": [
+          "26/545:103",
+          "26/545:101"
+        ]
+      },
+      {
+        "name": "Pinion treapta 1",
+        "pos": [
+          "26/545:130",
+          "26/545:121"
+        ]
+      },
+      {
+        "name": "Pinion marșarier (arbore secundar)",
+        "pos": [
+          "26/545:133"
+        ]
+      },
+      {
+        "name": "Pinion treapta 5",
+        "pos": [
+          "26/545:142"
+        ]
+      },
+      {
+        "name": "Sincron 3/4 (corp, manșon, inele)",
+        "pos": [
+          "26/545:71",
+          "26/545:77",
+          "26/545:68",
+          "26/545:8",
+          "26/545:74"
+        ]
+      },
+      {
+        "name": "Sincron 1/2 (corp, manșon, inele)",
+        "pos": [
+          "26/545:112",
+          "26/545:118",
+          "26/545:106",
+          "26/545:124",
+          "26/545:115"
+        ]
+      },
+      {
+        "name": "Sincron 5 (corp, manșon, inel)",
+        "pos": [
+          "26/545:193",
+          "26/545:199",
+          "26/545:187",
+          "26/545:196"
+        ]
+      },
+      {
+        "name": "Arbore intermediar cu pinioane",
+        "pos": [
+          "26/545:151",
+          "26/545:154",
+          "26/545:160",
+          "26/545:166",
+          "26/545:184"
+        ]
+      },
+      {
+        "name": "Arbore și pinion marșarier",
+        "pos": [
+          "26/545:169",
+          "26/545:172",
+          "26/545:175"
+        ]
+      },
+      {
+        "name": "Furci și axe de schimbare",
+        "pos": [
+          "26/590:35",
+          "26/590:41",
+          "26/590:71",
+          "26/590:72",
+          "26/590:75",
+          "26/590:76"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Schimbător viteze",
+    "group": "Transmisie",
+    "epc": [
+      "26/030"
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.5
+    ],
+    "faces": 2916,
+    "subs": [
+      {
+        "name": "Suport schimbător pe capacul spate",
+        "pos": []
+      },
+      {
+        "name": "Tije de comandă (3)",
+        "pos": []
+      },
+      {
+        "name": "Pârghie schimbător",
+        "pos": []
+      },
+      {
+        "name": "Nucă schimbător",
+        "pos": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,73 @@
+# W201 Atlas 3D
+
+Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga • cutie manuală cu cinci trepte • ABS și ASD • fără climatizare.
+
+[Atlas interactiv](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [Inventar](releases/v16/Geometrie_V16.csv)
+
+**V16** include 1.250 de poziții, 182 de ansambluri și 2.492.786 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Descarcă fișierele înainte de a le deschide. Folosește Chrome sau Edge cu WebGL 2 pentru atlas și Fișiere pentru USDZ pe iPhone.
+
+| Motor | Tren de rulare |
+| --- | --- |
+| ![Distribuție](releases/v13/Distributie_V13.jpg) | ![Suspensie](releases/v16/SuspensieFata_V16.jpg) |
+| ![Injecție](releases/v14/Injectie_V14.jpg) | ![Rulment](releases/v16/Rulment_V16.jpg) |
+
+## Colaborare
+
+Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
+
+Cu Python 3.12 și Blender 4.3.2 în PATH, din rădăcina proiectului poți verifica livrările și reconstrui V16 din V15.
+
+```sh
+python -m pip install -r requirements.txt
+python tests/current.py
+python src/v16/rebuild.py
+```
+
+[Motor V13](docs/V13.md) · [Injecție V14](docs/V14.md) · [Accesorii V15](docs/V15.md) · [Tren de rulare V16](docs/V16.md)
+
+## Arhiva și instrumentele pentru V12
+
+Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v16 și releases/v16.
+
+## Structură
+
+| Director | Rol |
+| --- | --- |
+| releases/v12 | Livrare V12 și șase randări |
+| releases/v9 | Baza de reconstrucție completă |
+| releases/v10 și v11 | Tabele de control și randări pentru reconstrucția incrementală |
+| src/common | Citirea atlasului și scrierea noilor primitive |
+| src/v10, v11, v12 | Geometrie, atlas, USD, Blender, verificări |
+| viewer | Interfața extrasă, lista componentelor, informațiile mașinii și dimensiunile |
+| references | 191 de planșe, texturi, galerie, desene și pachetul EPC inițial |
+| legacy | Codul inițial și V3 recuperat din arhive |
+| docs | Metodă, surse și limitări. Fișierul pentru Claude din legacy descrie V3 |
+| tools și tests | Reconstrucție, extragere, împachetare și control |
+
+## Reproducere locală
+
+Comenzi din rădăcina acestui director. Mediul de test a folosit Python 3.12 și Blender 4.3.2 pe Linux. În PowerShell poți folosi `.venv\\Scripts\\python.exe` direct în loc de `python` după crearea mediului.
+
+```sh
+python -m venv .venv
+# Linux sau macOS
+source .venv/bin/activate
+# Windows PowerShell, în loc de comanda anterioară
+# .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python tests/check.py
+python tools/viewer.py extract
+python tools/viewer.py pack
+python tools/build.py --usd --blender blender
+```
+
+Dacă Blender nu este în PATH, folosește calea absolută între ghilimele după `--blender`. Pentru atlas și tabel fără Blender și USD rulează `python tools/build.py`. Pentru a opri procesul după V10 sau V11 adaugă `--to 10` sau `--to 11`. Cu `--render` și `--blender` se refac și randările, inclusiv probele intermediare. Implicit se reutilizează JPEG din livrări. Rulează o singură reconstrucție per copie de lucru. Directorul build/replay este temporar și se suprascrie. Planifică aproximativ 2 GB liberi pentru lucru.
+
+## Alegerea fluxului
+
+* Pentru interfață, editează viewer/head.html, viewer/body.html sau JSON din viewer. Rulează `python tools/viewer.py pack`. Rezultatul este build/atlas.html. Codul JavaScript recuperat este deja compilat. Păstrează notificările de licență.
+* Pentru geometria V12 extrage datele cu `python tools/viewer.py extract`. În build/assets găsești W201_V12.glb, datele EPC, HDRI brut, texturi și JSON. Folosește [metoda](docs/MODELARE.md) și [regulile comune](AGENTS.md). O modificare doar în Blender nu ajunge automat în atlas sau în USDZ.
+* Pentru regenerare istorică editează doar într-o copie de lucru. Rezultatele apar în build/replay. Schimbările din viewer nu se aplică automat acestui flux.
+* Pentru istoricul anterior V9 vezi [proveniența](docs/SURSE.md). Livrările vechi sunt păstrate și în afara directorului repo, în ZIP.
+
+[Raport de verificare](docs/VERIFICARE.md) · [Surse pe componente](docs/Surse.csv) · [Atribuiri](NOTICE.md)
