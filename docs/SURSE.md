@@ -21,6 +21,8 @@
 
 Pentru bara spate V17, vezi planșa 88/075 și galeriile Anglia Car Auctions [1991](https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto) și [1992](https://angliacarauctions.co.uk/auctions/2575-01-Apr-2023/1550~1-1992-mercedes-190e-20). Estimarea proporțiilor este în [V17](V17.md).
 
+Pentru ornamentul 147 de sub faruri am comparat vederile frontale din galeriile [190 E 1991](https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto) și [190 D 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto). Cotele provin din secțiunile V16, vezi [V17](V17.md).
+
 Pentru marginile barelor și pasajele din spate am folosit și [190 D din 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto), [190 E din 1989](https://angliacarauctions.co.uk/auctions/2741-31-Jan-2026/12882~2-1989-mercedes-190e-auto---one-registered-owner-from-new) și [tabelul de culori W201](https://w201-190er.de/karosserie/lackcode/). Vezi [sursele pe cote](V17.md) și planșele 88/030, 88/075 și 69/060.
 
 ## Ce s-a recuperat

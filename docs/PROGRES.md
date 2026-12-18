@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V17 • ornament sub faruri • 19 decembrie 2026
+
+Claude • claude/pensive-rubin-dq60uh • de la 0e4d5d9 (main după integrarea codex/sacco). ID rezervat 147, Bară față, ornament superior sub faruri. Fanta de 21–23 mm dintre bara 150 și faruri, semnalizări și garniturile 633/649 este închisă de o fâșie continuă calculată din secțiunile V16. Nu au fost modificate 146, 150, farurile, aripile sau 1098. Vezi [cotele](V17.md#ornament-sub-faruri--147), [sursele](SURSE.md) și [indexul](Surse.csv). Valorile sunt estimate, fără măsurători pe mașină.
+
+Cod în src/v17/trim.py, rebuild.py, check.py și test_mobile.py. Au trecut tests/current.py și check.py (1.252 de poziții, 2.544.600 de triunghiuri, corp închis și simetric, rost de cel mult 3,5 mm față de bară, fără intersecții cu cei 29 de vecini). USDZ a fost regenerat cu usd-core 26.x, cu 2.544.600 de triunghiuri. Selecția din Chrome la 430 × 932 a fost verificată printr-o variantă Node a test_mobile.py, deoarece Playwright pentru Python nu era instalat. Randările au fost făcute cu un rasterizator propriu, din afara repo-ului. Blender nu era disponibil, deci studio.py și check_blender.py nu au fost rulate. Rămân deschise nuanța fâșiei (fotografiile arată culoarea caroseriei, modelul păstrează materialul 22), crestătura buzei 1098 spre pasaj, corespondența EPC 88/030:29 și verificarea pe iPhone.
+
 ## V17 • racord bară spate • 19 decembrie 2026
 
 Codex • codex/sacco • de la 2113ec0. ID 139 și 140, panouri de aripă spate cu retur rotunjit lângă pasaj. ID 150, bandă față retrasă pe ambele laturi. ID 152 și 153, finisaj Sacco și rost oblic spre roată. Au rămas intacte aripile, bordura 1110, peretele 1112 și prinderile V16. Vezi [cotele și fotografiile](V17.md), [sursele](SURSE.md) și [indexul](Surse.csv). Pantele, retragerile și culorile sunt estimări, fără măsurători fizice.
