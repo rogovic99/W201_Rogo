@@ -1,6 +1,6 @@
 # Surse și acoperire
 
-[Surse.csv](Surse.csv) este indexul de lucru pentru toate cele 1.250 de intrări. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
+[Surse.csv](Surse.csv) este indexul de lucru pentru cele 1.250 de intrări V16 și cele două învelișuri de prag V17. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
 
 ## Repere principale
 
@@ -16,6 +16,12 @@
 * [V14](V14.md) documentează injecția și admisia.
 * [V15](V15.md) descrie accesoriile și răcirea.
 * [V16](V16.md) documentează frânele, butucii, suspensia și direcția.
+
+* [V17 în lucru](V17.md) documentează panourile Sacco și pragurile. Secțiunile provin din geometria V16. Planșa 69/060 identifică bandourile. Pentru învelișurile exterioare de prag nu s-a confirmat un cod EPC.
+
+Pentru bara spate V17, vezi planșa 88/075 și galeriile Anglia Car Auctions [1991](https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto) și [1992](https://angliacarauctions.co.uk/auctions/2575-01-Apr-2023/1550~1-1992-mercedes-190e-20). Estimarea proporțiilor este în [V17](V17.md).
+
+Pentru marginile barelor și pasajele din spate am folosit și [190 D din 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto), [190 E din 1989](https://angliacarauctions.co.uk/auctions/2741-31-Jan-2026/12882~2-1989-mercedes-190e-auto---one-registered-owner-from-new) și [tabelul de culori W201](https://w201-190er.de/karosserie/lackcode/). Vezi [sursele pe cote](V17.md) și planșele 88/030, 88/075 și 69/060.
 
 ## Ce s-a recuperat
 

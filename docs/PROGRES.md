@@ -1,5 +1,33 @@
 # Jurnal de predare
 
+## V17 • racord bară spate • 19 decembrie 2026
+
+Codex • codex/sacco • de la 2113ec0. ID 139 și 140, panouri de aripă spate cu retur rotunjit lângă pasaj. ID 150, bandă față retrasă pe ambele laturi. ID 152 și 153, finisaj Sacco și rost oblic spre roată. Au rămas intacte aripile, bordura 1110, peretele 1112 și prinderile V16. Vezi [cotele și fotografiile](V17.md), [sursele](SURSE.md) și [indexul](Surse.csv). Pantele, retragerile și culorile sunt estimări, fără măsurători fizice.
+
+Cod în src/v17 la corner.py, panels.py, geometry.py, bumper.py, rebuild.py, usd.py și studio.py. Inventar actualizat în generated/Geometrie_V17.csv. Atlasul și pachetul USDZ au 1.252 de poziții în inventar și 2.542.504 triunghiuri. Testele V13–V16 și check.py au trecut. Am verificat proiecția rostului, simetria, retragerile, conturul superior și integritatea USDZ. În Chrome am verificat selecția ambelor bare și a panoului dreapta. În Blender, check_blender.py a confirmat materialele și lipsa intersecțiilor pentru cele opt panouri și cele două praguri cu 157 de vecini. Randările de detaliu sunt în scenele 56–63. Nu am verificat pe iPhone sau pe mașină.
+
+## V17 • bară spate • 18 decembrie 2026
+
+Codex • codex/sacco • continuare de la 7cd276f, ID 152 și 153. Am separat banda neagră de suprafețele în vopseaua 355 după planșa 88/075 și două galerii W201 facelift. Comparația din [V17](V17.md) nu justifică redimensionarea. Limitele de 388 și 530 mm sunt estimate. Cod în src/v17/bumper.py, rebuild.py, studio.py, usd.py și teste. Inventar actualizat în generated, referințe în SURSE.md și Surse.csv.
+
+Au trecut tests/current.py, check.py și check_blender.py. Am verificat selecția barei în Chrome la 430 × 932 px, aria, gabaritele, materialele, scenele 56 și 57 și redeschiderea USDZ cu 2.541.124 triunghiuri. Dimensiunile exacte necesită măsurare fizică.
+
+## V17 • panouri și praguri • 18 decembrie 2026
+
+Codex • codex/sacco • continuare de la 5c48f0a, reconstrucție din V16. Am refăcut panourile 137–144 și am separat învelișurile exterioare 1407 dreapta și 1408 stânga. Sursele, cotele estimate și comenzile sunt în [V17](V17.md). Planșa 69/060 se aplică bandourilor. Pentru praguri am folosit geometria ușilor și a podelei V16. Nu am atribuit coduri EPC neverificate.
+
+Am actualizat src/v17 (panels.py, geometry.py, atlas.py, rebuild.py, studio.py, usd.py și testele), docs/SURSE.md, docs/Surse.csv și inventarul Geometrie_V17.csv din src/v17/generated. HTML, Blender, USDZ și cinci randări rămân locale. Rezultatul are 1.252 poziții, 184 ansambluri și 2.540.916 triunghiuri.
+
+Au trecut tests/current.py, check.py și check_blender.py. Am verificat rosturile în secțiuni, închiderea suprafețelor, contactul ornamentelor, simetria și păstrarea nodurilor V16. La redeschiderea scenei Blender nu au apărut intersecții între cele zece piese sau cu cei 157 de vecini testați. Am inspectat randările montajului, ușii, pragului și rosturilor. USDZ redeschis cu ambele praguri distincte, coordonate și materiale verificate, fără dependențe lipsă. Testul mobil verifică selecția separată în Chrome. Rămân de confirmat cotele pe mașină, clemele și varianta de ornament. Nu am simulat cursa ușilor și nu am testat pe iPhone.
+
+## V17 • 18 decembrie 2026
+
+Codex • codex/sacco • bază V16 (9d09d45) • ID-uri rezervate 137–144 • [prima etapă V17](V17.md), în lucru.
+
+Am adaptat suporturile și inserțiile bandourilor laterale la suprafețele V16. Planșa 69/060 indică pozițiile EPC. Toate cotele sunt estimate. Codul și testele sunt în src/v17, referințele în docs/Surse.csv și docs/SURSE.md, iar atlasul, inventarul, Blender, USDZ și două randări în src/v17/generated. Livrările anterioare rămân intacte.
+
+Au trecut tests/current.py (V13–V16), check.py (1.250 poziții, 182 ansambluri, 2.502.202 triunghiuri, indici, orientare, gabarite, simetrie și contact) și test_mobile.py în Chrome la 430 × 932. USDZ redeschis fără dependențe lipsă. Blender 5.3.1 redeschis cu 43.446 triunghiuri pe cele opt obiecte. Am inspectat randările scenelor 51 și 52. Rămân de verificat pe mașină varianta, prinderile și traseul exact. Pragul este încă inclus în bandoul ușii față. Fără probă pe iPhone.
+
 ## V16 • 18 decembrie 2026
 
 Versiunea de lucru este V16. Codex și Claude pornesc de la aceeași stare pe main. Folosiți ramuri de tip codex/ansamblu și claude/ansamblu și notați ID-urile rezervate înainte de editare. Nu există rezervări inițiale. Exteriorul și panourile Sacco sunt o propunere pentru V17.
