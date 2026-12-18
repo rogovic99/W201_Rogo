@@ -52,3 +52,12 @@ for obj in (front,bumper):
         if neighbor.name.startswith('Anvelopă'):
             assert not trees[obj].overlap(trees[neighbor])
 print('OK • bandă față și margini Sacco')
+trim = scene.objects['Bară față · 02 Ornamente superioare sub faruri']
+corner = scene.objects['Structură față · 00 Carcase roți față (aripi interioare)']
+assert len(trim.data.polygons) == 3784 and len(corner.data.polygons) == 82
+assert trim.data.materials[0] == scene.objects['Aripă față stânga'].data.materials[0] == bpy.data.materials['Vopsea 355']
+assert not trim.data.validate() and not corner.data.validate()
+tree = BVHTree.FromPolygons([trim.matrix_world@v.co for v in trim.data.vertices], [p.vertices[:] for p in trim.data.polygons])
+hits = [o.name for o in trees if o != trim and tree.overlap(trees[o])]
+assert not hits, hits
+print('OK • ornament sub faruri în vopseaua 355, colțul 1098 eliminat, fără intersecții')

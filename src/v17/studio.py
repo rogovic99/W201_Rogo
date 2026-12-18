@@ -18,7 +18,13 @@ for name, meshes in json.loads((out/'panouri.json').read_text()).items():
     else:
         obj = bpy.data.objects[name]
     materials = list(obj.data.materials)
-    if name.startswith('Bară '):
+    if name.startswith('Bară față · 02'):
+        # Ornamentul de sub faruri are vopseaua caroseriei, ca aripa.
+        materials = [bpy.data.materials['Vopsea 355']]
+    elif name.startswith('Structură față · 00'):
+        # Sloturile V16 rămân în ordine. Primul, buza de colț, nu mai are fețe.
+        assert [m.name for m in materials] == ['Bandouri și bare', 'Căptușeală aripă', 'Vopsea 355']
+    elif name.startswith('Bară '):
         materials = [bpy.data.materials['Bandouri și bare']]
         if len(meshes) == 4:
             black = obj.data.materials[0]
@@ -50,7 +56,7 @@ for name, meshes in json.loads((out/'panouri.json').read_text()).items():
     colors.data.foreach_set('color', [1.0]*4*len(mesh.loops))
     mesh.color_attributes.active_color = colors
     obj.data = mesh
-    if not name.startswith('Bară '):
+    if not name.startswith(('Bară ', 'Structură ')):
         objects.append(obj)
 
 
@@ -105,6 +111,7 @@ render('58   Racord bară stânga', mounted, (1.89,-.75,.42), (.92,-3,-.25), 1.0
 render('59   Profil bară dreapta', mounted, (1.85,.75,.42), (0,3,0), 1.12, 'Profil.png')
 render('60   Bandă față', mounted, (-1.92,-.80,.435), (-1.7,-3,.56), .90, 'Fata.png')
 render('61   Profil față', mounted, (-1.99,.80,.412), (0,3,0), .91, 'FataDreapta.png')
+render('64   Sub far stânga', mounted, (-1.94,-.72,.555), (-1.5,-1.6,.5), .62, 'SubFar.png')
 render('62   Pasaj spate dreapta', mounted, (1.55,.81,.457), (-3,1.3,1.13), .74, 'Pasaj.png')
 render('63   Pasaj spate stânga', mounted, (1.54,-.81,.425), (-1.6,-2,.62), .84, 'PasajStanga.png')
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V17.blend'), compress=True)

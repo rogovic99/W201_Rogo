@@ -1,4 +1,4 @@
-"""Înlocuiește doar grupurile de materiale ale profilelor și panourilor în pachetul V16."""
+"""Înlocuiește doar grupurile de materiale ale profilelor, panourilor, vopselei 355 și căptușelii în pachetul V16."""
 import os
 import zipfile
 import numpy as np
@@ -12,7 +12,7 @@ with zipfile.ZipFile(BASE/'W201_V16.usdz') as source:
 stage = Usd.Stage.Open('usd/W201_V16.usdc')
 layer = stage.GetRootLayer()
 layer.documentation = layer.documentation.replace('V16', 'V17')
-groups = {185: [], 22: [], 177: [], 178: []}
+groups = {185: [], 22: [], 177: [], 178: [], 15: [], 135: []}
 total = 0
 for i, node in enumerate(atlas.g['nodes']):
     if 'mesh' in node:
