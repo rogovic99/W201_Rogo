@@ -1,0 +1,24 @@
+# Surse și acoperire
+
+[Surse.csv](Surse.csv) este indexul de lucru pentru toate cele 1.250 de intrări. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
+
+## Repere principale
+
+* [Omologare ASTRA 1M2212](https://opendata.astra.admin.ch/ivzod/2000-Typengenehmigungen_TG_TARGA/2310-pdf-Drucke_TG_1985-1995/2312-deutsch/1M2212_D.pdf) și [Mercedes Clubs](https://service.mercedesclubs.de/index.php?catid=401&id=702%3A190d25kat&view=article) au fost consemnate în handoff V3. Vezi legacy/v3/standard.gif pentru planșa normală și blueprint.gif pentru varianta sportivă.
+* Catalogul extras inițial din epc.mba se află în references/EPC_W201.zip și HTML. Versiunea încorporată în V12 este extrasă în references/catalog.json și references/epc. Include 158 grupări, 4.938 rânduri și 191 planșe. Include alternative de echipare.
+* [Modelul de bază atribuit lui diw3d](https://sketchfab.com/3d-models/mercedes-benz-190-004b5ef0bc1d4a42940e95bffd01f64e) figurează în metadatele atlasului. Detalii în NOTICE.md.
+* V9 folosește repere pentru galeria 6021410201 și injecția diesel. URL-urile păstrate apar în CSV.
+* V10 folosește catalogul Brembo pentru 201.126 și schemele 32 și 42. SUPLEX 19046, SACHS 115 071 și SACHS 996 069 sunt repere pentru profil, cu echipare exactă neconfirmată.
+* V11 folosește planșele 33/030, 35/075 și 46/120. Manualul suplimentar pentru 201.034 ilustrează arhitectura comună a punții. Pozițiile și profilele sunt estimări.
+* V12 folosește 26/517, 26/530, 26/545, 26/560, 26/590, 35/015, 35/030 și 41/015. Schema hidraulică ASD pentru alte modele este o analogie funcțională. Transmisia 717.412 este varianta moștenită din proiect. Codul exact, raportul final și dantura mașinii nu au fost măsurate. Geometria roților dințate ilustrează ansamblul și nu este un calcul de angrenare.
+
+* [V13](V13.md) include mecanismul motor și distribuția.
+* [V14](V14.md) documentează injecția și admisia.
+* [V15](V15.md) descrie accesoriile și răcirea.
+* [V16](V16.md) documentează frânele, butucii, suspensia și direcția.
+
+## Ce s-a recuperat
+
+Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
+
+Arhiva păstrează livrările și materialele de proiect disponibile. Cache, instalări de programe, secrete, fișiere temporare pickle, copii de test generate automat și duplicate fără modificări nu fac parte din proiect. Nu există un istoric Git anterior inclus. Legăturile externe reprezintă proveniența consemnată, fără garanția că paginile sunt încă online.
