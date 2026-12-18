@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W201 Atlas V12 · 190 D 2.5</title>
+<script>
+// show any failure on screen instead of leaving "Se încarcă modelul…" forever
+window.__w201fail=function(e){var l=document.getElementById('loading');if(!l)return;l.classList.add('err');
+l.textContent='Modelul nu s-a putut încărca: '+((e&&e.message)||e)+'\n\nDacă fișierul e deschis într-o previzualizare (aplicație, e-mail, telefon), descarcă-l și deschide-l direct într-un browser: Chrome, Edge, Firefox sau Safari.';};
+window.addEventListener('error',function(ev){window.__w201fail(ev.error||ev.message)});
+window.addEventListener('unhandledrejection',function(ev){window.__w201fail(ev.reason)});
+setTimeout(function(){var l=document.getElementById('loading');if(l&&!l.classList.contains('err'))window.__w201fail('timp de încărcare depășit (60 s)')},60000);
+</script>
+<style>
+:root{color-scheme:dark;--bg:#14191f;--panel:#1b2129;--line:#33404d;--ink:#e3e9ee;--mute:#93a3b1;--acc:#ff7a3c}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:320px 1fr 300px;height:100vh;height:100dvh;overflow:hidden}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:16px;overflow:auto}#right{border-right:0;border-left:1px solid var(--line)}
+small{letter-spacing:.12em;color:var(--mute);font-size:11px}h1{font:600 24px/1.1 Georgia,serif;margin:6px 0}h2{margin:4px 0 10px;font-size:19px}
+#desc{color:var(--mute);margin:0 0 12px;font-size:13px}
+input[type=search]{width:100%;padding:8px 10px;background:#11161b;border:1px solid var(--line);border-radius:6px;color:inherit}
+button{background:#232b35;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 9px;cursor:pointer;font:inherit}button:hover{border-color:#5d7084}button.on{border-color:var(--acc);color:#ffd2bd}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;display:flex;gap:6px;align-items:center}summary span{margin-left:auto;color:var(--mute)}
+button.part{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 8px 3px 26px;color:#c9d3db}button.part.on{background:#3a2a1f;color:#ffd2bd}button.part[hidden]{display:none}
+main{position:relative}#car{width:100%;height:100%;display:block;touch-action:none}
+#tools{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:24px;text-align:center;white-space:pre-line}#loading.err{color:#ffb38f;background:var(--bg)}
+#secpanel{flex-basis:100%;max-width:400px;background:#1b2129eb;border:1px solid var(--line);border-radius:8px;padding:8px 10px 4px}
+#secpanel .row{margin:6px 0;flex-wrap:nowrap}#secpanel .row button{flex:1;font-size:12.5px;padding:4px 6px;white-space:nowrap}#secpanel #secflip{flex:none}
+#secpanel output{color:var(--mute);font-size:12px;margin-left:auto;align-self:center;white-space:nowrap}#sectarget{letter-spacing:0;color:var(--ink)}
+#hover{position:absolute;z-index:5;pointer-events:none;max-width:340px;background:#0f141aeb;border:1px solid #3d4b59;border-radius:6px;padding:4px 8px;font-size:12.5px;line-height:1.35;box-shadow:0 2px 10px #0009}
+#hover i{font-style:normal;color:#19c8ff;font-size:12px}#hover div{color:var(--mute);font-size:11px}
+#ptstat{position:absolute;bottom:8px;right:12px;font-size:11.5px;color:#aab8c4;background:#0f141acc;border:1px solid #2c3743;border-radius:5px;padding:2px 8px;pointer-events:none;font-variant-numeric:tabular-nums}
+#tools select{background:#232b35;color:inherit;border:1px solid var(--line);border-radius:6px;padding:5px 4px;font:inherit}
+#credit{position:absolute;bottom:8px;left:12px;font-size:11px;color:#7d8c99}#credit a{color:#9fb3c4}
+.chip{margin:3px 4px 3px 0;font-size:12px;padding:3px 7px}.chip.big{display:block;width:100%;text-align:left;margin:6px 0;padding:8px}.chip span{float:right;color:var(--mute)}
+.note{color:var(--mute);font-size:12px}#codehits{font-size:12px;color:var(--mute);margin:6px 0}
+label.paint{display:flex;align-items:center;gap:8px;margin:10px 0}input[type=color]{width:44px;height:28px;border:0;background:none}
+input[type=range]{width:100%}
+dialog{background:#181e25;color:inherit;width:min(1440px,96vw);height:92dvh;border:1px solid #536274;border-radius:12px;padding:16px}
+dialog::backdrop{background:#070b0fd9}#ephead{display:flex;gap:8px;align-items:center}#ephead select{flex:1;padding:6px;background:#11161b;color:inherit;border:1px solid var(--line);border-radius:6px}#ephead input{width:260px}
+#epnote{color:#afbfcb;margin:8px 0;font-size:13px}#sheets{display:grid;grid-template-columns:58% 1fr;gap:16px;height:calc(100% - 90px)}#sheets article{overflow:auto}
+#diagrams a{color:#9fb3c4;font-size:12px}.sheet{position:relative;margin:4px 0 12px}.sheet img{width:100%;display:block;background:white;cursor:zoom-in}.sheet.big{width:170%}
+.hs{position:absolute;padding:0;border:1.5px solid #d2462e;border-radius:4px;background:#d2462e22;color:transparent;cursor:pointer;transform:translate(-2px,-2px)}.hs:hover,.hs.on{background:#d2462e66;border-color:#ff7a3c;box-shadow:0 0 0 3px #ff7a3c55}
+#rows{width:100%;border-collapse:collapse;font-size:13px}#rows th{position:sticky;top:0;background:#26303b;text-align:left;padding:6px}#rows td{padding:5px 6px;border-bottom:1px solid #2a333d;vertical-align:top}
+#rows tr{cursor:pointer}.b3d{font-style:normal;font-size:10px;color:#0b1a22;background:#19c8ff;border-radius:3px;padding:0 3px}.hs.has3d{border-color:#19c8ff;background:#19c8ff22}#ep3d{background:#0f5f7a;border-color:#19c8ff;color:#fff}.pos{margin:6px 0;padding:6px 8px;border-left:3px solid #19c8ff;background:#19c8ff14;font-size:13px}.pos small{display:block}.plink.pos3d b{color:#19c8ff;margin-right:4px}.plink i{opacity:.6;font-size:11px}#rows tr.old td{opacity:.55}#rows tr.pick{background:#6b4a2a}#rows tr.match{background:#38556c}#rows td:nth-child(2){white-space:nowrap}
+.tabs button{flex:1}#epctree details.cur>summary b{color:var(--acc)}#epctree .en{color:var(--mute);font-size:11px;padding:0 0 4px 8px}
+button.sub,button.plink{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 8px 3px 12px;color:#c9d3db;font-size:12.5px}button.sub.on{background:#3a2a1f;color:#ffd2bd}button.plink:hover,button.sub:hover{background:#232b35}button.sub i{float:right;font-style:normal;color:var(--mute);font-size:11px}button.sub.no3d,button.sub.nf{color:#7f8d99}button.sub.nf i{color:#6b7782}
+.card{display:block;width:100%;text-align:left;margin:6px 0;padding:6px;font-size:12.5px}.card img{width:100%;max-height:110px;object-fit:contain;background:#fff;border-radius:4px;display:block;margin-bottom:4px}.card span{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}.card.dim{opacity:.6}
+#gallery{display:none;flex-direction:column;gap:8px}#gallery[open]{display:flex}#galhead{display:flex;gap:8px;align-items:center}#galhead b{flex:1;font-weight:600}#galimg{flex:1;min-height:0;width:100%;object-fit:contain;background:#0c1014;border-radius:8px}#galthumbs{display:flex;gap:6px;overflow-x:auto}#galthumbs img{height:72px;border-radius:4px;cursor:pointer;opacity:.65;border:2px solid transparent}#galthumbs img.on{opacity:1;border-color:var(--acc)}#gallery .note{margin:0}
+button:disabled{opacity:.45;cursor:default}.chip.jump span{color:#7f8d99}
+img.dia{width:100%;background:#fff;border-radius:6px;cursor:zoom-in;margin:8px 0}
+@media (max-width:760px){body{display:flex;flex-direction:column;height:auto;overflow:auto}main{order:-1;height:62vh;flex:none}aside,#right{position:static!important;width:auto!important;max-height:none!important;border:0}#right{border-top:1px solid var(--line)}}
+@media (min-width:761px) and (max-width:1100px){body{grid-template-columns:280px 1fr}#right{position:absolute;right:0;bottom:0;max-height:45%;width:300px}}
+main{min-height:0;min-width:0}#tools{right:12px;gap:4px}#tools>button,#tools>select{font-size:12px;padding:6px 9px;background:#1a222cec}#tools>button.on{border-color:#e89b6e;color:#ffe1ce}#tools [hidden],#tools #more8{display:none!important}
+body.wide8{display:block;overflow:hidden}body.wide8 aside{display:none}body.wide8 main{height:100dvh;width:100%}
+@media(max-width:760px){#tools{left:6px;right:6px;top:6px;max-height:43dvh;overflow-y:auto;align-content:flex-start}#tools>button{font-size:11.5px;min-height:32px;padding:5px 8px}#tools #more8{display:block!important;order:1}
+#tools:not(.more)>button:not(:is(#return8,#v-home,#renders,#v-engine,#more8,#lights,#expand8)){display:none}
+#tools.more{background:#121920ed;border:1px solid #485565;border-radius:10px;padding:6px}#tools.more #more8{order:0}
+#tools:has(#secpanel:not([hidden])) #section{display:block!important}main{height:66dvh}#car{height:100%}#credit{font-size:9px;right:8px;line-height:1.22}
+#galhead small{display:none}#galhead b{font-size:12px}#galhead button{font-size:12px;padding:5px}#galthumbs img{height:42px}}
+</style><style>
+#info .geo9{border:1px solid #8797aa42;border-radius:10px;margin:12px 0;padding:11px 12px;color:inherit;font-size:12px;line-height:1.55}
+#info .geo9 summary{cursor:pointer;font-weight:600}
+#info .geo9 small{margin:0 0 4px;display:block}
+#info .geo9 b{font-variant-numeric:tabular-nums;font-size:14px;display:block;margin:7px 0 1px}
+#info .legend9{font-size:11px;opacity:.76}
+#info .axes9{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#info .axes9 button{flex:1;min-height:34px;padding:4px;font-size:11px}
+#info .geo9 button.plink{display:block;text-align:left;white-space:normal;line-height:1.4;padding:8px 0}
+</style></head><body>
+<aside><small>W 201 / ATLAS 3D 12</small><h1 id="title"></h1><p id="desc"></p>
+<input type="search" id="search" placeholder="Caută piesă sau cod OEM (ex. A2018800357)"><div id="codehits"></div>
+<div class="row"><button id="comp" disabled title="Arată doar componenta selectată (sau piesa, dacă nu e aleasă o componentă)">Doar componenta</button><button id="zoom" disabled title="Apropie camera de componenta selectată">Apropie</button></div>
+<div class="row"><button id="solo">Izolează</button><button id="hide">Ascunde</button><button id="xray">Transparență</button><button id="reset">Resetare</button></div>
+<small>DEZASAMBLARE <output id="pct">0%</output></small><input type="range" id="explode" min="0" max="100" value="0">
+<label class="paint"><input type="color" id="paint"> <span id="paintname"></span> <button id="paintreset" class="chip">Implicit</button></label>
+<div class="row tabs"><button id="tab-parts" class="on">Piese 3D</button><button id="tab-epc">Documentație EPC</button></div>
+<div id="groups"></div><div id="epctree" hidden></div></aside>
+<main><canvas id="car"></canvas><div id="loading">Se încarcă modelul…</div>
+<div id="tools"><button id="return8" hidden>Înapoi</button><button id="expand8">Extinde</button><button id="more8" aria-expanded="false">Mai multe</button><button id="renders" title="Randări V12 și arhiva proiectului">Randări</button><button id="v-home">3/4</button><button id="v-front">Față</button><button id="v-side">Lateral</button><button id="v-back">Spate</button><button id="v-top">Sus</button><button id="v-under">Dedesubt</button><button id="v-engine">Motor</button><button id="v-int">Interior</button><button id="hood">Capotă</button><button id="eplink">Catalog EPC</button><button id="section" title="Plan de secționare mobil prin piesa selectată, sistem sau toată mașina">Secțiune</button><button id="quality" title="Înaltă: umbre fine și ocluzie ambientală (GTAO). Normală: mai rapidă, pentru telefoane și plăci grafice slabe.">Calitate: înaltă</button>
+<button id="pt" title="Randare fotorealistă cu urmărire de raze (path tracing): când imaginea stă pe loc, lumina, umbrele moi, reflexiile și geamurile se calculează fizic și imaginea se rafinează progresiv. În mișcare se vede randarea rapidă.">Fotorealist</button><select id="ptmax" title="Numărul maxim de eșantioane: mai multe = imagine mai curată, durează mai mult" hidden><option value="256">256 eș.</option><option value="1024" selected>1024 eș.</option><option value="4096">4096 eș.</option></select>
+<button id="lights" title="Lămpi: stinse, poziții, fază scurtă, frână, marșarier, avarii (clic repetat)">Lumini · Stinse</button><button id="studio" title="Lumină de studio difuză, fundal deschis">Studio</button><button id="v-intake" title="Admisia: filtru de aer, tub admisie, galerie de admisie (capota deschisă)">Admisie</button><button id="glb" title="Salvează modelul 3D (GLB binar): toată mașina sau piesa selectată, în poziția de montaj">GLB · mașină</button><button id="png" title="Salvează imaginea curentă (fără interfață) ca PNG">PNG</button>
+<div id="secpanel" hidden><small>SECȚIUNE · <span id="sectarget"></span></small>
+<div class="row"><button data-ax="x" title="Axa X: de la față spre spate">X longitudinal</button><button data-ax="y" title="Axa Y: stânga–dreapta">Y transversal</button><button data-ax="z" title="Axa Z: jos–sus">Z vertical</button></div>
+<input type="range" id="secpos" min="0" max="100" value="50" aria-label="Poziția planului de secțiune">
+<div class="row"><button id="secflip" title="Păstrează cealaltă jumătate">⇄ Inversează</button><output id="secval"></output></div></div></div>
+<div id="hover" hidden></div>
+<div id="ptstat" hidden></div><div id="credit"></div></main>
+<aside id="right"><div id="info"></div></aside>
+<dialog id="epc"><div id="ephead"><small>EPC</small><input type="search" id="findcode" placeholder="Cod OEM sau denumire (engleză)"><select id="epselect"></select><button id="ep3d" hidden></button><button id="exit">Închide</button></div>
+<div id="epnote"></div><div id="sheets"><article id="diagrams"></article><article id="tablerows"></article></div></dialog>
+<dialog id="gallery"><div id="galhead"><small>RANDĂRI CYCLES</small><b id="galtitle"></b><button id="galprev" aria-label="Anterioara">‹</button><button id="galnext" aria-label="Următoarea">›</button><button id="galclose">Închide</button></div>
+<img id="galimg" alt=""><div id="galthumbs"></div><p class="note">Primele șase imagini prezintă transmisia V12. Dantura și dimensiunile sunt orientative. Urmează arhiva V11, V10, V9, V8 și V4. Discul spate este detașat pentru vizibilitate. Culorile, geometria și traseele conductelor sunt aproximative.</p></dialog>

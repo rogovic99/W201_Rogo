@@ -1,0 +1,125 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W 201 • Atlas 3D</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;overflow:hidden}body{margin:0;color:#e3e7ed;background:#11151a;font:14px 'Segoe UI',sans-serif;display:flex;height:100dvh}aside{width:292px;padding:24px 21px;overflow:auto;background:#15191e;border-right:1px solid #323841;scrollbar-width:thin}main{flex:1;position:relative;min-width:0;background:radial-gradient(ellipse at 50% 45%,#485460,#14181e 76%)}canvas{width:100%;height:100%;touch-action:none;cursor:grab;position:relative;display:block}h1{font:34px Georgia;margin:9px 0 4px}small,output{color:#aac9df;letter-spacing:1.4px;font:12px monospace}p{color:#a7b0bc;margin:6px 0 18px}button,input,select{background:#242b33;border:1px solid #3c4651;border-radius:6px;color:inherit;padding:8px;font:inherit;cursor:pointer}button:enabled:hover,button.active{background:#bad9ef;color:#162132}button:disabled{opacity:.5}input,select{width:100%;accent-color:#aecfe6}label{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}label input{width:16px;height:16px}label span{margin-left:auto;color:#8f9daa}section{border-top:1px solid #353d46;padding:12px 0;margin-top:12px}#tools,#bottom{position:absolute;left:3%;right:3%;display:flex;gap:6px;flex-wrap:wrap;align-items:center}#tools{top:3%;font-size:13px}#bottom{bottom:4%;justify-content:space-between;pointer-events:none}#bottom a,#bottom button{pointer-events:auto}#info{font-size:19px;max-width:76%;text-shadow:0 1px 5px #000}#info small{display:block;margin-bottom:5px}#list{margin:7px 0}#guide,#ref{color:#b4bdc8;font-size:12px;line-height:1.45}a{color:#bcdbef}#shadow{position:absolute;width:72%;height:18%;bottom:22%;left:14%;background:radial-gradient(ellipse,#000a,transparent 71%);pointer-events:none}#clear{float:right;cursor:pointer;color:#a7c7da}#actions{display:flex;justify-content:space-between;font-size:13px}#ref{display:block;margin-top:4px}#ref a{font:14px monospace}#explode{padding:0;margin:12px 0 0}#pct{float:right}#err{position:absolute;top:44%;left:12%;color:white} @media(max-width:850px){body{flex-direction:column-reverse}aside{width:100%;height:38%;padding:12px}#guide,#shadow,#desc,h1{display:none}main{min-height:0}button{padding:6px;font-size:12px}#info{font-size:15px}#bottom{bottom:2%}#tools{top:2%}#search{margin-top:7px}#actions{justify-content:flex-start;gap:8px}}
+</style>
+<aside><small>W 201　 /　 ATLAS 3D　 02</small><h1>190 D 2.5</h1><p id="desc">201.126　 ·　 1989　 ·　 OM602.911</p>
+<input id="search" type="search" placeholder="Caută piesă sau cod OEM" aria-label="Caută o piesă"><select id="list" aria-label="Piese"></select>
+<div id="actions"><button id="solo">Izolează</button><button id="hide">Ascunde</button><button id="focusPart">Centrează</button></div>
+<section><small>DEZASAMBLARE　<output id="pct">0%</output></small><input type="range" min="0" max="100" value="0" id="explode" aria-label="Dezasamblare"></section>
+<small>GRUPE</small><a id="clear" href="#">Ascunde tot</a><section id="groups"></section>
+<div id="guide">Trage pentru rotire. Folosește rotița pentru zoom și clic dreapta cu tragere pentru deplasare. Dublu clic pe o piesă pentru izolare. Esc revine la mașina completă.<br><br>Studiu de formă. Pozițiile și deplasările sunt ilustrative. <a target="_blank" rel="noopener" href="https://solocatalog.com/catalogue/mercedes/190-d-2-5-201-126-15c">Catalog 201.126 ↗</a></div></aside>
+<main><div id="shadow"></div><canvas id="car"></canvas><div id="err">Se încarcă modelul…</div>
+<div id="tools"><button id="reset">Resetare</button><button id="xray">Transparență</button><button id="hood">Capotă</button><button id="motor">Motor</button><button id="pistons">Pistoane</button><button id="side">Profil</button><button id="under">Dedesubt</button><button id="back">Spate</button><button id="front">Față</button></div>
+<div id="bottom"><div id="info"></div><div><button id="minus" aria-label="Micșorează">−</button> <button id="plus" aria-label="Mărește">＋</button></div></div></main>
+<script>/*DATA*/
+const $=id=>document.getElementById(id)
+async function init(){
+const cv=$('car'),g=cv.getContext('webgl2',{antialias:true})
+if(!g)throw Error('Activează WebGL 2 în browser.')
+const stream=new Blob([Uint8Array.from(atob(raw),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+const buf=await new Response(stream).arrayBuffer(),data=new DataView(buf),count=buf.byteLength/14
+const prog=g.createProgram()
+function shader(type,src){let s=g.createShader(type);g.shaderSource(s,'#version 300 es\n'+src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(prog,s)}
+shader(g.VERTEX_SHADER,`layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 color;layout(location=3) in float id;layout(location=4) in float mat;
+uniform vec4 state[200];uniform vec3 axis,up,eye,center;uniform vec2 scale,offset;out vec3 N,C,P;flat out int I,M;out float opacity;
+void main(){
+I=int(id);M=int(mat);vec4 a=state[I];vec3 v=p*.0001;N=n;if(a.w<0.){mat2 rot=mat2(.45,-.893,.893,.45);vec2 pivot=vec2(-.935,.915);v.xz=rot*(v.xz-pivot)+pivot;N.xz=rot*N.xz;}v+=a.xyz-center;
+gl_Position=vec4(vec2(dot(v,axis),dot(v,up))*scale+offset,-dot(v,eye)*.061,1.);
+if(a.w==0.)gl_Position=vec4(3,3,3,1);
+P=p*.0001;C=color;opacity=abs(a.w);
+}`)
+shader(g.FRAGMENT_SHADER,`precision highp float;in vec3 N,C,P;flat in int I,M;in float opacity;uniform int pick,sel;uniform vec3 eye;out vec4 frag;
+float panel(float h,float mid,float w){return 1.-smoothstep(.0,w,abs(h-mid));}
+void main(){
+if(pick==1){frag=vec4((float(I)+1.)/255.,0,0,1);return;}
+vec3 n=normalize(N);if(dot(n,eye)<0.)n=-n;
+vec3 R=reflect(-eye,n);float h=R.z+.12*R.y+.08*R.x;
+float fres=pow(1.-max(dot(n,eye),0.),3.);
+float lum=.63+.42*max(0.,dot(n,normalize(vec3(-.5,-.4,.86))))+.16*n.z+.15*max(0.,n.y);
+float strip=panel(h,.58,.13)+.6*panel(h,.81,.047)+.46*panel(h,-.23,.12);
+float env=.13+.33*smoothstep(-.13,.14,h)+.4*strip+.34*panel(R.x,.38,.16)*smoothstep(.1,.55,h);
+vec3 sky=vec3(.85,.93,1.)*env;
+vec3 c=C*lum;
+if(M==1||M==6)c=C*(lum*.81+.14)+sky*(.23+fres*.43)-vec3(.08)+strip*.082;
+if(M==2)c=C*.5+sky*.49+fres*.18;
+if(M==3)c=vec3(.19)+sky*.99+vec3(.13*strip);
+if(M==4||M==5)c=c*.87+sky*.23;
+if(M==7||M==8)c=C*(.88+.12*lum)+sky*.19;
+c*=.75+.25*smoothstep(.02,.53,P.z);
+if(sel==I)c=mix(c,vec3(.23,.82,1.),.66);
+frag=vec4(c,opacity);
+}`)
+g.linkProgram(prog);if(!g.getProgramParameter(prog,g.LINK_STATUS))throw Error(g.getProgramInfoLog(prog));g.useProgram(prog)
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,buf,g.STATIC_DRAW)
+;[[3,g.SHORT,false,0],[3,g.BYTE,true,6],[3,g.UNSIGNED_BYTE,true,9],[1,g.UNSIGNED_BYTE,false,12],[1,g.UNSIGNED_BYTE,false,13]].forEach(([n,t,b,o],i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,t,b,14,o)})
+let hood=false,yaw,pitch,zoom,sel,ghost,only,hidden,boxes={},center,pan,bounds=parts.map(()=>[10,10,10,-10,-10,-10])
+for(let i=0;i<buf.byteLength;i+=14){let b=bounds[data.getUint8(i+12)];for(let j=0;j<3;j++){let v=data.getInt16(i+2*j,true)/10000;b[j]=Math.min(b[j],v);b[j+3]=Math.max(b[j+3],v)}}
+const codes={'Capotă':['A 201 880 27 57','engine-hood-88-120-4','Oțel, două orificii pentru duze'],'Aripă față stânga':['A 201 881 17 01','front-fender-88-015-1','Fără orificiu pentru semnalizator lateral'],'Aripă față dreapta':['A 201 881 18 01','front-fender-88-015-1','Fără orificiu pentru semnalizator lateral'],'Grilă radiator':['A 201 880 07 83','radiator-grille-shell-88-135-5','Ansamblu fără emblemă'],'Balama capotă stânga':['A 201 880 05 28','engine-hood-88-120-4','Stânga'],'Balama capotă dreapta':['A 201 880 06 28','engine-hood-88-120-4','Dreapta']}
+const rear='rear-lid-75-015-1',tank='fuel-tank-with-attachment-parts-47-015-1'
+Object.assign(codes,{
+'Capac portbagaj':['A 201 750 02 75',rear,'Oțel, fără orificii pentru inscripții'],
+'Balama capac portbagaj stânga':['A 201 750 09 28',rear,'Braț stânga'],
+'Balama capac portbagaj dreapta':['A 201 750 10 28',rear,'Braț dreapta'],
+'Rezervor motorină':['A 201 470 42 01 / A 201 470 43 01',tank,'Standard / opțiunea 915'],
+'Sondă nivel combustibil':['A 201 542 05 04',tank,'Sondă de nivel'],
+'Bară centrală de direcție':['A 201 460 15 05','steering-linkage-46-120-6','Bară centrală'],
+'Emblemă':['A 201 880 00 86 / A 124 880 00 86','radiator-grille-shell-88-135-5','Variante de catalog']
+})
+for(let [n,f,r] of [['stânga','25','07'],['dreapta','26','06']]){
+codes['Ușă față '+n]=['A 201 720 '+f+' 05','front-doors-72-015-1','Carcasă ușă față']
+codes['Ușă spate '+n]=['A 201 730 '+r+' 05','rear-doors-73-015-1','Carcasă ușă spate']
+for(let z of ['sus','jos'])codes['Balama ușă față '+n+' '+z]=['A 201 720 00 37','front-doors-72-015-1','Balama ușă față']
+}
+const names=[...new Set(parts.map(p=>p[0]))],loc=k=>g.getUniformLocation(prog,k),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s.]/g,'').toLowerCase()
+function home(){pan=[0,0];zoom=1;center=[0,0,.68];only=false}
+for(let name of names){let l=document.createElement('label');l.innerHTML='<input type="checkbox">'+name+'<span>'+parts.filter(p=>p[0]===name).length+'</span>';$('groups').append(l);boxes[name]=l.firstChild;l.firstChild.onchange=()=>{home();hidden.clear();sel=-1;draw()}}
+function options(){let l=$('list'),q=norm($('search').value);l.innerHTML='';l.add(new Option('Alege o piesă',-1));parts.forEach(([a,n],i)=>{let code=codes[n]?.[0]||'';if(norm(n+' '+a+' '+code).includes(q)||norm(code.slice(1)).includes(q))l.add(new Option(n+(code?'  ·  OEM':''),i))});l.options[0].text=l.length===1?'Niciun rezultat':'Piese și ansambluri ('+(l.length-1)+')';l.value=sel}
+function select(i){if(only||zoom>3)home();sel=i;if(i>=0){hidden.delete(i);boxes[parts[i][0]].checked=true}draw()}
+$('search').oninput=()=>{home();options();select($('search').value&&$('list').options.length>1?+$('list').options[1].value:-1)}
+$('list').onchange=e=>select(+e.target.value)
+function draw(pick=false){
+let w=cv.width,h=cv.height,x=Math.cos(yaw),y=Math.sin(yaw),s=Math.sin(pitch),c=Math.cos(pitch),k=Math.min(w/5.38,h/4.15)*2*zoom
+let t=only?0:$('explode').value/100
+k/=(1+.39*t)*(hood&&!only?1.18:1)
+g.viewport(0,0,w,h);g.enable(g.DEPTH_TEST);g.disable(g.DITHER);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
+g.uniform3f(loc('axis'),-y,x,0);g.uniform3f(loc('up'),-x*s,-y*s,c);g.uniform3f(loc('eye'),x*c,y*c,s);g.uniform3fv(loc('center'),hood&&!only&&zoom===1?[0,0,.91]:center);g.uniform2f(loc('scale'),k/w,k/h);g.uniform2fv(loc('offset'),pan);g.uniform1i(loc('sel'),sel);g.uniform1i(loc('pick'),+pick)
+let total=0
+for(let pass=0;pass<=(ghost&&!only&&!pick?1:0);pass++){
+let arr=parts.flatMap(([a,n,d],i)=>{let show=only?sel===i:boxes[a].checked&&!hidden.has(i),fade=ghost&&!only&&i!==sel&&(['Caroserie','Geamuri','Echipamente exterioare','Roți','Habitaclu'].includes(a)||(sel>=0&&zoom>1.3));if(!pass&&show)total++;let lift=hood&&!only&&["Capotă","Grilă radiator","Emblemă"].includes(n)?-1:1;return [...d.map(q=>q*t),show&&+fade===pass?(fade ? .116:1)*lift:0]})
+if(pass){g.enable(g.BLEND);g.blendFuncSeparate(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA,g.ONE,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false)}
+g.uniform4fv(loc('state[0]'),arr);g.drawArrays(g.TRIANGLES,0,count);g.depthMask(true);g.disable(g.BLEND)
+}
+if(pick)return
+$('hood').classList.toggle('active',hood);$('pct').textContent=Math.round(t*100)+'%';$('list').value=sel;$('shadow').hidden=only||ghost||pitch<.1||pitch>.5||t>0||zoom!==1||pan.some(Boolean)||total<110
+let code=codes[parts[sel]?.[1]]
+$('info').innerHTML=sel<0?'<small>'+names.length+' GRUPE　 /　 '+parts.length+' REPERE</small>'+total+' vizibile':'<small>'+parts[sel][0].toUpperCase()+'</small>'+parts[sel][1]+(code?'<span id="ref"><a target="_blank" rel="noopener" href="https://solocatalog.com/catalogue/mercedes/190-d-2-5-201-126-15c/'+code[1]+'">'+code[0]+' ↗</a>　'+code[2]+' · Verifică după VIN</span>':'')
+$('solo').disabled=$('hide').disabled=$('focusPart').disabled=sel<0;$('solo').textContent=only?'Revino':'Izolează';$('xray').classList.toggle('active',ghost);$('clear').textContent=total===parts.length?'Ascunde tot':'Arată tot'
+}
+$('hood').onclick=()=>{if(only)select(sel);hood=!hood;home();pitch=hood ? .43:.225;draw()}
+function reset(){hood=false;yaw=-2.33;pitch=.225;home();sel=-1;hidden=new Set();ghost=false;Object.values(boxes).forEach(b=>b.checked=true);$('search').value='';$('explode').value=0;options();draw()}
+$('clear').onclick=e=>{e.preventDefault();let on=$('clear').textContent==='Arată tot';reset();Object.values(boxes).forEach(b=>b.checked=on);draw()}
+$('reset').onclick=reset;$('xray').onclick=()=>{if(only)select(sel);ghost=!ghost;draw()}
+$('motor').onclick=()=>{reset();for(let n in boxes)boxes[n].checked=['Motor și răcire','Alimentare'].includes(n);parts.forEach(([a,n],i)=>{if(n.includes('Rezervor')||n.includes('retur'))hidden.add(i)});center=[-1.42,0,.49];zoom=2.35;pitch=.49;draw()}
+$('pistons').onclick=()=>{reset();parts.forEach(([a,n],i)=>{if(!/^(Bielă |Piston |Arbore |Lanț de distribuție)/.test(n)||n==='Arbore cardanic')hidden.add(i)});center=[-1.3,0,.54];zoom=5.1;pitch=.21;yaw=-1.98;draw()}
+$('side').onclick=()=>{yaw=-Math.PI/2;pitch=0;draw()};$('under').onclick=()=>{yaw=-Math.PI/2;pitch=-Math.PI/2;draw()}
+$('front').onclick=()=>{yaw=-Math.PI;pitch=.04;draw()};$('back').onclick=()=>{yaw=0;pitch=.04;draw()}
+function focusObject(){let b=bounds[sel];pan=[0,0];center=b.slice(0,3).map((v,j)=>(v+b[j+3])/2+(only?0:parts[sel][2][j]*$('explode').value/100));zoom=Math.min(35,(only?2.45:1.64)/Math.max(...b.slice(0,3).map((v,j)=>b[j+3]-v)));draw()}
+$('focusPart').onclick=()=>{if(!only)ghost=true;focusObject()}
+$('solo').onclick=()=>{if(only)return select(sel);only=true;ghost=false;focusObject()}
+$('hide').onclick=()=>{hidden.add(sel);home();select(-1)}
+$('explode').oninput=()=>{if(only)select(sel);draw()}
+let drag,pts=new Map(),dist=()=>{let [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
+cv.oncontextmenu=e=>e.preventDefault()
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=pts.size===1?[e.clientX,e.clientY,yaw,pitch,e.button===2||e.shiftKey,...pan]:null}
+cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;if(pts.size===2){let was=dist();pts.set(e.pointerId,[e.clientX,e.clientY]);if(was)magnify(dist()/was);return}if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[4])pan=[drag[5]+2*dx/cv.clientWidth,drag[6]-2*dy/cv.clientHeight];else{yaw=drag[2]-dx*.009;pitch=Math.max(-1.57,Math.min(1.57,drag[3]+dy*.009))}draw()}
+cv.onpointercancel=e=>{pts.delete(e.pointerId);drag=null}
+cv.onpointerup=e=>{pts.delete(e.pointerId);if(drag&&!drag[4]&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){let r=cv.getBoundingClientRect(),p=new Uint8Array(4);draw(true);g.readPixels((e.clientX-r.left)*cv.width/r.width,cv.height-1-(e.clientY-r.top)*cv.height/r.height,1,1,g.RGBA,g.UNSIGNED_BYTE,p);$('search').value='';options();select(p[0]>parts.length?-1:p[0]-1)}drag=null}
+cv.ondblclick=()=>{if(sel>=0&&!only)$('solo').click()}
+function magnify(m){zoom=Math.min(80,Math.max(.35,zoom*m));draw()}
+cv.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))};$('plus').onclick=()=>magnify(1.2);$('minus').onclick=()=>magnify(1/1.2)
+window.onkeydown=e=>{if(e.key==='Escape')reset()}
+new ResizeObserver(()=>{cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;draw()}).observe(cv);reset();$('err').textContent=''
+/*QA*/
+}
+init().catch(e=>{$('err').textContent=e.message})
+</script></html>

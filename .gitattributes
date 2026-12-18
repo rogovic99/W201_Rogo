@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.blend binary
+*.usdz binary
+*.glb binary
+*.zip binary
+releases/**/W201_*.html binary
+*.csv -text
+viewer/*.html -text
+*.png binary
+*.gif binary
+*.jpg binary
+*.webp binary

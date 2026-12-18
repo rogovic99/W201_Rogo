@@ -1,0 +1,15 @@
+/build/
+/private/
+/privat/
+/istoric/
+.venv/
+.env
+.env.*
+__pycache__/
+*.pyc
+*.blend[0-9]*
+node_modules/
+.DS_Store
+Thumbs.db
+
+src/v*/generated/
