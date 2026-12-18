@@ -8,8 +8,16 @@ out = Path(__file__).resolve().parent/'generated'
 assert Path(bpy.data.filepath).name == 'W201_V16.blend'
 objects = []
 for name, meshes in json.loads((out/'panouri.json').read_text()).items():
-    obj = bpy.data.objects[name]
-    assert [m.name for m in obj.data.materials] == ['Bandouri și bare', 'Cauciuc profil', 'Crom satinat']
+    if name.startswith('Înveliș prag'):
+        obj = bpy.data.objects.new(name, bpy.data.meshes.new(name))
+        obj.data.materials.append(bpy.data.materials['Bandouri și bare'])
+        obj['atlas_id'] = 1407 if name.endswith('dreapta') else 1408
+        obj['grupa'] = 'Caroserie'
+        for collection in bpy.data.objects['Bandou ușă față '+name.split()[-1]].users_collection:
+            collection.objects.link(obj)
+    else:
+        obj = bpy.data.objects[name]
+    assert [m.name for m in obj.data.materials] == ['Bandouri și bare', 'Cauciuc profil', 'Crom satinat'][:len(meshes)]
     vertices, faces, slots = [], [], []
     for index, (v, f) in enumerate(meshes):
         offset = len(vertices)
@@ -54,7 +62,7 @@ def render(name, selection, target, offset, width, filename):
         light.size, light.size_y, light.energy = 3, .6, power
         obj = bpy.data.objects.new('Softbox', light)
         scene.collection.objects.link(obj)
-        obj.location = Vector(target)+Vector((0, -1.5, dz))
+        obj.location = Vector(target)+Vector((0, 1.5 if offset[1]>0 else -1.5, dz))
         obj.rotation_euler = (Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
     bpy.ops.render.render(scene=scene.name, write_still=True)
     scene.render.filepath = '//'+filename
@@ -63,5 +71,11 @@ def render(name, selection, target, offset, width, filename):
 render('51   Bandouri stânga', [o for o in objects if o.name.endswith('stânga')],
        (.49,-.82,.35), (0,-3,.22), 3.55, 'Bandouri.png')
 render('52   Bandou ușă față', [bpy.data.objects['Bandou ușă față stânga']],
-       (-.03,-.82,.35), (-1.6,-2,.45), 1.48, 'Usa.png')
+       (-.32,-.82,.39), (-1.25,-2,.5), 1.18, 'Usa.png')
+render('53   Înveliș prag', [bpy.data.objects['Înveliș prag stânga']],
+       (.01,-.81,.20), (-1.8,-2,1.15), 1.55, 'Prag.png')
+render('54   Rosturi dreapta', [o for o in objects if o.name.endswith('dreapta')],
+       (.19,.82,.35), (0,3,-.25), 1.48, 'Rosturi.png')
+mounted = [o for o in bpy.data.scenes[0].objects if o.type=='MESH' and not o.name.startswith('Studio')]
+render('55   Panouri montate', mounted, (0,-.8,.66), (-.35,-4,.09), 4.9, 'Montaj.png')
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V17.blend'), compress=True)

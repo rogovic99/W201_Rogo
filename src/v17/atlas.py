@@ -30,7 +30,7 @@ class Atlas:
     def read(self, index):
         a = self.g['accessors'][index]
         view = self.g['bufferViews'][a['bufferView']]
-        dtype = np.dtype({5126:'f', 5125:'I', 5123:'H', 5121:'B'}[a['componentType']])
+        dtype = np.dtype({5120:'b', 5126:'f', 5125:'I', 5123:'H', 5121:'B'}[a['componentType']])
         width = {'VEC3':3, 'SCALAR':1}[a['type']]
         offset = view.get('byteOffset', 0) + a.get('byteOffset', 0)
         strides = (view.get('byteStride', width*dtype.itemsize), dtype.itemsize)

@@ -1,4 +1,4 @@
-"""Înlocuiește doar grupurile de materiale ale profilelor în pachetul V16."""
+"""Înlocuiește doar grupurile de materiale ale profilelor și panourilor în pachetul V16."""
 import os
 import zipfile
 import numpy as np
@@ -12,13 +12,13 @@ with zipfile.ZipFile(BASE/'W201_V16.usdz') as source:
 stage = Usd.Stage.Open('usd/W201_V16.usdc')
 layer = stage.GetRootLayer()
 layer.documentation = layer.documentation.replace('V16', 'V17')
-groups = {177: [], 178: []}
+groups = {22: [], 177: [], 178: []}
 total = 0
 for i, node in enumerate(atlas.g['nodes']):
     if 'mesh' in node:
         for p in atlas.parts(i):
             total += atlas.g['accessors'][p['indices']]['count']//3
-            if p['material'] in groups:
+            if i < 1407 and p['material'] in groups:
                 groups[p['material']].append(p)
 
 points = np.vstack([atlas.read(p['attributes']['POSITION'])
@@ -26,16 +26,10 @@ points = np.vstack([atlas.read(p['attributes']['POSITION'])
                     for p in atlas.parts(i)])
 center = (points.min(0)+points.max(0))/2
 center[1] = points[:,1].min()
-for obj in stage.Traverse():
-    if not obj.IsA(UsdGeom.Mesh):
-        continue
-    material = int(obj.GetName()[4:])
-    if material not in groups:
-        continue
-    mesh = UsdGeom.Mesh(obj)
+def write_mesh(mesh, parts):
     vertices, normals, faces = [], [], []
     offset = 0
-    for p in groups.pop(material):
+    for p in parts:
         v, f = atlas.mesh(p)
         n = atlas.read(p['attributes']['NORMAL']).astype('f')
         n /= np.maximum(1e-9, np.linalg.norm(n, axis=1, keepdims=True))
@@ -52,11 +46,30 @@ for obj in stage.Traverse():
     mesh.GetFaceVertexIndicesAttr().Set(Vt.IntArray.FromNumpy(f))
     mesh.GetFaceVertexCountsAttr().Set(Vt.IntArray.FromNumpy(np.full(len(f)//3, 3, 'i')))
     mesh.GetExtentAttr().Set(Vt.Vec3fArray.FromNumpy(np.array([v.min(0), v.max(0)])))
+
+
+for obj in list(stage.Traverse()):
+    if not obj.IsA(UsdGeom.Mesh):
+        continue
+    material = int(obj.GetName()[4:])
+    if material in groups:
+        write_mesh(UsdGeom.Mesh(obj), groups.pop(material))
 assert not groups
+for i in (1407, 1408):
+    path = Sdf.Path(f'/Model/Prag_{i}')
+    if not Sdf.CopySpec(layer, Sdf.Path('/Model/Part22'), layer, path):
+        raise RuntimeError('Nu s-a putut copia materialul pragului')
+    mesh = UsdGeom.Mesh.Get(stage, path)
+    mesh.GetPrim().SetDisplayName(atlas.g['nodes'][i]['name'])
+    write_mesh(mesh, atlas.parts(i))
 layer.Export('usd/W201_V17.usdc')
 name = 'W201_V17.usdz'
 assert UsdUtils.CreateNewARKitUsdzPackage(Sdf.AssetPath(str(OUT/'usd/W201_V17.usdc')), name)
 stage = Usd.Stage.Open(name)
+for i in (1407, 1408):
+    mesh = UsdGeom.Mesh.Get(stage, f'/Model/Prag_{i}')
+    assert mesh and mesh.GetPrim().GetRelationship('material:binding').GetTargets()
+    assert np.allclose(mesh.GetPointsAttr().Get(), atlas.mesh(atlas.parts(i)[0])[0]-center)
 assert sum(len(UsdGeom.Mesh(p).GetFaceVertexCountsAttr().Get())
            for p in stage.Traverse() if p.IsA(UsdGeom.Mesh)) == total
 assert not UsdUtils.ComputeAllDependencies(name)[2]

@@ -1,6 +1,6 @@
 # Surse și acoperire
 
-[Surse.csv](Surse.csv) este indexul de lucru pentru toate cele 1.250 de intrări. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
+[Surse.csv](Surse.csv) este indexul de lucru pentru cele 1.250 de intrări V16 și cele două învelișuri de prag V17. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
 
 ## Repere principale
 
@@ -17,7 +17,7 @@
 * [V15](V15.md) descrie accesoriile și răcirea.
 * [V16](V16.md) documentează frânele, butucii, suspensia și direcția.
 
-* [V17 în lucru](V17.md) documentează profilele bandourilor laterale pe baza suprafețelor V16 și a planșei 69/060.
+* [V17 în lucru](V17.md) documentează panourile Sacco și pragurile. Secțiunile provin din geometria V16. Planșa 69/060 identifică bandourile. Pentru învelișurile exterioare de prag nu s-a confirmat un cod EPC.
 
 ## Ce s-a recuperat
 

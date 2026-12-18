@@ -34,10 +34,13 @@ def strip(i, triangles, chrome):
     profile = half + [(-h, z) for h, z in reversed(half)]
     steps = np.linspace(lo+4, hi-4, int((hi-lo)/6)+2)
     rings = []
+    xmin = triangles[:,:,0].min(axis=1)
+    xmax = triangles[:,:,0].max(axis=1)
     for x in [lo, lo+0.5, lo+1.6, *steps, hi-1.6, hi-0.5, hi]:
         y = np.interp(x, [-1110, 165, 840, 1964], [495, 503, 507, 512])
         scale = np.interp(min(x-lo, hi-x), [0, .5, 1.6, 4], [.55, .8, .96, 1])
-        rings.append([(x, y+h*scale, side*(surface(triangles, x, y+h*scale)+z))
+        section = triangles[(xmin <= x) & (xmax >= x)]
+        rings.append([(x, y+h*scale, side*(surface(section, x, y+h*scale)+z))
                       for h, z in profile])
     w = len(profile)
     vertices = np.array(rings).reshape(-1, 3)

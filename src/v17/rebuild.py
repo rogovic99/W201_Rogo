@@ -4,6 +4,24 @@ import json
 import numpy as np
 from atlas import Atlas, BASE, OUT
 from geometry import strip
+from panels import panel
+
+
+def add_sills(atlas, rows):
+    for i, side in [(1407, 'dreapta'), (1408, 'stânga')]:
+        assert len(atlas.g['nodes']) == i
+        name = 'Înveliș prag ' + side
+        label = 'Înveliș exterior de prag ' + side
+        offset = [0, .9 if i%2 else -.9, -.1]
+        atlas.g['nodes'].append(dict(name=name, mesh=len(atlas.g['meshes']),
+            extras=dict(grupa='Caroserie', denumire=label, deplasare=offset, epc='', epc_pos='')))
+        atlas.g['meshes'].append(dict(primitives=[dict(material=22)]))
+        atlas.g['scenes'][0]['nodes'].append(i)
+        atlas.data['registry'].append(dict(name=name, group='Caroserie', epc=[],
+            offset=offset, faces=0, subs=[dict(name=label, pos=[])]))
+        atlas.data['geo9'][name] = [[]]
+        rows.append([str(i), 'Caroserie', name, label]+['']*12)
+
 
 
 def build():
@@ -11,14 +29,18 @@ def build():
     OUT.mkdir(exist_ok=True)
     with (BASE/'Geometrie_V16.csv').open(encoding='utf-8-sig', newline='') as source:
         header, *rows = csv.reader(source, delimiter=';')
+    add_sills(atlas, rows)
     studio = {}
     registry = {r['name']: r for r in atlas.data['registry']}
     for row in rows:
         i = int(row[0])
-        if i not in range(137, 145):
+        if i not in range(137, 145) and i not in (1407, 1408):
             continue
         parts = atlas.parts(i)
-        assert [p['material'] for p in parts] == [22, 178, 177]
+        assert [p['material'] for p in parts] == ([22] if i>=1407 else [22, 178, 177])
+        verts, normals, faces = panel(i)
+        parts[0].update(attributes=dict(POSITION=atlas.append(verts), NORMAL=atlas.append(normals)),
+                        indices=atlas.append(faces.ravel(), True))
         v, f = atlas.mesh(parts[0])
         triangles = v[f]*[1000, 1000, -1000 if i % 2 else 1000]
         for p in parts[1:]:
@@ -30,12 +52,13 @@ def build():
         studio[name] = [(v.tolist(), f.tolist()) for v, f in meshes]
         size = np.ptp(np.vstack([v for v, f in meshes]).astype(float), axis=0)[[0,2,1]]*1000
         count = sum(len(f) for v, f in meshes)
-        desc = 'Ornament și suport profilate pe suprafața bandoului V16'
-        row[5:12] = [desc, 'EPC 69/060 și model V16', 'Cote estimate', *size.round(2), count]
+        desc = ('Înveliș continuu separat de cele două uși' if i>=1407 else
+                'Panou Sacco cu margini întoarse, suport și ornament profilat')
+        row[5:12] = [desc, ('Secțiuni V16, fără cod EPC confirmat' if i>=1407 else 'EPC 69/060 și model V16'), 'Cote estimate', *size.round(2), count]
         row[-1] = 'V17'
         registry[name]['faces'] = count
-        atlas.data['geo9'][name][0] = [*size.round(2), desc, 17, 'Bandouri laterale']
-    assert len(studio) == 8
+        atlas.data['geo9'][name][0] = [*size.round(2), desc, 17, 'Praguri exterioare' if i>=1407 else 'Bandouri laterale']
+    assert len(studio) == 10
     (OUT/'panouri.json').write_text(json.dumps(studio), encoding='utf8')
     with (OUT/'Geometrie_V17.csv').open('w', encoding='utf-8-sig', newline='') as target:
         csv.writer(target, delimiter=';').writerows([header]+sorted(rows, key=lambda r:r[-1]!='V17'))
@@ -43,7 +66,7 @@ def build():
     atlas.post = (atlas.post.replace('(p.subs[k]?.name||p.name)', '(v[4]===17?p.name:(p.subs[k]?.name||p.name))', 1)
                   .replace('entry[4]===16?', "entry[4]===17?'FORMĂ REVIZUITĂ ÎN V17':entry[4]===16?")
                   .replace("v[4]===16?v[5]", "v[4]===17?v[5]:v[4]===16?'V16 · '+v[5]")
-                  .replace('TREN DE RULARE V16 · 92 DE COMPONENTE', 'BANDOURI V17 · 8 COMPONENTE')
+                  .replace('TREN DE RULARE V16 · 92 DE COMPONENTE', 'BANDOURI V17 · 10 COMPONENTE')
                   .replace('/^V1[2345]/', '/^V1[23456]/'))
     atlas.save(OUT/'W201_V17.html')
 

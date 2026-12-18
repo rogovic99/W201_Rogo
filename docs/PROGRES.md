@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V17 • panouri și praguri • 18 decembrie 2026
+
+Codex • codex/sacco • continuare de la 5c48f0a, reconstrucție din V16. Am refăcut panourile 137–144 și am separat învelișurile exterioare 1407 dreapta și 1408 stânga. Sursele, cotele estimate și comenzile sunt în [V17](V17.md). Planșa 69/060 se aplică bandourilor. Pentru praguri am folosit geometria ușilor și a podelei V16. Nu am atribuit coduri EPC neverificate.
+
+Am actualizat src/v17 (panels.py, geometry.py, atlas.py, rebuild.py, studio.py, usd.py și testele), docs/SURSE.md, docs/Surse.csv și inventarul Geometrie_V17.csv din src/v17/generated. HTML, Blender, USDZ și cinci randări rămân locale. Rezultatul are 1.252 poziții, 184 ansambluri și 2.540.916 triunghiuri.
+
+Au trecut tests/current.py, check.py și check_blender.py. Am verificat rosturile în secțiuni, închiderea suprafețelor, contactul ornamentelor, simetria și păstrarea nodurilor V16. La redeschiderea scenei Blender nu au apărut intersecții între cele zece piese sau cu cei 157 de vecini testați. Am inspectat randările montajului, ușii, pragului și rosturilor. USDZ redeschis cu ambele praguri distincte, coordonate și materiale verificate, fără dependențe lipsă. Testul mobil verifică selecția separată în Chrome. Rămân de confirmat cotele pe mașină, clemele și varianta de ornament. Nu am simulat cursa ușilor și nu am testat pe iPhone.
+
 ## V17 • 18 decembrie 2026
 
 Codex • codex/sacco • bază V16 (9d09d45) • ID-uri rezervate 137–144 • [prima etapă V17](V17.md), în lucru.
