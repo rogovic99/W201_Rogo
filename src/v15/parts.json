@@ -1,0 +1,111 @@
+{
+  "names": {
+    "1343": "Amortizor întinzător",
+    "1344": "Arc întinzător",
+    "1345": "Arbore pompă de apă",
+    "1346": "Rulment și etanșare",
+    "1347": "Rotor pompă de apă",
+    "1348": "Termostat cu arc",
+    "1349": "Lamă bimetalică",
+    "1350": "Stator alternator",
+    "1351": "Înfășurări stator",
+    "1352": "Rotor cu poli în gheară",
+    "1353": "Ax și inele colectoare",
+    "1354": "Fulie servodirecție",
+    "1355": "Rotor cu palete",
+    "1356": "Filtru servodirecție",
+    "1357": "Lamele radiator",
+    "1358": "Racorduri radiator"
+  },
+  "tags": {
+    "808": "belt",
+    "807": "belt",
+    "809": "belt",
+    "1343": "belt",
+    "1344": "belt",
+    "804": "water",
+    "802": "water",
+    "1345": "water",
+    "1346": "water",
+    "1347": "water",
+    "803": "water",
+    "1348": "water",
+    "805": "fan",
+    "1349": "fan",
+    "806": "fan",
+    "0": "alt",
+    "1": "alt",
+    "1350": "alt",
+    "1351": "alt",
+    "1352": "alt",
+    "1353": "alt",
+    "827": "alt",
+    "383": "servo",
+    "384": "servo",
+    "1354": "servo",
+    "1355": "servo",
+    "1356": "servo",
+    "971": "rad",
+    "972": "rad",
+    "1357": "rad",
+    "1358": "rad",
+    "975": "rad",
+    "976": "rad"
+  },
+  "keys": {
+    "Motor OM602.911 · 15 Curea Poly-V": 808,
+    "Motor OM602.911 · 14 Amortizor vibrații / fulie arbore cotit": 807,
+    "Motor OM602.911 · 16 Întinzător curea cu amortizor": 809,
+    "Motor OM602.911 · 11 Fulie pompă de apă": 804,
+    "Motor OM602.911 · 09 Pompă de apă": 802,
+    "Motor OM602.911 · 10 Termostat și racord": 803,
+    "Motor OM602.911 · 12 Cuplaj vâscos ventilator": 805,
+    "Motor OM602.911 · 13 Ventilator": 806,
+    "Alternator · 00 Alternator Bosch": 0,
+    "Alternator · 01 Fulie și ventilator alternator": 1,
+    "Motor OM602.911 · 34 Suport alternator": 827,
+    "Casetă servodirecție · 00 Pompă servodirecție (cu palete)": 383,
+    "Casetă servodirecție · 01 Rezervor ulei servodirecție cu capac": 384,
+    "Radiator · 00 Radiator": 971,
+    "Radiator · 01 Carcasă ventilator": 972,
+    "Radiator · 04 Furtun superior radiator": 975,
+    "Radiator · 05 Furtun inferior radiator": 976
+  },
+  "C": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      260.0,
+      199.40230162521402
+    ],
+    [
+      0.0,
+      201.0
+    ],
+    [
+      113.0,
+      126.0
+    ],
+    [
+      -225.0,
+      116.0
+    ]
+  ],
+  "R": [
+    96,
+    71,
+    68,
+    -43,
+    31
+  ],
+  "length": 2030.0000000000246,
+  "angles": [
+    84,
+    138,
+    201,
+    212,
+    149
+  ]
+}
