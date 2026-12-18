@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V17 • bară spate • 18 decembrie 2026
+
+Codex • codex/sacco • continuare de la 7cd276f, ID 152 și 153. Am separat banda neagră de suprafețele în vopseaua 355 după planșa 88/075 și două galerii W201 facelift. Comparația din [V17](V17.md) nu justifică redimensionarea. Limitele de 388 și 530 mm sunt estimate. Cod în src/v17/bumper.py, rebuild.py, studio.py, usd.py și teste. Inventar actualizat în generated, referințe în SURSE.md și Surse.csv.
+
+Au trecut tests/current.py, check.py și check_blender.py. Am verificat selecția barei în Chrome la 430 × 932 px, aria, gabaritele, materialele, scenele 56 și 57 și redeschiderea USDZ cu 2.541.124 triunghiuri. Dimensiunile exacte necesită măsurare fizică.
+
 ## V17 • panouri și praguri • 18 decembrie 2026
 
 Codex • codex/sacco • continuare de la 5c48f0a, reconstrucție din V16. Am refăcut panourile 137–144 și am separat învelișurile exterioare 1407 dreapta și 1408 stânga. Sursele, cotele estimate și comenzile sunt în [V17](V17.md). Planșa 69/060 se aplică bandourilor. Pentru praguri am folosit geometria ușilor și a podelei V16. Nu am atribuit coduri EPC neverificate.

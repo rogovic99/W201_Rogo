@@ -8,14 +8,14 @@ old = Atlas(BASE/'W201_V16.html')
 new = Atlas(OUT/'W201_V17.html')
 assert old.g['nodes'] == new.g['nodes'][:1407]
 assert new.g['scenes'][0]['nodes'] == old.g['scenes'][0]['nodes']+[1407,1408]
-changed = set(range(137,145)) | {1407,1408}
+changed = set(range(137,145)) | {1407,1408,152,153}
 assert new.buf[:len(old.buf)] == old.buf
 assert len(new.data['registry']) == 184
-assert 'BANDOURI V17' in new.post and 'W201 Atlas V17' in new.pre
+assert 'EXTERIOR V17' in new.post and 'W201 Atlas V17' in new.pre
 with (OUT/'Geometrie_V17.csv').open(encoding='utf-8-sig') as file:
     header, *rows = csv.reader(file, delimiter=';')
 assert len(rows) == len(set(r[0] for r in rows)) == 1252
-assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2540916
+assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2541124
 assert {int(r[0]) for r in rows if r[-1]=='V17'} == changed
 for i, node in enumerate(new.g['nodes']):
     if 'mesh' in node and i not in changed:
@@ -85,4 +85,30 @@ for shift in (0,1):
         if height > 312:
             gaps.append(section(139+shift,height)[0]-rear[1])
         assert all(2 < gap < 6 for gap in gaps), (height,gaps)
-print('V17 OK • 8 bandouri și 2 praguri • 1252 poziții • 2540916 triunghiuri')
+# Tăierea pe conturul benzii păstrează gabaritul și aria învelișului.
+assert [p['material'] for p in new.parts(152)] == [15]
+assert [p['material'] for p in new.parts(153)] == [15,185,178,185]
+for i in [152,153]:
+    before = np.vstack([old.mesh(p)[0] for p in old.parts(i)])
+    after = np.vstack([new.mesh(p)[0] for p in new.parts(i)])
+    assert np.array_equal(before.min(0), after.min(0))
+    assert np.array_equal(before.max(0), after.max(0))
+    row = next(r for r in rows if int(r[0])==i)
+    assert int(row[11]) == sum(len(new.mesh(p)[1]) for p in new.parts(i))
+    assert new.data['geo9']['Bară spate'][i-152][4]==17
+
+
+def area(atlas, part):
+    v, f = atlas.mesh(part)
+    assert np.isfinite(v).all() and f.max()<len(v)
+    a,b,c = v[f].astype(float).transpose(1,0,2)
+    sizes = np.linalg.norm(np.cross(b-a,c-a),axis=1)
+    assert sizes.min()>1e-14
+    return sizes.sum()/2
+
+
+paint, black = new.parts(153)[:2]
+assert np.isclose(area(old,old.parts(153)[0]),area(new,paint)+area(new,black),rtol=1e-6)
+assert np.allclose(np.array([new.mesh(black)[0][:,1].min(),new.mesh(black)[0][:,1].max()]),[.388,.530])
+assert not np.any((new.mesh(paint)[0][:,1]>.388) & (new.mesh(paint)[0][:,1]<.530))
+print('V17 OK • 8 bandouri, 2 praguri și bara spate • 1252 poziții • 2541124 triunghiuri')

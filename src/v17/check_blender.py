@@ -13,7 +13,7 @@ assert len(targets) == 10
 for obj, row in zip(targets, rows):
     assert len(obj.data.polygons) == int(row[11])
     assert not obj.data.validate()
-for prefix, count in [('51 ',5), ('52 ',1), ('53 ',1), ('54 ',5)]:
+for prefix, count in [('51 ',5), ('52 ',1), ('53 ',1), ('54 ',5), ('57 ',2)]:
     view = next(s for s in bpy.data.scenes if s.name.startswith(prefix))
     assert len([o for o in view.objects if o.type=='MESH']) == count
     if prefix in ('52 ', '53 '):
@@ -34,3 +34,11 @@ for obj in targets:
                 collisions.append((obj.name,other.name,len(pairs)))
 assert not collisions, collisions
 print('OK • 10 piese și', len(trees)-10, 'vecini • fără intersecții')
+
+bumper = next(o for o in scene.objects if o.name.startswith('Bară spate · 01'))
+assert len(bumper.data.polygons) == 13046
+assert bumper.data.materials[0] == bpy.data.materials['Vopsea 355']
+assert bumper.data.materials[1] == bumper.data.materials[3]
+assert not bumper.data.validate()
+assert bumper.data.color_attributes.active_color.data[0].color[0] > .99
+print('OK • bară spate • vopsea 355 și bandă neagră')

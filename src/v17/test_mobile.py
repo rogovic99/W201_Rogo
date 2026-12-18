@@ -11,7 +11,8 @@ with sync_playwright() as pl:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto((Path(__file__).resolve().parent/'generated/W201_V17.html').as_uri(), timeout=90000)
     for title, count, name in [('Bandouri laterale', 8, 'Bandou ușă față stânga'),
-                               ('Praguri exterioare', 2, 'Înveliș prag dreapta')]:
+                               ('Praguri exterioare', 2, 'Înveliș prag dreapta'),
+                               ('Bară spate', 2, 'Bară spate cu bandă protecție')]:
         group = page.locator('details.geo9').filter(has_text=title)
         group.locator('summary').click(timeout=45000)
         assert group.locator('button').count() == count
@@ -19,7 +20,7 @@ with sync_playwright() as pl:
         info = page.locator('#info').inner_text()
         print(info[:250], flush=True)
         assert name in info and 'V17' in info
-        if count == 8:
+        if title != 'Bară spate':
             page.reload(timeout=90000)
     assert not errors, errors
     browser.close()

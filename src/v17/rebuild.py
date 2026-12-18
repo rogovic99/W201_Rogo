@@ -5,6 +5,7 @@ import numpy as np
 from atlas import Atlas, BASE, OUT
 from geometry import strip
 from panels import panel
+import bumper
 
 
 def add_sills(atlas, rows):
@@ -58,15 +59,16 @@ def build():
         row[-1] = 'V17'
         registry[name]['faces'] = count
         atlas.data['geo9'][name][0] = [*size.round(2), desc, 17, 'Praguri exterioare' if i>=1407 else 'Bandouri laterale']
-    assert len(studio) == 10
+    bumper.update(atlas, rows, studio, registry)
+    assert len(studio) == 12
     (OUT/'panouri.json').write_text(json.dumps(studio), encoding='utf8')
     with (OUT/'Geometrie_V17.csv').open('w', encoding='utf-8-sig', newline='') as target:
-        csv.writer(target, delimiter=';').writerows([header]+sorted(rows, key=lambda r:r[-1]!='V17'))
+        csv.writer(target, delimiter=';').writerows([header]+sorted(rows, key=lambda r:(r[-1]!='V17', r[0] in ('152','153'))))
     atlas.pre = atlas.pre.replace('ATLAS 3D 16', 'ATLAS 3D 17').replace('W201 Atlas V16', 'W201 Atlas V17')
-    atlas.post = (atlas.post.replace('(p.subs[k]?.name||p.name)', '(v[4]===17?p.name:(p.subs[k]?.name||p.name))', 1)
+    atlas.post = (atlas.post.replace('(p.subs[k]?.name||p.name)', '(v[4]===17&&p.name!=="Bară spate"?p.name:(p.subs[k]?.name||p.name))', 1)
                   .replace('entry[4]===16?', "entry[4]===17?'FORMĂ REVIZUITĂ ÎN V17':entry[4]===16?")
                   .replace("v[4]===16?v[5]", "v[4]===17?v[5]:v[4]===16?'V16 · '+v[5]")
-                  .replace('TREN DE RULARE V16 · 92 DE COMPONENTE', 'BANDOURI V17 · 10 COMPONENTE')
+                  .replace('TREN DE RULARE V16 · 92 DE COMPONENTE', 'EXTERIOR V17 · 12 COMPONENTE')
                   .replace('/^V1[2345]/', '/^V1[23456]/'))
     atlas.save(OUT/'W201_V17.html')
 

@@ -1,4 +1,4 @@
-"""Actualizează obiectele existente din copia Blender V16 și adaugă două scene."""
+"""Actualizează obiectele existente din copia Blender V16 și adaugă scene de control."""
 import json
 from pathlib import Path
 import bpy
@@ -17,7 +17,14 @@ for name, meshes in json.loads((out/'panouri.json').read_text()).items():
             collection.objects.link(obj)
     else:
         obj = bpy.data.objects[name]
-    assert [m.name for m in obj.data.materials] == ['Bandouri și bare', 'Cauciuc profil', 'Crom satinat'][:len(meshes)]
+    materials = list(obj.data.materials)
+    if name.startswith('Bară spate'):
+        materials = [bpy.data.materials['Vopsea 355']]
+        if len(meshes) == 4:
+            black = obj.data.materials[0]
+            materials.extend([black, obj.data.materials[1], black])
+    else:
+        assert [m.name for m in obj.data.materials] == ['Bandouri și bare', 'Cauciuc profil', 'Crom satinat'][:len(meshes)]
     vertices, faces, slots = [], [], []
     for index, (v, f) in enumerate(meshes):
         offset = len(vertices)
@@ -25,15 +32,21 @@ for name, meshes in json.loads((out/'panouri.json').read_text()).items():
         faces.extend(tuple(k+offset for k in face) for face in f)
         slots.extend([index]*len(f))
     mesh = bpy.data.meshes.new(name)
-    for material in obj.data.materials:
+    for material in materials:
         mesh.materials.append(material)
     mesh.from_pydata(vertices, [], faces)
     mesh.polygons.foreach_set('material_index', slots)
     mesh.update()
+    if name.startswith('Bară spate'):
+        # Vopsea 355 multiplică nuanța caroseriei cu atributul activ.
+        colors = mesh.color_attributes.new(name='Color', type='BYTE_COLOR', domain='CORNER')
+        colors.data.foreach_set('color', [1.0]*4*len(mesh.loops))
+        mesh.color_attributes.active_color = colors
     mesh.set_sharp_from_angle(angle=.75)
     mesh.polygons.foreach_set('use_smooth', [True]*len(faces))
     obj.data = mesh
-    objects.append(obj)
+    if not name.startswith('Bară spate'):
+        objects.append(obj)
 
 
 def render(name, selection, target, offset, width, filename):
@@ -43,7 +56,7 @@ def render(name, selection, target, offset, width, filename):
     scene.cycles.samples = 8
     scene.cycles.use_denoising = True
     scene.render.resolution_x = 1600
-    scene.render.resolution_y = 500 if len(selection)>1 else 700
+    scene.render.resolution_y = 700 if len(selection)==1 or name.startswith(('56','57')) else 500
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
     scene.render.filepath = str(out/filename)
@@ -63,6 +76,8 @@ def render(name, selection, target, offset, width, filename):
         obj = bpy.data.objects.new('Softbox', light)
         scene.collection.objects.link(obj)
         obj.location = Vector(target)+Vector((0, 1.5 if offset[1]>0 else -1.5, dz))
+        if offset[0] > 3:
+            obj.location = Vector(target)+Vector((1.5, 0, dz))
         obj.rotation_euler = (Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
     bpy.ops.render.render(scene=scene.name, write_still=True)
     scene.render.filepath = '//'+filename
@@ -78,4 +93,7 @@ render('54   Rosturi dreapta', [o for o in objects if o.name.endswith('dreapta')
        (.19,.82,.35), (0,3,-.25), 1.48, 'Rosturi.png')
 mounted = [o for o in bpy.data.scenes[0].objects if o.type=='MESH' and not o.name.startswith('Studio')]
 render('55   Panouri montate', mounted, (0,-.8,.66), (-.35,-4,.09), 4.9, 'Montaj.png')
+render('56   Bară spate montată', mounted, (2.12,0,.56), (4,-1.35,.61), 2.12, 'Spate.png')
+render('57   Bară spate izolată', [o for o in mounted if o.name.startswith('Bară spate ·')],
+       (2.1,0,.41), (4,0,.62), 1.77, 'Bara.png')
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V17.blend'), compress=True)
