@@ -41,6 +41,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V24](V24.md) compară plăci de schimbător W201 cu patru geamuri electrice, o consolă manuală și imagini ale duzelor centrale montate și demontate. Cotele sunt estimate. Fotografia privată rămâne în afara depozitului.
 
+[V25](V25.md) compară volane fără airbag, comutatoare, rame de contact și mânere de schimbător cu fotografii ale pieselor demontate. Planșa 46/105 și pozițiile din V24 fixează reperele montajului.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.

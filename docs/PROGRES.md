@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V25 • comenzile șoferului • 19 decembrie 2026
+
+Codex • codex/interior-v25 • bază V24 e1689b7. AGENTS.md cere explicit comparația cu fotografii reale și la rafinări. În src/v25, driver.py modelează perna 1213, emblema 1214, maneta 1215 și cilindrul 1218. shift.py modelează mânerul 1044. [Surse și estimări](V25.md) și [inventar](Surse.csv). base.py și rebuild.py generează atlasul și Geometrie_V25.csv cu 1.254 poziții, 2.993.549 triunghiuri și 1.249 de noduri păstrate din V24. studio.py adaugă scenele 114–119. usd.py elimină și geometriile vechi ale materialelor 151 și 152.
+
+Verificate local toate cele șase randări, src/v24/check.py, src/v25/check.py, src/v25/check_blender.py, src/v25/usd.py, tests/current.py, tests/ui.py și tests/publish.py. Fără probă fizică, browser interactiv sau iPhone. Fișierele generate rămân locale.
+
 ## V24 • profilul bordului și placa schimbătorului • 19 decembrie 2026
 
 Codex • codex/consola-v24 • bază V23 d161dc5. Planșă și comenzi în src/v24/fascia.py pentru 185, 203–205, 211, 480, 493, 498–500. Tunel în src/v24/tunnel.py pentru 481, 483, 484, 494, 497 și 979. Proprietarul confirmă patru geamuri electrice. [Comparații foto, estimări și reproducere](V24.md) și [inventar de surse](Surse.csv). În src/v24, base.py și rebuild.py generează atlasul și Geometrie_V24.csv cu 1.254 poziții, 2.970.101 triunghiuri și 1.238 de noduri păstrate din V23. Scenele 107–113 din studio.py includ placa izolată de manetă și profilul fără volan.

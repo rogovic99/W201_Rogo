@@ -1094,7 +1094,7 @@
 1041;Transmisie;Schimbător viteze;Suport schimbător pe capacul spate;V8;;;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1042;Transmisie;Schimbător viteze;Tije de comandă (3);V8;;;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1043;Transmisie;Schimbător viteze;Pârghie schimbător;V23;;;Secțiuni V22 și fotografie proprietar;;docs/V23.md;Profil estimat;src/v23/console.py
-1044;Transmisie;Schimbător viteze;Nucă schimbător;V23;;;Secțiuni V22 și fotografie proprietar;;docs/V23.md;Profil estimat;src/v23/console.py
+1044;Transmisie;Schimbător viteze;Nucă schimbător;V25;;;Secțiuni V24 și fotografii ale pieselor W201;;docs/V25.md;Profil estimat;src/v25/shift.py
 1046;Evacuare;Scuturi termice evacuare;Scut termic perete frontal;V8;49/300:14;references/epc/Planse/49/300_B49300000046.920616.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1047;Evacuare;Scuturi termice evacuare;Scut termic podea față dreapta;V8;49/300:23;references/epc/Planse/49/300_B49300000046.920616.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1048;Evacuare;Scuturi termice evacuare;Scut termic podea deasupra catalizatorului;V8;49/300:26;references/epc/Planse/49/300_B49300000046.920616.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
@@ -1229,12 +1229,12 @@
 1210;Direcție;Volan;Inel de contact claxon;V8;46/105:56;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1211;Direcție;Volan;Șuruburi, arcuri și bucșe pernă;V8;46/105:59, 46/105:65, 46/105:68, 46/105:71, 46/105:74;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1212;Direcție;Volan;Șurub fixare volan;V8;46/105:92;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-1213;Direcție;Volan;Pernă volan (claxon);V23;46/105:86;references/epc/Planse/46/105_B46105000060.930621.png;Secțiuni V22 și fotografie proprietar;;docs/V23.md;Profil estimat;src/v23/wheel.py
-1214;Direcție;Volan;Emblemă stea;V8;46/105:89;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-1215;Direcție;Volan;Comutator combinat (semnalizare, faruri, ștergătoare);V8;46/105:101, 46/105:119, 46/105:125;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
+1213;Direcție;Volan;Pernă volan (claxon);V25;46/105:86;references/epc/Planse/46/105_B46105000060.930621.png;Secțiuni V24 și fotografii ale pieselor W201;;docs/V25.md;Profil estimat;src/v25/driver.py
+1214;Direcție;Volan;Emblemă stea;V25;46/105:89;references/epc/Planse/46/105_B46105000060.930621.png;Secțiuni V24 și fotografii ale pieselor W201;;docs/V25.md;Profil estimat;src/v25/driver.py
+1215;Direcție;Volan;Comutator combinat (semnalizare, faruri, ștergătoare);V25;46/105:101, 46/105:119, 46/105:125;references/epc/Planse/46/105_B46105000060.930621.png;Secțiuni V24 și fotografii ale pieselor W201;;docs/V25.md;Profil estimat;src/v25/driver.py
 1216;Direcție;Volan;Conector comutator combinat;V8;46/105:104, 46/105:107, 46/105:110;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1217;Direcție;Volan;Carcasă blocare volan cu clemă;V8;46/105:5, 46/105:32, 46/105:35, 46/105:17, 46/105:20;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-1218;Direcție;Volan;Butuc cilindru (yală) cu capac;V8;46/105:23, 46/105:26, 46/105:29;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
+1218;Direcție;Volan;Butuc cilindru (yală) cu capac;V25;46/105:23, 46/105:26, 46/105:29;references/epc/Planse/46/105_B46105000060.930621.png;Secțiuni V24 și fotografii ale pieselor W201;;docs/V25.md;Profil estimat;src/v25/driver.py
 1219;Direcție;Volan;Contact pornire;V8;46/105:8, 46/105:14;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1220;Direcție;Volan;Supapă oprire motor (vacuum);V8;46/105:11;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1221;Direcție;Volan;Conducte vacuum supapă oprire;V8;46/105:38, 46/105:44, 46/105:47;references/epc/Planse/46/105_B46105000060.930621.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
