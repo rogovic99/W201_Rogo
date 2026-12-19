@@ -25,6 +25,12 @@ python src/v16/rebuild.py
 
 [Motor V13](docs/V13.md) · [Injecție V14](docs/V14.md) · [Accesorii V15](docs/V15.md) · [Tren de rulare V16](docs/V16.md)
 
+## Pagina web
+
+Atlasul este publicat la [w201-atlas.vercel.app](https://w201-atlas.vercel.app).
+
+`python tools/publish.py` pregătește `site/` cu cea mai nouă versiune a atlasului, acum V17, și o reconstruiește când codul din `src/vN` se schimbă. Folderul nu intră în Git. La fiecare versiune nouă, rulează din nou scriptul și apoi `npx vercel@latest deploy site --project w201-atlas --prod` de pe calculatorul proprietarului. Prima dată e nevoie de `npx vercel@latest login`. Scriptul comprimă modelul pentru web și scoate galeria și planșele EPC în fișiere separate, descărcate doar la deschidere. Formele se verifică vârf cu vârf față de atlas, iar livrările rămân neschimbate. Ai nevoie de Node 20 sau mai nou și de pachetele din requirements.txt. Proprietarul a aprobat ca datele din atlas să fie publice, dar nu și restul depozitului. Pagina nu apare în motoarele de căutare decât cu `--indexare`.
+
 ## Arhiva și instrumentele pentru V12
 
 Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v16 și releases/v16.

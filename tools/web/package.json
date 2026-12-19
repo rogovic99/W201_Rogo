@@ -1,0 +1,10 @@
+{
+  "name": "w201-atlas-web",
+  "private": true,
+  "description": "Comprimă modelul atlasului pentru pagina web, vezi tools/publish.py",
+  "type": "module",
+  "dependencies": {
+    "gltfpack": "1.3.0",
+    "meshoptimizer": "1.3.0"
+  }
+}
