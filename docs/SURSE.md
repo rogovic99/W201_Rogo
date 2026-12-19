@@ -1,6 +1,6 @@
 # Surse și acoperire
 
-[Surse.csv](Surse.csv) este indexul de lucru pentru cele 1.250 de intrări V16 și cele două învelișuri de prag V17. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
+[Surse.csv](Surse.csv) este indexul de lucru pentru cele 1.250 de intrări V16, cele două învelișuri de prag V17 și cei doi montanți de geam V18. Coloanele includ ID, revizie, poziții și fișiere EPC relative la rădăcina proiectului, legături externe când s-au păstrat, nivel de precizie și generator. Câmpurile goale indică lipsa unei referințe individuale. Pentru fotografii și capturi originale consultă separat directorul privat al arhivei.
 
 ## Repere principale
 
@@ -24,6 +24,8 @@ Pentru bara spate V17, vezi planșa 88/075 și galeriile Anglia Car Auctions [19
 Pentru ornamentul 147 de sub faruri și buzele aripilor 76/77 am comparat vederile frontale din galeriile [190 E 1991](https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto) și [190 D 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto). Cotele provin din secțiunile V16, vezi [V17](V17.md).
 
 Pentru marginile barelor și pasajele din spate am folosit și [190 D din 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto), [190 E din 1989](https://angliacarauctions.co.uk/auctions/2741-31-Jan-2026/12882~2-1989-mercedes-190e-auto---one-registered-owner-from-new) și [tabelul de culori W201](https://w201-190er.de/karosserie/lackcode/). Vezi [sursele pe cote](V17.md) și planșele 88/030, 88/075 și 69/060.
+
+Pentru [V18](V18.md), poziția tobei și a montantului ușii spate este citită din [desenul cotat W201](../references/1990_Mercedes-Benz-190_W201-012.gif). Forma tobei vine din planșa 49/285 pentru 190 D 2.5, iar podeaua spate din 61/045. Grila stâlpului C, chederele, antena și capătul țevii urmează fotografiile 6, 10, 11, 15 și 16 din galeria [190 D 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto).
 
 ## Ce s-a recuperat
 
