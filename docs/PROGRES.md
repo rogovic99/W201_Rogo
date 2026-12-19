@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V22 • interior, scaune față • 19 decembrie 2026
+
+Codex • codex/interior-v22 • V21 din 757087f. Am refăcut pernele, spătarele și tetierele 1017, 1019, 1022, 1029, 1031, 1034 după EPC 91/030 și fotografii 190 D și 190 E. Cotele sunt estimate din secțiuni V21 și proporții fotografice. Vezi [V22](V22.md), docs/Surse.csv și src/v22 (seats.py, base.py, rebuild.py, studio.py, usd.py și verificările). Inventarul Geometrie_V22.csv are 1.254 de poziții, 2.807.650 de triunghiuri și 1.248 de poziții identice cu V21.
+
+Au trecut tests/current.py, src/v21/check.py, src/v22/check.py, src/v22/check_blender.py, src/v22/usd.py, tests/ui.py și tests/publish.py. Am inspectat scenele 93–96. Nu am măsurat mașina și nu am testat pe iPhone. Livrări locale, fără publicare.
+
 ## V21 • ștergător, rosturi și suprapuneri la exterior • 19 decembrie 2026
 
 Claude • claude/v20-exterior-refinement-20df6a • de la c5cbfb4 (main după PR 10), bază V20. ID-uri rezervate: 110, 131, 132, 134, 149, 150, 298, 303, 342, 409, 410, 417, 418, 423, 741, 742, 772, 773, 788, 830–834, 913, 914, 1011, 1112, 1200–1203 și 1226–1228.

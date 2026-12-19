@@ -17,6 +17,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V21 · Ștergător și rosturi](docs/V21.md) reface ștergătorul și corectează suprapunerile și golurile de la exterior.
 
+[V22 · Scaune față](docs/V22.md) reface șezuturile, spătarele și tetierele.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
