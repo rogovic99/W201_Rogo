@@ -1,5 +1,5 @@
 """Verifică tools/publish.py pe fișiere mici, fără atlasul real."""
-import os, sys, tempfile, time
+import base64, io, json, os, shutil, struct, subprocess, sys, tempfile, time, zlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
 import publish
@@ -67,4 +67,58 @@ with tempfile.TemporaryDirectory() as work:
 keys = lambda c: [h['key'] for h in c['headers'][0]['headers']]
 assert 'X-Robots-Tag' in keys(publish.config()) and 'X-Robots-Tag' not in keys(publish.config(True))
 assert 'X-Robots-Tag' not in keys(publish.VERCEL), 'config nu trebuie să modifice VERCEL'
-print('publish.py OK •', len(cases), 'controale • alegere și lanț de versiuni')
+# numai imaginile cu amprentă în nume se păstrează în cache
+cache = {r['source']: h['value'] for r in publish.config()['headers'] for h in r['headers'] if h['key'] == 'Cache-Control'}
+assert 'immutable' in cache['/(galerie|epc)/(.*)'] and 'must-revalidate' in cache['/(.*)']
+
+# galeria și planșele ies din pagină, iar planșele rămân identice
+from PIL import Image
+raw = io.BytesIO()
+Image.new('RGB', (640, 400), (90, 120, 150)).save(raw, 'PNG')
+raw = raw.getvalue()
+b64 = base64.b64encode(raw).decode()
+data = {'gallery': [{'t': 'A', 'src': 'data:image/png;base64,' + b64}], 'pics': {'Planse/x.png': b64}, 'glbz': ''}
+viewer = 'f.href="data:image/png;base64,"+Rt.pics[c];return"data:image/png;base64,"+Rt.pics[e];s.src=i.src'
+source = '<p>' + publish.MARK + json.dumps(data) + '</script>' + viewer
+head, new, tail, files = publish.split(source)
+assert head == '<p>' and 'base64' not in tail + json.dumps(new) and 's.src=i.m||i.src' in tail
+assert files[new['pics']['Planse/x.png']] == raw and len(files) == 3
+size = lambda name: Image.open(io.BytesIO(files[name])).size
+assert size(new['gallery'][0]['src']) == (640, 400) and size(new['gallery'][0]['m']) == (240, 150)
+try:
+    publish.split(source.replace('s.src=i.src', ''))
+    raise SystemExit('un vizualizator schimbat trebuia respins')
+except AssertionError as e:
+    assert 'vizualizator schimbat' in str(e)
+
+
+def glb(shift=0):
+    """O piesă cu un triunghi; `shift` mută un vârf, în metri."""
+    blob = struct.pack('<9f', 0, 0, 0, 1 + shift, 0, 0, 0, 1, 0) + struct.pack('<9f', *[0, 0, 1]*3) + struct.pack('<3I', 0, 1, 2)
+    g = dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=[0])], buffers=[dict(byteLength=len(blob))],
+             nodes=[dict(name='Piesă', mesh=0, extras=dict(epc='88/015'))], materials=[dict(name='Vopsea')],
+             meshes=[dict(primitives=[dict(material=0, indices=2, attributes=dict(POSITION=0, NORMAL=1))])],
+             bufferViews=[dict(buffer=0, byteOffset=0, byteLength=36), dict(buffer=0, byteOffset=36, byteLength=36),
+                          dict(buffer=0, byteOffset=72, byteLength=12)],
+             accessors=[dict(bufferView=0, componentType=5126, count=3, type='VEC3', min=[0, 0, 0], max=[1 + shift, 1, 0]),
+                        dict(bufferView=1, componentType=5126, count=3, type='VEC3'),
+                        dict(bufferView=2, componentType=5125, count=3, type='SCALAR')])
+    text = json.dumps(g).encode()
+    text += b' ' * (-len(text) % 4)
+    return struct.pack('<4sIIII', b'glTF', 2, 28 + len(text) + len(blob), len(text), 0x4e4f534a) + text + struct.pack('<I4s', len(blob), b'BIN\0') + blob
+
+
+# compresia păstrează piesa, iar verificarea respinge un model modificat
+data = {'glbz': base64.b64encode(zlib.compress(glb())).decode()}
+report = publish.compress(data)
+assert (report['piese'], report['triunghiuri']) == (1, 1) and report['abatere_mm'] < .05
+with tempfile.TemporaryDirectory() as work:
+    (Path(work)/'a.glb').write_bytes(glb())
+    (Path(work)/'b.glb').write_bytes(glb(.001))
+    run = lambda b: subprocess.run([shutil.which('node'), publish.WEB/'optimize.mjs', Path(work)/'a.glb', Path(work)/b, '--verifica'],
+                                   capture_output=True, encoding='utf8')
+    (Path(work)/'c.glb').write_bytes(zlib.decompress(base64.b64decode(data['glbz'])))
+    assert run('c.glb').returncode == 0, run('c.glb').stderr
+    bad = run('b.glb')
+    assert bad.returncode and 'un vârf s-a mutat' in bad.stderr, bad.stderr
+print('publish.py OK •', len(cases), 'controale • versiuni • imagini separate • model comprimat și verificat')

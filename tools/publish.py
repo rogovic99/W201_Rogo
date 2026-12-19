@@ -7,8 +7,14 @@ sau dacă un fișier .py din src/vN e mai nou decât el. Versiunile intermediare
 nelivrate se reconstruiesc întâi, în ordine, pentru că o versiune poate porni
 din cea anterioară.
 
-site/ conține doar index.html, vercel.json și robots.txt. Nu copiază Blender,
-USDZ, EPC brut, referințe sau fotografii. site/ este ignorat de Git.
+site/ conține index.html, vercel.json, robots.txt și imaginile din atlas:
+galerie/ (randările, WebP, plus miniaturi) și epc/ (planșele PNG, neschimbate),
+descărcate doar când sunt deschise. Modelul din index.html este comprimat cu
+meshopt și verificat vârf cu vârf de tools/web/optimize.mjs. Atlasul din
+releases/ sau generated rămâne neatins. Nu copiază Blender, USDZ, EPC brut,
+referințe sau fotografii. site/ este ignorat de Git.
+
+Are nevoie de Node 20+ și de Pillow (requirements.txt).
 
     python tools/publish.py              # cea mai nouă versiune
     python tools/publish.py --versiune 17
@@ -17,17 +23,24 @@ USDZ, EPC brut, referințe sau fotografii. site/ este ignorat de Git.
     npx vercel@latest deploy site --project w201-atlas --prod
 """
 import argparse
+import base64
+import hashlib
+import io
 import json
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf8')  # consola Windows nu știe ș și ț în cp1252
 SITE = ROOT / 'site'
+WEB = Path(__file__).resolve().parent / 'web'
+MARK = '<script>window.W201='
 LIMIT = 100 * 1024 * 1024  # prag prudent pentru un singur fișier încărcat prin CLI
 
 VERCEL = {
@@ -37,6 +50,10 @@ VERCEL = {
             {'key': 'Cache-Control', 'value': 'public, max-age=0, must-revalidate'},
             {'key': 'X-Content-Type-Options', 'value': 'nosniff'},
             {'key': 'Referrer-Policy', 'value': 'no-referrer'},
+        ]},
+        # numele conține amprenta fișierului, deci conținutul nu se schimbă niciodată
+        {'source': '/(galerie|epc)/(.*)', 'headers': [
+            {'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'},
         ]},
     ],
 }
@@ -108,6 +125,59 @@ def check(html, version):
     return size
 
 
+def swap(text, old, new, count):
+    """Înlocuiește exact `count` apariții; altfel vizualizatorul s-a schimbat și trebuie reverificat."""
+    assert text.count(old) == count, f'vizualizator schimbat: {text.count(old)} × {old!r}, așteptat {count}'
+    return text.replace(old, new)
+
+
+def picture(raw, width=None):
+    """Randare în WebP; cu `width`, miniatură."""
+    from PIL import Image
+    image = Image.open(io.BytesIO(raw)).convert('RGB')
+    if width:
+        image.thumbnail((width, width))
+    out = io.BytesIO()
+    image.save(out, 'WEBP', quality=75 if width else 85, method=4)
+    return out.getvalue()
+
+
+def split(text):
+    """Scoate galeria și planșele din pagină. Întoarce pagina, datele și fișierele."""
+    head, body = text.split(MARK, 1)
+    data, end = json.JSONDecoder().raw_decode(body)
+    tail, files = body[end:], {}
+
+    def add(folder, raw, ext):
+        name = f'{folder}/{hashlib.sha256(raw).hexdigest()[:16]}.{ext}'
+        files[name] = raw
+        return name
+
+    for item in data['gallery']:
+        raw = base64.b64decode(item['src'].split(',', 1)[1])
+        item.update(src=add('galerie', picture(raw), 'webp'), m=add('galerie', picture(raw, 240), 'webp'))
+    for name, raw in data['pics'].items():
+        data['pics'][name] = add('epc', base64.b64decode(raw), 'png')
+    tail = swap(tail, '"data:image/png;base64,"+Rt.pics[', 'Rt.pics[', 2)
+    tail = swap(tail, 's.src=i.src', 's.src=i.m||i.src', 1)
+    return head, data, tail, files
+
+
+def compress(data):
+    """Comprimă modelul; optimize.mjs oprește publicarea dacă forma se abate."""
+    node, npm = shutil.which('node'), shutil.which('npm')
+    assert node and npm, 'lipsește Node.js 20+ (https://nodejs.org), necesar pentru compresia modelului'
+    if not (WEB / 'node_modules/gltfpack').is_dir():
+        subprocess.run([npm, 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=WEB, check=True)
+    with tempfile.TemporaryDirectory() as work:
+        source, target = Path(work) / 'in.glb', Path(work) / 'out.glb'
+        source.write_bytes(zlib.decompress(base64.b64decode(data['glbz'])))
+        done = subprocess.run([node, str(WEB / 'optimize.mjs'), str(source), str(target)],
+                              check=True, stdout=subprocess.PIPE, encoding='utf8')
+        data['glbz'] = base64.b64encode(zlib.compress(target.read_bytes(), 9)).decode()
+    return json.loads(done.stdout)
+
+
 def clean(site):
     """Golește site/, dar păstrează .vercel, legătura cu proiectul de pe Vercel."""
     site.mkdir(exist_ok=True)
@@ -127,12 +197,23 @@ def main():
     version = args.versiune or versions()[-1]
     path = atlas(version, args.rebuild)
     size = check(path, version)
+    head, data, tail, files = split(path.read_text(encoding='utf8'))
+    report = compress(data)
+    page = head + MARK + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + tail
     clean(SITE)
-    shutil.copyfile(path, SITE / 'index.html')
+    (SITE / 'index.html').write_text(page, encoding='utf8', newline='')
+    check(SITE / 'index.html', version)
+    for name, raw in files.items():
+        (SITE / name).parent.mkdir(exist_ok=True)
+        (SITE / name).write_bytes(raw)
     (SITE / 'vercel.json').write_text(json.dumps(config(args.indexare), indent=2) + '\n', encoding='utf8')
     (SITE / 'robots.txt').write_text('User-agent: *\n' + ('Allow: /' if args.indexare else 'Disallow: /') + '\n',
                                      encoding='utf8')
-    print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html {size/2**20:.1f} MB')
+    print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html '
+          f'{size/1e6:.1f} → {(SITE / "index.html").stat().st_size/1e6:.1f} MB • '
+          f'{len(files)} imagini separate, {sum(map(len, files.values()))/1e6:.1f} MB')
+    print(f'Model verificat: {report["piese"]} piese, {report["triunghiuri"]} triunghiuri, '
+          f'abatere maximă {report["abatere_mm"]} mm și {report["normala_grade"]}° la normale')
     print('Publicare: npx vercel@latest deploy site --project w201-atlas --prod')
 
 

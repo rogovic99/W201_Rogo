@@ -1,5 +1,15 @@
 # Jurnal de predare
 
+## Pagina web • model comprimat și imagini separate • 19 decembrie 2026
+
+Claude • claude/vercel-hosting-setup-72f3e6 • de la acc3dee. Fără ID-uri rezervate. Geometria sursă, releases, Blender și USDZ nu se schimbă; optimizarea se aplică doar în `site/`.
+
+`tools/publish.py` comprimă modelul cu gltfpack 1.3.0 (meshopt, normale pe 12 biți) prin `tools/web/optimize.mjs`. Decodorul era deja în vizualizator. Randările devin WebP (calitate 85) cu miniaturi în `site/galerie`, iar planșele EPC rămân PNG identice în `site/epc`. Se înlocuiesc trei expresii în codul vizualizatorului; dacă acesta se schimbă, scriptul se oprește și cere reverificare. Sunt necesare Node 20+ și Pillow 12.3.0.
+
+index.html scade de la 75,6 la 16,2 MB, iar prima încărcare, cu gzip, de la 53,5 la 10,4 MB. Cele 298 de imagini separate au 10,1 MB. La fiecare publicare se compară cu originalul nodurile, extras, materialele, triunghiurile și toate vârfurile folosite. Pentru V17: 1.409 noduri, 1.252 de piese, 2.549.442 de triunghiuri, abatere maximă 0,032 mm la poziție și 0,058° la normale. Publicarea se oprește peste 0,05 mm sau 0,5°.
+
+A trecut tests/publish.py, care verifică și respingerea unui model cu un vârf mutat cu 1 mm. În browser am comparat cu originalul șase vederi (față, lateral, spate, motor, interior, dedesubt): cel mult 0,053% dintre pixeli diferă cu peste 32 din 255. Au mers galeria, catalogul EPC și exportul GLB, cu toate triunghiurile. La pornire nu se descarcă nicio imagine din galerie sau catalog. Nu am măsurat viteza pe telefon și nu am testat pe iPhone.
+
 ## Publicare pe Vercel • verificare pe Windows • 19 decembrie 2026
 
 Claude • claude/vercel-hosting-setup-72f3e6 • de la ce1da9c (main după PR 4), cu claude/elegant-einstein-ww9z8z integrată. Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` afișează corect diacriticele în consola Windows și păstrează `site/.vercel` la republicare. Proiectul Vercel propus se numește `w201-atlas`.
