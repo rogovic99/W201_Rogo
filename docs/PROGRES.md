@@ -1,5 +1,17 @@
 # Jurnal de predare
 
+## V17 • pagină pentru Vercel • 19 decembrie 2026
+
+Claude • claude/elegant-einstein-ww9z8z • de la 5bcbf0b (main după PR 3). Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` reconstruiește atlasul V17 din V16 dacă lipsește și creează `site/` cu `index.html`, `vercel.json` și `robots.txt`. `site/` e ignorat de Git, ca și `src/v17/generated`. Antetele cer `noindex` și nu trimit referrer. Scriptul refuză un atlas peste 100 MB, fără titlul V17, fără modelul înglobat sau cu un VIN WDB201 în clar.
+
+Au trecut următoarele:
+
+* `src/v17/rebuild.py` și `check.py`, cu 1.252 de poziții și 2.547.878 de triunghiuri, la fel ca în PR 3;
+* `tests/publish.py`, cu patru cazuri pentru controalele de publicare;
+* atlasul din `site/`, servit prin HTTP local și deschis în Chromium headless la 430 × 932, fără erori de pagină.
+
+Nu am publicat nimic. Deploy-ul se face de proprietar cu `vercel deploy site/`, după ce decide dacă datele EPC pot fi publice și dacă pagina are nevoie de parolă. Nu am rulat `test_mobile.py`, pentru că lipsește Playwright pentru Python. Nu am testat pe iPhone și nici pe Vercel.
+
 ## V17 • aripile prelungite sub semnalizare • 19 decembrie 2026
 
 Claude • claude/pensive-rubin-dq60uh • de la fb635c4 (main după PR 2). ID-uri rezervate 147, 76, 77, 633 și 649, plus 1098, neschimbat față de PR 2. Proprietarul a precizat că pe mașina lui suprafața de sub semnalizare face parte din aripă, care e dintr-o bucată, fără margine spre roată. Fâșia 147 se oprește la rostul de sub îmbinarea far–semnalizare (|Z| 693,5 mm). Aripa 76/77 e prelungită din propria margine V16 până la rostul barei: e sudată pe pielea exterioară, are o rază de 2,5 mm jos și se racordează la buza pasajului. Garniturile farurilor 633/649 sunt tăiate la rost. Muchia de jos e dreaptă și la fel pentru fâșie și aripă. Vezi [cotele](V17.md#ornament-sub-faruri-147-aripile-7677-garniturile-633649-și-colțul-1098).

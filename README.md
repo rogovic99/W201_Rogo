@@ -25,6 +25,10 @@ python src/v16/rebuild.py
 
 [Motor V13](docs/V13.md) · [Injecție V14](docs/V14.md) · [Accesorii V15](docs/V15.md) · [Tren de rulare V16](docs/V16.md)
 
+## Pagina web
+
+`python tools/publish.py` pregătește `site/` cu atlasul V17 pentru Vercel. Folderul nu intră în Git. Publicarea o face proprietarul, de pe calculatorul lui, cu `vercel deploy site/`. Atlasul conține date EPC, așa că decide înainte dacă linkul poate fi public.
+
 ## Arhiva și instrumentele pentru V12
 
 Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v16 și releases/v16.
