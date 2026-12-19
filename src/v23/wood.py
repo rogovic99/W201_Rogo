@@ -19,7 +19,10 @@ def install(atlas):
     path = OUT/'Furnir.png'
     Image.fromarray(rgb).save(path)
     g = atlas.g
-    g['images'].append(dict(name=NAME,uri='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()))
+    # ca texturile moștenite: imaginea stă în Rt.imgs, iar glTF o cere ca w201img/N;
+    # un URI data: ar fi mutat de gltfpack în buffer, iar optimize.mjs ar opri publicarea
+    atlas.data['imgs'].append('data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode())
+    g['images'].append(dict(name=NAME,uri=f"w201img/{len(atlas.data['imgs'])-1}"))
     g['textures'].append(dict(source=len(g['images'])-1,sampler=1))
     g['materials'].append(dict(name=NAME,pbrMetallicRoughness=dict(
         baseColorTexture=dict(index=len(g['textures'])-1),metallicFactor=0,roughnessFactor=.32)))

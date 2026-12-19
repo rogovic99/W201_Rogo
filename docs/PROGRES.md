@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V27 • corectură publicare • 19 decembrie 2026
+
+Claude • claude/nice-newton-691dov • bază codex/instrumente-v27 b14d927. Verificarea „atlas” a PR 12 se oprea în tools/web/optimize.mjs cu `texturi.22`: furnirul consolei din src/v23/wood.py, folosit de materialul piesei 481, era singura textură înglobată ca URI data:, iar gltfpack o muta într-un bufferView. Acum imaginea intră în Rt.imgs, ca texturile moștenite, iar glTF o cere ca w201img/22. Geometria, ID-urile și materialele rămân aceleași.
+
+Au trecut tools/publish.py --rebuild (1.254 piese, 3.082.853 triunghiuri, abatere maximă 0,0322 mm și 0,058° la normale), tests/current.py, tests/publish.py, tests/ui.py și src/v23–v27/check.py. Pagina din site/ s-a încărcat în Chromium fără erori de textură. Nu am regenerat Blender sau USDZ, care încarcă Furnir.png separat. Fără probă pe iPhone.
+
 ## V27 • instrumente și volan • 19 decembrie 2026
 
 Codex • codex/instrumente-v27 • bază V26 21da270. În src/v27, instruments.py modelează 185 și 187–192, iar spokes.py modelează 1209 și 1213. [Surse și estimări](V27.md) și [inventar de surse](Surse.csv). base.py și rebuild.py generează atlasul și Geometrie_V27.csv cu 1.254 poziții, 3.082.853 triunghiuri și 1.245 de noduri păstrate din V26. studio.py adaugă scenele 129–135.
