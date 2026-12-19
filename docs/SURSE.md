@@ -37,6 +37,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V22](V22.md) compară planșa 91/030 cu scaunele montate din galeriile Anglia Car Auctions [190 D 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto) și [190 E 1991](https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto). Fotografiile arată canalele, profilul lateral și conturul tetierelor. Pozițiile prinderilor provin din V21.
 
+[V23](V23.md) folosește fotografia privată a interiorului și precizările proprietarului pentru poziția avariilor, lemn, schimbător și comenzi. Planșele 46/105, 54/585, 68/180, 68/300, 82/045, 83/150 și 83/165 identifică ansamblurile. Imaginile 21 și 24 din galeriile 190 E și 190 D de mai sus sunt comparații pentru proporții. Textura de furnir este generată local. Fotografia nu este distribuită.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.

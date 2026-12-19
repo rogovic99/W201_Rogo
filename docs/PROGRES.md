@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V23 • bord, volan și consolă • 19 decembrie 2026
+
+Codex • codex/bord-v23 • V22 din 01b8bc6. ID-uri 185, 203, 211, 438–441, 480, 481, 483, 484, 493, 494, 497, 500, 979, 1043, 1044, 1209 și 1213. Proprietarul confirmă lemnul doar pe placa schimbătorului și avariile jos. Fotografia privată a ghidat formele, fără a intra în proiect. Cotele rămân estimate. [Surse și limite](V23.md), [index](Surse.csv). În src/v23 se află dash.py, wheel.py, console.py, wood.py, details.py, shapes.py, base.py, rebuild.py, studio.py, usd.py și verificările. Inventarul Geometrie_V23.csv are 1.254 de poziții, 2.950.170 de triunghiuri și 1.234 de poziții identice cu V22.
+
+Verificări locale cu tests/current.py, src/v22/check.py, src/v23/check.py, src/v23/check_blender.py, src/v23/usd.py, tests/ui.py și tests/publish.py. Scenele 97–106 includ volanul izolat și avariile de lângă schimbător. Pârghia traversează tunelul și mocheta fără decupaj în aceste piese. Interacțiunea în browser și afișarea pe iPhone nu au fost verificate. Nepublicat.
+
 ## V22 • interior, scaune față • 19 decembrie 2026
 
 Codex • codex/interior-v22 • V21 din 757087f. Am refăcut pernele, spătarele și tetierele 1017, 1019, 1022, 1029, 1031, 1034 după EPC 91/030 și fotografii 190 D și 190 E. Cotele sunt estimate din secțiuni V21 și proporții fotografice. Vezi [V22](V22.md), docs/Surse.csv și src/v22 (seats.py, base.py, rebuild.py, studio.py, usd.py și verificările). Inventarul Geometrie_V22.csv are 1.254 de poziții, 2.807.650 de triunghiuri și 1.248 de poziții identice cu V21.
