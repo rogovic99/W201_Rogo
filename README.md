@@ -13,6 +13,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V19 · Rafinări exterioare](docs/V19.md) pornește din V18. Pentru atlasul local cu interfața actuală rulează `python tools/ui.py`.
 
+[V20 · Capotă, faruri și traversă](docs/V20.md) include verificarea deschiderii și randările frontale.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.

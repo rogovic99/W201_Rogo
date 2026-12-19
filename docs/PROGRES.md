@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V20 • capotă, faruri și traversă • 19 decembrie 2026
+
+Codex pe `codex/traversa-v20`, pornind din 1656635 după integrarea V19. În src/v20/nose.py am corectat marginea capotei 348, cablul 95, garniturile 620/636, panoul 1101, întăriturile 1171 și prinderea 1173. Referințele reale, cotele și comenzile sunt în [V20](V20.md) și [Surse.csv](Surse.csv). Inventarul Geometrie_V20.csv are 1.254 poziții și 2.786.323 triunghiuri.
+
+Au trecut tests/current.py, src/v19/check.py, src/v20/check.py, src/v20/check_blender.py, tests/ui.py, tests/publish.py, controlul USDZ și compresia locală. Am verificat cele patru randări și piesele izolate. La 131 de poziții ale capotei nu apar intersecții cu farurile și structura testată. V20 este locală. Site-ul rămâne pe V19.
+
 ## V19 • control înainte de publicare • 19 decembrie 2026
 
 Codex pe `codex/exterior-v19`, după 922c566. În src/v19/pillar.py am degajat ornamentul 741 de cadru, aripi și plafon, am unit deflectoarele cu panoul și am decupat nervurile suportului. În mirrors.py am ajustat 852/853 și 856/857 după fotografiile Benzwerk, cu rost între capac și ramă. Referințele și cotele sunt în [V19](V19.md), SURSE.md și Surse.csv. Inventarul generat are 1.254 poziții și 2.782.147 triunghiuri. Testul check_blender.py controlează acum 741 față de toate celelalte 1.253 obiecte și între cele două materiale. Nicio intersecție detectată. Livrările anterioare rămân intacte. Publicare prin fluxul GitHub la integrarea în main.
