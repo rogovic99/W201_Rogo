@@ -8,9 +8,26 @@ Interfața este acum un strat separat, în `tools/web/ui` (React 19, Base UI 1.1
 
 Ce se schimbă la folosire: un singur panou cu lista, fișa piesei doar la selecție, o bară de instrumente jos și etichete pentru starea activă. Căutarea acoperă și componentele, codurile OEM și denumirile EPC. O piesă aleasă din listă este adusă în cadru; capota se ridică, caroseria devine transparentă sau piesa se izolează dacă altfel nu se vede. Escape dă înapoi un singur pas. Pe telefon, lista și fișa sunt panouri trase de jos.
 
-Am corectat și o greșeală veche: „Apropie” și „Doar componenta” duceau camera la 4,5 cm de orice piesă. Scena nu se mai redesenează în repaus (de la circa 165 de treceri pe secundă la 0, pe RTX 4060), iar Fotorealist nu mai reconstruiește scena la selecție (sub 0,5 s în loc de 7–8 s). Imaginea păstrată în repaus diferă de una redesenată cu cel mult 1 din 255. index.html crește de la 16,2 la 16,8 MB.
+Am corectat și o greșeală veche: „Apropie” și „Doar componenta” duceau camera la 4,5 cm de orice piesă. Scena nu se mai redesenează în repaus (de la circa 165 de treceri pe secundă la 0, pe RTX 4060), iar Fotorealist nu mai reconstruiește scena la selecție (sub 0,5 s în loc de 7–8 s). Imaginea păstrată în repaus diferă de una redesenată cu cel mult 1 din 255. index.html crește cu circa 0,5 MB, la 17,5 MB pentru V18.
 
-Au trecut tests/ui.py, tests/publish.py, tests/current.py și src/v17/check.py. În browser, la 1440 × 900, 1024 × 768 și 375 × 812, am verificat căutarea, selecția, izolarea, secțiunea, luminile, catalogul EPC, galeria, exporturile PNG și GLB și gesturile, simulate. Am ales pe rând din listă toate cele 184 de ansambluri; 21 sunt izolate automat pentru că sunt acoperite de alte piese. Înlocuirile se potrivesc și pe W201_V18.html aflat în lucru. Nu am testat pe un telefon real.
+Au trecut tests/ui.py, tests/publish.py, tests/current.py și src/v17/check.py. În browser, la 1440 × 900, 1024 × 768 și 375 × 812, am verificat căutarea, selecția, izolarea, secțiunea, luminile, catalogul EPC, galeria, exporturile PNG și GLB și gesturile, simulate. Am ales pe rând din listă toate cele 184 de ansambluri; 21 sunt izolate automat pentru că sunt acoperite de alte piese. După integrarea V18 în ramură am refăcut construcția, testele și selecția celor 186 de ansambluri pe V18. Nu am testat pe un telefon real.
+
+## V18 • evacuare, podea spate, geamuri și exterior • 19 decembrie 2026
+
+Claude • claude/refine-3d-model-exterior-2ab20e • de la e4637f8 (main după PR 6), bază V17. ID-uri rezervate: 12–16, 78, 79, 153, 203, 204, 298, 306, 314, 316, 318, 320, 323, 408, 416, 507–511, 698, 701, 704, 707, 741, 910, 956–958, 960, 961, 1013–1015, 1049, 1050, 1103, 1111–1114, 1141–1144, 1200–1203, 1236 și cele noi, 1409 și 1410.
+
+Proprietarul a semnalat că toba atârnă prea jos și că bara spate pare greșită. Desenul cotat și planșa 49/285 confirmă problema tobei: era transversală și cobora la 108 mm de sol. Acum stă pe lung, la 233 mm. Bara are înălțimea potrivită. Golul de sub ea venea din podeaua 1114, refăcută cu locaș pentru roata de rezervă și raft pentru tobă. Am refăcut și chederele, montanții geamurilor fixe, grila stâlpului C, antena și conturul anvelopelor. Triunghiurile de tablă atribuite greșit geamurilor au revenit la uși, iar piesele interioare care ieșeau prin caroserie sunt retrase. Vezi [cotele, sursele și ce rămâne deschis](V18.md) și [indexul](Surse.csv).
+
+Cod în src/v18. V18 are 1.254 de poziții și 2.714.038 de triunghiuri; 1.198 de poziții sunt identice cu V17. Au trecut următoarele:
+
+* tests/current.py și tests/publish.py;
+* src/v18/check.py: integritate, poziția tobei față de desen, jocuri, roata de rezervă, fața barei, anvelope, uși și piese ascunse;
+* usd.py, cu 28 de grupuri de materiale refăcute și redeschise;
+* studio.py și check_blender.py, în Blender 5.3.1. Cele 12 piese verificate nu au intersecții în afara îmbinărilor;
+* tools/publish.py: index.html are 17,0 MB, cu abatere maximă de 0,032 mm;
+* atlasul din site/ prin HTTP local, la 1280 × 800 și 375 × 812: selecția tobei și a montantului merge, fără erori în consolă.
+
+Am inspectat scenele Cycles 67–74. Nu am verificat pe mașină și nici pe iPhone. Nu am publicat V18.
 
 ## Publicare automată din GitHub • 19 decembrie 2026
 

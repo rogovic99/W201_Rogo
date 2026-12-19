@@ -23,7 +23,7 @@ python tests/current.py
 python src/v16/rebuild.py
 ```
 
-[Motor V13](docs/V13.md) · [Injecție V14](docs/V14.md) · [Accesorii V15](docs/V15.md) · [Tren de rulare V16](docs/V16.md)
+[Motor V13](docs/V13.md) · [Injecție V14](docs/V14.md) · [Accesorii V15](docs/V15.md) · [Tren de rulare V16](docs/V16.md) · [Sacco și bare V17](docs/V17.md) · [Evacuare și exterior V18](docs/V18.md)
 
 ## Pagina web
 
