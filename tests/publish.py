@@ -52,4 +52,8 @@ with tempfile.TemporaryDirectory() as work:
     publish.atlas(18)
     assert log.read_text() == '17 18 17 18 ', 'V17 schimbat, trebuiau refăcute V17 și V18'
     publish.check(publish.atlas(18), 18)
+# indexarea e oprită implicit și pornită doar la cerere
+keys = lambda c: [h['key'] for h in c['headers'][0]['headers']]
+assert 'X-Robots-Tag' in keys(publish.config()) and 'X-Robots-Tag' not in keys(publish.config(True))
+assert 'X-Robots-Tag' not in keys(publish.VERCEL), 'config nu trebuie să modifice VERCEL'
 print('publish.py OK •', len(cases), 'controale • alegere și lanț de versiuni')

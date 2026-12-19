@@ -13,6 +13,7 @@ USDZ, EPC brut, referințe sau fotografii. site/ este ignorat de Git.
     python tools/publish.py              # cea mai nouă versiune
     python tools/publish.py --versiune 17
     python tools/publish.py --rebuild    # reconstruiește oricum
+    python tools/publish.py --indexare   # permite apariția în motoarele de căutare
     vercel deploy site/                  # pe calculatorul proprietarului
 """
 import argparse
@@ -31,14 +32,20 @@ VERCEL = {
     'cleanUrls': True,
     'headers': [
         {'source': '/(.*)', 'headers': [
-            # pagina nu apare în motoarele de căutare, chiar dacă linkul e public
-            {'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'},
             {'key': 'Cache-Control', 'value': 'public, max-age=0, must-revalidate'},
             {'key': 'X-Content-Type-Options', 'value': 'nosniff'},
             {'key': 'Referrer-Policy', 'value': 'no-referrer'},
         ]},
     ],
 }
+
+
+def config(index=False):
+    """vercel.json; fără indexare, pagina nu apare în motoarele de căutare."""
+    result = json.loads(json.dumps(VERCEL))
+    if not index:
+        result['headers'][0]['headers'].insert(0, {'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'})
+    return result
 
 
 def released(v):
@@ -103,6 +110,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--versiune', type=int, help='implicit cea mai nouă')
     parser.add_argument('--rebuild', action='store_true', help='reconstruiește versiunile nelivrate')
+    parser.add_argument('--indexare', action='store_true',
+                        help='permite indexarea; implicit pagina e publică, dar fără Google')
     args = parser.parse_args()
     version = args.versiune or versions()[-1]
     path = atlas(version, args.rebuild)
@@ -111,8 +120,9 @@ def main():
         shutil.rmtree(SITE)
     SITE.mkdir()
     shutil.copyfile(path, SITE / 'index.html')
-    (SITE / 'vercel.json').write_text(json.dumps(VERCEL, indent=2) + '\n', encoding='utf8')
-    (SITE / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf8')
+    (SITE / 'vercel.json').write_text(json.dumps(config(args.indexare), indent=2) + '\n', encoding='utf8')
+    (SITE / 'robots.txt').write_text('User-agent: *\n' + ('Allow: /' if args.indexare else 'Disallow: /') + '\n',
+                                     encoding='utf8')
     print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html {size/2**20:.1f} MB')
     print('Publicare, pe calculatorul proprietarului: vercel deploy site/ (preview) '
           'sau vercel deploy site/ --prod')

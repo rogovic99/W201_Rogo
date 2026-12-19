@@ -11,7 +11,7 @@ Au trecut următoarele:
 * `tests/publish.py`, cu cinci controale de publicare. Testul verifică și alegerea versiunii și lanțul V17 → V18 într-un depozit fals: refacerea are loc doar la schimbare și include tot ce urmează după versiunea schimbată;
 * atlasul din `site/`, servit prin HTTP local și deschis în Chromium headless la 430 × 932, fără erori de pagină.
 
-Nu am publicat nimic. Deploy-ul se face de proprietar cu `vercel deploy site/`, după ce decide dacă datele EPC pot fi publice și dacă pagina are nevoie de parolă. Nu am rulat `test_mobile.py`, pentru că lipsește Playwright pentru Python. Nu am testat pe iPhone și nici pe Vercel.
+Pe 19 decembrie 2026, proprietarul a aprobat ca datele din atlas, inclusiv cele EPC, să fie publice pe pagina web. Aprobarea acoperă doar atlasul din `site/`. Depozitul rămâne privat, iar fotografiile personale rămân separate. Pagina nu e indexată implicit, iar `--indexare` permite apariția în motoarele de căutare. Nu am publicat nimic. Deploy-ul îl face proprietarul cu `vercel deploy site/ --prod`. Nu am rulat `test_mobile.py`, pentru că lipsește Playwright pentru Python. Nu am testat pe iPhone și nici pe Vercel.
 
 ## V17 • aripile prelungite sub semnalizare • 19 decembrie 2026
 
