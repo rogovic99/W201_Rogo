@@ -45,6 +45,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V26](V26.md) folosește confirmarea proprietarului pentru turometrul cu ceas mic și radioul modern digital. Fotografiile de piese și comparațiile de montaj completează planșele 46/105, 54/585, 83/150 și 83/165. Marca radioului și valorile afișate sunt neconfirmate.
 
+[V27](V27.md) compară blocul 201.126 cu instrumente diesel cu turometru și volane W201 fără airbag. Fotografii de piese demontate și montate, planșe 54/585 și 46/105. Cotele rămân estimate.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.

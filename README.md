@@ -27,6 +27,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V26 · Instrumente diesel, ventilație, încălzire, radio digital și volan](docs/V26.md) include nouă vederi de control.
 
+[V27 · Instrumente de 190 D 2.5 și spițele volanului](docs/V27.md) detaliază reperele fotografice și estimările.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
