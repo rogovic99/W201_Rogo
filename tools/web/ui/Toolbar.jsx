@@ -1,0 +1,146 @@
+import { useState } from 'react';
+import { Popover } from '@base-ui/react/popover';
+import { Slider } from '@base-ui/react/slider';
+import { Switch } from '@base-ui/react/switch';
+import { Toggle } from '@base-ui/react/toggle';
+import { ToggleGroup } from '@base-ui/react/toggle-group';
+import {
+  BookOpen, Camera, Car, Download, Ellipsis, FlipHorizontal2, History, Images, Info, List, RotateCcw, SlidersHorizontal,
+  SquareSplitHorizontal, X,
+} from 'lucide-react';
+import {
+  ANGLES, LIGHTS, PLACES, angle, canPhoto, catalog, detail, details, openEPC, openRenders, parts, renders, reset, saveGLB,
+  savePNG, set, useViewer, vehicle,
+} from './viewer.js';
+
+function Menu({ id, icon: Icon, label, menu, setMenu, children }) {
+  return (
+    <Popover.Root open={menu === id} onOpenChange={o => setMenu(o ? id : null)}>
+      <Popover.Trigger className="tool"><Icon /><span>{label}</span></Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner className="layer" side="top" sideOffset={10} collisionPadding={8}>
+          <Popover.Popup className="pop menu" aria-label={label}>{children}</Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+const Row = ({ label, note, ...rest }) => (
+  <label className="row">
+    <span>{label}{note && <small>{note}</small>}</span>
+    <Switch.Root className="switch" {...rest}><Switch.Thumb className="thumb" /></Switch.Root>
+  </label>
+);
+
+function Range({ label, value, text, onChange }) {
+  return (
+    <Slider.Root className="range" value={value} min={0} max={100} onValueChange={onChange}>
+      <div className="range-top"><span>{label}</span><output>{text}</output></div>
+      <Slider.Control className="range-hit">
+        <Slider.Track className="track"><Slider.Indicator className="fill" /><Slider.Thumb className="knob" aria-label={label} /></Slider.Track>
+      </Slider.Control>
+    </Slider.Root>
+  );
+}
+
+const Pick = ({ label, value, options, onChange, className = '' }) => (
+  <ToggleGroup className={'pick ' + className} aria-label={label} value={[String(value)]} onValueChange={v => v.length && onChange(v[0])}>
+    {options.map(([v, t]) => <Toggle key={v} value={String(v)}>{t}</Toggle>)}
+  </ToggleGroup>
+);
+
+function Views({ s, close }) {
+  const p = parts()[s.sel], name = s.isolated && (s.isolated === 'sub' ? p.subs[s.sub].name : p.name);
+  const run = f => () => { close(); f(); };
+  return <>
+    <h3>{name ? `Unghi: ${name}` : 'Unghi'}</h3>
+    <div className="grid">{ANGLES.map(([t, d]) => <button key={t} onClick={run(() => angle(d))}>{t}</button>)}</div>
+    <h3>Zone</h3>
+    <div className="grid">{PLACES.map(([t, f]) => <button key={t} onClick={run(f)}>{t}</button>)}</div>
+    <h3>Detalii</h3>
+    <div className="stack">
+      {details().map((t, n, all) => all.indexOf(t) === n && <button key={n} onClick={run(() => detail(n))}>{t}</button>)}
+    </div>
+  </>;
+}
+
+function Display({ s }) {
+  return <>
+    <Row label="Capotă deschisă" checked={s.hood} onCheckedChange={set.hood} />
+    <Row label="Caroserie transparentă" checked={s.xray} onCheckedChange={set.xray} />
+    <Range label="Dezasamblare" value={s.explode} text={s.explode + '%'} onChange={set.explode} />
+    <h3>Lumini</h3>
+    <Pick label="Lumini" className="three" value={s.light} options={LIGHTS.map((t, n) => [n, t])} onChange={v => set.light(+v)} />
+    <h3>Imagine</h3>
+    <Row label="Fundal de studio" checked={s.studio} onCheckedChange={set.studio} />
+    <Row label="Umbre fine" note="Oprește-le dacă imaginea sacadează" checked={s.quality === 'high'} onCheckedChange={set.quality} />
+    <Row label="Fotorealist" note={canPhoto() ? 'Se clarifică după ce imaginea stă pe loc' : 'Indisponibil pe această placă grafică'}
+      disabled={!canPhoto()} checked={s.photo} onCheckedChange={set.photo} />
+    {s.photo && (
+      <div className="row"><span>Eșantioane</span>
+        <Pick label="Eșantioane" value={s.samples} options={[[256, '256'], [1024, '1.024'], [4096, '4.096']]} onChange={v => set.samples(+v)} />
+      </div>
+    )}
+    <div className="row">
+      <label className="paint"><input type="color" value={s.paint} onChange={e => set.paint(e.target.value)} />Vopsea {vehicle.paint.code}, estimată</label>
+      <button className="link" onClick={() => set.paint()}>Implicită</button>
+    </div>
+  </>;
+}
+
+function More({ s, close, show }) {
+  const [busy, setBusy] = useState(''), [error, setError] = useState('');
+  const glb = kind => async () => {
+    setBusy(kind);
+    setError('');
+    try { await saveGLB(kind); close(); } catch (e) { setError('Modelul nu s-a putut salva: ' + (e.message || e)); }
+    setBusy('');
+  };
+  const run = f => () => { close(); f(); };
+  const one = s.sel >= 0;
+  return (
+    <div className="stack icons">
+      <button className="phone-only" onClick={run(reset)}><RotateCcw />Resetează tot</button>
+      {!!renders && <button onClick={run(openRenders)}><Images />Randări</button>}
+      <button onClick={run(() => openEPC((one && parts()[s.sel].epc[0]) || catalog[0].id))}><BookOpen />Planșe EPC</button>
+      <button onClick={run(savePNG)}><Camera />Salvează imaginea (PNG)</button>
+      {one && <button disabled={!!busy} onClick={glb('part')}><Download />{busy === 'part' ? 'Se pregătește…' : 'Salvează piesa 3D (GLB)'}</button>}
+      <button disabled={!!busy} onClick={glb('car')}><Download />{busy === 'car' ? 'Se pregătește…' : 'Salvează mașina 3D (GLB)'}</button>
+      {error && <p className="note bad" role="alert">{error}</p>}
+      <button onClick={run(() => show('changes'))}><History />Modificări pe versiuni</button>
+      <button onClick={run(() => show('about'))}><Info />Despre mașină și surse</button>
+    </div>
+  );
+}
+
+const AXES = [['x', 'Lungime'], ['y', 'Lățime'], ['z', 'Înălțime']];
+
+export function Section() {
+  const s = useViewer();
+  if (!s.section) return null;
+  return (
+    <div className="pop section" role="group" aria-label="Secțiune">
+      <div className="section-top">
+        <Pick label="Direcția tăieturii" value={s.axis} options={AXES} onChange={axis => set.cut({ axis })} />
+        <button className="icon" aria-label="Păstrează cealaltă jumătate" title="Păstrează cealaltă jumătate" onClick={() => set.cut({ flip: !s.flip })}><FlipHorizontal2 /></button>
+        <button className="icon" aria-label="Închide secțiunea" onClick={() => set.section(false)}><X /></button>
+      </div>
+      <Range label="Poziția tăieturii" value={Math.round(s.cut * 100)} text={s.cutAt + ' mm'} onChange={v => set.cut({ t: v / 100 })} />
+    </div>
+  );
+}
+
+export function Toolbar({ menu, setMenu, show, list }) {
+  const s = useViewer(), common = { menu, setMenu }, close = () => setMenu(null);
+  return (
+    <nav className="bar" aria-label="Instrumente">
+      <button className="tool phone-only" aria-pressed={list.open} onClick={list.toggle}><List /><span>Piese</span></button>
+      <Menu id="views" icon={Car} label="Vederi" {...common}><Views s={s} close={close} /></Menu>
+      <Menu id="display" icon={SlidersHorizontal} label="Afișare" {...common}><Display s={s} /></Menu>
+      <button className="tool" aria-pressed={s.section} onClick={() => { close(); list.close(); set.section(!s.section); }}><SquareSplitHorizontal /><span>Secțiune</span></button>
+      <Menu id="more" icon={Ellipsis} label="Mai mult" {...common}><More s={s} close={close} show={show} /></Menu>
+      <button className="tool desk-only split" onClick={reset} title="Revine la mașina întreagă"><RotateCcw /><span>Resetează</span></button>
+    </nav>
+  );
+}

@@ -72,10 +72,12 @@ jobs:
         run: |
           python tests/current.py & current=$!
           python tests/publish.py & publish=$!
+          python tests/ui.py & ui=$!
           v=$(python -c "import sys; sys.path.insert(0, 'tools'); import publish; print(publish.versions()[-1])")
           if [ -f "src/v$v/generated/W201_V$v.html" ]; then python "src/v$v/check.py"; fi
           wait $current
           wait $publish
+          wait $ui
 
       - name: Publică pe Vercel
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
