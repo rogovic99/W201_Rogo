@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## Publicare automată din GitHub • 19 decembrie 2026
+
+Claude • claude/publicare-automata • de la ea1e3db (main după PR 5). Fără ID-uri rezervate, geometria nu se schimbă. La cererea proprietarului, `main` de pe GitHub este sursa site-ului. `.github/workflows/publicare.yml` construiește și verifică atlasul la fiecare pull request. După integrarea în `main` trimite la Vercel doar `site/` și compară pagina online cu rezultatul. Ia din Git numai codul, atlasele HTML și inventarele. Pentru V18 și următoarele, păstrați convenția `src/vN/rebuild.py`, `src/vN/check.py` și `src/vN/generated/W201_VN.html`.
+
+Am rulat local construcția și verificările din flux pe o copie parțială, luată doar din Git: `tools/publish.py`, `src/v17/check.py`, `tests/current.py` și `tests/publish.py` au trecut, iar `site/` este identic octet cu octet cu pagina online. Fluxul nu a rulat încă pe GitHub, sub Linux, iar publicarea cere secretul `VERCEL_TOKEN`.
+
+Am regenerat local Blender și USDZ pentru V17, care nu intră în Git. `check_blender.py` a trecut în Blender 5.3.1, fără intersecții cu 157 de vecini. USDZ are 2.549.442 de triunghiuri, gabaritul V16 și toate materialele legate.
+
 ## Pagina web • model comprimat și imagini separate • 19 decembrie 2026
 
 Claude • claude/vercel-hosting-setup-72f3e6 • de la acc3dee. Fără ID-uri rezervate. Geometria sursă, releases, Blender și USDZ nu se schimbă; optimizarea se aplică doar în `site/`.
