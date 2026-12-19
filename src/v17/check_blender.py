@@ -54,10 +54,14 @@ for obj in (front,bumper):
 print('OK • bandă față și margini Sacco')
 trim = scene.objects['Bară față · 02 Ornamente superioare sub faruri']
 corner = scene.objects['Structură față · 00 Carcase roți față (aripi interioare)']
-assert len(trim.data.polygons) == 3784 and len(corner.data.polygons) == 82
+assert len(trim.data.polygons) == 3820 and len(corner.data.polygons) == 82
+for name, count in (('Aripă față stânga', 9593), ('Aripă față dreapta', 9719)):
+    wing = scene.objects[name]
+    assert len(wing.data.polygons) == count and not wing.data.validate()
+    assert [m.name for m in wing.data.materials][0] == 'Vopsea 355' and wing.data.has_custom_normals
 assert trim.data.materials[0] == scene.objects['Aripă față stânga'].data.materials[0] == bpy.data.materials['Vopsea 355']
 assert not trim.data.validate() and not corner.data.validate()
 tree = BVHTree.FromPolygons([trim.matrix_world@v.co for v in trim.data.vertices], [p.vertices[:] for p in trim.data.polygons])
 hits = [o.name for o in trees if o != trim and tree.overlap(trees[o])]
 assert not hits, hits
-print('OK • ornament sub faruri în vopseaua 355, colțul 1098 eliminat, fără intersecții')
+print('OK • ornament sub faruri și aripile prelungite în vopseaua 355, colțul 1098 eliminat, fără intersecții')

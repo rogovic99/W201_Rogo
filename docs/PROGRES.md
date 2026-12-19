@@ -1,5 +1,19 @@
 # Jurnal de predare
 
+## V17 • aripile prelungite sub semnalizare • 19 decembrie 2026
+
+Claude • claude/pensive-rubin-dq60uh • de la fb635c4 (main după PR 2). ID-uri rezervate 147, 76, 77, 633 și 649, plus 1098, neschimbat față de PR 2. Proprietarul a precizat că pe mașina lui suprafața de sub semnalizare face parte din aripă, care e dintr-o bucată, fără margine spre roată. Fâșia 147 se oprește la rostul de sub îmbinarea far–semnalizare (|Z| 693,5 mm). Aripa 76/77 e prelungită din propria margine V16 până la rostul barei: e sudată pe pielea exterioară, are o rază de 2,5 mm jos și se racordează la buza pasajului. Garniturile farurilor 633/649 sunt tăiate la rost. Muchia de jos e dreaptă și la fel pentru fâșie și aripă. Vezi [cotele](V17.md#ornament-sub-faruri-147-aripile-7677-garniturile-633649-și-colțul-1098).
+
+Cod în src/v17/trim.py, rebuild.py, usd.py (grupurile 15, 135 și 14), studio.py (unirea prelungirii cu aripa, garniturile farurilor), check.py și check_blender.py. Au trecut următoarele:
+
+* tests/current.py;
+* check.py, cu 1.252 de poziții și 2.547.878 de triunghiuri. Prefixul V16 al aripilor e identic, cu 11 vârfuri sudate pe fiecare parte. Prelungirea nu are traversări reale. Garniturile sunt tăiate și închise;
+* usd.py;
+* studio.py și check_blender.py, cu bpy 5.3.1. Cei 157 de vecini nu au intersecții;
+* atlasul în Chrome la 430 × 932.
+
+Am inspectat scena Cycles 64. Sub semnalizare rămâne linia verticală slabă a aripii V16, de la trecerea raft–piele. Nu s-a verificat pe iPhone.
+
 ## V17 • ornament sub faruri • 19 decembrie 2026
 
 Claude • claude/pensive-rubin-dq60uh • de la 0e4d5d9 (main după integrarea codex/sacco). ID-uri rezervate 147 (Bară față, ornament superior sub faruri) și 1098 (Structură față, doar colțul din fața roților). Fanta de 21–23 mm dintre bara 150 și faruri, semnalizări și garniturile 633/649 este închisă. Fâșia în vopseaua 355 continuă la nivel cu aripa până la pasaj. Cutia de colț din 1098, în nuanța Sacco și cu căptușeala neagră vizibilă, a fost eliminată. Nu au fost modificate 146, 150, farurile sau aripile. Vezi [cotele](V17.md#ornament-sub-faruri--147-și-colțul-1098), [sursele](SURSE.md) și [indexul](Surse.csv). Valorile sunt estimate, fără măsurători pe mașină.
