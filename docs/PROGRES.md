@@ -1,5 +1,15 @@
 # Jurnal de predare
 
+## V19 • control înainte de publicare • 19 decembrie 2026
+
+Codex pe `codex/exterior-v19`, după 922c566. În src/v19/pillar.py am degajat ornamentul 741 de cadru, aripi și plafon, am unit deflectoarele cu panoul și am decupat nervurile suportului. În mirrors.py am ajustat 852/853 și 856/857 după fotografiile Benzwerk, cu rost între capac și ramă. Referințele și cotele sunt în [V19](V19.md), SURSE.md și Surse.csv. Inventarul generat are 1.254 poziții și 2.782.147 triunghiuri. Testul check_blender.py controlează acum 741 față de toate celelalte 1.253 obiecte și între cele două materiale. Nicio intersecție detectată. Livrările anterioare rămân intacte. Publicare prin fluxul GitHub la integrarea în main.
+
+## V19 • rafinări exterioare • 19 decembrie 2026
+
+Codex pe `codex/exterior-v19`, din 4f9e2a3 cu V18 și interfața integrată. În `src/v19/`, front.py închide aripa 76 și corectează grila 709/715 și traversa 1101. mirrors.py diferențiază 852/853 și 856/857. pillar.py reface 741 și elimină din 740 două fâșii străine. bumper.py profilează 152/153. [Surse și cote](V19.md), [inventar de surse](Surse.csv) și Geometrie_V19.csv generat.
+
+Au trecut tests/current.py, verificările V17 și V18, check.py și check_blender.py din V19, exportul USDZ, tests/ui.py și tests/publish.py. Verificate șase randări Blender, izolări și compresia locală. 1.254 poziții, 2.781.833 triunghiuri. Rămân contacte locale la îmbinări, descrise în V19.md. Fără publicare.
+
 ## Interfață nouă a viewerului • 19 decembrie 2026
 
 Claude • claude/viewer-interface-improvement-d73ada • de la e4637f8 (main după PR 6). Fără ID-uri rezervate. Geometria, releases, src/v17 și src/v18 nu se schimbă.

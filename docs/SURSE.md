@@ -27,6 +27,10 @@ Pentru marginile barelor și pasajele din spate am folosit și [190 D din 1992](
 
 Pentru [V18](V18.md), poziția tobei și a montantului ușii spate este citită din [desenul cotat W201](../references/1990_Mercedes-Benz-190_W201-012.gif). Forma tobei vine din planșa 49/285 pentru 190 D 2.5, iar podeaua spate din 61/045. Grila stâlpului C, chederele, antena și capătul țevii urmează fotografiile 6, 10, 11, 15 și 16 din galeria [190 D 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto).
 
+Pentru [V19](V19.md) am folosit secțiunile din V18, planșele 88/015, 88/075, 88/135, 62/060, 72/150, 72/175, 67/030 și 69/060 și observațiile proprietarului privind aripa dreaptă, grila și montantul C. Capturile nu sunt incluse. Dimensiunile noi sunt estimări.
+
+Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticla pe [stânga](https://benzwerk.de/article/5W45/Mercedes-W124-W201-Aussenspiegel-links-manuell-ORIGINAL-1248101116) și [dreapta](https://benzwerk.de/article/4RGR/Mercedes-W124-W201-Aussenspiegel-rechts-beheizt-elektrisch-ORIGINAL-1248101616). Am comparat și montajul din imaginile 4 și 11 și ornamentul C din imaginea 16 ale unui [190 D din 1992](https://angliacarauctions.co.uk/auctions/2706-14-Jun-2025/10297~1-1992-mercedes-190d-auto). Orientarea oglinzilor pentru atlas urmează planșele EPC ale mașinii cu volan pe stânga.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
