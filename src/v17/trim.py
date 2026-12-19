@@ -35,12 +35,13 @@ LIP_INSET, LIP_TUCK = 0., -.0001   # buza: la nivel cu aripa, cu muchia de sus p
 THICK = .003                       # grosime estimată
 PROUD_FRONT, PROUD_SIDE = .0005, .0003   # joc față de garnitura farului, respectiv față de far și aripă
 LEDGE, KNEE = .005, .006           # fața superioară înclinată: avans la bază și înălțimea porțiunii verticale
-LEDGE_Z = (.62, .6935)             # avansul scade lin până la rostul dintre far și semnalizare
+LEDGE_Z = (.52, .6935)             # avansul scade lin, pe 17 cm, până la rostul dintre far și semnalizare
 SEAM_Z, SEAM_GAP = .6935, .0020    # rostul vertical: capătul farului 635/636 (Z 692–696 mm) și începutul semnalizării
 CHAMFER = .0008
 RADIUS = .0025                     # muchia de jos rotunjită, ca pe fotografii
 SEAL_BACK, SEAL_DEPTH = .002, .004  # garnitura 146: 2 mm în spatele feței aripii, 4 mm adâncime
 RUBBER = 14                        # Cauciuc
+BLEND = .05                        # racordul coloanelor libere spre pielea aripii
 TAB = .0015                        # grosimea peretelui ascuns din spatele fâșiei 147
 STEP = .004
 
@@ -392,11 +393,14 @@ def skirt(atlas, i, base):
     points, index = rim(atlas, i)
     # Ultima coloană: ultimul vârf dinaintea buzei pasajului, unde marginea începe să coboare.
     drop = np.argmax(np.r_[np.diff(points[:, 1]) < -.003, True])
-    arch, arch_index = points[drop:], index[drop:]
-    # Buza pasajului: doar până la nivelul de jos al prelungirii, nu și pe sub ea.
-    stop = np.argmax(np.r_[arch[:, 1] < base, True])
-    arch, arch_index = arch[:max(stop, 2)], arch_index[:max(stop, 2)]
-    points, index = points[:drop+1], index[:drop+1]
+    # Buza pasajului: doar până la primul vârf sub nivelul de jos al prelungirii.
+    stop = drop+np.argmax(np.r_[points[drop:, 1] < base, True])
+    # Muchia buzei coboară ușor spre față; ultima coloană stă înaintea celui mai avansat punct
+    # al ei, ca banda de racord să nu se plieze peste coloanele anterioare.
+    front = points[drop:stop+1, 0].min()-.001
+    last = max(k for k in range(drop+1) if points[k, 0] <= front)
+    arch, arch_index = points[last:stop+1], index[last:stop+1]
+    points, index = points[:last+1], index[:last+1]
 
     def outer(candidates, direction):
         # Dintre vârfurile V16 din același punct, cel al pielii exterioare (normala spre exterior).
@@ -437,7 +441,7 @@ def skirt(atlas, i, base):
         dense_weld.append(weld[k])
     tops, surface, weld = np.array(dense_top), np.array(dense_normal), np.array(dense_weld)
     # Până la primul vârf sudat al pielii exterioare, coloanele nu sunt legate de aripă:
-    # le așez pe traseul neted de sub dispersor (cel al fâșiei), cu racord pe ultimii 2 cm.
+    # le așez pe traseul neted de sub dispersor (cel al fâșiei), cu racord pe ultimii 5 cm.
     first = np.argmax(weld >= 0)
     smooth_path = cut(outline(atlas, True), SEAM_Z+SEAM_GAP/2, None)*[1, side]
     length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(smooth_path, axis=0), axis=1))]
@@ -445,7 +449,7 @@ def skirt(atlas, i, base):
     reach_s = length[np.argmin(np.linalg.norm(smooth_path-target, axis=1))]
     s_cols = np.linspace(0, reach_s, first+1)[:-1]
     free = np.column_stack([np.interp(s_cols, length, smooth_path[:, k]) for k in (0, 1)])
-    blend = np.clip((s_cols-(reach_s-.02))/.02, 0, 1)[:, None]
+    blend = np.clip((s_cols-(reach_s-BLEND))/BLEND, 0, 1)[:, None]
     blend = blend*blend*(3-2*blend)
     free = free*(1-blend)+tops[:first][:, [0, 2]]*blend
     free_top = ceiling(atlas, free*[1, side], np.tile([-1., 0], (first, 1)), True)
@@ -457,8 +461,8 @@ def skirt(atlas, i, base):
     tangent /= np.linalg.norm(tangent, axis=1)[:, None]
     out = np.column_stack([-tangent[:, 1], tangent[:, 0]])
     out *= np.sign((out*(plan-CENTER*[1, side])).sum(1))[:, None]
-    out = np.convolve(np.pad(out[:, 0], 2, mode='edge'), np.ones(5)/5, 'valid')[:, None]*[1, 0] + \
-        np.convolve(np.pad(out[:, 1], 2, mode='edge'), np.ones(5)/5, 'valid')[:, None]*[0, 1]
+    out = np.convolve(np.pad(out[:, 0], 4, mode='edge'), np.ones(9)/9, 'valid')[:, None]*[1, 0] + \
+        np.convolve(np.pad(out[:, 1], 4, mode='edge'), np.ones(9)/9, 'valid')[:, None]*[0, 1]
     out /= np.linalg.norm(out, axis=1)[:, None]
     rings = []
     for (x, z), w, h, nrm in zip(plan, out, top, surface):
@@ -516,7 +520,8 @@ def skirt(atlas, i, base):
     welded[np.arange(len(rings))*m] = weld
     welded[len(rings)*m:] = arch_index[1:]
     # Rândul de sus: normalele aripii (sau interpolate între ele), ca umbrirea să continue.
-    n[np.arange(len(rings))*m] = surface
+    # Doar pe vârfurile sudate; pe coloanele libere normala vine din geometrie.
+    n[np.arange(len(rings))[weld >= 0]*m] = surface[weld >= 0]
     arch_unit = normal_v16[arch_index[1:]]/np.linalg.norm(normal_v16[arch_index[1:]], axis=1)[:, None]
     n[len(rings)*m:] = arch_unit
     return verts, faces, n, welded, dict(edge=rings[:, 1], out=out)

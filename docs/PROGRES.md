@@ -7,11 +7,11 @@ Claude • claude/pensive-rubin-dq60uh • de la 5bcbf0b (main după PR 3). ID-u
 Cod în src/v17/trim.py, rebuild.py, studio.py (materialul Cauciuc pentru 146, scenele 65 și 66), check.py și check_blender.py. Au trecut următoarele:
 
 * tests/current.py;
-* check.py, cu 2.549.558 de triunghiuri. Garnitura 146 nu are intersecții;
+* check.py. Garnitura 146 nu are intersecții;
 * usd.py;
 * studio.py și check_blender.py, cu bpy 5.3.1.
 
-Am inspectat scenele Cycles 64–66. Rămân o cută la racordul cu buza pasajului și o ușoară încrețire sub colțul din față al semnalizării.
+Am inspectat scenele Cycles 64–66. Am corectat cuta de lângă roată: ultima coloană stă înaintea buzei pasajului, iar racordul nu se mai pliază. Am corectat și încrețirea de sub colțul semnalizării: trecerea feței înclinate a fâșiei durează acum 17 cm, coloanele libere au un racord de 5 cm, iar normalele lor vin din geometrie. Cu aceste corecții, V17 are 2.549.442 de triunghiuri. Rămâne linia verticală a aripii V16, de la trecerea raft–piele. test_mobile.py numără acum 3 piese revizuite în grupul Bară față.
 
 ## V17 • aripile prelungite sub semnalizare • 19 decembrie 2026
 

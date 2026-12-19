@@ -18,7 +18,7 @@ SEAM = .6935-.001
 with (OUT/'Geometrie_V17.csv').open(encoding='utf-8-sig') as file:
     header, *rows = csv.reader(file, delimiter=';')
 assert len(rows) == len(set(r[0] for r in rows)) == 1252
-assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2549558
+assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2549442
 assert {int(r[0]) for r in rows if r[-1]=='V17'} == changed
 for i, node in enumerate(new.g['nodes']):
     if 'mesh' in node and i not in changed:
@@ -324,4 +324,4 @@ row = next(r for r in rows if r[0]=='1098')
 assert int(row[11]) == 82 == sum(len(new.mesh(p)[1]) for p in new.parts(1098)) and row[-1] == 'V17'
 assert new.data['geo9']['Structură față'][0][4] == 17
 print('V17 OK • 8 bandouri, 2 praguri, ambele bare, ornamentul sub faruri, aripile prelungite, garniturile farurilor și bară–aripă, colțul 1098 •', near,
-      'vecini fără intersecții • 1252 poziții • 2549558 triunghiuri')
+      'vecini fără intersecții • 1252 poziții • 2549442 triunghiuri')
