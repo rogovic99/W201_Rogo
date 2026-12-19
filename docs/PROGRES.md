@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V24 • profilul bordului și placa schimbătorului • 19 decembrie 2026
+
+Codex • codex/consola-v24 • bază V23 d161dc5. Planșă și comenzi în src/v24/fascia.py pentru 185, 203–205, 211, 480, 493, 498–500. Tunel în src/v24/tunnel.py pentru 481, 483, 484, 494, 497 și 979. Proprietarul confirmă patru geamuri electrice. [Comparații foto, estimări și reproducere](V24.md) și [inventar de surse](Surse.csv). În src/v24, base.py și rebuild.py generează atlasul și Geometrie_V24.csv cu 1.254 poziții, 2.970.101 triunghiuri și 1.238 de noduri păstrate din V23. Scenele 107–113 din studio.py includ placa izolată de manetă și profilul fără volan.
+
+Au trecut src/v23/check.py, src/v24/check.py, src/v24/check_blender.py, src/v24/usd.py, tests/current.py, tests/ui.py și tests/publish.py. Verificare vizuală locală a celor șapte randări. Fără probă pe mașină, în browser sau pe iPhone. Fișierele generate rămân locale.
+
 ## V23 • bord, volan și consolă • 19 decembrie 2026
 
 Codex • codex/bord-v23 • V22 din 01b8bc6. ID-uri 185, 203, 211, 438–441, 480, 481, 483, 484, 493, 494, 497, 500, 979, 1043, 1044, 1209 și 1213. Proprietarul confirmă lemnul doar pe placa schimbătorului și avariile jos. Fotografia privată a ghidat formele, fără a intra în proiect. Cotele rămân estimate. [Surse și limite](V23.md), [index](Surse.csv). În src/v23 se află dash.py, wheel.py, console.py, wood.py, details.py, shapes.py, base.py, rebuild.py, studio.py, usd.py și verificările. Inventarul Geometrie_V23.csv are 1.254 de poziții, 2.950.170 de triunghiuri și 1.234 de poziții identice cu V22.

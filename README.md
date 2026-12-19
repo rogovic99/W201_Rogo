@@ -21,6 +21,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V23 · Bord, volan și consolă](docs/V23.md) adaptează interiorul după fotografia mașinii.
 
+[V24 · Profilul bordului și consola cu patru geamuri electrice](docs/V24.md) revizuiește poziția comenzilor și geometria planșei.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
