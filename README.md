@@ -27,7 +27,7 @@ python src/v16/rebuild.py
 
 ## Pagina web
 
-`python tools/publish.py` pregătește `site/` cu atlasul V17 pentru Vercel. Folderul nu intră în Git. Publicarea o face proprietarul, de pe calculatorul lui, cu `vercel deploy site/`. Atlasul conține date EPC, așa că decide înainte dacă linkul poate fi public.
+`python tools/publish.py` pregătește `site/` cu cea mai nouă versiune a atlasului, acum V17, și o reconstruiește când codul din `src/vN` se schimbă. Folderul nu intră în Git. La fiecare versiune nouă, proprietarul rulează din nou scriptul și apoi `vercel deploy site/ --prod` de pe calculatorul lui. Atlasul conține date EPC, așa că decide înainte dacă linkul poate fi public.
 
 ## Arhiva și instrumentele pentru V12
 

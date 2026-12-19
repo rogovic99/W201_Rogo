@@ -1,12 +1,19 @@
-"""Pregătește folderul site/ pentru Vercel din atlasul V17 generat local.
+"""Pregătește folderul site/ pentru Vercel cu cea mai nouă versiune a atlasului.
 
-Folderul conține doar index.html (atlasul V17) și vercel.json. Nu copiază
-Blender, USDZ, EPC brut, referințe sau fotografii. site/ este ignorat de Git,
-la fel ca src/v17/generated, deci atlasul rămâne în afara depozitului.
+Versiunea implicită este cea mai mare N din src/vN/rebuild.py sau
+releases/vN/W201_VN.html. Atlasul se ia din releases/vN dacă a fost livrat,
+altfel din src/vN/generated, reconstruit cu src/vN/rebuild.py dacă lipsește
+sau dacă un fișier .py din src/vN e mai nou decât el. Versiunile intermediare
+nelivrate se reconstruiesc întâi, în ordine, pentru că o versiune poate porni
+din cea anterioară.
 
-    python tools/publish.py           # reconstruiește V17 dacă lipsește
-    python tools/publish.py --rebuild # reconstruiește V17 întotdeauna
-    vercel deploy site/            # pe calculatorul proprietarului
+site/ conține doar index.html, vercel.json și robots.txt. Nu copiază Blender,
+USDZ, EPC brut, referințe sau fotografii. site/ este ignorat de Git.
+
+    python tools/publish.py              # cea mai nouă versiune
+    python tools/publish.py --versiune 17
+    python tools/publish.py --rebuild    # reconstruiește oricum
+    vercel deploy site/                  # pe calculatorul proprietarului
 """
 import argparse
 import json
@@ -17,7 +24,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ATLAS = ROOT / 'src/v17/generated/W201_V17.html'
 SITE = ROOT / 'site'
 LIMIT = 100 * 1024 * 1024  # prag prudent pentru un singur fișier încărcat prin CLI
 
@@ -35,12 +41,57 @@ VERCEL = {
 }
 
 
-def check(html):
+def released(v):
+    return ROOT / f'releases/v{v}/W201_V{v}.html'
+
+
+def generated(v):
+    return ROOT / f'src/v{v}/generated/W201_V{v}.html'
+
+
+def versions():
+    found = {int(p.parent.name[1:]) for p in ROOT.glob('src/v*/rebuild.py') if p.parent.name[1:].isdigit()}
+    found |= {int(p.parent.name[1:]) for p in ROOT.glob('releases/v*/W201_V*.html') if p.parent.name[1:].isdigit()}
+    return sorted(found)
+
+
+def stale(v):
+    atlas = generated(v)
+    if not atlas.is_file():
+        return True
+    return any(p.stat().st_mtime > atlas.stat().st_mtime for p in (ROOT / f'src/v{v}').glob('*.py'))
+
+
+def atlas(version, force=False):
+    """Calea atlasului pentru versiune, reconstruind ce lipsește sau e învechit."""
+    if released(version).is_file():  # livrările nu se refac
+        return released(version)
+    chain = []
+    for v in versions():
+        if v > version:
+            break
+        if released(v).is_file():
+            chain = []  # o versiune livrată e o bază stabilă
+        elif (ROOT / f'src/v{v}/rebuild.py').is_file():
+            chain.append(v)
+    assert version in chain, f'V{version} nu are nici livrare, nici src/v{version}/rebuild.py'
+    dirty = False
+    for v in chain:
+        dirty = dirty or force or stale(v)
+        if dirty:  # dacă o bază s-a schimbat, tot ce urmează se reface
+            print(f'Reconstruiesc V{v}…', flush=True)
+            subprocess.run([sys.executable, 'rebuild.py'], cwd=ROOT / f'src/v{v}', check=True)
+    path = generated(version)
+    assert path.is_file(), f'src/v{version}/rebuild.py nu a scris {path.relative_to(ROOT)}'
+    return path
+
+
+def check(html, version):
     """Controale minime înainte de publicare. Ridică AssertionError."""
     size = html.stat().st_size
     assert size < LIMIT, f'atlasul are {size/2**20:.1f} MB, peste pragul de {LIMIT/2**20:.0f} MB'
     text = html.read_text(encoding='utf8')
-    assert '<title>W201 Atlas V17' in text, 'titlul nu indică V17'
+    assert f'<title>W201 Atlas V{version} ' in text, f'titlul nu indică V{version}'
     assert '<script>window.W201=' in text, 'lipsește modelul înglobat'
     # VIN Mercedes W201: WDB201 urmat de 8 caractere; nu trebuie să apară în clar
     vin = re.findall(r'WDB201[0-9A-HJ-NPR-Z]{8}', text)
@@ -50,18 +101,19 @@ def check(html):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--rebuild', action='store_true', help='reconstruiește V17 din V16')
+    parser.add_argument('--versiune', type=int, help='implicit cea mai nouă')
+    parser.add_argument('--rebuild', action='store_true', help='reconstruiește versiunile nelivrate')
     args = parser.parse_args()
-    if args.rebuild or not ATLAS.is_file():
-        subprocess.run([sys.executable, 'rebuild.py'], cwd=ATLAS.parents[1], check=True)
-    size = check(ATLAS)
+    version = args.versiune or versions()[-1]
+    path = atlas(version, args.rebuild)
+    size = check(path, version)
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
-    shutil.copyfile(ATLAS, SITE / 'index.html')
+    shutil.copyfile(path, SITE / 'index.html')
     (SITE / 'vercel.json').write_text(json.dumps(VERCEL, indent=2) + '\n', encoding='utf8')
     (SITE / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf8')
-    print(f'site/ gata • index.html {size/2**20:.1f} MB • vercel.json • robots.txt')
+    print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html {size/2**20:.1f} MB')
     print('Publicare, pe calculatorul proprietarului: vercel deploy site/ (preview) '
           'sau vercel deploy site/ --prod')
 

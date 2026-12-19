@@ -2,12 +2,13 @@
 
 ## V17 • pagină pentru Vercel • 19 decembrie 2026
 
-Claude • claude/elegant-einstein-ww9z8z • de la 5bcbf0b (main după PR 3). Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` reconstruiește atlasul V17 din V16 dacă lipsește și creează `site/` cu `index.html`, `vercel.json` și `robots.txt`. `site/` e ignorat de Git, ca și `src/v17/generated`. Antetele cer `noindex` și nu trimit referrer. Scriptul refuză un atlas peste 100 MB, fără titlul V17, fără modelul înglobat sau cu un VIN WDB201 în clar.
+Claude • claude/elegant-einstein-ww9z8z • de la 5bcbf0b (main după PR 3). Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` creează `site/` cu `index.html`, `vercel.json` și `robots.txt` pentru cea mai nouă versiune, adică cea mai mare N din `src/vN/rebuild.py` sau `releases/vN`. Cu `--versiune N` se alege alta. Atlasul vine din `releases/vN` dacă versiunea a fost livrată. Altfel vine din `src/vN/generated`, refăcut cu `rebuild.py` dacă lipsește sau dacă un `.py` din `src/vN` e mai nou. Versiunile nelivrate dintre ultima livrare și N se refac în ordine. Pentru V18 și următoarele, păstrați convenția `src/vN/rebuild.py` → `src/vN/generated/W201_VN.html` și titlul `W201 Atlas VN`. `site/` e ignorat de Git. Antetele cer `noindex` și nu trimit referrer. Scriptul refuză un atlas peste 100 MB, cu alt număr de versiune în titlu, fără modelul înglobat sau cu un VIN WDB201 în clar.
 
 Au trecut următoarele:
 
 * `src/v17/rebuild.py` și `check.py`, cu 1.252 de poziții și 2.547.878 de triunghiuri, la fel ca în PR 3;
-* `tests/publish.py`, cu patru cazuri pentru controalele de publicare;
+* `tests/current.py`;
+* `tests/publish.py`, cu cinci controale de publicare. Testul verifică și alegerea versiunii și lanțul V17 → V18 într-un depozit fals: refacerea are loc doar la schimbare și include tot ce urmează după versiunea schimbată;
 * atlasul din `site/`, servit prin HTTP local și deschis în Chromium headless la 430 × 932, fără erori de pagină.
 
 Nu am publicat nimic. Deploy-ul se face de proprietar cu `vercel deploy site/`, după ce decide dacă datele EPC pot fi publice și dacă pagina are nevoie de parolă. Nu am rulat `test_mobile.py`, pentru că lipsește Playwright pentru Python. Nu am testat pe iPhone și nici pe Vercel.
