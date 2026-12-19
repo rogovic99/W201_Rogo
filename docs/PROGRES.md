@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V26 • bord și volan • 19 decembrie 2026
+
+Codex • codex/bord-v26 • bază V25 a26b7d4. În src/v26, gauges.py actualizează 185 și 187–192, air.py actualizează 211, 438–441 și 493, audio.py modelează 978, steering.py remodelează 1209. marks.py generează marcajele. [Fotografii și cote estimate](V26.md) și [inventar de surse](Surse.csv). base.py și rebuild.py generează Geometrie_V26.csv și atlasul cu 1.254 poziții, 3.073.723 triunghiuri și 1.239 de noduri păstrate din V25. studio.py adaugă scenele 120–128.
+
+Verificate vizual cele nouă randări. Au trecut src/v25/check.py, src/v26/check.py, src/v26/check_blender.py, src/v26/usd.py, tests/current.py, tests/ui.py și tests/publish.py. Fără probă fizică, browser interactiv sau iPhone. Fișierele generate rămân locale.
+
 ## V25 • comenzile șoferului • 19 decembrie 2026
 
 Codex • codex/interior-v25 • bază V24 e1689b7. AGENTS.md cere explicit comparația cu fotografii reale și la rafinări. În src/v25, driver.py modelează perna 1213, emblema 1214, maneta 1215 și cilindrul 1218. shift.py modelează mânerul 1044. [Surse și estimări](V25.md) și [inventar](Surse.csv). base.py și rebuild.py generează atlasul și Geometrie_V25.csv cu 1.254 poziții, 2.993.549 triunghiuri și 1.249 de noduri păstrate din V24. studio.py adaugă scenele 114–119. usd.py elimină și geometriile vechi ale materialelor 151 și 152.
