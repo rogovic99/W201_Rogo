@@ -9,7 +9,8 @@ din cea anterioară.
 
 site/ conține index.html, vercel.json, robots.txt și imaginile din atlas:
 galerie/ (randările, WebP, plus miniaturi) și epc/ (planșele PNG, neschimbate),
-descărcate doar când sunt deschise. Modelul din index.html este comprimat cu
+descărcate doar când sunt deschise. Interfața din tools/web/ui se pune acum,
+prin tools/ui.py. Modelul din index.html este comprimat cu
 meshopt și verificat vârf cu vârf de tools/web/optimize.mjs. Atlasul din
 releases/ sau generated rămâne neatins. Nu copiază Blender, USDZ, EPC brut,
 referințe sau fotografii. site/ este ignorat de Git.
@@ -34,6 +35,10 @@ import sys
 import tempfile
 import zlib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ui
+from ui import swap
 
 ROOT = Path(__file__).resolve().parents[1]
 if hasattr(sys.stdout, 'reconfigure'):
@@ -125,12 +130,6 @@ def check(html, version):
     return size
 
 
-def swap(text, old, new, count):
-    """Înlocuiește exact `count` apariții; altfel vizualizatorul s-a schimbat și trebuie reverificat."""
-    assert text.count(old) == count, f'vizualizator schimbat: {text.count(old)} × {old!r}, așteptat {count}'
-    return text.replace(old, new)
-
-
 def picture(raw, width=None):
     """Randare în WebP; cu `width`, miniatură."""
     from PIL import Image
@@ -165,10 +164,8 @@ def split(text):
 
 def compress(data):
     """Comprimă modelul; optimize.mjs oprește publicarea dacă forma se abate."""
-    node, npm = shutil.which('node'), shutil.which('npm')
-    assert node and npm, 'lipsește Node.js 20+ (https://nodejs.org), necesar pentru compresia modelului'
-    if not (WEB / 'node_modules/gltfpack').is_dir():
-        subprocess.run([npm, 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=WEB, check=True)
+    ui.install()
+    node = shutil.which('node')
     with tempfile.TemporaryDirectory() as work:
         source, target = Path(work) / 'in.glb', Path(work) / 'out.glb'
         source.write_bytes(zlib.decompress(base64.b64decode(data['glbz'])))
@@ -198,6 +195,7 @@ def main():
     path = atlas(version, args.rebuild)
     size = check(path, version)
     head, data, tail, files = split(path.read_text(encoding='utf8'))
+    head, tail = ui.dress(head, tail, *ui.build())
     report = compress(data)
     page = head + MARK + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + tail
     clean(SITE)

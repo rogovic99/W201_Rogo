@@ -34,7 +34,7 @@ Atlasul este publicat la [w201-atlas.vercel.app](https://w201-atlas.vercel.app).
 
 Modificările care ating numai documentația nu republică site-ul. Publicarea poate fi repornită din GitHub, la Actions → Publicare atlas → Run workflow. Fluxul are nevoie de secretul `VERCEL_TOKEN`, creat de proprietar. Nu conecta depozitul din Vercel prin „Connect Git Repository”: ar publica toate fișierele lui.
 
-`python tools/publish.py` face același `site/` pe calculatorul tău, pentru control. Folderul nu intră în Git. Scriptul comprimă modelul pentru web și scoate galeria și planșele EPC în fișiere separate, descărcate doar la deschidere. Formele se verifică vârf cu vârf față de atlas, iar livrările rămân neschimbate. Ai nevoie de Node 20 sau mai nou și de pachetele din requirements.txt. Dacă GitHub Actions nu este disponibil, publicarea manuală se face cu `npx vercel@latest deploy site --project w201-atlas --prod`.
+`python tools/publish.py` face același `site/` pe calculatorul tău, pentru control. Folderul nu intră în Git. Scriptul comprimă modelul pentru web și scoate galeria și planșele EPC în fișiere separate, descărcate doar la deschidere. Tot acum pune interfața din `tools/web/ui` (React și Base UI), prin `tools/ui.py`; atlasele din releases și generated o păstrează pe cea veche. Formele se verifică vârf cu vârf față de atlas, iar livrările rămân neschimbate. Ai nevoie de Node 20 sau mai nou și de pachetele din requirements.txt. Dacă GitHub Actions nu este disponibil, publicarea manuală se face cu `npx vercel@latest deploy site --project w201-atlas --prod`.
 
 Proprietarul a aprobat ca datele din atlas să fie publice, dar nu și restul depozitului. Pagina nu apare în motoarele de căutare decât cu `--indexare`.
 
@@ -78,7 +78,8 @@ Dacă Blender nu este în PATH, folosește calea absolută între ghilimele dup�
 
 ## Alegerea fluxului
 
-* Pentru interfață, editează viewer/head.html, viewer/body.html sau JSON din viewer. Rulează `python tools/viewer.py pack`. Rezultatul este build/atlas.html. Codul JavaScript recuperat este deja compilat. Păstrează notificările de licență.
+* Pentru interfață, editează `tools/web/ui` și rulează `python tools/ui.py`. Rezultatul este build/W201_VN.html, cu cea mai nouă versiune. Vezi [Pagina web](#pagina-web).
+* Pentru codul 3D compilat din V12, editează viewer/head.html, viewer/body.html sau JSON din viewer și rulează `python tools/viewer.py pack`. Rezultatul este build/atlas.html. Păstrează notificările de licență.
 * Pentru geometria V12 extrage datele cu `python tools/viewer.py extract`. În build/assets găsești W201_V12.glb, datele EPC, HDRI brut, texturi și JSON. Folosește [metoda](docs/MODELARE.md) și [regulile comune](AGENTS.md). O modificare doar în Blender nu ajunge automat în atlas sau în USDZ.
 * Pentru regenerare istorică editează doar într-o copie de lucru. Rezultatele apar în build/replay. Schimbările din viewer nu se aplică automat acestui flux.
 * Pentru istoricul anterior V9 vezi [proveniența](docs/SURSE.md). Livrările vechi sunt păstrate și în afara directorului repo, în ZIP.

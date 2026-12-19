@@ -4,4 +4,6 @@ Metadatele glTF și viewer/vehicle.json atribuie modelul **Mercedes Benz 190** l
 
 Fișierele includ date EPC, desene, imagini, materiale și cod terț. Păstrați notificările existente. Nu se atribuie o licență comună întregii arhive. Licența menționată pentru model nu acoperă automat catalogul, fotografiile sau celelalte surse. Recomandarea pentru colaborare este păstrarea proiectului privat până la clarificarea drepturilor pentru distribuire. Imaginile personale sunt separate în directorul privat din arhivă.
 
+Interfața publicată include React, Base UI și Floating UI (licență MIT) și pictograme Lucide (licență ISC). Versiunile exacte sunt în tools/web/package-lock.json.
+
 Proiectul este o reconstrucție vizuală. Nu folosiți cotele modelului pentru fabricație, reparații sau confirmarea compatibilității unei piese.

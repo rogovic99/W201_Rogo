@@ -1,5 +1,17 @@
 # Jurnal de predare
 
+## Interfață nouă a viewerului • 19 decembrie 2026
+
+Claude • claude/viewer-interface-improvement-d73ada • de la e4637f8 (main după PR 6). Fără ID-uri rezervate. Geometria, releases, src/v17 și src/v18 nu se schimbă.
+
+Interfața este acum un strat separat, în `tools/web/ui` (React 19, Base UI 1.10, Lucide, esbuild). `tools/ui.py` o pune peste atlas la publicare, deci o primește orice versiune nouă. Atlasele din releases și generated păstrează interfața veche; pentru o copie locală cu cea nouă rulați `python tools/ui.py`, care scrie în `build/`. Vechile panouri rămân ascunse în pagină, pentru că codul compilat le caută după ID. Legătura cu modelul este `tools/web/ui/viewer.js`, iar cele zece înlocuiri din codul compilat sunt în `PATCHES` din `tools/ui.py`. Dacă o versiune schimbă textul căutat, publicarea se oprește și cere reverificare.
+
+Ce se schimbă la folosire: un singur panou cu lista, fișa piesei doar la selecție, o bară de instrumente jos și etichete pentru starea activă. Căutarea acoperă și componentele, codurile OEM și denumirile EPC. O piesă aleasă din listă este adusă în cadru; capota se ridică, caroseria devine transparentă sau piesa se izolează dacă altfel nu se vede. Escape dă înapoi un singur pas. Pe telefon, lista și fișa sunt panouri trase de jos.
+
+Am corectat și o greșeală veche: „Apropie” și „Doar componenta” duceau camera la 4,5 cm de orice piesă. Scena nu se mai redesenează în repaus (de la circa 165 de treceri pe secundă la 0, pe RTX 4060), iar Fotorealist nu mai reconstruiește scena la selecție (sub 0,5 s în loc de 7–8 s). Imaginea păstrată în repaus diferă de una redesenată cu cel mult 1 din 255. index.html crește cu circa 0,5 MB, la 17,5 MB pentru V18.
+
+Au trecut tests/ui.py, tests/publish.py, tests/current.py și src/v17/check.py. În browser, la 1440 × 900, 1024 × 768 și 375 × 812, am verificat căutarea, selecția, izolarea, secțiunea, luminile, catalogul EPC, galeria, exporturile PNG și GLB și gesturile, simulate. Am ales pe rând din listă toate cele 184 de ansambluri; 21 sunt izolate automat pentru că sunt acoperite de alte piese. După integrarea V18 în ramură am refăcut construcția, testele și selecția celor 186 de ansambluri pe V18. Nu am testat pe un telefon real.
+
 ## V18 • evacuare, podea spate, geamuri și exterior • 19 decembrie 2026
 
 Claude • claude/refine-3d-model-exterior-2ab20e • de la e4637f8 (main după PR 6), bază V17. ID-uri rezervate: 12–16, 78, 79, 153, 203, 204, 298, 306, 314, 316, 318, 320, 323, 408, 416, 507–511, 698, 701, 704, 707, 741, 910, 956–958, 960, 961, 1013–1015, 1049, 1050, 1103, 1111–1114, 1141–1144, 1200–1203, 1236 și cele noi, 1409 și 1410.
