@@ -4,7 +4,7 @@
 
 Codex pe `codex/traversa-v20`, pornind din 1656635 după integrarea V19. În src/v20/nose.py am corectat marginea capotei 348, cablul 95, garniturile 620/636, panoul 1101, întăriturile 1171 și prinderea 1173. Referințele reale, cotele și comenzile sunt în [V20](V20.md) și [Surse.csv](Surse.csv). Inventarul Geometrie_V20.csv are 1.254 poziții și 2.786.323 triunghiuri.
 
-Au trecut tests/current.py, src/v19/check.py, src/v20/check.py, src/v20/check_blender.py, tests/ui.py, tests/publish.py, controlul USDZ și compresia locală. Am verificat cele patru randări și piesele izolate. La 131 de poziții ale capotei nu apar intersecții cu farurile și structura testată. V20 este locală. Site-ul rămâne pe V19.
+Au trecut tests/current.py, src/v19/check.py, src/v20/check.py, src/v20/check_blender.py, tests/ui.py, tests/publish.py, controlul USDZ și compresia locală. Am verificat cele patru randări și piesele izolate. La 131 de poziții ale capotei nu apar intersecții cu farurile și structura testată. Publicarea V20 pe w201-atlas.vercel.app se face prin fluxul GitHub după integrarea în main, cu verificarea paginii online față de fișierul construit.
 
 ## V19 • control înainte de publicare • 19 decembrie 2026
 
