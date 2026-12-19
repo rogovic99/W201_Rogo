@@ -10,6 +10,8 @@ index.html scade de la 75,6 la 16,2 MB, iar prima încărcare, cu gzip, de la 53
 
 A trecut tests/publish.py, care verifică și respingerea unui model cu un vârf mutat cu 1 mm. În browser am comparat cu originalul șase vederi (față, lateral, spate, motor, interior, dedesubt): cel mult 0,053% dintre pixeli diferă cu peste 32 din 255. Au mers galeria, catalogul EPC și exportul GLB, cu toate triunghiurile. La pornire nu se descarcă nicio imagine din galerie sau catalog. Nu am măsurat viteza pe telefon și nu am testat pe iPhone.
 
+Publicat pe 19 decembrie 2026, la cererea proprietarului: https://w201-atlas.vercel.app (proiectul w201-atlas). Pagina online este identică cu site/index.html, transferul inițial este de 10,3 MB, toate cele 298 de imagini răspund, iar celelalte fișiere din depozit nu sunt accesibile.
+
 ## Publicare pe Vercel • verificare pe Windows • 19 decembrie 2026
 
 Claude • claude/vercel-hosting-setup-72f3e6 • de la ce1da9c (main după PR 4), cu claude/elegant-einstein-ww9z8z integrată. Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` afișează corect diacriticele în consola Windows și păstrează `site/.vercel` la republicare. Proiectul Vercel propus se numește `w201-atlas`.
