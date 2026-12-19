@@ -12,7 +12,7 @@ with sync_playwright() as pl:
     page.goto((Path(__file__).resolve().parent/'generated/W201_V17.html').as_uri(), timeout=90000)
     for title, count, name in [('Bandouri laterale', 8, 'Bandou ușă față stânga'),
                                ('Praguri exterioare', 2, 'Înveliș prag dreapta'),
-                               ('Bară față', 2, 'Bară față cu bandă protecție'),
+                               ('Bară față', 3, 'Bară față cu bandă protecție'),
                                ('Bară spate', 2, 'Bară spate cu bandă protecție')]:
         group = page.locator('details.geo9').filter(has=page.locator('summary').filter(has_text=title+' ·'))
         group.locator('summary').click(timeout=90000)

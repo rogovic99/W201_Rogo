@@ -1,5 +1,18 @@
 # Jurnal de predare
 
+## V17 • garnitura bară–aripă și rostul de sub far • 19 decembrie 2026
+
+Claude • claude/pensive-rubin-dq60uh • de la 5bcbf0b (main după PR 3). ID-uri rezervate 146 și 147. Pornesc de la capturile proprietarului din atlas. Garnitura 146 ieșea ca o plăcuță Sacco în afara colțului. Acum e o bandă de cauciuc în rostul dintre bară și aripă, de la far până la pasaj. Fâșia 147 primește în spate un perete ascuns, coborât spre bară. De jos și din față nu se mai vede prin rosturi. Vezi [cotele](V17.md#ornament-sub-faruri-147-aripile-7677-garniturile-633649-și-colțul-1098).
+
+Cod în src/v17/trim.py, rebuild.py, studio.py (materialul Cauciuc pentru 146, scenele 65 și 66), check.py și check_blender.py. Au trecut următoarele:
+
+* tests/current.py;
+* check.py. Garnitura 146 nu are intersecții;
+* usd.py;
+* studio.py și check_blender.py, cu bpy 5.3.1.
+
+Am inspectat scenele Cycles 64–66. Am corectat cuta de lângă roată: ultima coloană stă înaintea buzei pasajului, iar racordul nu se mai pliază. Am corectat și încrețirea de sub colțul semnalizării: trecerea feței înclinate a fâșiei durează acum 17 cm, coloanele libere au un racord de 5 cm, iar normalele lor vin din geometrie. Cu aceste corecții, V17 are 2.549.442 de triunghiuri. Rămâne linia verticală a aripii V16, de la trecerea raft–piele. test_mobile.py numără acum 3 piese revizuite în grupul Bară față.
+
 ## V17 • aripile prelungite sub semnalizare • 19 decembrie 2026
 
 Claude • claude/pensive-rubin-dq60uh • de la fb635c4 (main după PR 2). ID-uri rezervate 147, 76, 77, 633 și 649, plus 1098, neschimbat față de PR 2. Proprietarul a precizat că pe mașina lui suprafața de sub semnalizare face parte din aripă, care e dintr-o bucată, fără margine spre roată. Fâșia 147 se oprește la rostul de sub îmbinarea far–semnalizare (|Z| 693,5 mm). Aripa 76/77 e prelungită din propria margine V16 până la rostul barei: e sudată pe pielea exterioară, are o rază de 2,5 mm jos și se racordează la buza pasajului. Garniturile farurilor 633/649 sunt tăiate la rost. Muchia de jos e dreaptă și la fel pentru fâșie și aripă. Vezi [cotele](V17.md#ornament-sub-faruri-147-aripile-7677-garniturile-633649-și-colțul-1098).

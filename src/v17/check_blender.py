@@ -54,8 +54,10 @@ for obj in (front,bumper):
 print('OK • bandă față și margini Sacco')
 trim = scene.objects['Bară față · 02 Ornamente superioare sub faruri']
 corner = scene.objects['Structură față · 00 Carcase roți față (aripi interioare)']
-assert len(trim.data.polygons) == 3820 and len(corner.data.polygons) == 82
-for name, count in (('Aripă față stânga', 9593), ('Aripă față dreapta', 9719)):
+assert len(trim.data.polygons) == 4516 and len(corner.data.polygons) == 82
+seal = scene.objects['Bară față · 01 Garnituri bară – aripă']
+assert seal.data.materials[0] == bpy.data.materials['Cauciuc'] and len(seal.data.polygons) == 1296
+for name, count in (('Aripă față stânga', 9563), ('Aripă față dreapta', 9673)):
     wing = scene.objects[name]
     assert len(wing.data.polygons) == count and not wing.data.validate()
     assert [m.name for m in wing.data.materials][0] == 'Vopsea 355' and wing.data.has_custom_normals
