@@ -8,7 +8,7 @@ old = Atlas(BASE/'W201_V16.html')
 new = Atlas(OUT/'W201_V17.html')
 assert old.g['nodes'] == new.g['nodes'][:1407]
 assert new.g['scenes'][0]['nodes'] == old.g['scenes'][0]['nodes']+[1407,1408]
-changed = set(range(137,145)) | {1407,1408,76,77,147,150,152,153,633,649,1098}
+changed = set(range(137,145)) | {1407,1408,76,77,146,147,150,152,153,633,649,1098}
 assert new.buf[:len(old.buf)] == old.buf
 assert len(new.data['registry']) == 184
 assert 'EXTERIOR V17' in new.post and 'W201 Atlas V17' in new.pre
@@ -18,7 +18,7 @@ SEAM = .6935-.001
 with (OUT/'Geometrie_V17.csv').open(encoding='utf-8-sig') as file:
     header, *rows = csv.reader(file, delimiter=';')
 assert len(rows) == len(set(r[0] for r in rows)) == 1252
-assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2547878
+assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2549558
 assert {int(r[0]) for r in rows if r[-1]=='V17'} == changed
 for i, node in enumerate(new.g['nodes']):
     if 'mesh' in node and i not in changed:
@@ -199,11 +199,12 @@ for side in (1,-1):
     # De la grila 709 (Z 353 mm) până la rostul de la capătul farului (Z 693,5 mm, joc 1,5 mm).
     assert .355 < abs(half[:,2]).min() < .362 and np.isclose(abs(half[:,2]).max(), .6925, atol=3e-5)
     # Muchia de jos este dreaptă sub far: aceeași înălțime pe toată porțiunea |Z| < 620 mm.
-    base = half[:,1].min()
+    # Nivelul muchiei de jos (peretele ascuns din spate coboară mai jos, spre bară).
+    base = half[half[:,1] > .5445][:,1].min()
+    assert half[:,1].min() > .5395
     front = half[abs(half[:,2]) < .62]
     assert .544 <= base < .549 and half[:,1].max() <= .5715
-    assert np.allclose(np.sort(np.unique(front[:,1].round(6)))[0], base, atol=1e-6)
-    low = front[front[:,1] < base+.00005]
+    low = front[(front[:,1] > base-1e-6) & (front[:,1] < base+.00005)]
     assert np.ptp(low[:,1]) < 1e-6, np.ptp(low[:,1])
     # Sub far rămâne sub dispersor (564 mm), sub aripă urcă până sub marginea ei (566–572 mm).
     assert half[abs(half[:,2]) < .69][:,1].max() <= .5636
@@ -284,6 +285,22 @@ for i, side in ((76,-1),(77,1)):
                 edges = np.vstack([o[:,[0,1]],o[:,[1,2]],o[:,[2,0]]])
                 assert crossings(own,o) == crossings(edges,t) == 0, (i, node['name'])
 
+# Garnitura bară–aripă 146: cauciuc, sub marginea de jos, retrasă din fața aripii, fără intersecții.
+(seal,) = new.parts(146)
+assert seal['material'] == 14
+v, f = new.mesh(seal)
+assert v[:,1].max() < base and len(f) == int(next(r for r in rows if r[0]=='146')[11])
+t = v[f].astype(float)
+lo, hi = t.reshape(-1,3).min(0)-.01, t.reshape(-1,3).max(0)+.01
+own = np.vstack([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]])
+for j, node in enumerate(new.g['nodes']):
+    if 'mesh' in node and j != 146:
+        o = triangles(new,j)
+        o = o[((o.min(1) <= hi) & (o.max(1) >= lo)).all(1)]
+        if len(o):
+            edges = np.vstack([o[:,[0,1]],o[:,[1,2]],o[:,[2,0]]])
+            assert crossings(own,o) == crossings(edges,t) == 0, ('146', node['name'])
+
 # Garniturile inferioare ale farurilor 633/649: tăiate la rost, cu capac, restul ca în V16.
 for i in (633, 649):
     v, f = new.mesh(new.parts(i)[0])
@@ -306,5 +323,5 @@ for before, after in zip(old.parts(1098)[1:], new.parts(1098)):
 row = next(r for r in rows if r[0]=='1098')
 assert int(row[11]) == 82 == sum(len(new.mesh(p)[1]) for p in new.parts(1098)) and row[-1] == 'V17'
 assert new.data['geo9']['Structură față'][0][4] == 17
-print('V17 OK • 8 bandouri, 2 praguri, ambele bare, ornamentul sub faruri, aripile prelungite, garniturile farurilor și colțul 1098 •', near,
-      'vecini fără intersecții • 1252 poziții • 2547878 triunghiuri')
+print('V17 OK • 8 bandouri, 2 praguri, ambele bare, ornamentul sub faruri, aripile prelungite, garniturile farurilor și bară–aripă, colțul 1098 •', near,
+      'vecini fără intersecții • 1252 poziții • 2549558 triunghiuri')
