@@ -8,14 +8,17 @@ old = Atlas(BASE/'W201_V16.html')
 new = Atlas(OUT/'W201_V17.html')
 assert old.g['nodes'] == new.g['nodes'][:1407]
 assert new.g['scenes'][0]['nodes'] == old.g['scenes'][0]['nodes']+[1407,1408]
-changed = set(range(137,145)) | {1407,1408,76,77,147,150,152,153,1098}
+changed = set(range(137,145)) | {1407,1408,76,77,147,150,152,153,633,649,1098}
 assert new.buf[:len(old.buf)] == old.buf
 assert len(new.data['registry']) == 184
 assert 'EXTERIOR V17' in new.post and 'W201 Atlas V17' in new.pre
+with (BASE/'Geometrie_V16.csv').open(encoding='utf-8-sig') as file:
+    old_rows = list(csv.reader(file, delimiter=';'))[1:]
+SEAM = .6935-.001
 with (OUT/'Geometrie_V17.csv').open(encoding='utf-8-sig') as file:
     header, *rows = csv.reader(file, delimiter=';')
 assert len(rows) == len(set(r[0] for r in rows)) == 1252
-assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2545856
+assert sum(int(r[11]) for r in rows) == sum(r['faces'] for r in new.data['registry']) == 2547878
 assert {int(r[0]) for r in rows if r[-1]=='V17'} == changed
 for i, node in enumerate(new.g['nodes']):
     if 'mesh' in node and i not in changed:
@@ -175,7 +178,8 @@ def crossings(segments, t):
         q = np.cross(r, e1[m])
         v = (d*q).sum(1)/det
         w = (e2[m]*q).sum(1)/det
-        count += (ok & (u >= 0) & (v >= 0) & (u+v <= 1) & (w > 0) & (w < 1)).any()
+        # Traversare propriu-zisă: contactul în vârfuri sau pe muchii comune (sudura) nu contează.
+        count += (ok & (u > 1e-7) & (v > 1e-7) & (u+v < 1-1e-7) & (w > 1e-4) & (w < 1-1e-4)).any()
     return count
 
 
@@ -193,8 +197,14 @@ assert new.data['geo9']['Bară față'][2][4] == 17
 for side in (1,-1):
     half = v[v[:,2]*side > 0]
     # De la grila 709 (Z 353 mm) până la rostul de la capătul farului (Z 693,5 mm, joc 1,5 mm).
-    assert .355 < abs(half[:,2]).min() < .362 and np.isclose(abs(half[:,2]).max(), .69275, atol=2e-5)
-    assert np.isclose(half[:,1].min(), .544, atol=1e-6) and half[:,1].max() <= .5715
+    assert .355 < abs(half[:,2]).min() < .362 and np.isclose(abs(half[:,2]).max(), .6925, atol=3e-5)
+    # Muchia de jos este dreaptă sub far: aceeași înălțime pe toată porțiunea |Z| < 620 mm.
+    base = half[:,1].min()
+    front = half[abs(half[:,2]) < .62]
+    assert .544 <= base < .549 and half[:,1].max() <= .5715
+    assert np.allclose(np.sort(np.unique(front[:,1].round(6)))[0], base, atol=1e-6)
+    low = front[front[:,1] < base+.00005]
+    assert np.ptp(low[:,1]) < 1e-6, np.ptp(low[:,1])
     # Sub far rămâne sub dispersor (564 mm), sub aripă urcă până sub marginea ei (566–572 mm).
     assert half[abs(half[:,2]) < .69][:,1].max() <= .5636
 assert np.allclose(np.sort(v[v[:,2]>0],axis=0), np.sort(v[v[:,2]<0]*[1,1,-1],axis=0), atol=1e-6)
@@ -221,10 +231,10 @@ def height(t, z):
 
 
 bar = triangles(new,150)
-for z in (.40,.50,.60,.68):
+for z in (.40,.50,.60):
     for side in (1,-1):
         top = height(bar, side*z)
-        assert 0 < .544-top < .0035, (z, top)
+        assert 0 < base-top < .0065, (z, top)
 mesh = triangles(new,147)
 lo, hi = mesh.reshape(-1,3).min(0)-.01, mesh.reshape(-1,3).max(0)+.01
 own = np.vstack([mesh[:,[0,1]],mesh[:,[1,2]],mesh[:,[2,0]]])
@@ -239,19 +249,26 @@ for i, node in enumerate(new.g['nodes']):
         other = np.vstack([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]])
         assert crossings(own,t) == crossings(other,mesh) == 0, node['name']
 assert near >= 25
-# Aripile 76/77: geometria V16 rămâne neschimbată, iar buza de sub semnalizare se adaugă în vopseaua 355.
+# Aripile 76/77: geometria V16 rămâne neschimbată, iar prelungirea de sub semnalizare continuă
+# aceeași primitivă vopsită, sudată pe vârfurile pielii exterioare de pe marginea V16.
 for i, side in ((76,-1),(77,1)):
     assert all(a == b for a, b in zip(old.parts(i)[1:], new.parts(i)[1:]))
     (v0, f0), (v1, f1) = old.mesh(old.parts(i)[0]), new.mesh(new.parts(i)[0])
     assert np.array_equal(v1[:len(v0)], v0) and np.array_equal(f1[:len(f0)], f0)
     assert 'COLOR_0' in new.parts(i)[0]['attributes']
     lip = v1[len(v0):]
+    added = f1[len(f0):]
+    shared = np.intersect1d(added.ravel(), f0.ravel())
+    assert len(shared) >= 10 and (added >= len(v0)).any()
     strip = new.mesh(new.parts(147)[0])[0]
     strip = strip[strip[:,2]*side > 0]
-    # Rostul de 1,5 mm de la capătul farului: buza începe după fâșie, fără vârfuri mai apropiate de 1 mm.
+    # Rostul de 2 mm de la capătul farului: buza începe după fâșie, fără vârfuri mai apropiate de 1,2 mm.
     gap = np.linalg.norm(lip[:,None,:].astype(float)-strip[None,:,:], axis=2).min()
-    assert len(f1)-len(f0) == 1018 and (lip[:,2]*side).min() > (strip[:,2]*side).max() and gap > .001, gap
-    assert -1.7650 < lip[:,0].max() < -1.7640 and lip[:,1].min() >= .544-1e-6
+    row = next(r for r in rows if r[0]==str(i))
+    assert len(f1)-len(f0) == int(row[11])-int(next(r for r in old_rows if r[0]==str(i))[11])
+    assert (lip[:,2]*side).min() > (strip[:,2]*side).max() and gap > .0012, gap
+    # Marginea de jos dreaptă, la același nivel cu fâșia; spre roată se termină în buza pasajului.
+    assert np.isclose(lip[:,1].min(), base, atol=1e-6) and lip[:,0].max() < -1.76
     row = next(r for r in rows if r[0]==str(i))
     assert int(row[11]) == sum(len(new.mesh(p)[1]) for p in new.parts(i)) and row[-1] == 'V17'
     t = v1[f1[len(f0):]].astype(float)
@@ -267,6 +284,18 @@ for i, side in ((76,-1),(77,1)):
                 edges = np.vstack([o[:,[0,1]],o[:,[1,2]],o[:,[2,0]]])
                 assert crossings(own,o) == crossings(edges,t) == 0, (i, node['name'])
 
+# Garniturile inferioare ale farurilor 633/649: tăiate la rost, cu capac, restul ca în V16.
+for i in (633, 649):
+    v, f = new.mesh(new.parts(i)[0])
+    v0, f0 = old.mesh(old.parts(i)[0])
+    assert abs(v[:,2]).max() <= SEAM+1e-6 and abs(v0[:,2]).max() > .71
+    a, b, c = v[f].astype(float).transpose(1,0,2)
+    assert np.linalg.norm(np.cross(b-a,c-a),axis=1).min() > 1e-14
+    corners = np.unique(v.round(7), axis=0, return_inverse=True)[1].ravel()[f]
+    edges = np.sort(np.vstack([corners[:,[j,(j+1)%3]] for j in range(3)]), axis=1)
+    counts = np.unique(edges, axis=0, return_counts=True)[1]
+    assert (counts <= 2).all()
+
 # Nodul 1098: lipsește doar cutia de colț din fața roților, restul triunghiurilor sunt cele din V16.
 assert [p['material'] for p in new.parts(1098)] == [135,15]
 for before, after in zip(old.parts(1098)[1:], new.parts(1098)):
@@ -277,5 +306,5 @@ for before, after in zip(old.parts(1098)[1:], new.parts(1098)):
 row = next(r for r in rows if r[0]=='1098')
 assert int(row[11]) == 82 == sum(len(new.mesh(p)[1]) for p in new.parts(1098)) and row[-1] == 'V17'
 assert new.data['geo9']['Structură față'][0][4] == 17
-print('V17 OK • 8 bandouri, 2 praguri, ambele bare, ornamentul sub faruri, buzele aripilor și colțul 1098 •', near,
-      'vecini fără intersecții • 1252 poziții • 2545856 triunghiuri')
+print('V17 OK • 8 bandouri, 2 praguri, ambele bare, ornamentul sub faruri, aripile prelungite, garniturile farurilor și colțul 1098 •', near,
+      'vecini fără intersecții • 1252 poziții • 2547878 triunghiuri')

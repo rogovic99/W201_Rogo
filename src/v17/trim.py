@@ -20,6 +20,7 @@ MIRROR = {635: 619, 636: 620, 637: 621, 646: 630, 647: 631, 649: 633, 77: 76}
 CENTER = np.array([-1.70, .40])    # pol pentru razele în plan (X, Z)
 START = (-2.09, .356)              # lângă rama grilei 709, care se termină la Z 353 mm
 HULL_X = -1.90
+RIM_START = np.array([-2.0105, .5643, .7015])   # colțul aripii 77 sub semnalizare, V16
 STOP_X = -1.772                    # capătul conturului; după el aripa coboară în pasaj la X −1.762 m
 END_X = -1.7648                    # prelungire dreaptă până la 0,6 mm de buza verticală a pasajului din aripa 77 (X −1.7637 m)
 CUT_LAMP, CUT_FENDER, CUT_SEAL = .567, .578, .556   # înălțimile secțiunilor orizontale
@@ -29,13 +30,15 @@ LIP = 1098                         # carcase roți față, cu buza de colț din 
 PAINT = 15                         # Vopsea 355, ca aripa 77
 CORNER_X, CORNER_Y, CORNER_Z = -1.757, .536, .68   # colțul din fața roții, după centrul triunghiului
 TOP = .5635                        # sub farul și semnalizarea de la 564 mm
-CLEAR = .0003                      # joc sub far, semnalizare și aripă
+CLEAR = .0003                      # joc sub far și semnalizare
+LIP_INSET, LIP_TUCK = 0., -.0001   # buza: la nivel cu aripa, cu muchia de sus pe marginea ei (0,1 mm sub)
 THICK = .003                       # grosime estimată
 PROUD_FRONT, PROUD_SIDE = .0005, .0003   # joc față de garnitura farului, respectiv față de far și aripă
 LEDGE, KNEE = .005, .006           # fața superioară înclinată: avans la bază și înălțimea porțiunii verticale
 LEDGE_Z = (.62, .6935)             # avansul scade lin până la rostul dintre far și semnalizare
-SEAM_Z, SEAM_GAP = .6935, .0015    # rostul vertical: capătul farului 635/636 (Z 692–696 mm) și începutul semnalizării
+SEAM_Z, SEAM_GAP = .6935, .0020    # rostul vertical: capătul farului 635/636 (Z 692–696 mm) și începutul semnalizării
 CHAMFER = .0008
+RADIUS = .0025                     # muchia de jos rotunjită, ca pe fotografii
 STEP = .004
 
 
@@ -74,22 +77,25 @@ def turn(a, b, c):
     return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
 
 
-def outline(atlas):
+def outline(atlas, inset=False):
     # Aripa coboară doar la 566–572 mm pe colț, deci se taie puțin mai sus.
-    lamp = np.vstack([section(triangles(atlas, LAMP+(FENDER,)), CUT_LAMP),
+    lamp = section(triangles(atlas, LAMP), CUT_LAMP)
+    wing = np.vstack([section(triangles(atlas, (FENDER,)), CUT_LAMP),
                       section(triangles(atlas, (FENDER,)), CUT_FENDER)])
     seal = section(triangles(atlas, (SEAL,)), CUT_SEAL)
-    lamp = lamp[(lamp[:, :, 0] < STOP_X+.004).all(1)]
+    wing = wing[(wing[:, :, 0] < STOP_X+.004).all(1)]
     first = np.arctan2(START[1]-CENTER[1], CENTER[0]-START[0])
     last = np.arctan2(.80-CENTER[1], CENTER[0]-STOP_X)
     rows = []
     for angle in np.linspace(first, last, 4000):
         d = np.array([-np.cos(angle), np.sin(angle)])
-        t_lamp, t_seal = reach(lamp, d), reach(seal, d)
-        if np.isnan(t_lamp):
+        t_lamp, t_wing, t_seal = reach(lamp, d), reach(wing, d), reach(seal, d)
+        if np.isnan(t_lamp) and np.isnan(t_wing):
             continue
-        # Fața exterioară: cu 0,5 mm + grosimea în fața garniturii farului, cu 1 mm în afara farului și aripii.
-        rows.append((angle, np.nanmax([t_seal+PROUD_FRONT+THICK, t_lamp+PROUD_SIDE])))
+        # Fața exterioară: 0,5 mm + grosimea în fața garniturii farului, 0,3 mm în afara farului.
+        # Fâșia stă și în afara aripii. Buza continuă suprafața aripii, la nivel cu ea.
+        t_wing = t_wing-LIP_INSET if inset else t_wing+PROUD_SIDE
+        rows.append((angle, np.nanmax([t_seal+PROUD_FRONT+THICK, t_lamp+PROUD_SIDE, t_wing])))
     angle, radius = np.array(rows).T
     # Maxim pe 41 de raze, apoi două medii pe 21: elimină zgomotul secțiunilor, fără să intre în piese.
     radius = np.max([np.pad(radius, 20, mode='edge')[k:k+len(radius)] for k in range(41)], 0)
@@ -136,34 +142,33 @@ def rays(t):
     return heights
 
 
-def floor(atlas, path, normal):
+def floor(atlas, path, normal, advance):
     """Marginea inferioară: rost minim peste bara 150 și garnitura 146."""
     t = triangles(atlas, (146, 150))
     t = t[(t[:, :, 1].max(1) > .53) & (t[:, :, 0].min(1) < STOP_X+.01) & (t[:, :, 2].max(1) > .3)]
     heights = rays(t)
     bottom = []
-    for p, n in zip(path, normal):
-        y = np.concatenate([heights(q) for q in (p+n*(LEDGE+.001), p+n*LEDGE/2, p+n*.001,
-                                                  p-n*THICK/2, p-n*(THICK+.001))])
+    for p, n, f in zip(path, normal, advance):
+        # Doar sub amprenta reală a profilului, cu 1 mm în plus pe fiecare parte.
+        y = np.concatenate([heights(q) for q in (p+n*(f+.001), p+n*f/2, p-n*THICK/2, p-n*(THICK+.001))])
         y = y[y < .552]
         bottom.append(max(BOTTOM, y.max()+SEAM) if len(y) else BOTTOM)
-    bottom = np.array(bottom)
-    # Maxim pe 15 puncte (6 cm), apoi medie: muchia rămâne continuă și peste bară.
-    bottom = np.max([np.pad(bottom, 7, mode='edge')[k:k+len(bottom)] for k in range(15)], 0)
-    return np.maximum(bottom, np.convolve(np.pad(bottom, 7, mode='edge'), np.ones(15)/15, 'valid'))
+    return np.array(bottom)
 
 
-def ceiling(atlas, path, normal):
+
+
+def ceiling(atlas, path, normal, lip=False):
     """Înălțimea superioară: sub far, semnalizare și marginea aripii."""
-    t = triangles(atlas, LAMP+(FENDER, SEAL))
+    t = triangles(atlas, LAMP+((SEAL,) if lip else (FENDER, SEAL)))
     t = t[(t[:, :, 1].max(1) > .549) & (t[:, :, 0].min(1) < STOP_X+.01) & (t[:, :, 2].max(1) > .3)]
     heights = rays(t)
-    wall = triangles(atlas, (FENDER,))
+    wall = triangles(atlas, (FENDER,)+((647, 646, 637) if lip else ()))
     wall = wall[(wall[:, :, 1].min(1) < .60) & (wall[:, :, 0].min(1) < STOP_X+.01) & (wall[:, :, 2].max(1) > .6)]
     fender = wall[:, :, [0, 2]]
     top = []
     for p, n in zip(path, normal):
-        lowest = np.inf
+        lowest, edge = np.inf, np.inf
         # Raze verticale prin fața, mijlocul și spatele profilului.
         for q in (p-n*.0003, p-n*THICK/2, p-n*(THICK-.0003)):
             y = heights(q)
@@ -180,9 +185,14 @@ def ceiling(atlas, path, normal):
                 if ac[i]*ac[j] < 0:
                     f = ac[i]/(ac[i]-ac[j])
                     y, depth = tri[i, 1]+f*(tri[j, 1]-tri[i, 1]), al[i]+f*(al[j]-al[i])
-                    if -.008 < depth < .0005 and y > .5515:
-                        lowest = min(lowest, y)
-        top.append(np.nan if np.isinf(lowest) else min(lowest-CLEAR, .575))
+                    if -.008 < depth < .0015 and y > .5515:
+                        edge = min(edge, y)
+        if lip:
+            # Muchia de sus a buzei urmează marginea aripii (0,1 mm sub ea) și rămâne sub semnalizare.
+            value = min(lowest-CLEAR, edge+LIP_TUCK)
+        else:
+            value = min(lowest, edge)-CLEAR
+        top.append(np.nan if np.isinf(value) else min(value, .58))
     top = np.array(top)
     # Fără piesă deasupra: sub faruri înălțimea nominală, la capătul din spate ultima valoare găsită.
     for k in range(len(top)):
@@ -203,7 +213,7 @@ def ledge(path):
     return LEDGE*t*t*(3-2*t)   # trecere fără cută la capetele intervalului
 
 
-def solid(path, normal, top, bottom, advance, side):
+def solid(path, normal, top, bottom, advance, side, lip=False):
     """Profil închis: bază verticală, față superioară înclinată spre cer, spate plat, capace.
 
     Pe fotografii, sub far se vede o față deschisă la culoare, orientată în sus. Baza avansează
@@ -213,14 +223,19 @@ def solid(path, normal, top, bottom, advance, side):
     for (x, z), n, h, lo, f in zip(path, normal, top, bottom, advance):
         o = np.array([x, z])
         # Începe din colțul din spate, jos: profilul este convex, iar capacele sunt evantai din el.
-        prof = [(-THICK, lo), (-THICK, h), (-CHAMFER, h), (0, h-CHAMFER),
-                (f, lo+KNEE), (f, lo+CHAMFER), (f-CHAMFER, lo)]
+        # Buza nu are teșitură sus: fața ei continuă direct din marginea aripii.
+        prof = ([(-THICK, lo), (-THICK, h), (0, h)] if lip else
+                [(-THICK, lo), (-THICK, h), (-CHAMFER, h), (0, h-CHAMFER)])
+        prof += [(f, lo+KNEE)]+[(f-RADIUS+RADIUS*np.cos(a), lo+RADIUS+RADIUS*np.sin(a))
+                                for a in np.radians([0, -18, -36, -54, -72, -90])]
         rings.append([(*(o+n*a)[:1], y, (o+n*a)[1]) for a, y in prof])
     rings = np.array(rings)*[1, 1, side]
-    verts, faces = [], []
+    verts, faces, edge = [], [], []
     m = rings.shape[1]
     for j in range(m):   # vârfuri separate pe fiecare latură, pentru muchii nete
         base = len(verts)
+        # Vârfurile muchiei de sus a feței exterioare (punctul 2 al profilului buzei).
+        edge += [lip and ((j == 1 and q == 1) or (j == 2 and q == 0)) for k in range(len(rings)) for q in (0, 1)]
         verts.extend(np.column_stack([rings[:, j], rings[:, (j+1) % m]]).reshape(-1, 3))
         for k in range(len(rings)-1):
             a, b, c, d = base+2*k, base+2*k+1, base+2*k+2, base+2*k+3
@@ -230,65 +245,268 @@ def solid(path, normal, top, bottom, advance, side):
         verts.extend(rings[k])
         for j in range(1, m-1):
             faces.append((base, base+j+1, base+j) if flip else (base, base+j, base+j+1))
+        edge += [False]*m
     verts, faces = np.array(verts), np.array(faces)
     # Orientare spre exterior după volumul cu semn al corpului închis.
     a, b, c = verts[faces].transpose(1, 0, 2)
     if np.einsum('ij,ij->i', a, np.cross(b, c)).sum() < 0:
         faces = faces[:, ::-1]
-    return verts, faces
+    return verts, faces, np.array(edge)
 
 
-def normals(verts, faces):
+def normals(verts, faces, smooth=35):
+    """Normale pe vârfuri, apoi netezire automată: vârfurile din același punct își mediază
+    normalele când unghiul dintre ele este sub 35°. Muchiile de 90° rămân nete."""
     n = np.zeros_like(verts)
     a, b, c = verts[faces].transpose(1, 0, 2)
     cross = np.cross(b-a, c-a)
     for j in range(3):
         np.add.at(n, faces[:, j], cross)
-    return n/np.linalg.norm(n, axis=1)[:, None]
+    n /= np.linalg.norm(n, axis=1)[:, None]
+    _, group = np.unique(verts.round(7), axis=0, return_inverse=True)
+    group = group.ravel()
+    order = np.argsort(group)
+    out = n.copy()
+    for g in np.split(order, np.flatnonzero(np.diff(group[order]))+1):
+        if len(g) > 1:
+            near = (n[g]@n[g].T) > np.cos(np.radians(smooth))
+            avg = near.astype(float)@n[g]
+            out[g] = avg/np.linalg.norm(avg, axis=1)[:, None]
+    return out
 
 
-def segment(atlas, path, lip):
-    """Normale, margini și corp închis pentru o porțiune de traseu, pe ambele părți."""
+def prepare(atlas, path, lip):
+    """Normale, marginea de sus și cerința locală pentru marginea de jos."""
     tangent = np.gradient(path, axis=0)
     tangent /= np.linalg.norm(tangent, axis=1)[:, None]
     normal = np.column_stack([-tangent[:, 1], tangent[:, 0]])
     normal *= np.sign((normal*(path-CENTER)).sum(1))[:, None]
-    top, bottom = ceiling(atlas, path, normal), floor(atlas, path, normal)
+    advance = np.zeros(len(path)) if lip else ledge(path)
+    return dict(path=path, normal=normal, top=ceiling(atlas, path, normal, lip),
+                raw=floor(atlas, path, normal, advance), advance=advance)
+
+
+def finish(part, base, lip):
+    """Corpurile închise pe ambele părți, cu marginea de jos dreaptă la nivelul base."""
+    path, normal, top, advance = part['path'], part['normal'], part['top'], part['advance']
+    bottom = np.full(len(path), base)
     if lip:
         # Capătul se oprește unde buza pasajului ajunge la 4 mm deasupra marginii inferioare.
         end = np.argmax((top-bottom < .004) & (path[:, 0] > STOP_X)) or len(path)
-        path, normal, top, bottom = path[:end], normal[:end], top[:end], bottom[:end]
+        path, normal, top, bottom, advance = path[:end], normal[:end], top[:end], bottom[:end], advance[:end]
     assert (top[path[:, 0] <= STOP_X]-bottom[path[:, 0] <= STOP_X] > .012).all()
-    f = np.zeros(len(path)) if lip else ledge(path)
-    return [solid(path, normal, top, bottom, f, side) for side in (1, -1)], path, top, bottom
+    return [solid(path, normal, top, bottom, advance, side, lip) for side in (1, -1)], path, top, bottom
+
+
+def extend(path):
+    """Prelungire în linie dreaptă după ultimul segment, până în spatele buzei pasajului."""
+    step = (path[-1]-path[-4])/np.linalg.norm(path[-1]-path[-4])
+    reach_end = (END_X-path[-1, 0])/step[0]
+    extra = np.r_[np.arange(STEP, reach_end-STEP/2, STEP), reach_end]
+    return np.vstack([path, path[-1]+extra[:, None]*step])
+
+
+def cut(path, lo, hi):
+    """Porțiunea de traseu între cotele Z lo și hi, reeșantionată cu capete exacte."""
+    length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    assert (np.diff(path[:, 1][path[:, 1] < SEAM_Z+.02]) > 0).all()
+    a = 0 if lo is None else np.interp(lo, path[:, 1], length)
+    b = length[-1] if hi is None else np.interp(hi, path[:, 1], length)
+    s = np.r_[np.arange(a, b, STEP), b]
+    return np.column_stack([np.interp(s, length, path[:, k]) for k in (0, 1)])
 
 
 def build(atlas):
-    """Traseul complet, împărțit la rostul dintre far și semnalizare.
-
-    Pe exemplarul proprietarului, fâșia 147 se termină sub capătul farului. Sub semnalizare
-    și până la pasaj suprafața aparține aripii, la nivel cu ea și fără față superioară.
-    """
+    """Fâșia 147 de sub far, până la rostul de lângă semnalizare (fără marginea de jos finală)."""
     for left, right in MIRROR.items():
         a, b = triangles(atlas, (left,)), triangles(atlas, (right,))
         a, b = a.reshape(-1, 3)*[1, 1, -1], b.reshape(-1, 3)
         assert np.allclose([a.min(0), a.max(0)], [b.min(0), b.max(0)], atol=.002), left
-    path = outline(atlas)
-    # Prelungire în linie dreaptă după ultimul segment, până în spatele buzei pasajului.
-    step = (path[-1]-path[-4])/np.linalg.norm(path[-1]-path[-4])
-    reach_end = (END_X-path[-1, 0])/step[0]
-    extra = np.r_[np.arange(STEP, reach_end-STEP/2, STEP), reach_end]
-    path = np.vstack([path, path[-1]+extra[:, None]*step])
-    length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    cut = [np.interp(z, path[:, 1], length) for z in (SEAM_Z-SEAM_GAP/2, SEAM_Z+SEAM_GAP/2)]
-    assert (np.diff(path[:, 1][path[:, 1] < SEAM_Z+.02]) > 0).all()
+    return prepare(atlas, cut(outline(atlas), None, SEAM_Z-SEAM_GAP/2), False)
 
-    def resample(lo, hi):
-        s = np.r_[np.arange(lo, hi, STEP), hi]
-        return np.column_stack([np.interp(s, length, path[:, k]) for k in (0, 1)])
-    trim = segment(atlas, resample(0, cut[0]), False)
-    lip = segment(atlas, resample(cut[1], length[-1]), True)
-    return trim, lip
+
+def rim(atlas, i):
+    """Lanțul ordonat al marginii exterioare de jos a aripii i, de sub colțul semnalizării
+    până în buza pasajului: poziții și câte un indice al vârfului V16 pentru fiecare poziție."""
+    side = 1 if i == FENDER else -1
+    v, f = atlas.mesh(atlas.parts(i)[0])
+    v = v.astype(float)
+    u, inv = np.unique(v.round(6), axis=0, return_inverse=True)
+    inv = inv.ravel()
+    rep = np.zeros(len(u), int)
+    rep[inv[::-1]] = np.arange(len(v))[::-1]
+    e = np.sort(np.vstack([inv[f][:, [0, 1]], inv[f][:, [1, 2]], inv[f][:, [2, 0]]]), axis=1)
+    e, count = np.unique(e, axis=0, return_counts=True)
+    adj = {}
+    for a, b in e[count == 1]:
+        adj.setdefault(a, []).append(b)
+        adj.setdefault(b, []).append(a)
+    start = min(adj, key=lambda k: np.linalg.norm(u[k]-RIM_START*[1, 1, side]))
+    # Spre exterior: vecinul cu |Z| mai mare (marginea exterioară, nu peretele locașului semnalizării).
+    chain = [start, max(adj[start], key=lambda k: u[k][2]*side)]
+    while u[chain[-1]][0] < -1.74 and u[chain[-1]][1] > .54:
+        chain.append(next(k for k in adj[chain[-1]] if k != chain[-2]))
+    return u[chain], [np.flatnonzero(inv == k) for k in chain]
+
+
+def skirt(atlas, i, base):
+    """Continuarea aripii i în jos, de la marginea ei până la rostul barei.
+
+    Coloanele pornesc din vârfurile marginii V16 (sudate pe ele), urmează tangenta suprafeței
+    aripii în jos și se termină cu o rază de 2,5 mm întoarsă spre interior și un retur ascuns.
+    În față, sub colțul semnalizării, câteva coloane noi leagă aripa de rostul de lângă far.
+    Spre roată, coloanele se scurtează odată cu buza pasajului, deci nu rămâne o muchie de capăt.
+    """
+    side = 1 if i == FENDER else -1
+    paint = atlas.parts(i)[0]
+    normal_v16 = atlas.read(paint['attributes']['NORMAL']).astype(float)
+    points, index = rim(atlas, i)
+    # Ultima coloană: ultimul vârf dinaintea buzei pasajului, unde marginea începe să coboare.
+    drop = np.argmax(np.r_[np.diff(points[:, 1]) < -.003, True])
+    arch, arch_index = points[drop:], index[drop:]
+    # Buza pasajului: doar până la nivelul de jos al prelungirii, nu și pe sub ea.
+    stop = np.argmax(np.r_[arch[:, 1] < base, True])
+    arch, arch_index = arch[:max(stop, 2)], arch_index[:max(stop, 2)]
+    points, index = points[:drop+1], index[:drop+1]
+
+    def outer(candidates, direction):
+        # Dintre vârfurile V16 din același punct, cel al pielii exterioare (normala spre exterior).
+        return max(candidates, key=lambda k: normal_v16[k]@direction/np.linalg.norm(normal_v16[k]))
+    # Coloanele din față: de la rost (traseul fâșiei, Z 694,5 mm) până la primul vârf al aripii.
+    seam = cut(outline(atlas, True), SEAM_Z+SEAM_GAP/2, None)[0]*[1, side]
+    lead = seam+np.linspace(0, 1, 5)[:-1, None]*(points[0, [0, 2]]-seam)
+    plan = np.vstack([lead, points[:, [0, 2]]])
+    tangent = np.gradient(plan, axis=0)
+    tangent /= np.linalg.norm(tangent, axis=1)[:, None]
+    out = np.column_stack([-tangent[:, 1], tangent[:, 0]])
+    out *= np.sign((out*(plan-CENTER*[1, side])).sum(1))[:, None]
+    left = plan*[1, side]
+    lead_top = ceiling(atlas, left[:len(lead)], out[:len(lead)]*[1, side], True)
+    facing = np.column_stack([out[:, 0], np.zeros(len(out)), out[:, 1]])
+    index = np.array([outer(k, w) for k, w in zip(index, facing[len(lead):])])
+    arch_index = np.array([outer(k, facing[-1]) for k in arch_index])
+    unit = normal_v16[index]/np.linalg.norm(normal_v16[index], axis=1)[:, None]
+    # Sudură doar pe pielea exterioară. Sub semnalizare, marginea V16 este muchia unui raft
+    # orizontal (normala în sus): acolo vârful rămâne nou, cu normala spre exterior.
+    skin = (unit*facing[len(lead):]).sum(1) > .7
+    tops = np.vstack([np.column_stack([lead[:, 0], lead_top, lead[:, 1]]), points])
+    surface = np.vstack([facing[:len(lead)], np.where(skin[:, None], unit, facing[len(lead):])])
+    weld = np.r_[np.full(len(lead), -1), np.where(skin, index, -1)]
+    # Coloane intermediare la cel mult 4 mm, pe muchiile marginii: suprafață fără fațete.
+    dense_top, dense_normal, dense_weld = [tops[0]], [surface[0]], [weld[0]]
+    for k in range(1, len(tops)):
+        steps = int(np.ceil(np.linalg.norm(tops[k]-tops[k-1])/STEP))
+        # Lângă raftul de sub semnalizare, coloanele intermediare coboară 0,2 mm sub muchia lui.
+        gap = 0 if weld[k-1] >= 0 and weld[k] >= 0 else .0002
+        for t in np.arange(1, steps)/steps:
+            dense_top.append(tops[k-1]+t*(tops[k]-tops[k-1])-[0, gap, 0])
+            nn = surface[k-1]+t*(surface[k]-surface[k-1])
+            dense_normal.append(nn/np.linalg.norm(nn))
+            dense_weld.append(-1)
+        dense_top.append(tops[k])
+        dense_normal.append(surface[k])
+        dense_weld.append(weld[k])
+    tops, surface, weld = np.array(dense_top), np.array(dense_normal), np.array(dense_weld)
+    # Până la primul vârf sudat al pielii exterioare, coloanele nu sunt legate de aripă:
+    # le așez pe traseul neted de sub dispersor (cel al fâșiei), cu racord pe ultimii 2 cm.
+    first = np.argmax(weld >= 0)
+    smooth_path = cut(outline(atlas, True), SEAM_Z+SEAM_GAP/2, None)*[1, side]
+    length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(smooth_path, axis=0), axis=1))]
+    target = tops[first, [0, 2]]
+    reach_s = length[np.argmin(np.linalg.norm(smooth_path-target, axis=1))]
+    s_cols = np.linspace(0, reach_s, first+1)[:-1]
+    free = np.column_stack([np.interp(s_cols, length, smooth_path[:, k]) for k in (0, 1)])
+    blend = np.clip((s_cols-(reach_s-.02))/.02, 0, 1)[:, None]
+    blend = blend*blend*(3-2*blend)
+    free = free*(1-blend)+tops[:first][:, [0, 2]]*blend
+    free_top = ceiling(atlas, free*[1, side], np.tile([-1., 0], (first, 1)), True)
+    free_top = np.minimum(free_top, np.interp(s_cols, [0, reach_s], [free_top[0], tops[first, 1]]) +
+                          .0005*(1-blend[:, 0]))
+    tops[:first] = np.column_stack([free[:, 0], free_top, free[:, 1]])
+    plan, top = tops[:, [0, 2]], tops[:, 1]
+    tangent = np.gradient(plan, axis=0)
+    tangent /= np.linalg.norm(tangent, axis=1)[:, None]
+    out = np.column_stack([-tangent[:, 1], tangent[:, 0]])
+    out *= np.sign((out*(plan-CENTER*[1, side])).sum(1))[:, None]
+    out = np.convolve(np.pad(out[:, 0], 2, mode='edge'), np.ones(5)/5, 'valid')[:, None]*[1, 0] + \
+        np.convolve(np.pad(out[:, 1], 2, mode='edge'), np.ones(5)/5, 'valid')[:, None]*[0, 1]
+    out /= np.linalg.norm(out, axis=1)[:, None]
+    rings = []
+    for (x, z), w, h, nrm in zip(plan, out, top, surface):
+        t = np.array([x, h, z])
+        nrm = nrm/np.linalg.norm(nrm)
+        d = np.array([0, -1, 0])-nrm*(-nrm[1])
+        d = d/np.linalg.norm(d) if np.linalg.norm(d) > .5 and d[1] < -.7 else np.array([0, -1., 0])
+        o = t+d*(h-base-RADIUS)/(-d[1])
+        inward = -np.array([w[0], 0, w[1]])
+        c = o+inward*RADIUS
+        arc = [c+RADIUS*(np.cos(a)*-inward+np.sin(a)*np.array([0, -1, 0])) for a in np.radians(np.linspace(0, 90, 6))]
+        b = arc[-1]+inward*(THICK-RADIUS)
+        rings.append([t]+arc+[b, b+np.array([0, RADIUS+.004, 0])])
+    rings = np.array(rings)
+    m = rings.shape[1]
+    verts = rings.reshape(-1, 3)
+    faces = []
+    for k in range(len(rings)-1):
+        for j in range(m-1):
+            a, b, c, d = k*m+j, k*m+j+1, (k+1)*m+j, (k+1)*m+j+1
+            faces += [(a, b, c), (b, d, c)]
+    # Fața exterioară trebuie să privească în afară.
+    a0, b0, c0 = verts[list(faces[0])]
+    if np.cross(b0-a0, c0-a0)@np.r_[out[0, 0], 0, out[0, 1]] < 0:
+        faces = [face[::-1] for face in faces]
+
+    def oriented(face, direction):
+        a0, b0, c0 = verts[list(face)]
+        return face if np.cross(b0-a0, c0-a0)@direction >= 0 else face[::-1]
+    forward = -np.r_[tangent[0, 0], 0, tangent[0, 1]]
+    faces += [oriented((0, j+1, j), forward) for j in range(1, m-1)]   # capacul de la rost
+    # Racordul cu buza pasajului: bandă între ultima coloană (fața exterioară și raza)
+    # și marginea buzei, care coboară din același vârf. Vârfurile buzei rămân cele V16.
+    last = (len(rings)-1)*m
+    column = [last+j for j in range(m-2)]
+    edge = list(range(len(verts), len(verts)+len(arch)-1))
+    verts = np.vstack([verts, arch[1:]])
+    a, b = 0, 0
+    lane_a, lane_b = column, [column[0]]+edge
+    while a < len(lane_a)-1 or b < len(lane_b)-1:
+        ya = verts[lane_a[a+1], 1] if a < len(lane_a)-1 else -np.inf
+        yb = verts[lane_b[b+1], 1] if b < len(lane_b)-1 else -np.inf
+        if ya >= yb:
+            face = (lane_a[a], lane_a[a+1], lane_b[b])
+            a += 1
+        else:
+            face = (lane_a[a], lane_b[b+1], lane_b[b])
+            b += 1
+        faces.append(oriented(face, np.r_[out[-1, 0], 0, out[-1, 1]]))
+    faces = np.array(faces)
+    faces = faces[np.linalg.norm(np.cross(verts[faces[:, 1]]-verts[faces[:, 0]],
+                                          verts[faces[:, 2]]-verts[faces[:, 0]]), axis=1) > 1e-12]
+    n = normals(verts, faces)
+    welded = np.full(len(verts), -1)
+    welded[np.arange(len(rings))*m] = weld
+    welded[len(rings)*m:] = arch_index[1:]
+    # Rândul de sus: normalele aripii (sau interpolate între ele), ca umbrirea să continue.
+    n[np.arange(len(rings))*m] = surface
+    arch_unit = normal_v16[arch_index[1:]]/np.linalg.norm(normal_v16[arch_index[1:]], axis=1)[:, None]
+    n[len(rings)*m:] = arch_unit
+    return verts, faces, n, welded
+
+
+def skirt_floor(atlas, i):
+    """Cerința pentru marginea de jos sub prelungirea aripii (bara 150 și garnitura 146)."""
+    side = 1 if i == FENDER else -1
+    points, _ = rim(atlas, i)
+    plan = points[:, [0, 2]]*[1, side]
+    tangent = np.gradient(plan, axis=0)
+    tangent /= np.linalg.norm(tangent, axis=1)[:, None]
+    out = np.column_stack([-tangent[:, 1], tangent[:, 0]])
+    out *= np.sign((out*(plan-CENTER)).sum(1))[:, None]
+    keep = plan[:, 0] <= STOP_X
+    # Plus traseul neted de sub semnalizare, pe care stau coloanele din față (garnitura 146).
+    free = cut(outline(atlas, True), SEAM_Z+SEAM_GAP/2, None)[:30]
+    return np.r_[floor(atlas, plan[keep], out[keep], np.zeros(keep.sum())),
+                 floor(atlas, free, np.tile([-1., 0], (len(free), 1)), np.zeros(len(free)))]
 
 
 def corner(t):
@@ -338,7 +556,7 @@ def clear(atlas, rows, studio, registry):
 
 def merge(parts):
     offset, verts, faces = 0, [], []
-    for v, f in parts:
+    for v, f, _ in parts:
         verts.append(v)
         faces.append(f+offset)
         offset += len(v)
@@ -364,40 +582,118 @@ def append_colors(atlas, values):
     return len(atlas.g['accessors'])-1
 
 
-def fender(atlas, rows, studio, registry, i, lip):
-    """Adaugă buza în partea vopsită a aripii i. Culoarea pe vârfuri vine de la cel mai apropiat vârf V16."""
+def fender(atlas, rows, studio, registry, i, base):
+    """Prelungește aripa i: aceeași primitivă vopsită, sudată pe marginea V16."""
     paint = atlas.parts(i)[0]
     assert paint['material'] == PAINT
     v, f = atlas.mesh(paint)
     n, c = atlas.read(paint['attributes']['NORMAL']), colors(atlas, paint)
-    lv, lf = lip
-    ln = normals(lv, lf)
-    near = np.argmin(((lv[:, None, :]-v[None, :, :].astype(float))**2).sum(2), axis=1)
-    paint['attributes'] = dict(POSITION=atlas.append(np.vstack([v, lv])), NORMAL=atlas.append(np.vstack([n, ln])),
+    sv, sf, sn, welded = skirt(atlas, i, base)
+    new = welded < 0
+    # Indicii noi: vârfurile sudate folosesc vârfurile V16, celelalte se adaugă la sfârșit.
+    index = np.where(new, len(v)+np.cumsum(new)-1, welded)
+    near = np.argmin(((sv[new][:, None, :]-v[None, :, :].astype(float))**2).sum(2), axis=1)
+    paint['attributes'] = dict(POSITION=atlas.append(np.vstack([v, sv[new]])),
+                               NORMAL=atlas.append(np.vstack([n, sn[new]])),
                                COLOR_0=append_colors(atlas, np.vstack([c, c[near]])))
-    paint['indices'] = atlas.append(np.vstack([f, lf+len(v)]).ravel(), True)
+    paint['indices'] = atlas.append(np.vstack([f, index[sf]]).ravel(), True)
     name = atlas.g['nodes'][i]['name']
-    # Blender: doar buza, unită apoi cu obiectul aripii, fără să se refacă restul.
-    studio[name] = [(lv.tolist(), lf.tolist(), ln.tolist(), (c[near]/255).tolist())]
+    # Blender: prelungirea, cu vârfurile de sus duplicate și normalele aripii, unită apoi cu aripa.
+    rgba = np.zeros((len(sv), 4))
+    rgba[new] = c[near]/255
+    rgba[~new] = c[welded[~new]]/255
+    studio[name] = [(sv.tolist(), sf.tolist(), sn.tolist(), rgba.tolist())]
     vs = np.vstack([atlas.mesh(p)[0] for p in atlas.parts(i)]).astype(float)
     size = np.ptp(vs, axis=0)[[0, 2, 1]]*1000
     row = next(r for r in rows if int(r[0]) == i)
-    count = int(row[11])+len(lf)
-    label = 'Aripă față V16 cu buza de sub semnalizare coborâtă până la rostul barei'
-    row[5:12] = [label, row[6], 'Buză estimată', *size.round(2), count]
+    count = int(row[11])+len(sf)
+    label = 'Aripă față V16 prelungită sub semnalizare până la rostul barei, cu margine rotunjită'
+    row[5:12] = [label, row[6], 'Margine estimată', *size.round(2), count]
     row[13], row[-1] = SOURCE, 'V17'
-    registry[name]['faces'] += len(lf)
+    registry[name]['faces'] += len(sf)
     atlas.data['geo9'][name][0] = [*size.round(2), label, 17, name]
+
+
+def clip_seal(atlas, rows, studio, registry, i):
+    """Taie garnitura inferioară a farului la rost: în V16 continua sub semnalizare până la
+    |Z| 711 mm, unde pe mașină este aripa. Secțiunea se închide cu un capac."""
+    (part,) = atlas.parts(i)
+    v, f = atlas.mesh(part)
+    v = v.astype(float)
+    n = atlas.read(part['attributes']['NORMAL']).astype(float)
+    c = colors(atlas, part).astype(float)
+    limit = SEAM_Z-SEAM_GAP/2
+    d = abs(v[:, 2])-limit          # negativ: rămâne
+    verts, norms, cols, faces, cap = list(v), list(n), list(c), [], []
+
+    def point(a, b):
+        t = d[a]/(d[a]-d[b])
+        verts.append(v[a]+t*(v[b]-v[a]))
+        norms.append(n[a]+t*(n[b]-n[a]))
+        cols.append(c[a]+t*(c[b]-c[a]))
+        cap.append(len(verts)-1)
+        return len(verts)-1
+    for tri in f:
+        inside = [k for k in tri if d[k] < 0]
+        if len(inside) == 3:
+            faces.append(tri)
+        elif len(inside):
+            # Poligonul păstrat, în ordinea triunghiului, triangulat în evantai.
+            poly = []
+            for a, b in zip(tri, np.roll(tri, -1)):
+                if d[a] < 0:
+                    poly.append(a)
+                if (d[a] < 0) != (d[b] < 0):
+                    poly.append(point(a, b))
+            faces += [(poly[0], poly[k], poly[k+1]) for k in range(1, len(poly)-1)]
+    verts, norms, cols = np.array(verts), np.array(norms), np.array(cols)
+    # Capac: punctele secțiunii, ordonate în jurul centrului, în planul X–Y.
+    ring = np.unique(cap)
+    ring = ring[np.unique(verts[ring].round(7), axis=0, return_index=True)[1]]
+    centre = verts[ring].mean(0)
+    ring = ring[np.argsort(np.arctan2(verts[ring, 1]-centre[1], verts[ring, 0]-centre[0]))]
+    side = np.sign(centre[2])
+    base = len(verts)
+    verts = np.vstack([verts, verts[ring], centre])
+    norms = np.vstack([norms, np.tile([0, 0, side], (len(ring)+1, 1))])
+    cols = np.vstack([cols, cols[ring], cols[ring].mean(0)])
+    for k in range(len(ring)):
+        face = (base+len(ring), base+k, base+(k+1) % len(ring))
+        a0, b0, c0 = verts[list(face)]
+        faces.append(face if np.cross(b0-a0, c0-a0)[2]*side > 0 else face[::-1])
+    faces = np.array(faces)
+    used, faces = np.unique(faces, return_inverse=True)
+    faces = faces.reshape(-1, 3)
+    verts, norms, cols = verts[used], norms[used], cols[used]
+    norms /= np.linalg.norm(norms, axis=1)[:, None]
+    part['attributes'] = dict(POSITION=atlas.append(verts), NORMAL=atlas.append(norms),
+                              COLOR_0=append_colors(atlas, cols.round()))
+    part['indices'] = atlas.append(faces.ravel(), True)
+    name = atlas.g['nodes'][i]['name']
+    studio[name] = [(verts.tolist(), faces.tolist(), norms.tolist(), (cols/255).tolist())]
+    size = np.ptp(verts, axis=0)[[0, 2, 1]]*1000
+    row = next(r for r in rows if int(r[0]) == i)
+    old = int(row[11])
+    label = 'Garnitură inferioară far tăiată la capătul farului, sub semnalizare continuă aripa'
+    row[5:12] = [label, row[6], row[7], *size.round(2), len(faces)]
+    row[-1] = 'V17'
+    group = name.split(' · ')[0]
+    registry[group]['faces'] += len(faces)-old
+    sub = int(name.split(' · ')[1][:2])
+    atlas.data['geo9'][group][sub] = [*size.round(2), label, 17, group]
 
 
 def update(atlas, rows, studio, registry):
     clear(atlas, rows, studio, registry)
-    # Ambele porțiuni se calculează pe geometria V16, înainte de a modifica aripile.
-    strip, lip = build(atlas)
-    left, right = lip[0]
-    fender(atlas, rows, studio, registry, 77, left)
-    fender(atlas, rows, studio, registry, 76, right)
-    verts, n, faces = merge(strip[0])
+    # Toate cotele se calculează pe geometria V16, înainte de a modifica aripile.
+    strip = build(atlas)
+    base = max(BOTTOM, strip['raw'].max(), skirt_floor(atlas, 77).max(), skirt_floor(atlas, 76).max())
+    trim = finish(strip, base, False)
+    for i in (77, 76):
+        fender(atlas, rows, studio, registry, i, base)
+    for i in (649, 633):
+        clip_seal(atlas, rows, studio, registry, i)
+    verts, n, faces = merge(trim[0])
     (part,) = atlas.parts(147)
     assert part['material'] == 22
     part['material'] = PAINT

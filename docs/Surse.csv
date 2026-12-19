@@ -450,8 +450,8 @@
 72;Compartiment motor;Aripi interioare și lonjeroane față;Suport arc față dreapta;V8;62/030:44;references/epc/Planse/62/030_B62030000181.950928.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 73;Compartiment motor;Aripi interioare și lonjeroane față;Lonjeron față dreapta;V8;62/030:29, 62/030:41;references/epc/Planse/62/030_B62030000181.950928.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 74;Compartiment motor;Aripi interioare și lonjeroane față;Ochi remorcare;V8;62/030:26;references/epc/Planse/62/030_B62030000181.950928.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-76;Caroserie;Aripă față dreapta;Aripă față;V17;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;V16 cu buza de sub semnalizare din secțiunile farului și aripii;https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto;;Buză estimată;src/v17/trim.py
-77;Caroserie;Aripă față stânga;Aripă față;V17;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;V16 cu buza de sub semnalizare din secțiunile farului și aripii;https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto;;Buză estimată;src/v17/trim.py
+76;Caroserie;Aripă față dreapta;Aripă față;V17;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;V16 prelungită din marginea proprie sub semnalizare, după fotografia proprietarului;https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto;;Margine estimată;src/v17/trim.py
+77;Caroserie;Aripă față stânga;Aripă față;V17;88/015:5;references/epc/Planse/88/015_B88015000050.920616.png;V16 prelungită din marginea proprie sub semnalizare, după fotografia proprietarului;https://angliacarauctions.co.uk/auctions/2718-30-Aug-2025/11758~1-1991-mercedes-190e-20-auto;;Margine estimată;src/v17/trim.py
 78;Caroserie;Aripă spate dreapta;Aripă spate;V8;63/075:8;references/epc/Planse/63/075_B63075000003.920605.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 79;Caroserie;Aripă spate stânga;Aripă spate;V8;63/075:8;references/epc/Planse/63/075_B63075000003.920605.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 80;Electrice;Ax flexibil vitezometru;Ax flexibil kilometraj (2000 mm);V8;54/630:26;references/epc/Planse/54/630_B54630000016.920227.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
@@ -824,7 +824,7 @@
 630;Echipamente exterioare;Far dreapta;Lampă semnalizare (dispersor);V8;82/180:41;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 631;Echipamente exterioare;Far dreapta;Garnitură semnalizare;V8;82/180:44;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 632;Echipamente exterioare;Far dreapta;Bec și dulie semnalizare;V8;82/180:47, 82/180:62, 82/180:89;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-633;Echipamente exterioare;Far dreapta;Garnitură inferioară far;V8;82/180:68;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
+633;Echipamente exterioare;Far dreapta;Garnitură inferioară far;V17;82/180:68;references/epc/Planse/82/180_B82180000009.030310.png;V16 tăiată la capătul farului, sub semnalizare continuă aripa;;;Estimare 3D;src/v17/trim.py
 635;Echipamente exterioare;Far stânga;Dispersor far (geam cu striații);V8;82/180:5, 82/180:11;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 636;Echipamente exterioare;Far stânga;Garnitură dispersor;V8;82/180:32;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 637;Echipamente exterioare;Far stânga;Carcasă far;V8;82/180:5;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
@@ -839,7 +839,7 @@
 646;Echipamente exterioare;Far stânga;Lampă semnalizare (dispersor);V8;82/180:41;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 647;Echipamente exterioare;Far stânga;Garnitură semnalizare;V8;82/180:44;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 648;Echipamente exterioare;Far stânga;Bec și dulie semnalizare;V8;82/180:47, 82/180:62, 82/180:89;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-649;Echipamente exterioare;Far stânga;Garnitură inferioară far;V8;82/180:68;references/epc/Planse/82/180_B82180000009.030310.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
+649;Echipamente exterioare;Far stânga;Garnitură inferioară far;V17;82/180:68;references/epc/Planse/82/180_B82180000009.030310.png;V16 tăiată la capătul farului, sub semnalizare continuă aripa;;;Estimare 3D;src/v17/trim.py
 651;Combustibil;Filtru combustibil;Filtru combustibil;V8;47/045:20;references/epc/Planse/47/045_B47045000081.920605.png | references/epc/Planse/47/045_B47045000093.920616.png | references/epc/Planse/47/045_B47045000087.920605.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 654;Motor și răcire;Filtru de aer;Element filtrant;V8;;;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 655;Motor și răcire;Filtru de aer;Capac filtru cu cleme;V8;;;Neverificată dimensional;;;Estimare 3D;Snapshot V9

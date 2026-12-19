@@ -16,7 +16,7 @@ for name, meshes in json.loads((out/'panouri.json').read_text()).items():
         for collection in bpy.data.objects['Bandou ușă față '+name.split()[-1]].users_collection:
             collection.objects.link(obj)
     elif name.startswith('Aripă față'):
-        # Buza de sub semnalizare se unește cu aripa, fără să se refacă restul obiectului.
+        # Prelungirea aripii sub semnalizare se unește cu aripa, fără să se refacă restul obiectului.
         obj = bpy.data.objects[name]
         (v, f, n, rgba), = meshes
         lip = bpy.data.meshes.new(name+' • buză')
@@ -35,6 +35,21 @@ for name, meshes in json.loads((out/'panouri.json').read_text()).items():
                                        selected_objects=[obj, part]):
             bpy.ops.object.join()
         assert len(obj.data.polygons) == count+len(f)
+        continue
+    elif name.startswith('Far '):
+        # Garnitura inferioară a farului, tăiată la rost: aceleași materiale, normale și culori.
+        obj = bpy.data.objects[name]
+        (v, f, n, rgba), = meshes
+        mesh = bpy.data.meshes.new(name)
+        for material in obj.data.materials:
+            mesh.materials.append(material)
+        mesh.from_pydata([(x, -z, y) for x, y, z in v], [], f)
+        mesh.polygons.foreach_set('use_smooth', [True]*len(f))
+        mesh.normals_split_custom_set_from_vertices([Vector((x, -z, y)).normalized() for x, y, z in n])
+        colors = mesh.color_attributes.new(name='Color', type='BYTE_COLOR', domain='CORNER')
+        colors.data.foreach_set('color', [k for loop in mesh.loops for k in rgba[loop.vertex_index]])
+        mesh.color_attributes.active_color = colors
+        obj.data = mesh
         continue
     else:
         obj = bpy.data.objects[name]
