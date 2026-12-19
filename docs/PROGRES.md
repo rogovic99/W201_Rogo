@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## Publicare pe Vercel • verificare pe Windows • 19 decembrie 2026
+
+Claude • claude/vercel-hosting-setup-72f3e6 • de la ce1da9c (main după PR 4), cu claude/elegant-einstein-ww9z8z integrată. Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` afișează corect diacriticele în consola Windows și păstrează `site/.vercel` la republicare. Proiectul Vercel propus se numește `w201-atlas`.
+
+Au trecut tests/publish.py, src/v17/check.py (1.252 de poziții, 2.549.442 de triunghiuri) și tests/current.py. Pe Windows, tests/current.py are nevoie de `PYTHONUTF8=1` dacă ieșirea e redirecționată. Am deschis `site/` prin HTTP local, la 1024 × 768 și 375 × 812: selecția unei aripi și catalogul EPC merg, fără erori în consolă. Atlasul nu conține VIN în clar, adrese de e-mail, căi locale sau metadate EXIF/GPS, iar numărul de înmatriculare din randări este textul „190 D 2.5”. Nu am testat pe iPhone.
+
 ## V17 • garnitura bară–aripă și rostul de sub far • 19 decembrie 2026
 
 Claude • claude/pensive-rubin-dq60uh • de la 5bcbf0b (main după PR 3). ID-uri rezervate 146 și 147. Pornesc de la capturile proprietarului din atlas. Garnitura 146 ieșea ca o plăcuță Sacco în afara colțului. Acum e o bandă de cauciuc în rostul dintre bară și aripă, de la far până la pasaj. Fâșia 147 primește în spate un perete ascuns, coborât spre bară. De jos și din față nu se mai vede prin rosturi. Vezi [cotele](V17.md#ornament-sub-faruri-147-aripile-7677-garniturile-633649-și-colțul-1098).
@@ -12,6 +18,19 @@ Cod în src/v17/trim.py, rebuild.py, studio.py (materialul Cauciuc pentru 146, s
 * studio.py și check_blender.py, cu bpy 5.3.1.
 
 Am inspectat scenele Cycles 64–66. Am corectat cuta de lângă roată: ultima coloană stă înaintea buzei pasajului, iar racordul nu se mai pliază. Am corectat și încrețirea de sub colțul semnalizării: trecerea feței înclinate a fâșiei durează acum 17 cm, coloanele libere au un racord de 5 cm, iar normalele lor vin din geometrie. Cu aceste corecții, V17 are 2.549.442 de triunghiuri. Rămâne linia verticală a aripii V16, de la trecerea raft–piele. test_mobile.py numără acum 3 piese revizuite în grupul Bară față.
+
+## V17 • pagină pentru Vercel • 19 decembrie 2026
+
+Claude • claude/elegant-einstein-ww9z8z • de la 5bcbf0b (main după PR 3). Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` creează `site/` cu `index.html`, `vercel.json` și `robots.txt` pentru cea mai nouă versiune, adică cea mai mare N din `src/vN/rebuild.py` sau `releases/vN`. Cu `--versiune N` se alege alta. Atlasul vine din `releases/vN` dacă versiunea a fost livrată. Altfel vine din `src/vN/generated`, refăcut cu `rebuild.py` dacă lipsește sau dacă un `.py` din `src/vN` e mai nou. Versiunile nelivrate dintre ultima livrare și N se refac în ordine. Pentru V18 și următoarele, păstrați convenția `src/vN/rebuild.py` → `src/vN/generated/W201_VN.html` și titlul `W201 Atlas VN`. `site/` e ignorat de Git. Antetele cer `noindex` și nu trimit referrer. Scriptul refuză un atlas peste 100 MB, cu alt număr de versiune în titlu, fără modelul înglobat sau cu un VIN WDB201 în clar.
+
+Au trecut următoarele:
+
+* `src/v17/rebuild.py` și `check.py`, cu 1.252 de poziții și 2.547.878 de triunghiuri, la fel ca în PR 3;
+* `tests/current.py`;
+* `tests/publish.py`, cu cinci controale de publicare. Testul verifică și alegerea versiunii și lanțul V17 → V18 într-un depozit fals: refacerea are loc doar la schimbare și include tot ce urmează după versiunea schimbată;
+* atlasul din `site/`, servit prin HTTP local și deschis în Chromium headless la 430 × 932, fără erori de pagină.
+
+Pe 19 decembrie 2026, proprietarul a aprobat ca datele din atlas, inclusiv cele EPC, să fie publice pe pagina web. Aprobarea acoperă doar atlasul din `site/`. Depozitul rămâne privat, iar fotografiile personale rămân separate. Pagina nu e indexată implicit, iar `--indexare` permite apariția în motoarele de căutare. Nu am publicat nimic. Deploy-ul îl face proprietarul cu `vercel deploy site/ --prod`. Nu am rulat `test_mobile.py`, pentru că lipsește Playwright pentru Python. Nu am testat pe iPhone și nici pe Vercel.
 
 ## V17 • aripile prelungite sub semnalizare • 19 decembrie 2026
 
