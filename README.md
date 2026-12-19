@@ -11,6 +11,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 | ![Distribuție](releases/v13/Distributie_V13.jpg) | ![Suspensie](releases/v16/SuspensieFata_V16.jpg) |
 | ![Injecție](releases/v14/Injectie_V14.jpg) | ![Rulment](releases/v16/Rulment_V16.jpg) |
 
+[V19 · Rafinări exterioare](docs/V19.md) pornește din V18. Pentru atlasul local cu interfața actuală rulează `python tools/ui.py`.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
