@@ -40,7 +40,7 @@ get xray(){return zr},set xray(v){zr=!!v;vn()},
 get explode(){return Wo},set explode(v){Wo=v;vn()},
 get system(){return Hr},leaveSystem(){di=null;Hr=null;mn.clear();Wi.clear();Ua();vn();Px()},
 paint:Bp,defaultPaint:Sx,frame:zp,home:kp,resize:Hp,moved(){ae.camDirty=!0;rr()},pick:wx,
-get hoodOpen(){return Ms>0},get hoodAngle(){return bs},set hoodAngle(v){bs=v;Ce.filter(Vp).forEach(jo);Ru.updateMatrixWorld(!0)},
+get hoodOpen(){return Ms>0},get hoodAngle(){return bs},set hoodAngle(v){bs=v;Ce.forEach(jo);Ru.updateMatrixWorld(!0)},
 box(i,k){const n=Ce[i],s=k===void 0?null:n.subs[k],b=new rt;Ru.updateMatrixWorld(!0);
 (s&&!s.whole?s.obj:n.obj).traverse(m=>{m.isMesh&&b.expandByObject(m,!0)});return b}},'''
 

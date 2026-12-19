@@ -1,5 +1,15 @@
 # Jurnal de predare
 
+## V21 • ștergător, rosturi și suprapuneri la exterior • 19 decembrie 2026
+
+Claude • claude/v20-exterior-refinement-20df6a • de la c5cbfb4 (main după PR 10), bază V20. ID-uri rezervate: 110, 131, 132, 134, 149, 150, 298, 303, 342, 409, 410, 417, 418, 423, 741, 742, 772, 773, 788, 830–834, 913, 914, 1011, 1112, 1200–1203 și 1226–1228.
+
+Proprietarul a cerut refacerea ștergătorului și verificarea restului exteriorului. În V20, axul ștergătorului trecea prin parbriz, iar mecanismul era în bord. Le-am refăcut după planșa 82/120 și fotografiile cu capota deschisă ale unui 190 E din 1991. Duzele sunt acum pe capotă. Am corectat și clapeta rezervorului, golul de la stâlpul C, fanta de sub geamuri, jgheaburile plafonului, colțul din dreapta al parbrizului, pasajele spate și peretele barei care trecea prin motor. Vezi [cotele, sursele și ce rămâne deschis](V21.md) și [indexul](Surse.csv). Cotele sunt estimate.
+
+Cod în src/v21 (wiper.py, body.py, rebuild.py, usd.py, studio.py și controalele). Duzele rămân în ansamblul spălătorului, dar se ridică odată cu capota, printr-o modificare a codului de vizualizare din rebuild.py. Pentru asta am schimbat și un rând din tools/ui.py. Inventarul generat are 1.254 de poziții și 2.846.866 de triunghiuri; 1.219 poziții sunt identice cu V20.
+
+Au trecut check.py, check_blender.py (capota în 131 de poziții), usd.py, tests/current.py, tests/publish.py, tests/ui.py și tools/publish.py (abatere maximă 0,0322 mm). Am inspectat scenele 85–92. În atlasul din site/, prin HTTP local, am verificat căutarea și izolarea brațului și mișcarea duzelor cu capota. Nu am verificat pe mașină sau pe iPhone. Nepublicat.
+
 ## V20 • capotă, faruri și traversă • 19 decembrie 2026
 
 Codex pe `codex/traversa-v20`, pornind din 1656635 după integrarea V19. În src/v20/nose.py am corectat marginea capotei 348, cablul 95, garniturile 620/636, panoul 1101, întăriturile 1171 și prinderea 1173. Referințele reale, cotele și comenzile sunt în [V20](V20.md) și [Surse.csv](Surse.csv). Inventarul Geometrie_V20.csv are 1.254 poziții și 2.786.323 triunghiuri.
