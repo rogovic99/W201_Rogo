@@ -33,12 +33,12 @@ def update(atlas):
             d /= np.linalg.norm(d, axis=1)[:, None]
             v = np.clip(v, -.04, 1.04)
             length = np.linalg.norm(b-a, axis=1)
-            p = a+d*(1.3+v*(length-3.1))[:, None]
+            p = a+d*(2.3+v*(length-5.0))[:, None]
             n = np.cross([1, 0, 0], d)
             n /= np.linalg.norm(n, axis=1)[:, None]
             n *= np.sign(n[:, 2])[:, None]
             # ușoară bombare, ca trecerea stâlp–aripă să nu fie plată
-            shoulder = (4+5*np.sin(np.pi*v))*np.clip(1-u/.19, 0, 1)**2
+            shoulder = (5+6*np.sin(np.pi*v))*np.clip(1-u/.24, 0, 1)**2
             return (p+n*(w+shoulder+1.85*np.sin(np.pi*v))[:, None])*mirror
 
         def warp(solid):
@@ -53,19 +53,27 @@ def update(atlas):
             return CrossSection([outline/[330, 55]])
 
         plate = shape(0, 0, 330, 55, 3)
-        frame = shape(-3, -1.6, 336, 58.2, 4)-shape(2, 2, 326, 51, 2)
-        back = shape(25, 5, 272, 42, 3).extrude(.012).translate([0, 0, -.075])
+        frame = shape(-2, -.9, 334, 56.8, 4)-shape(2, 2, 326, 51, 2)
+        back = shape(27, 5, 270, 42, 3).extrude(.012).translate([0, 0, -.075])
+        lips = []
         for a, b, c, d in SLOTS:
             x, y, w, h = a*330, c*55, (b-a)*330, (d-c)*55
             plate -= shape(x, y, w, h, 2.85)
             # Deflector interior la baza fiecărei fante, cu muchie vopsită.
             lip = shape(x+2, y+h-1.6, w-4, 2.4, 1.1).extrude(.039).translate([0, 0, -.058])
-            panels.append(warp(lip))
-            back += shape(x+1, y+h, w-2, 1.2, .5).extrude(.046).translate([0, 0, -.067])
+            lips.append(lip)
+            back += shape(x+1, y+h+1.15, w-2, 1.05, .5).extrude(.042).translate([0, 0, -.067])
         for x in np.linspace(58, 252, 7):
-            back += shape(x, 7, 1.2, 37, .5).extrude(.045).translate([0, 0, -.075])
-        panels.append(warp(plate.extrude(.02).translate([0, 0, -.02])))
-        blacks.extend([warp(back), warp(frame.extrude(.015).translate([0, 0, -.035]))])
+            rib = shape(x, 7, 1.2, 37, .5)
+            for _, _, _, d in SLOTS:
+                rib -= shape(x-1, d*55-1.9, 3.2, 3, .2)
+            back += rib.extrude(.045).translate([0, 0, -.075])
+        # Un singur solid vopsit. Nervurile se opresc înaintea deflectoarelor.
+        panel = plate.extrude(.02).translate([0, 0, -.02])
+        for lip in lips:
+            panel += lip
+        panels.append(warp(panel))
+        blacks.extend([warp(back), warp(frame.extrude(.012).translate([0, 0, -.035]))])
     atlas.parts(741)[:] = [atlas.primitive(PAINT, *merge(*panels)), atlas.primitive(SATIN, *merge(*blacks))]
     # Două fâșii de la grila veche, izolate complet de suprafața vitrată.
     glass = atlas.parts(740)[0]

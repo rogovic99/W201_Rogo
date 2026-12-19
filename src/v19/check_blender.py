@@ -47,10 +47,19 @@ for i, side in [(852, 'dreapta'), (856, 'stânga')]:
     shell, glass = tree(target[i]), tree(target[i+1])
     base = tree(part('Oglindă '+side+' · 02'))
     assert shell.overlap(base) and shell.overlap(glass) and not glass.overlap(base)
-for name in ['Ușă spate stânga', 'Ușă spate dreapta', 'Geam ușă spate dreapta · 00', 'Geam ușă spate stânga · 00']:
-    assert not tree(target[741]).overlap(tree(part(name))), name
-for i, j in [(740, 741), (152, 153)]:
-    assert not tree(target[i]).overlap(tree(target[j]))
+# Ambele ornamente sunt în același obiect. Testăm toți vecinii, inclusiv
+# structura fixă, aripile și garniturile, apoi separăm materialele.
+vent = target[741]
+panel = tree(vent)
+for obj in objects.values():
+    if obj != vent:
+        assert not panel.overlap(tree(obj)), obj.name
+verts = [v.co for v in vent.data.vertices]
+paint, backing = [BVHTree.FromPolygons(verts, [p.vertices[:] for p in vent.data.polygons if p.material_index == k])
+                  for k in (0, 1)]
+assert not paint.overlap(backing), len(paint.overlap(backing))
+print('OK • ornament 741 fără intersecții cu', len(objects)-1, 'vecini sau între materiale')
+assert not tree(target[152]).overlap(tree(target[153]))
 assert not tree(target[153]).overlap(tree(part('Tobă finală · 00')))
 assert len([s for s in bpy.data.scenes if s.name[:2] in {str(k) for k in range(75, 81)}]) == 6
 print('OK • montaj oglinzi, ornament față de geamuri și uși, bară față de tobă, șase scene')
