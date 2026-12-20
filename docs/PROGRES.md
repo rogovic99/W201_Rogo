@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V30 • centurile spate • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V29 4254380. Am refăcut rulourile, ghidajele, chingile și închizătoarele pentru ID 408–410, 416–418 și 420–421 după planșa 97/045, fotografiile Cannstatt 10383, 10384, 33833 și 42805 și montajele din 190 E 1989 și 190 D 1992. Am corectat pliul chingii centrale lângă cataramă. Cod în src/v30, surse și ipoteze în docs/V30.md, docs/SURSE.md și docs/Surse.csv, inventar local Geometrie_V30.csv.
+
+Au trecut verificările V29 și V30, inclusiv simetria, prinderile, separarea de vecini și controlul autointersecțiilor pe fiecare porțiune de chingă în Blender. Am inspectat opt randări de montaj și piese izolate și am redeschis USDZ. Atlasul web păstrează 1.254 poziții și 3.203.557 triunghiuri, cu abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Testele interfeței V16–V30 au trecut. Model static cu dimensiuni estimate, fără verificare pe mașină, probe funcționale sau test pe iPhone. Livrări locale, fără publicare.
+
 ## V29 • bancheta spate • 20 decembrie 2026
 
 Codex • codex/interior-v28 • bază V28 6fc06b3. ID 131–135, planșa 92/015, Cannstatt 25269 și 42979, 190 E 1989 și 190 D 1992. Am modelat perna, spătarul, cadrul ajurat, clemele, ghidajele de cataramă și consolele. Fără cotieră și tetiere spate, după configurația din atlas. Cote estimate, echipare și suport intern neconfirmate. Cod în src/v29, surse și ipoteze în docs/V29.md, docs/SURSE.md și docs/Surse.csv, inventar local Geometrie_V29.csv.
