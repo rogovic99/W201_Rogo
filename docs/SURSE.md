@@ -47,6 +47,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V27](V27.md) compară blocul 201.126 cu instrumente diesel cu turometru și volane W201 fără airbag. Fotografii de piese demontate și montate, planșe 54/585 și 46/105. Cotele rămân estimate.
 
+[V28](V28.md) compară planșele 91/030, 91/090 și 91/165 cu un spătar de 190 E demontat. Forma de montaj urmează scaunele V22 și axele V27. Cotele noi sunt estimate.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.

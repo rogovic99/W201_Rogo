@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V28 • scaune față • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V27 integrată, adb6b5b. Am refăcut panourile, plasele, ghidajele, manetele, capacele și rozetele 1020–1021, 1023, 1025–1027, 1032–1033, 1035, 1037–1039. Planșe 91/030, 91/090 și 91/165, spătar de 190 E, secțiuni V22 și axe V27. Cote estimate în docs/V28.md. Cod în src/v28, inventar local Geometrie_V28.csv, referințe în docs/Surse.csv și docs/SURSE.md.
+
+Au trecut tests/current.py, verificările V27 și V28, controlul Blender 5.3.1 după redeschidere, exportul USDZ, tools/publish.py local, tests/publish.py și tests/ui.py. Am inspectat șase randări. Contactele cu suporturile, panourile, spătarele și tetierele sunt verificate bilateral prin BVH. Din 1.254 de componente, 1.242 sunt identice cu V27. Total 3.147.965 triunghiuri. Abaterea maximă după compresia web este 0,0322 mm și 0,058° la normale. Fișierele generate rămân locale. Fără verificare fizică, cinematică sau pe iPhone.
+
 ## V27 • corectură publicare • 19 decembrie 2026
 
 Claude • claude/nice-newton-691dov • bază codex/instrumente-v27 b14d927. Verificarea „atlas” a PR 12 se oprea în tools/web/optimize.mjs cu `texturi.22`: furnirul consolei din src/v23/wood.py, folosit de materialul piesei 481, era singura textură înglobată ca URI data:, iar gltfpack o muta într-un bufferView. Acum imaginea intră în Rt.imgs, ca texturile moștenite, iar glTF o cere ca w201img/22. Geometria, ID-urile și materialele rămân aceleași.
