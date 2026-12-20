@@ -1,5 +1,41 @@
 # Jurnal de predare
 
+## V32 • trecerile centurilor prin montanții B • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V31 c5e32d3. Am decupat fețele interioare 300 și 308, am refăcut secțiunile în U ale ornamentelor 861 și 866 și am înlocuit ramele față de pe 864 și 869, păstrând inelele spate. Repere din 63/015, 69/015 și 97/015, ornamentele 38711 și 42653 și setul 39055. Generator în src/v32/pillars.py, surse și ipoteze în docs/V32.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V32.csv.
+
+Verificări locale V31 și V32, inclusiv 1.248 noduri identice din 1.254, 3.271.085 triunghiuri, probe prin raze, contacte pe ambele părți și autointersecții ale chingilor și ornamentelor în Blender. Am verificat șase randări și am redeschis USDZ. Compresia web are abateri maxime de 0,0322 mm și 0,059° la normale. Testele interfeței V16–V32 au trecut. Profilurile ascunse și cotele sunt estimări. Model static, fără test pe mașină sau pe iPhone.
+
+## V31 • centurile față • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V30 4c7d988. ID 403–407 și 411–415. Am refăcut rulourile, traseele continue prin ghidaje și limbi, ancorele și închizătoarele cu glisiere. Am adaptat colivia la ornamentul inferior și am retras ancora de lângă cablul antenei. Repere din planșele 97/015 și 91/165, Cannstatt 39055, 30709 și 30884, piese dreapta și interioare W201 din 1990. Cod în src/v31, surse și estimări în docs/V31.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V31.csv.
+
+Verificările V30 și V31 au trecut. 1.254 poziții, 3.262.717 triunghiuri, 1.244 noduri păstrate. Am verificat cele nouă randări, continuitatea, prinderile, simetria și autointersecțiile chingilor în Blender. Am redeschis USDZ și am verificat interfața V16–V31 și compresia web cu abateri maxime de 0,0322 mm și 0,059° la normale. Montantul și ornamentul V30 păstrează suprafețe continue la ieșirea chingii și pivot. Cablajul doar la șofer este o ipoteză. Model static, fără măsurători pe mașină, teste funcționale sau verificare pe iPhone. Livrări locale, fără publicare.
+
+## V30 • centurile spate • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V29 4254380. Am refăcut rulourile, ghidajele, chingile și închizătoarele pentru ID 408–410, 416–418 și 420–421 după planșa 97/045, fotografiile Cannstatt 10383, 10384, 33833 și 42805 și montajele din 190 E 1989 și 190 D 1992. Am corectat pliul chingii centrale lângă cataramă. Cod în src/v30, surse și ipoteze în docs/V30.md, docs/SURSE.md și docs/Surse.csv, inventar local Geometrie_V30.csv.
+
+Au trecut verificările V29 și V30, inclusiv simetria, prinderile, separarea de vecini și controlul autointersecțiilor pe fiecare porțiune de chingă în Blender. Am inspectat opt randări de montaj și piese izolate și am redeschis USDZ. Atlasul web păstrează 1.254 poziții și 3.203.557 triunghiuri, cu abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Testele interfeței V16–V30 au trecut. Model static cu dimensiuni estimate, fără verificare pe mașină, probe funcționale sau test pe iPhone. Livrări locale, fără publicare.
+
+## V29 • bancheta spate • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V28 6fc06b3. ID 131–135, planșa 92/015, Cannstatt 25269 și 42979, 190 E 1989 și 190 D 1992. Am modelat perna, spătarul, cadrul ajurat, clemele, ghidajele de cataramă și consolele. Fără cotieră și tetiere spate, după configurația din atlas. Cote estimate, echipare și suport intern neconfirmate. Cod în src/v29, surse și ipoteze în docs/V29.md, docs/SURSE.md și docs/Surse.csv, inventar local Geometrie_V29.csv.
+
+Au trecut verificările V28 și V29, controlul Blender după redeschidere, USDZ, tools/publish.py local și tests/ui.py. 1.254 poziții, 1.249 păstrate identic, 3.177.827 triunghiuri. Abatere maximă după compresie 0,0322 mm și 0,058° la normale. Am inspectat opt randări și am verificat volumele, canalele, contactele, pasajele roților, separarea de centuri, podea, lunetă, poliță și rezervor. Fără test pe mașină sau iPhone. Fișierele generate rămân locale.
+
+## V28 • corectură de formă după scaunul fizic • 20 decembrie 2026
+
+Codex • codex/interior-v28 • continuare după 578054c, reconstrucție din V27. Prima trecere lăsa tapițeria V22 neschimbată. Cele nouă vederi Cannstatt și galeriile Anglia Car Auctions au ghidat refacerea șezuturilor 1017/1029, spătarelor 1019/1031, tetierelor 1022/1034 și cotierei 502. Am adaptat panourile, plasele, ghidajele și apărătorile laterale. Celelalte ID-uri rămân cele din intrarea de mai jos. Surse și cote estimate în docs/V28.md, docs/SURSE.md și docs/Surse.csv. Geometrie în src/v28/upholstery.py și seats.py, integrare în rebuild.py, studio.py, check.py și check_blender.py. Inventar local Geometrie_V28.csv.
+
+Am inspectat 11 randări. Au trecut controlul atlasului, al volumelor închise ale tapițeriei scaunelor, al contactelor în Blender, USDZ, tools/publish.py local și tests/ui.py. 19 componente revizuite, 1.235 păstrate identic, 3.158.695 triunghiuri. Abatere maximă după compresie 0,0322 mm și 0,058° la normale. Varianta exactă a tapițeriei și comenzilor nu este confirmată. Fără măsurare fizică sau test pe iPhone.
+
+## V28 • scaune față • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V27 integrată, adb6b5b. Am refăcut panourile, plasele, ghidajele, manetele, capacele și rozetele 1020–1021, 1023, 1025–1027, 1032–1033, 1035, 1037–1039. Planșe 91/030, 91/090 și 91/165, spătar de 190 E, secțiuni V22 și axe V27. Cote estimate în docs/V28.md. Cod în src/v28, inventar local Geometrie_V28.csv, referințe în docs/Surse.csv și docs/SURSE.md.
+
+Au trecut tests/current.py, verificările V27 și V28, controlul Blender 5.3.1 după redeschidere, exportul USDZ, tools/publish.py local, tests/publish.py și tests/ui.py. Am inspectat șase randări. Contactele cu suporturile, panourile, spătarele și tetierele sunt verificate bilateral prin BVH. Din 1.254 de componente, 1.242 sunt identice cu V27. Total 3.147.965 triunghiuri. Abaterea maximă după compresia web este 0,0322 mm și 0,058° la normale. Fișierele generate rămân locale. Fără verificare fizică, cinematică sau pe iPhone.
+
 ## V27 • corectură publicare • 19 decembrie 2026
 
 Claude • claude/nice-newton-691dov • bază codex/instrumente-v27 b14d927. Verificarea „atlas” a PR 12 se oprea în tools/web/optimize.mjs cu `texturi.22`: furnirul consolei din src/v23/wood.py, folosit de materialul piesei 481, era singura textură înglobată ca URI data:, iar gltfpack o muta într-un bufferView. Acum imaginea intră în Rt.imgs, ca texturile moștenite, iar glTF o cere ca w201img/22. Geometria, ID-urile și materialele rămân aceleași.

@@ -29,6 +29,16 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V27 · Instrumente de 190 D 2.5 și spițele volanului](docs/V27.md) detaliază reperele fotografice și estimările.
 
+[V28 · Scaune față și cotieră după fotografii de 190 D](docs/V28.md) revizuiește 19 componente.
+
+[V29 · Bancheta spate](docs/V29.md) reface perna, spătarul, cadrul și prinderile după fotografii din mai multe unghiuri.
+
+[V30 · Centurile spate](docs/V30.md) adaugă rulouri, ghidaje, chingi și închizătoare adaptate banchetei V29. Cele opt randări includ vederi de ansamblu și detalii ale pieselor izolate.
+
+[V31 · Centurile față](docs/V31.md) reface cele zece componente după fotografii de piese demontate și de interioare W201.
+
+[V32 · Trecerile centurilor prin montanții B](docs/V32.md) adaugă fantele chingilor, locașurile pivoților și plăcile de reglaj pe ambele părți.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
