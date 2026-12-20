@@ -55,6 +55,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V31](V31.md) compară setul stâng Cannstatt 39055, glisierele 30884 și calotele 30709 cu piese din dreapta și interioare de 190 D și 190 E. Planșele 97/015 și 91/165 identifică ansamblurile. Cotele și echiparea electrică sunt estimate.
 
+[V32](V32.md) compară ornamentele W201 stânga 38711 și dreapta 42653 cu două vederi ale glisorului și planșele 63/015, 69/015 și 97/015. Fantele și reazemele sunt estimate după traseul și șina din V31.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.

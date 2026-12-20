@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V32 • trecerile centurilor prin montanții B • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V31 c5e32d3. Am decupat fețele interioare 300 și 308, am refăcut secțiunile în U ale ornamentelor 861 și 866 și am înlocuit ramele față de pe 864 și 869, păstrând inelele spate. Repere din 63/015, 69/015 și 97/015, ornamentele 38711 și 42653 și setul 39055. Generator în src/v32/pillars.py, surse și ipoteze în docs/V32.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V32.csv.
+
+Verificări locale V31 și V32, inclusiv 1.248 noduri identice din 1.254, 3.271.085 triunghiuri, probe prin raze, contacte pe ambele părți și autointersecții ale chingilor și ornamentelor în Blender. Am verificat șase randări și am redeschis USDZ. Compresia web are abateri maxime de 0,0322 mm și 0,059° la normale. Testele interfeței V16–V32 au trecut. Profilurile ascunse și cotele sunt estimări. Model static, fără test pe mașină sau pe iPhone.
+
 ## V31 • centurile față • 20 decembrie 2026
 
 Codex • codex/interior-v28 • bază V30 4c7d988. ID 403–407 și 411–415. Am refăcut rulourile, traseele continue prin ghidaje și limbi, ancorele și închizătoarele cu glisiere. Am adaptat colivia la ornamentul inferior și am retras ancora de lângă cablul antenei. Repere din planșele 97/015 și 91/165, Cannstatt 39055, 30709 și 30884, piese dreapta și interioare W201 din 1990. Cod în src/v31, surse și estimări în docs/V31.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V31.csv.
