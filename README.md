@@ -17,6 +17,18 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V21 · Ștergător și rosturi](docs/V21.md) reface ștergătorul și corectează suprapunerile și golurile de la exterior.
 
+[V22 · Scaune față](docs/V22.md) reface șezuturile, spătarele și tetierele.
+
+[V23 · Bord, volan și consolă](docs/V23.md) adaptează interiorul după fotografia mașinii.
+
+[V24 · Profilul bordului și consola cu patru geamuri electrice](docs/V24.md) revizuiește poziția comenzilor și geometria planșei.
+
+[V25 · Volan, manetă, contact și schimbător](docs/V25.md) include detalii verificate în prim-plan.
+
+[V26 · Instrumente diesel, ventilație, încălzire, radio digital și volan](docs/V26.md) include nouă vederi de control.
+
+[V27 · Instrumente de 190 D 2.5 și spițele volanului](docs/V27.md) detaliază reperele fotografice și estimările.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.

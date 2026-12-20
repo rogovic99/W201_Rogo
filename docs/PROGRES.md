@@ -1,5 +1,47 @@
 # Jurnal de predare
 
+## V27 • corectură publicare • 19 decembrie 2026
+
+Claude • claude/nice-newton-691dov • bază codex/instrumente-v27 b14d927. Verificarea „atlas” a PR 12 se oprea în tools/web/optimize.mjs cu `texturi.22`: furnirul consolei din src/v23/wood.py, folosit de materialul piesei 481, era singura textură înglobată ca URI data:, iar gltfpack o muta într-un bufferView. Acum imaginea intră în Rt.imgs, ca texturile moștenite, iar glTF o cere ca w201img/22. Geometria, ID-urile și materialele rămân aceleași.
+
+Au trecut tools/publish.py --rebuild (1.254 piese, 3.082.853 triunghiuri, abatere maximă 0,0322 mm și 0,058° la normale), tests/current.py, tests/publish.py, tests/ui.py și src/v23–v27/check.py. Pagina din site/ s-a încărcat în Chromium fără erori de textură. Nu am regenerat Blender sau USDZ, care încarcă Furnir.png separat. Fără probă pe iPhone.
+
+## V27 • instrumente și volan • 19 decembrie 2026
+
+Codex • codex/instrumente-v27 • bază V26 21da270. În src/v27, instruments.py modelează 185 și 187–192, iar spokes.py modelează 1209 și 1213. [Surse și estimări](V27.md) și [inventar de surse](Surse.csv). base.py și rebuild.py generează atlasul și Geometrie_V27.csv cu 1.254 poziții, 3.082.853 triunghiuri și 1.245 de noduri păstrate din V26. studio.py adaugă scenele 129–135.
+
+Verificate vizual cele șapte randări. Au trecut src/v26/check.py, src/v27/check.py, src/v27/check_blender.py, src/v27/usd.py, tests/current.py, tests/ui.py și tests/publish.py. Controlul spițelor include ambele capete. Fără probă fizică, browser interactiv sau iPhone. Fișierele generate rămân locale.
+
+## V26 • bord și volan • 19 decembrie 2026
+
+Codex • codex/bord-v26 • bază V25 a26b7d4. În src/v26, gauges.py actualizează 185 și 187–192, air.py actualizează 211, 438–441 și 493, audio.py modelează 978, steering.py remodelează 1209. marks.py generează marcajele. [Fotografii și cote estimate](V26.md) și [inventar de surse](Surse.csv). base.py și rebuild.py generează Geometrie_V26.csv și atlasul cu 1.254 poziții, 3.073.723 triunghiuri și 1.239 de noduri păstrate din V25. studio.py adaugă scenele 120–128.
+
+Verificate vizual cele nouă randări. Au trecut src/v25/check.py, src/v26/check.py, src/v26/check_blender.py, src/v26/usd.py, tests/current.py, tests/ui.py și tests/publish.py. Fără probă fizică, browser interactiv sau iPhone. Fișierele generate rămân locale.
+
+## V25 • comenzile șoferului • 19 decembrie 2026
+
+Codex • codex/interior-v25 • bază V24 e1689b7. AGENTS.md cere explicit comparația cu fotografii reale și la rafinări. În src/v25, driver.py modelează perna 1213, emblema 1214, maneta 1215 și cilindrul 1218. shift.py modelează mânerul 1044. [Surse și estimări](V25.md) și [inventar](Surse.csv). base.py și rebuild.py generează atlasul și Geometrie_V25.csv cu 1.254 poziții, 2.993.549 triunghiuri și 1.249 de noduri păstrate din V24. studio.py adaugă scenele 114–119. usd.py elimină și geometriile vechi ale materialelor 151 și 152.
+
+Verificate local toate cele șase randări, src/v24/check.py, src/v25/check.py, src/v25/check_blender.py, src/v25/usd.py, tests/current.py, tests/ui.py și tests/publish.py. Fără probă fizică, browser interactiv sau iPhone. Fișierele generate rămân locale.
+
+## V24 • profilul bordului și placa schimbătorului • 19 decembrie 2026
+
+Codex • codex/consola-v24 • bază V23 d161dc5. Planșă și comenzi în src/v24/fascia.py pentru 185, 203–205, 211, 480, 493, 498–500. Tunel în src/v24/tunnel.py pentru 481, 483, 484, 494, 497 și 979. Proprietarul confirmă patru geamuri electrice. [Comparații foto, estimări și reproducere](V24.md) și [inventar de surse](Surse.csv). În src/v24, base.py și rebuild.py generează atlasul și Geometrie_V24.csv cu 1.254 poziții, 2.970.101 triunghiuri și 1.238 de noduri păstrate din V23. Scenele 107–113 din studio.py includ placa izolată de manetă și profilul fără volan.
+
+Au trecut src/v23/check.py, src/v24/check.py, src/v24/check_blender.py, src/v24/usd.py, tests/current.py, tests/ui.py și tests/publish.py. Verificare vizuală locală a celor șapte randări. Fără probă pe mașină, în browser sau pe iPhone. Fișierele generate rămân locale.
+
+## V23 • bord, volan și consolă • 19 decembrie 2026
+
+Codex • codex/bord-v23 • V22 din 01b8bc6. ID-uri 185, 203, 211, 438–441, 480, 481, 483, 484, 493, 494, 497, 500, 979, 1043, 1044, 1209 și 1213. Proprietarul confirmă lemnul doar pe placa schimbătorului și avariile jos. Fotografia privată a ghidat formele, fără a intra în proiect. Cotele rămân estimate. [Surse și limite](V23.md), [index](Surse.csv). În src/v23 se află dash.py, wheel.py, console.py, wood.py, details.py, shapes.py, base.py, rebuild.py, studio.py, usd.py și verificările. Inventarul Geometrie_V23.csv are 1.254 de poziții, 2.950.170 de triunghiuri și 1.234 de poziții identice cu V22.
+
+Verificări locale cu tests/current.py, src/v22/check.py, src/v23/check.py, src/v23/check_blender.py, src/v23/usd.py, tests/ui.py și tests/publish.py. Scenele 97–106 includ volanul izolat și avariile de lângă schimbător. Pârghia traversează tunelul și mocheta fără decupaj în aceste piese. Interacțiunea în browser și afișarea pe iPhone nu au fost verificate. Nepublicat.
+
+## V22 • interior, scaune față • 19 decembrie 2026
+
+Codex • codex/interior-v22 • V21 din 757087f. Am refăcut pernele, spătarele și tetierele 1017, 1019, 1022, 1029, 1031, 1034 după EPC 91/030 și fotografii 190 D și 190 E. Cotele sunt estimate din secțiuni V21 și proporții fotografice. Vezi [V22](V22.md), docs/Surse.csv și src/v22 (seats.py, base.py, rebuild.py, studio.py, usd.py și verificările). Inventarul Geometrie_V22.csv are 1.254 de poziții, 2.807.650 de triunghiuri și 1.248 de poziții identice cu V21.
+
+Au trecut tests/current.py, src/v21/check.py, src/v22/check.py, src/v22/check_blender.py, src/v22/usd.py, tests/ui.py și tests/publish.py. Am inspectat scenele 93–96. Nu am măsurat mașina și nu am testat pe iPhone. Livrări locale, fără publicare.
+
 ## V21 • ștergător, rosturi și suprapuneri la exterior • 19 decembrie 2026
 
 Claude • claude/v20-exterior-refinement-20df6a • de la c5cbfb4 (main după PR 10), bază V20. ID-uri rezervate: 110, 131, 132, 134, 149, 150, 298, 303, 342, 409, 410, 417, 418, 423, 741, 742, 772, 773, 788, 830–834, 913, 914, 1011, 1112, 1200–1203 și 1226–1228.
