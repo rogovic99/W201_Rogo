@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V29 • bancheta spate • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V28 6fc06b3. ID 131–135, planșa 92/015, Cannstatt 25269 și 42979, 190 E 1989 și 190 D 1992. Am modelat perna, spătarul, cadrul ajurat, clemele, ghidajele de cataramă și consolele. Fără cotieră și tetiere spate, după configurația din atlas. Cote estimate, echipare și suport intern neconfirmate. Cod în src/v29, surse și ipoteze în docs/V29.md, docs/SURSE.md și docs/Surse.csv, inventar local Geometrie_V29.csv.
+
+Au trecut verificările V28 și V29, controlul Blender după redeschidere, USDZ, tools/publish.py local și tests/ui.py. 1.254 poziții, 1.249 păstrate identic, 3.177.827 triunghiuri. Abatere maximă după compresie 0,0322 mm și 0,058° la normale. Am inspectat opt randări și am verificat volumele, canalele, contactele, pasajele roților, separarea de centuri, podea, lunetă, poliță și rezervor. Fără test pe mașină sau iPhone. Fișierele generate rămân locale.
+
 ## V28 • corectură de formă după scaunul fizic • 20 decembrie 2026
 
 Codex • codex/interior-v28 • continuare după 578054c, reconstrucție din V27. Prima trecere lăsa tapițeria V22 neschimbată. Cele nouă vederi Cannstatt și galeriile Anglia Car Auctions au ghidat refacerea șezuturilor 1017/1029, spătarelor 1019/1031, tetierelor 1022/1034 și cotierei 502. Am adaptat panourile, plasele, ghidajele și apărătorile laterale. Celelalte ID-uri rămân cele din intrarea de mai jos. Surse și cote estimate în docs/V28.md, docs/SURSE.md și docs/Surse.csv. Geometrie în src/v28/upholstery.py și seats.py, integrare în rebuild.py, studio.py, check.py și check_blender.py. Inventar local Geometrie_V28.csv.

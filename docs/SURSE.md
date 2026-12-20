@@ -49,6 +49,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V28](V28.md) compară nouă vederi ale unui [scaun de 190 D demontat](https://classicmercedesparts.co.uk/products/25270-mercedes-benz-w201-190d-front-left-passenger-seat-blue) cu scaune montate, piese de schimb și planșele 91/030, 91/090, 91/165 și 91/195. Axele provin din V27. Cotele noi sunt estimate.
 
+[V29](V29.md) compară banchetele demontate Cannstatt 25269 și 42979 cu montajul dintr-un 190 E din 1989 și un 190 D din 1992. Pentru prinderi am folosit planșa 92/015 și fotografii de demontare. Varianta exactă și cotele sunt neconfirmate.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
