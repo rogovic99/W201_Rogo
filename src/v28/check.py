@@ -3,6 +3,7 @@ import csv
 
 import numpy as np
 
+from manifold3d import Manifold, Mesh
 import rebuild
 from solid import ray_depth
 
@@ -77,12 +78,13 @@ for i in rebuild.seats.DETAILS:
 for k,center in [(0,-375),(12,375)]:
     back,panel = tris(new,1019+k),tris(new,1020+k)
     for y in (475,545,675,810,932,965):
+        y = rebuild.upholstery.height(y)
         for z in (-175,0,175):
             gap = ray_depth(panel,0,y,center+z,1)-ray_depth(back,0,y,center+z,1)
             assert 5 < gap < 14, (y,z,gap)
     # Firele textile rămân în fața panoului. Numai cadrul îl poate atinge.
     net = points(new,1021+k,149)
-    assert np.min(net[:,0]-rebuild.seats.rear(net[:,1]))>10
+    assert np.min(net[:,0]-rebuild.seats.rear(420+(net[:,1]-420)/rebuild.upholstery.RATIO))>10
     assert 338 < np.ptp(points(new,1021+k)[:,2]) < 346
     rods = points(new,1023+k,32)
     assert np.allclose(np.abs(rods[:,2]-center).min(),67,atol=.1)
@@ -90,3 +92,41 @@ for k,center in [(0,-375),(12,375)]:
     knob = points(new,1027+k,35)
     assert np.allclose((knob.min(0)+knob.max(0))[:2]/2,[130,420],atol=.1)
 print('OK • simetrie, orientare, profil panou, plasă, tije și axe rozete')
+
+
+for i in rebuild.upholstery.IDS:
+    triangles = tris(new, i)
+    v, indices = np.unique(triangles.reshape(-1, 3), axis=0, return_inverse=True)
+    solid = Manifold(Mesh(v.astype('f4'), indices.reshape(-1, 3).astype('uint32')))
+    assert solid.volume() > 0 and solid.genus() == 0 and solid.num_tri() == len(triangles), i
+    assert np.isfinite(new.data_of(new.parts(i)[0])[4]).all()
+for i in (1017, 1019, 1022):
+    right = tris(new, i).copy()
+    right[:,:,2] += 750
+    assert np.allclose(right, tris(new, i+12), atol=.0001)
+
+for base, side in ((1017,-1),(1029,1)):
+    cushion, back, panel = (tris(new,base+k) for k in (0,2,3))
+    for x in (-295,-150,0,85):
+        for y in (345,365,385,400):
+            inside = ray_depth(cushion,2,x,y,-side)
+            carpet = ray_depth(tris(new,771),2,x,y,side)
+            assert side*(inside-carpet)>10
+    for y in (450,530,620,740,880,985):
+        y = rebuild.upholstery.height(y)
+        for z in (205,375,545):
+            contact = ray_depth(back,0,y,side*z,1)
+            assert ray_depth(panel,0,y,side*z,-1)<contact<ray_depth(panel,0,y,side*z,1)
+    for z in (298,375,452):
+        assert ray_depth(cushion,1,-95,side*z,1)+4 < ray_depth(cushion,1,-95,side*(z+18),1)
+print('OK • volume închise, simetrie, canale, panouri și degajare față de mochetă')
+
+for base,side in ((1017,-1),(1029,1)):
+    cushion,back = tris(new,base),tris(new,base+2)
+    head = points(new,base+5)
+    assert 180 < np.ptp(head[:,1]) < 182
+    assert head[head[:,1]>1150,0].mean() < head[head[:,1]<1020,0].mean()-30
+    assert 580 < np.ptp(points(new,base+2)[:,1]) < 595
+    assert ray_depth(back,0,550,side*375,-1)-ray_depth(back,0,550,side*584,-1)>50
+    assert ray_depth(cushion,1,-275,side*580,1)-ray_depth(cushion,1,-275,side*375,1)>24
+print('OK • proporții din profil și sprijin lateral')

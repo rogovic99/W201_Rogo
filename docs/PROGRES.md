@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V28 • corectură de formă după scaunul fizic • 20 decembrie 2026
+
+Codex • codex/interior-v28 • continuare după 578054c, reconstrucție din V27. Prima trecere lăsa tapițeria V22 neschimbată. Cele nouă vederi Cannstatt și galeriile Anglia Car Auctions au ghidat refacerea șezuturilor 1017/1029, spătarelor 1019/1031, tetierelor 1022/1034 și cotierei 502. Am adaptat panourile, plasele, ghidajele și apărătorile laterale. Celelalte ID-uri rămân cele din intrarea de mai jos. Surse și cote estimate în docs/V28.md, docs/SURSE.md și docs/Surse.csv. Geometrie în src/v28/upholstery.py și seats.py, integrare în rebuild.py, studio.py, check.py și check_blender.py. Inventar local Geometrie_V28.csv.
+
+Am inspectat 11 randări. Au trecut controlul atlasului, al volumelor închise ale tapițeriei scaunelor, al contactelor în Blender, USDZ, tools/publish.py local și tests/ui.py. 19 componente revizuite, 1.235 păstrate identic, 3.158.695 triunghiuri. Abatere maximă după compresie 0,0322 mm și 0,058° la normale. Varianta exactă a tapițeriei și comenzilor nu este confirmată. Fără măsurare fizică sau test pe iPhone.
+
 ## V28 • scaune față • 20 decembrie 2026
 
 Codex • codex/interior-v28 • bază V27 integrată, adb6b5b. Am refăcut panourile, plasele, ghidajele, manetele, capacele și rozetele 1020–1021, 1023, 1025–1027, 1032–1033, 1035, 1037–1039. Planșe 91/030, 91/090 și 91/165, spătar de 190 E, secțiuni V22 și axe V27. Cote estimate în docs/V28.md. Cod în src/v28, inventar local Geometrie_V28.csv, referințe în docs/Surse.csv și docs/SURSE.md.

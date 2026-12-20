@@ -3,9 +3,11 @@ import csv
 import numpy as np
 from base import Atlas, BASE, OUT
 import seats
+import upholstery
 
 GROUPS = [
-    ('Scaune față', tuple(seats.LABELS), 'EPC 91/030, 91/090 și 91/165, spătare V22, repere V27'),
+    ('Cotieră față', (502,), 'EPC 91/195, scaun 190 D Cannstatt'),
+    ('Scaune față', tuple(seats.LABELS)+upholstery.IDS, 'EPC 91/030, 91/090 și 91/165, scaun 190 D Cannstatt, V27'),
 ]
 
 
@@ -14,7 +16,7 @@ def build():
     OUT.mkdir(exist_ok=True)
     with (BASE/'Geometrie_V27.csv').open(encoding='utf-8-sig', newline='') as source:
         header, *rows = csv.reader(source, delimiter=';')
-    changed = seats.update(atlas)
+    changed = seats.update(atlas) | upholstery.update(atlas)
     info = {i: g for g in GROUPS for i in g[1]}
     assert set(info) == set(changed), set(info) ^ set(changed)
 

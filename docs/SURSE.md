@@ -47,7 +47,7 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V27](V27.md) compară blocul 201.126 cu instrumente diesel cu turometru și volane W201 fără airbag. Fotografii de piese demontate și montate, planșe 54/585 și 46/105. Cotele rămân estimate.
 
-[V28](V28.md) compară planșele 91/030, 91/090 și 91/165 cu un spătar de 190 E demontat. Forma de montaj urmează scaunele V22 și axele V27. Cotele noi sunt estimate.
+[V28](V28.md) compară nouă vederi ale unui [scaun de 190 D demontat](https://classicmercedesparts.co.uk/products/25270-mercedes-benz-w201-190d-front-left-passenger-seat-blue) cu scaune montate, piese de schimb și planșele 91/030, 91/090, 91/165 și 91/195. Axele provin din V27. Cotele noi sunt estimate.
 
 ## Ce s-a recuperat
 

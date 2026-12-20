@@ -48,9 +48,15 @@ def hit(i,j):
     return tree(part(i)).overlap(tree(part(j)))
 
 for k in (0,12):
-    for i,j in [(1019,1020),(1020,1021),(1019,1023),(1022,1023),(1024,1025),
+    for i,j in [(1017,1019),(1024,1026),(1019,1020),(1020,1021),(1019,1023),(1022,1023),(1024,1025),
                 (1019,1026),(1026,1027)]:
         assert hit(i+k,j+k), (i+k,j+k)
     for i,j in [(1019,1021),(1020,1023),(1021,1026),(1025,1026),(1017,1027)]:
         assert not hit(i+k,j+k), (i+k,j+k)
 print('OK • prinderi și separări pe ambele scaune')
+
+for i in (503,504,505,1031):
+    assert hit(502,i), i
+for i in (1019,481):
+    assert not hit(502,i), i
+print('OK • cotieră pe ax, placă și spătar')

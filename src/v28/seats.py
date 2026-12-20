@@ -1,5 +1,6 @@
 """Spatele scaunelor față. Coordonate glTF în mm, cu Z relativ la axa scaunului."""
 import numpy as np
+from upholstery import height, DROP, RATIO
 from solid import circle, cylinder, loft, merge, mesh, sweep
 
 DETAILS = {
@@ -26,6 +27,7 @@ def panel():
                   (500,214,9),(545,215,9),(610,215,9),(675,214,9),(740,212,9),
                   (810,209,9),(874,205,9),(932,200,9),(965,196,9),(981,190,9),
                   (991,180,8),(997,167,5),(999,154,1)]:
+        w -= np.interp(y,[435,500,700,999],[14,2,4,9])
         u = np.linspace(-1,1,81)
         edge = np.abs(u)
         depth = h*(1-.38*edge**6+.23*np.exp(-((edge-.925)/.019)**2))
@@ -123,9 +125,16 @@ def hinges():
     inner = [(32,375),(53,403),(99,417),(125,454),(147,464),(187,463),
              (190,445),(162,388),(150,377)]
     shells = [cover(outer,[130,397],246,272),cover(inner,[122,411],-245,-272)]
+    # Fusta apărătorii coboară în fața șinei și urcă în jurul pivotului.
+    from manifold3d import CrossSection
+    outline = [(-320,269),(81,269),(173,390),(151,419),(115,409),(35,345),
+               (-62,322),(-284,312),(-320,301)]
+    skirt = CrossSection([outline]).offset(8).extrude(12).translate([0,0,241])
+    skirt -= cylinder([-313,297,235],[-313,297,260],9)
+    shells += [skirt,cylinder([57,291,166],[57,291,248],10)]
     # Două distanțiere fixează capacele de spătar. Umărul exterior primește rozeta.
     for sign in (-1,1):
-        shells.append(cylinder([130,420,sign*218],[130,420,sign*249],14,18))
+        shells.append(cylinder([130,420,sign*155],[130,420,sign*249],25,25))
     shells.append(cylinder([130,420,268],[130,420,274],29,27))
     return {35:merge(*(mesh(s,48) for s in shells))}
 
@@ -153,6 +162,13 @@ def update(atlas):
             assert set(geometry)=={p['material'] for p in parts}
             parts.clear()
             for mat,(v,n,f) in geometry.items():
+                v,n = v.copy(),n.copy()
+                if i in (1020,1021):
+                    v[:,1] = height(v[:,1])
+                    n[:,1] /= RATIO
+                    n /= np.linalg.norm(n,axis=1)[:,None]
+                if i == 1023:
+                    v[:,1] -= DROP
                 scale = [1,1,side]
                 parts.append(atlas.primitive(mat,v*scale+[0,0,side*375],n*scale,f[:,::side]))
     return LABELS

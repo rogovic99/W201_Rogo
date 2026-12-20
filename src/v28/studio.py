@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V27 cu piesele V28 și adaugă scenele de control 136–141.
+"""Actualizează scena Blender V27 cu piesele V28 și adaugă scenele de control 136–146.
 
 blender -b src/v27/generated/W201_V27.blend --disable-autoexec --python-exit-code 1 -P src/v28/studio.py [-- --fara-randari]
 """
@@ -79,6 +79,9 @@ def render(name, target, offset, width, filename, height=1000):
     view.render.image_settings.file_format = 'PNG'
     cam = bpy.data.objects.new(name, bpy.data.cameras.new(name))
     cam.data.type, cam.data.ortho_scale = 'ORTHO', width
+    if filename == 'Frontal.png':
+        cam.data.type = 'PERSP'
+        cam.data.lens = 53
     cam.location = Vector(target)+Vector(offset)
     cam.rotation_euler = (-Vector(offset)).to_track_quat('-Z', 'Y').to_euler()
     view.collection.objects.link(cam)
@@ -106,11 +109,20 @@ def select(*ids):
 mounted = [o for o in scene.objects if o.type=='MESH' and o.name.startswith('Scaun față ')]
 render('136   Scaune față',(.07,0,.75),(3,1.35,.96),1.69,'Scaune.png',1240)
 mounted = select(1032,1033)
-render('137   Panou și plasă',(.293,-.375,.718),(3,0,-.87),.82,'Panou.png',1310)
+render('137   Panou și plasă',(.293,-.375,.68),(3,0,-.87),.82,'Panou.png',1310)
 mounted = select(1021)
-render('138   Buzunar',(.275,.375,.595),(3,1.14,.42),.43,'Plasa.png',990)
+render('138   Buzunar',(.275,.375,.574),(3,1.14,.42),.43,'Plasa.png',990)
 mounted = [o for o in scene.objects if o.type=='MESH' and o.name.startswith('Scaun față stânga')]
 render('139   Rozetă',(.13,-.65,.42),(1,-3,1.1),.293,'Rozeta.png',1120)
-render('140   Ghidaje',(.33,-.375,1.068),(2,-1,.32),.326,'Ghidaje.png',880)
+render('140   Ghidaje',(.33,-.375,.991),(2,-1,.32),.326,'Ghidaje.png',880)
 render('141   Manetă',(-.218,-.64,.302),(-1,-3,-.56),.351,'Maneta.png',980)
+render('142   Profil exterior',(.012,-.375,.69),(0,-3,.12),1.25,'Profil.png',1520)
+mounted = [o for o in scene.objects if o.type=='MESH' and o.name.startswith(('Scaun față','Cotieră față'))]
+render('143   Scaune montate',(.015,0,.675),(-3,-1.45,1.56),1.83,'Fata.png',1350)
+mounted = [o for o in mounted if not o.name.startswith('Scaun față dreapta')]
+render('144   Frontal',(.01,-.31,.656),(-1.73,0,.92),1.29,'Frontal.png',1580)
+mounted = select(1029,1031,1034)
+render('145   Tapițerie',(.01,-.375,.725),(-2.2,1.86,1.25),1.16,'Tapiterie.png',1450)
+mounted = [o for o in bpy.data.scenes['96   Habitaclu'].objects if o.type=='MESH']
+render('146   Habitaclu',(.0,0,.68),(-2.1,1.65,2.8),2.33,'Habitaclu.png',1300)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V28.blend'),compress=True)
