@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V31 • centurile față • 20 decembrie 2026
+
+Codex • codex/interior-v28 • bază V30 4c7d988. ID 403–407 și 411–415. Am refăcut rulourile, traseele continue prin ghidaje și limbi, ancorele și închizătoarele cu glisiere. Am adaptat colivia la ornamentul inferior și am retras ancora de lângă cablul antenei. Repere din planșele 97/015 și 91/165, Cannstatt 39055, 30709 și 30884, piese dreapta și interioare W201 din 1990. Cod în src/v31, surse și estimări în docs/V31.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V31.csv.
+
+Verificările V30 și V31 au trecut. 1.254 poziții, 3.262.717 triunghiuri, 1.244 noduri păstrate. Am verificat cele nouă randări, continuitatea, prinderile, simetria și autointersecțiile chingilor în Blender. Am redeschis USDZ și am verificat interfața V16–V31 și compresia web cu abateri maxime de 0,0322 mm și 0,059° la normale. Montantul și ornamentul V30 păstrează suprafețe continue la ieșirea chingii și pivot. Cablajul doar la șofer este o ipoteză. Model static, fără măsurători pe mașină, teste funcționale sau verificare pe iPhone. Livrări locale, fără publicare.
+
 ## V30 • centurile spate • 20 decembrie 2026
 
 Codex • codex/interior-v28 • bază V29 4254380. Am refăcut rulourile, ghidajele, chingile și închizătoarele pentru ID 408–410, 416–418 și 420–421 după planșa 97/045, fotografiile Cannstatt 10383, 10384, 33833 și 42805 și montajele din 190 E 1989 și 190 D 1992. Am corectat pliul chingii centrale lângă cataramă. Cod în src/v30, surse și ipoteze în docs/V30.md, docs/SURSE.md și docs/Surse.csv, inventar local Geometrie_V30.csv.
