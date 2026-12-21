@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V36 • plafonul • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V35. ID 899–910 și 938–940. Traversa din față, parasolarele, plafonierele, oglinda și mânerele sunt refăcute după piese demontate. Căptușeala este tăiată la traversă și are ton gri-crem. Mânerele din spate sunt mutate lângă montantul B. Atlasul nu mai păstrează geometria înlocuită în versiunile trecute și scade la 91,1 MB. Surse: 25204, 25205, 42680, 25252–25254, 25193, 53939, 38838, 51432, 51444, trei mașini fotografiate și planșele 69/015, 69/030, 82/165. Cod în src/v36, surse și ipoteze în docs/V36.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V36.csv.
+
+Au trecut src/v36/check.py (1.254 poziții, 3.570.522 triunghiuri, 1.239 noduri identice cu V35), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat alăturat cinci piese cu fotografiile lor și am deschis pagina locală fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele și tonul căptușelii sunt estimate. Rămân deschise martorii roșii din plafonieră și contactele vechi ale căptușelii cu lonjeroanele. Fără test pe mașină sau pe iPhone.
+
 ## V35 • fețele de uși • 21 decembrie 2026
 
 Claude • claude/festive-planck-6cr0kd • bază V34. ID 875–879, 881–885, 887–891 și 893–897. Panourile, cotierele, mânerele de tragere, ramele, buzunarele, butoanele și comutatoarele spate sunt refăcute. Proprietarul a pierdut o variantă locală făcută cu alt instrument. Capturile ei au fost doar listă de repere, iar formele vin din fotografii. Proprietarul a confirmat geamurile electrice în spate. Surse: 42673, 10355, 36620, 10323, 36589, trei mașini fotografiate și planșele 72/200, 72/030, 73/075, 73/030, 82/045. Cod în src/v35, surse și ipoteze în docs/V35.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V35.csv.
