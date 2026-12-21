@@ -41,6 +41,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V33 · Ornamentele montanților B și glisorul centurii](docs/V33.md) reface ornamentul lung, capacul de prag și glisorul după piese demontate, inclusiv un capac de pe un 190 D.
 
+[V34 · Baza montanților B, pragurile și relieful materialelor](docs/V34.md) lărgește montanții și pragurile după proporțiile din fotografii, reface ornamentele de prag și adaugă granulația plasticului și țesătura centurii.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.

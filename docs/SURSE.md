@@ -59,6 +59,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V33](V33.md) compară capacul 25335 de pe un 190 D și perechea lui 30588 de pe un 190 E, ornamentul 38711 și centura 39055 cu planșa 69/015. Lățimile sunt reduse după montantul din model.
 
+[V34](V34.md) compară ornamentele de prag 14609, 31679 și 38714 cu planșa 68/480 și montantul cu planșa 63/015. Proporțiile vin din 38711 și 30588, iar relieful din 38711, 30588 și 39055. Cotele sunt estimate din fotografii fără riglă.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
