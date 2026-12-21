@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V37 • comenzile de la bord • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V36. ID 203, 206, 207, 209, 359, 360, 438–442, 492, 495, 496, 906 și 1218. Comutatorul de lumini, contactul, carcasa coloanei, comenzile de încălzire, scrumiera, bricheta și lamelele laterale ale consolei sunt refăcute după fotografii. Bordul are locașuri decupate. Plafoniera are martori roșii, confirmați de proprietar. Surse: un 190 D 1992 albastru, un 190 E suedez, un Evolution I, 53939 și planșele 46/105, 54/450, 68/180, 68/300, 82/165, 83/150. Cod în src/v37, surse și ipoteze în docs/V37.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V37.csv.
+
+Au trecut src/v37/check.py (1.254 poziții, 3.588.124 triunghiuri, 1.238 noduri identice cu V36), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat alăturat panoul de lumini și încălzirea cu fotografiile și am deschis pagina locală fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Rămân deschise fontul original al simbolurilor, lungimea lamelelor laterale și scrumiera spate, încă din V8.
+
 ## V36 • plafonul • 21 decembrie 2026
 
 Claude • claude/festive-planck-6cr0kd • bază V35. ID 899–910 și 938–940. Traversa din față, parasolarele, plafonierele, oglinda și mânerele sunt refăcute după piese demontate. Căptușeala este tăiată la traversă și are ton gri și trei benzi cusute la arcuri. Proprietarul a confirmat plafonul gri, fără trapă. Mânerele din spate sunt mutate lângă montantul B. Atlasul nu mai păstrează geometria înlocuită în versiunile trecute și scade la 91,1 MB. Surse: 25204, 25205, 42680, 25252–25254, 25193, 53939, 38838, 51432, 51444, patru mașini fotografiate, dintre care una fără trapă, și planșele 69/015, 69/030, 82/165. Cod în src/v36, surse și ipoteze în docs/V36.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V36.csv.

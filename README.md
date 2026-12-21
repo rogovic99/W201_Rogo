@@ -47,6 +47,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V36 · Plafonul](docs/V36.md) reface traversa din față, parasolarele, plafonierele, oglinda și mânerele după piese demontate, multe de pe un 190 D cu interior albastru.
 
+[V37 · Comenzile de la bord](docs/V37.md) reface comutatorul de lumini, contactul, carcasa coloanei, comenzile de încălzire și scrumiera după fotografii și adaugă martorii roșii ai plafonierei.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
