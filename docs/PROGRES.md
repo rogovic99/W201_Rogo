@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V35 • fețele de uși • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V34. ID 875–879, 881–885, 887–891 și 893–897. Panourile, cotierele, mânerele de tragere, ramele, buzunarele, butoanele și comutatoarele spate sunt refăcute. Proprietarul a pierdut o variantă locală făcută cu alt instrument. Capturile ei au fost doar listă de repere, iar formele vin din fotografii. Proprietarul a confirmat geamurile electrice în spate. Surse: 42673, 10355, 36620, 10323, 36589, trei mașini fotografiate și planșele 72/200, 72/030, 73/075, 73/030, 82/045. Cod în src/v35, surse și ipoteze în docs/V35.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V35.csv.
+
+Au trecut src/v35/check.py (1.254 poziții, 3.472.023 triunghiuri, 1.234 noduri identice cu V34), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat alăturat ușa spate cu 42673 și ușa față cu un 190 E 1989 și am deschis pagina locală fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Rămân deschise ornamentul negru al broaștei, care nu este în inventar, și desenul mai mărunt al stofei din fotografii. Fără test pe mașină sau pe iPhone.
+
 ## V34 • baza montanților B, pragurile și relieful materialelor • 21 decembrie 2026
 
 Claude • claude/festive-planck-6cr0kd • bază V33. ID 275, 300, 301, 303, 304, 308, 309, 311, 312, 404, 406, 412, 414, 771–773, 782–785, 861, 862, 866, 867 și 1189. Montanții se evazează spre prag, pragurile au perete interior, iar ornamentele de prag au treaptă striată și canal de cabluri. Ornamentele B au proporțiile din fotografii, 180 mm la rost și 300 mm la aripi, fără umărul retras din V33. Vizualizatorul și scenele Blender au relief de piele pe plasticul interior albastru și țesătură pe chingi. Surse: 14609, 31679, 38714, 38711, 30588, 39055 și planșele 63/015, 68/480. Cod în src/v34, surse și ipoteze în docs/V34.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V34.csv. AGENTS.md cere acum, la acordul proprietarului, comparația fotografie–model din același unghi.

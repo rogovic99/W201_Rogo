@@ -43,6 +43,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V34 · Baza montanților B, pragurile și relieful materialelor](docs/V34.md) lărgește montanții și pragurile după proporțiile din fotografii, reface ornamentele de prag și adaugă granulația plasticului și țesătura centurii.
 
+[V35 · Fețele de uși](docs/V35.md) reface panourile, cotierele, mânerele, buzunarele și comutatoarele după piese demontate, inclusiv un panou și un mâner albastre.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.

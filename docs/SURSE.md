@@ -61,6 +61,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V34](V34.md) compară ornamentele de prag 14609, 31679 și 38714 cu planșa 68/480 și montantul cu planșa 63/015. Proporțiile vin din 38711 și 30588, iar relieful din 38711, 30588 și 39055. Cotele sunt estimate din fotografii fără riglă.
 
+[V35](V35.md) compară fața ușii spate 42673, mânerul 10355, rama 36620 și buzunarele 10323 și 36589 cu trei mașini fotografiate și cu planșele 72/200, 73/075, 72/030, 73/030 și 82/045. Cotele sunt estimate din fotografii și limitate de ușile modelului.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
