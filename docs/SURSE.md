@@ -67,6 +67,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V37](V37.md) compară comenzile de la bord cu un 190 D 1992 albastru, un 190 E suedez și un Evolution I și cu planșele 46/105, 54/450, 68/180, 68/300, 82/165 și 83/150.
 
+[V38](V38.md) compară montanții, spătarul și centurile spate cu un Evolution I și un 190 D 1992 albastru și cu planșele 69/015, 92/015 și 97/045.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.

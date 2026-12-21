@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V38 • montanții, spătarul și centurile spate • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V37. ID 134, 408–410, 416–418, 860, 863–865, 868, 869 și 938. Ornamentele montanților A și C sunt refăcute. Chinga spate iese prin fanta panoului, iar ruloul stă sub poliță. Spătarul coboară cu 131 mm, la nivelul poliței. Căptușeala ajunge la lunetă. Surse: un Evolution I, un 190 D 1992 albastru, 25269, 42979 și planșele 69/015, 92/015, 97/045. Cod în src/v38, surse și ipoteze în docs/V38.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V38.csv.
+
+Au trecut src/v38/check.py (1.254 poziții, 3.624.220 triunghiuri, 1.240 noduri identice cu V37), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat montanții A și C cu fotografiile. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Urmează chederele și ramele ușilor, care au încă trepte din V8.
+
 ## V37 • comenzile de la bord • 21 decembrie 2026
 
 Claude • claude/festive-planck-6cr0kd • bază V36. ID 203, 206, 207, 209, 359, 360, 438–442, 492, 495, 496, 906 și 1218. Comutatorul de lumini, contactul, carcasa coloanei, comenzile de încălzire, scrumiera, bricheta și lamelele laterale ale consolei sunt refăcute după fotografii. Bordul are locașuri decupate. Plafoniera are martori roșii. Proprietarul i-a confirmat, la fel ca rotița 0–3 și fața de încălzire din plastic albastru. Surse: un 190 D 1992 albastru, un 190 E suedez, un Evolution I, 53939 și planșele 46/105, 54/450, 68/180, 68/300, 82/165, 83/150. Cod în src/v37, surse și ipoteze în docs/V37.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V37.csv.
