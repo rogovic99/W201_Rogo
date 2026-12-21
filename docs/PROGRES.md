@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V33 • ornamentele montanților B și glisorul centurii • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V32, main f70f941. ID 404, 405, 412, 413, 861, 862, 864, 866, 867 și 869. Ornamentul lung coboară acum de la plafon la capacul de prag, capacul 201 692 01 22 are forma scundă cu aripi, iar glisorul are cupolă nervurată și buton. Ghidajul și chinga trec pe sub cupolă. Surse: 25335 (190 D), 30588, 38711, 39055 și planșa 69/015. Cod în src/v33, surse și ipoteze în docs/V33.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V33.csv.
+
+Au trecut src/v33/check.py (1.254 poziții, 3.288.129 triunghiuri, 1.244 noduri identice cu V32), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am inspectat cele șase randări și am rulat lanțul Blender și USDZ V17–V32 cu bpy 5.3.1. Rămân deschise lățimea reală a montantului (structura V8 este mai îngustă decât piesele fotografiate), umărul retras de lângă ancoră și poziția glisorului. Fără fotografie a montajului complet, măsurători pe mașină sau test pe iPhone.
+
 ## V32 • trecerile centurilor prin montanții B • 20 decembrie 2026
 
 Codex • codex/interior-v28 • bază V31 c5e32d3. Am decupat fețele interioare 300 și 308, am refăcut secțiunile în U ale ornamentelor 861 și 866 și am înlocuit ramele față de pe 864 și 869, păstrând inelele spate. Repere din 63/015, 69/015 și 97/015, ornamentele 38711 și 42653 și setul 39055. Generator în src/v32/pillars.py, surse și ipoteze în docs/V32.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V32.csv.
