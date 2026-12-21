@@ -116,6 +116,17 @@ for x, side, length, hook in roof.HANDLES:
     gap = float(liner(x, z))-near[np.abs(near[:, 0]-x) < 12][:, 1].min()
     assert 28 < gap < 48, gap
 assert not ((bars[:, 0] < 200) & (bars[:, 2] > 0)).any(), 'șoferul nu are mâner'
+# Benzile cusute ies sub căptușeală la fiecare arc și se opresc înaintea mânerelor.
+bows = points(old, 939)
+for x in roof.SEAMS:
+    assert np.abs(bows[:, 0]-x).min() < 13, x
+    for z in (-420, -150, 100, 420):
+        assert 1 < float(liner(x, z))-low(938, x, z) < 2.6, (x, z, float(liner(x, z))-low(938, x, z))
+    assert abs(float(liner(x, 485))-low(938, x, 485)) < 1
+# Talpa oglinzii iese puțin din traversă.
+foot = points(new, 905)
+foot = foot[(foot[:, 0] > -262) & (np.abs(foot[:, 2]) > 22) & (foot[:, 1] > 1275)]
+assert 3 < low(903, -230, 0)-foot[:, 1].min() < 22, low(903, -230, 0)-foot[:, 1].min()
 # Tonul căptușelii și toate celelalte materiale.
 for k, (p, q) in enumerate(zip(new.g['materials'], old.g['materials'])):
     if k == roof.CLOTH:

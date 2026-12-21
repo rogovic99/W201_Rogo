@@ -118,7 +118,7 @@ def named(*prefixes):
     return [o for o in scene.objects if o.type == 'MESH' and o.name.startswith(prefixes)]
 
 
-# Căptușeala are acum tonul gri-crem din fotografii.
+# Căptușeala are acum tonul gri confirmat de proprietar.
 tint = data['culoare_plafon'].tolist()
 for node in bpy.data.materials['Plafon textil'].node_tree.nodes:
     if node.type == 'BSDF_PRINCIPLED':

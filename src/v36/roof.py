@@ -9,7 +9,7 @@ from doors import curve, inside, poly, round_poly, section, slab2, smooth
 from solid import box, circle, cylinder, hull, loft, merge, mesh, ray_depth, rounded, smooth_path, sweep
 
 VINYL, MATT, BLACK, CLOTH, LENS, GLASS, CHROME, STEEL, COPPER, WIRE, PLUG = 43, 35, 30, 130, 83, 131, 32, 18, 5, 41, 48
-CLOTH_COLOR = (.47, .455, .42)      # gri-crem, ca la un 190 D cu interior albastru
+CLOTH_COLOR = (.44, .442, .44)       # gri neutru, confirmat de proprietar
 
 LABELS = {
     899: 'Parasolar stânga din vinil moale, trapezoidal, cu oglindă pe fața ascunsă',
@@ -24,12 +24,13 @@ LABELS = {
     908: 'Cablu pe deasupra căptușelii, cu fișă la contactele plafonierei spate',
     909: 'Trei mânere negre cu inserție deschisă, tălpi late și cârlige de haine în spate',
     910: 'Șuruburi hexagonale și cleme în tălpile mânerelor',
-    938: 'Căptușeală tăiată la traversa din față și la plafoniera spate',
+    938: 'Căptușeală fără trapă, cu trei benzi cusute la arcuri și fereastră pentru plafoniera spate',
     939: 'Primul arc mutat în spatele traversei din față',
     940: 'Clemele din față ridicate deasupra traversei',
 }
 FRONT, REAR = -289.5, -72.           # limitele traversei din față pe X
 LAMP = -122.                        # mijlocul plafonierei față
+SEAMS, BAND, REACH = (220., 560., 900.), 9., 478.   # benzile cusute la arcuri: X, jumătate de lățime, capăt pe Z
 DOME = 940.                         # mijlocul plafonierei spate
 PIVOT, DEPTH = -258., 130.          # axa și adâncimea parasolarului
 HANDLES = [(51, -1, 232, False), (497, -1, 272, True), (497, 1, 272, True)]
@@ -144,8 +145,8 @@ def header(liner):
     o, a, b, n = lamp_frame(liner)
     body -= place(poly([(-83, -41), (83, -41), (83, 41), (-83, 41)], 4).extrude(60).translate([0, 0, -30]), o, b, a, n)
     body = body.simplify(.03)
-    # Fereastra tălpii oglinzii.
-    return body-box([-286, 1250, -29], [-244, 1330, 29])
+    # Decupajul tălpii oglinzii este deschis spre parbriz.
+    return body-box([-300, 1250, -33], [-239, 1330, 33])
 
 
 def visor_frame(liner):
@@ -214,9 +215,6 @@ def front_lamp(liner):
     frame -= hull([(u, v, w) for u in (10-85, 133-85) for v, w in ((v0, 9), (v1, 9), (v0+1, -6.5), (v1-7, -6.5), (v1, 1.5))])
     slots = union(slab2(rect(141, 6.3+k*2.75, 162, 7.8+k*2.75, .7), -1.6, 9) for k in range(7))
     frame -= slots
-    hole = rect(141, 32, 164, 79, 3)
-    frame -= slab2(hole, -20, 9)
-    blank = slab2(hole.offset(-.35, JoinType.Round, 2, 24), -6, 1.6, 1)
     lens = [waffle(10.4-85, 135.6-85, 28.9-42.5, 78.6-42.5, 1.7, 2.3, .4, -.6)]
     # Lampa de citit: geam pătrat cu piramide mari, în ramă proprie.
     spot = rect(39, 41, 65, 67, 2.5)
@@ -238,7 +236,7 @@ def front_lamp(liner):
     bowls = [place(Manifold.sphere(1, 40).scale([a, b, 7])-Manifold.sphere(1, 40).scale([a-1, b-1, 6])-box([-90, -90, 0], [90, 90, 90]),
                    [u-85, v-42.5, -8.8], [1, 0, 0], [0, 1, 0], [0, 0, 1]) for u, v, a, b in ((105, 54, 24, 20), (52, 54, 11, 11))]
     put = lambda s: place(s, *m)
-    return {BLACK: [put(s) for s in (frame, blank, knob, *marks)], LENS: [put(s) for s in (*lens, border, cells)],
+    return {BLACK: [put(s) for s in (frame, knob, *marks)], LENS: [put(s) for s in (*lens, border, cells)],
             CHROME: [put(union([mirror, *bowls]))], 46: [put(track)]}
 
 
@@ -315,10 +313,10 @@ def mirror(liner):
     # Talpa în pană sub placa turnată, apoi piciorul care se subțiază spre articulație.
     s0 = foot_frame(liner)
     top = np.array([[x, y, z] for x, y, z in ((-23, -31, -2), (23, -31, -2), (23, 31, -2), (-23, 31, -2))])
-    mid = top+[0, 0, 10]
-    low = np.array([(-17, -24, 24), (14, -21, 22), (14, 21, 22), (-17, 24, 24)])
+    mid = top+[0, 0, 8]
+    low = np.array([(-19, -27, 15), (15, -25, 13), (15, 25, 13), (-19, 27, 15)])
     foot = hull([s0[0]+q@np.array(s0[1:]) for q in np.vstack([top, mid, low])])
-    neck = s0[0]+np.array([-3, 0, 20])@np.array(s0[1:])
+    neck = s0[0]+np.array([-3, 0, 9])@np.array(s0[1:])
     path = smooth_path([neck, neck+[-9, -16, 0], [ball[0]-17, ball[1]+24, (neck[2]+ball[2])/2], [ball[0]-13, ball[1]-3, ball[2]], ball+[-3, -4, 0]], 2.5, 18)
     t = np.gradient(path, axis=0)
     t /= np.linalg.norm(t, axis=1)[:, None]
@@ -425,7 +423,7 @@ def cut(rows, normal, d):
     return out
 
 
-def trim_liner(atlas):
+def trim_liner(atlas, liner):
     """Taie căptușeala sub traversă și lasă o fereastră pentru soclul plafonierei spate."""
     p, = atlas.parts(938)
     v, n, f, c, uv = atlas.data_of(p)
@@ -436,12 +434,37 @@ def trim_liner(atlas):
     for normal, d in (((-1, 0, 0), -(DOME-17)), ((1, 0, 0), DOME+17), ((0, 0, -1), 60), ((0, 0, 1), 72)):
         a, rest = cut(rest, np.array(normal, float), d)
         kept += a
-    rows = np.array(kept)
+    # Benzile cusute: tăieturi dese numai în jurul fiecărui arc.
+    band = []
+    for x in SEAMS:
+        a, rest = cut(kept, np.array([1., 0, 0]), x+BAND)
+        strip, b = cut(rest, np.array([1., 0, 0]), x-BAND)
+        kept = a+b
+        for axis, at in ((0, x+np.arange(-6, 7, 3.)), (2, (-REACH, 8-REACH, REACH-8, REACH))):
+            for d in at:
+                strip = sum(cut(strip, np.eye(3)[axis], d), [])
+        band += strip
+    band = np.array(band)
+    band = band[np.linalg.norm(np.cross(band[:, 1, :3]-band[:, 0, :3], band[:, 2, :3]-band[:, 0, :3]), axis=1) > 1e-4]
+    center = band[:, :, :3].mean(1)
+    x0 = np.array(SEAMS)[np.abs(center[:, :1]-np.array(SEAMS)).argmin(1)][:, None]
+    s, end = (band[:, :, 0]-x0)/BAND, np.clip((REACH-np.abs(band[:, :, 2]))/8, 0, 1)
+    band[:, :, 1] -= 2.1*(1-s**4)*end
+    # Normala urmează bombarea; muchiile benzii rămân vii.
+    sign = np.sign(band[:, :, 4])
+    band[:, :, 3] -= 2.1*4*s**3/BAND*end*sign
+    rows = np.vstack([np.array(kept), band])
     area = np.linalg.norm(np.cross(rows[:, 1, :3]-rows[:, 0, :3], rows[:, 2, :3]-rows[:, 0, :3]), axis=1)
     rows = rows[area > 1e-4]
     data, index = np.unique(rows.reshape(-1, 6+k).round(4), axis=0, return_inverse=True)
     normals = data[:, 3:6]/np.linalg.norm(data[:, 3:6], axis=1)[:, None]
     atlas.parts(938)[:] = [atlas.primitive(p['material'], data[:, :3], normals, index.reshape(-1, 3), color=data[:, 6:])]
+    # Tighelul de pe muchia din față a fiecărei benzi.
+    thread = [box([x-BAND-.8, float(liner(x-BAND, z))-.45, z-1.4], [x-BAND+.1, float(liner(x-BAND, z))+.15, z+1.4])
+              for x in SEAMS for z in np.arange(-REACH+10, REACH-9, 5.)]
+    v, n, f = merge(*[mesh(s, 38) for s in thread])[:3]
+    shade = np.tile([.8, .8, .8, 1.], (len(v), 1))[:, :k]
+    atlas.parts(938).append(atlas.primitive(p['material'], v, n, f, color=shade))
 
 
 def shift(atlas, i, choose, move):
@@ -496,7 +519,7 @@ def update(atlas):
         fast += c
     put(909, {BLACK: body, CLOTH: inserts})
     put(910, {STEEL: fast})
-    trim_liner(atlas)
+    trim_liner(atlas, liner)
     assert shift(atlas, 939, lambda c: c[0] < 0, [95, 4.5, 0]) == 1
     assert shift(atlas, 940, lambda c: c[0] < -200, [0, 13, 0]) == 2
     slot = atlas.g['materials'][CLOTH]

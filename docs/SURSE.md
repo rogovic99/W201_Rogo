@@ -63,7 +63,7 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V35](V35.md) compară fața ușii spate 42673, mânerul 10355, rama 36620 și buzunarele 10323 și 36589 cu trei mașini fotografiate și cu planșele 72/200, 73/075, 72/030, 73/030 și 82/045. Cotele sunt estimate din fotografii și limitate de ușile modelului.
 
-[V36](V36.md) compară parasolarele 25204, 25205 și 42680, mânerele 25252–25254, placa 25193, plafonierele 53939 și 38838 și oglinzile 51432 și 51444 cu trei mașini fotografiate și cu planșele 69/015, 69/030 și 82/165.
+[V36](V36.md) compară parasolarele 25204, 25205 și 42680, mânerele 25252–25254, placa 25193, plafonierele 53939 și 38838 și oglinzile 51432 și 51444 cu patru mașini fotografiate, între care un Evolution I fără trapă, și cu planșele 69/015, 69/030 și 82/165.
 
 ## Ce s-a recuperat
 

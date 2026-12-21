@@ -8,7 +8,7 @@ from compact import compact
 C = 'Cannstatt'
 GROUPS = [
     ('Traversa din față și parasolarele', (899, 900, 901, 902, 903, 938, 939, 940),
-     f'EPC 69/015 și 69/030, {C} 25204, 25205 și 42680, 190 D 1992 Anglia Car Auctions'),
+     f'EPC 69/015 și 69/030, {C} 25204, 25205 și 42680, 190 D 1992 Anglia, Evolution I fără trapă'),
     ('Oglinda interioară', (904, 905), f'EPC 69/015, {C} 25193, 51432 și 51444'),
     ('Plafonierele', (906, 907, 908), f'EPC 82/165, {C} 53939 și 38838'),
     ('Mânerele de plafon', (909, 910), f'EPC 69/015, {C} 25252, 25253 și 25254'),
