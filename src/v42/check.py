@@ -1,0 +1,137 @@
+"""Controale pe atlasul V42 reconstruit: integritate, piese păstrate, barele, pragurile, bandourile, grila, mânerele, oglinzile și carenajele."""
+import csv
+
+import numpy as np
+
+import rebuild  # pune căile versiunilor anterioare
+from base import Atlas, BASE, OUT
+
+new, old = Atlas(OUT/'W201_V42.html'), Atlas(BASE/'W201_V41.html')
+with (OUT/'Geometrie_V42.csv').open(encoding='utf-8-sig', newline='') as f:
+    header, *rows = csv.reader(f, delimiter=';')
+with (BASE/'Geometrie_V41.csv').open(encoding='utf-8-sig', newline='') as f:
+    before = {int(r[0]): r for r in list(csv.reader(f, delimiter=';'))[1:]}
+rows = {int(r[0]): r for r in rows}
+changed = {i for g in rebuild.GROUPS for i in g[1]}
+assert len(rows) == 1254 and set(rows) == set(before)
+assert {i for i, r in rows.items() if r[-1] == 'V42'} == changed
+
+
+def points(atlas, i, material=None):
+    return np.vstack([(lambda d: d[0][np.unique(d[2])])(atlas.data_of(p)) for p in atlas.parts(i)
+                      if material is None or p['material'] == material])
+
+
+def tris(atlas, i, material=None):
+    return np.concatenate([(lambda d: d[0][d[2]])(atlas.data_of(p)) for p in atlas.parts(i)
+                           if material is None or p['material'] == material])
+
+
+# 1. Toate nodurile: indici valizi, valori finite, inventar corect; nodurile neatinse sunt identice.
+total = 0
+for i, node in enumerate(new.g['nodes']):
+    if 'mesh' not in node:
+        continue
+    count = 0
+    if i in changed:
+        for p in new.parts(i):
+            v, n, f, c, t = new.data_of(p)
+            assert t is None or np.isfinite(t).all(), i
+            a, b, d = v[f].transpose(1, 0, 2)
+            assert np.all(np.linalg.norm(np.cross(b-a, d-a), axis=1) > 0), i
+            assert len(f) and f.min() >= 0 and f.max() < len(v) and np.isfinite(v).all() and np.isfinite(n).all(), i
+            assert np.allclose(np.linalg.norm(n, axis=1), 1, atol=.02), i
+            a = new.g['accessors'][p['attributes']['POSITION']]
+            assert np.allclose(a['min'], v.min(0)/1000, atol=1e-6) and np.allclose(a['max'], v.max(0)/1000, atol=1e-6), i
+            count += len(f)
+        assert np.allclose(np.ptp(points(new, i), axis=0)[[0, 2, 1]], [float(x) for x in rows[i][8:11]], atol=.02), i
+    else:
+        assert node == old.g['nodes'][i], i
+        assert len(new.parts(i)) == len(old.parts(i)), i
+        for p, q in zip(new.parts(i), old.parts(i)):
+            assert p['material'] == q['material'] and p['attributes'].keys() == q['attributes'].keys(), i
+            # Indicii au aceleași valori; numai lățimea lor scade de la 32 la 16 biți.
+            assert np.array_equal(new.read(p['indices']), old.read(q['indices'])), i
+            for a, b in [(p['attributes'][k], q['attributes'][k]) for k in p['attributes']]:
+                x, y = new.read(a), old.read(b)
+                assert x.dtype == y.dtype and np.array_equal(x, y), i
+            count += new.g['accessors'][p['indices']]['count']//3
+    assert count == int(rows[i][11]), i
+    total += count
+for i in changed:
+    assert new.g['nodes'][i] == old.g['nodes'][i] and rows[i][:5] == before[i][:5], i
+print('OK •', len(rows), 'poziții •', total, 'triunghiuri •', len(rows)-len(changed), 'noduri identice cu V41')
+
+rows42 = [row for group in new.data['geo9'].values() for row in group if row and len(row) > 5 and row[4] == 42]
+assert len(rows42) == len(changed) and {r[5] for r in rows42} == {g[0] for g in rebuild.GROUPS}
+
+# 2. Forma pieselor, măsurată pe geometria exportată.
+assert len(changed) == 44 and new.g['materials'] == old.g['materials']
+for i, node in enumerate(new.g['nodes']):                # indici pe 32 de biți numai unde sunt necesari
+    for p in new.parts(i) if 'mesh' in node else ():
+        wide = new.g['accessors'][p['indices']]['componentType'] == 5125
+        assert wide == (new.g['accessors'][p['attributes']['POSITION']]['count'] >= 65536), i
+
+
+def odd(atlas, p):
+    """Muchii cu număr impar de fețe; zero la o suprafață închisă."""
+    v, _, f, *_ = atlas.data_of(p)
+    _, k = np.unique(v.round(3), axis=0, return_inverse=True)
+    k = k.ravel()[f]
+    edge = np.concatenate([k[:, [0, 1]], k[:, [1, 2]], k[:, [2, 0]]])
+    count = np.unique(np.sort(edge, axis=1), axis=0, return_counts=True)[1]
+    return (count % 2).sum(), len(count)
+
+
+# Suprafețele refăcute sunt închise. Aripile rămân panouri deschise, ca în V41.
+for i in sorted(changed-{76, 77}):
+    for p in new.parts(i):
+        a, b = odd(new, p)
+        # 148, 709 și 957 păstrează câte o parte din V41, cu aceleași muchii deschise.
+        assert a == 0 or i in (148, 709, 957) and (a, b) in [odd(old, q) for q in old.parts(i)], (i, p['material'], a, b)
+
+
+def box(*ids, material=None):
+    v = np.vstack([points(new, i, material) for i in ids])
+    return v.min(0), v.max(0)
+
+
+def gap(value, low, high, what):
+    assert low < value < high, (what, value)
+
+
+# Stânga și dreapta: același gabarit în oglindă.
+for right, left in ((76, 77), (137, 138), (139, 140), (141, 142), (143, 144), (1407, 1408), (836, 840), (837, 841), (844, 848), (845, 849), (852, 856), (853, 857)):
+    a, b = box(right), box(left)
+    if right in (852, 853):                               # oglinda din dreapta este mai scurtă, dar mai înaltă
+        assert a[0][2]+b[1][2] > 25 and np.ptp([a[0][1], a[1][1]])-np.ptp([b[0][1], b[1][1]]) > 10, (right, a, b)
+        continue
+    assert np.allclose(a[0]*[1, 1, -1], [b[0][0], b[0][1], b[1][2]], atol=1.1), (right, left, a, b)
+    assert np.allclose(a[1]*[1, 1, -1], [b[1][0], b[1][1], b[0][2]], atol=1.1), (right, left, a, b)
+for i in (149, 150, 153, 1098, 1099, 1120, 1121):
+    a, b = box(i)
+    assert abs(a[2]+b[2]) < .6, (i, a[2], b[2])
+
+# Conturul din desenul de fabrică.
+front, back = box(150)[0][0], box(153)[1][0]
+gap(back-front, 4415, 4450, 'lungimea peste bare')
+gap(box(149)[0][1], 210, 228, 'marginea de jos a spoilerului')
+gap(box(1099)[0][1], 150, 164, 'marginea de jos a pragului')
+sill = points(new, 1099)
+assert sill[:, 0].min() < -1090 and max(abs(sill[:, 2])) < 833
+# Lonjeronul interior rămâne sub prag.
+assert max(abs(points(new, 957)[:, 2])) < 806.5
+# Traversa radiatorului rămâne în spatele spoilerului.
+assert box(1172)[0][0] > box(149)[0][0]+20
+# Carenajele pasajelor: stau între aripă și roată.
+liner = points(new, 1098, 135)
+gap(abs(liner[:, 2]).max(), 815, 830, 'marginea carenajului')
+tyres = [i for i, n in enumerate(new.g['nodes']) if 'mesh' in n and 'Anvelop' in n['name'] and points(new, i)[:, 0].max() < -900]
+assert tyres
+for i in tyres:
+    v = points(new, i)
+    c = (v.min(0)+v.max(0))/2
+    side = liner[np.sign(liner[:, 2]) == np.sign(c[2])]
+    r, q = np.hypot(*(v-c)[:, :2].T).max(), np.hypot(*(side-c)[:, :2].T).min()
+    gap(q-r, 8, 90, 'carenaj și anvelopă')
+print('OK • perechile stânga și dreapta, lungimea peste bare, pragurile, spoilerul și jocul carenajelor față de anvelope')
