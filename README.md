@@ -59,6 +59,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V42 · Exteriorul](docs/V42.md) reface barele, pragurile, aripile față, grila, mânerele, banda decorativă, stopurile, capacele de roți, oglinzile și carenajele după desenul de fabrică și fotografii.
 
+[V43 · Încălzirea și ventilația](docs/V43.md) reface unitatea de încălzire, ventilatorul, circuitul de apă, conductele de aer, spatele comenzilor și căptușelile consolei după piese demontate.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
