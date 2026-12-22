@@ -5,6 +5,7 @@ from base import Atlas, BASE, OUT
 import arches
 import bumpers
 import details
+import lamps
 import handles
 import nose
 import sides
@@ -27,6 +28,7 @@ GROUPS = [
     ('Banda decorativă și locașurile mânerelor', (78, 79, 874, 1200, 1201, 1202, 1203), f'{OWNER}'),
     ('Oglinzile exterioare', (852, 853, 856, 857), f'{DRAW}'),
     ('Capacele de roți', (326, 327, 330, 331, 334, 335, 338, 339), f'{OWNER}'),
+    ('Stopurile', (1084, 1091), f'{OWNER}'),
     ('Carenajele pasajelor față', (1098,), f'Carenajele 54218 (201 884 01 35, 1989) și 14716 (1991), {PARTS}'),
 ]
 
@@ -56,7 +58,7 @@ def build():
     with (BASE/'Geometrie_V41.csv').open(encoding='utf-8-sig', newline='') as source:
         header, *rows = csv.reader(source, delimiter=';')
     changed = {}
-    for module in (sides, bumpers, nose, handles, arches, details, stripe):
+    for module in (sides, bumpers, nose, handles, arches, details, lamps, stripe):
         changed.update(module.update(atlas))
     info = {i: g for g in GROUPS for i in g[1]}
     assert set(info) == set(changed), set(info) ^ set(changed)

@@ -1122,13 +1122,13 @@
 1078;Frâne;Servofrână și pompă centrală;Servofrână;V8;42/060:5, 42/060:38;references/epc/Planse/42/060_B42060000220.920604.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1079;Frâne;Servofrână și pompă centrală;Garnitură servofrână – perete;V8;42/060:41;references/epc/Planse/42/060_B42060000220.920604.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1080;Frâne;Servofrână și pompă centrală;Pompă centrală;V8;42/060:8, 42/060:11, 42/060:14, 42/060:17, 42/060:20, 42/060:23;references/epc/Planse/42/060_B42060000220.920604.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-1084;Echipamente exterioare;Stop dreapta;Dispersor lampă spate;V8;82/225:8;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
+1084;Echipamente exterioare;Stop dreapta;Dispersor lampă spate;V42;82/225:8;references/epc/Planse/82/225_B82225000023.920611.png;EPC 82/225, fotografiile mașinii proprietarului;;docs/V42.md;Profil estimat;src/v42/lamps.py
 1085;Echipamente exterioare;Stop dreapta;Ramă etanșare;V8;82/225:9;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1086;Echipamente exterioare;Stop dreapta;Carcasă lampă spate;V8;82/225:5, 82/225:11;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1087;Echipamente exterioare;Stop dreapta;Reflectoare și suport becuri;V8;82/225:14, 82/225:17;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1088;Echipamente exterioare;Stop dreapta;Becuri lampă spate;V8;82/225:23, 82/225:26;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1089;Echipamente exterioare;Stop dreapta;Piulițe fixare lampă spate;V8;82/225:29;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
-1091;Echipamente exterioare;Stop stânga;Dispersor lampă spate;V8;82/225:8;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
+1091;Echipamente exterioare;Stop stânga;Dispersor lampă spate;V42;82/225:8;references/epc/Planse/82/225_B82225000023.920611.png;EPC 82/225, fotografiile mașinii proprietarului;;docs/V42.md;Profil estimat;src/v42/lamps.py
 1092;Echipamente exterioare;Stop stânga;Ramă etanșare;V8;82/225:9;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1093;Echipamente exterioare;Stop stânga;Carcasă lampă spate;V8;82/225:5, 82/225:11;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9
 1094;Echipamente exterioare;Stop stânga;Reflectoare și suport becuri;V8;82/225:14, 82/225:17;references/epc/Planse/82/225_B82225000023.920611.png;Neverificată dimensional;;;Estimare 3D;Snapshot V9

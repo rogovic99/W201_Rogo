@@ -67,8 +67,8 @@ rows42 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows42) == len(changed) and {r[5] for r in rows42} == {g[0] for g in rebuild.GROUPS}
 
 # 2. Forma pieselor, măsurată pe geometria exportată.
-assert len(changed) == 59 and new.g['materials'][:-1] == old.g['materials']
-assert new.g['materials'][-1]['name'] == 'Plastic grilă (gri)'
+assert len(changed) == 61 and new.g['materials'][:-2] == old.g['materials']
+assert [m['name'] for m in new.g['materials'][-2:]] == ['Plastic grilă (gri)', 'Plastic catadioptru (roșu)']
 for i, node in enumerate(new.g['nodes']):                # indici pe 32 de biți numai unde sunt necesari
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -109,7 +109,7 @@ def gap(value, low, high, what):
 
 
 # Stânga și dreapta: același gabarit în oglindă.
-for right, left in ((76, 77), (137, 138), (139, 140), (141, 142), (143, 144), (1407, 1408), (836, 840), (837, 841), (844, 848), (845, 849), (852, 856), (853, 857)):
+for right, left in ((76, 77), (1084, 1091), (137, 138), (139, 140), (141, 142), (143, 144), (1407, 1408), (836, 840), (837, 841), (844, 848), (845, 849), (852, 856), (853, 857)):
     a, b = box(right), box(left)
     if right in (852, 853):                               # oglinda din dreapta este mai scurtă, dar mai înaltă
         assert a[0][2]+b[1][2] > 25 and np.ptp([a[0][1], a[1][1]])-np.ptp([b[0][1], b[1][1]]) > 10, (right, a, b)
@@ -176,5 +176,16 @@ for i, s in ((150, -1), (153, 1)):
     c, b = points(new, i, 177), points(new, i, 178)
     assert np.ptp(c[:, 2]) > 1500 and abs(c[:, 2].max()+c[:, 2].min()) < .6, i
     gap(abs(c[:, 0]).max()-abs(b[:, 0]).max(), 1, 3, 'listelul barei')
+# Stopurile: culorile de la număr spre aripă, treptele și capătul înclinat din decupajul aripii.
+for i in (1084, 1091):
+    near = lambda m: abs(points(new, i, m)[:, 2])
+    glow = len(new.g['materials'])-1
+    edges = near(207).min(), near(207).max(), near(glow).min(), near(glow).max(), near(208).min()
+    assert np.allclose(edges, (375, 445, 445, 520, 592), atol=3.5), (i, edges)   # muchiile din spate se suprapun puțin
+    v = points(new, i, glow)
+    v = v[abs(abs(v[:, 2])-480) < 25]
+    gap(v[(v[:, 1] > 671.2) & (v[:, 1] < 674)][:, 0].max()-v[(v[:, 1] > 668) & (v[:, 1] < 671)][:, 0].max(), 11, 16, 'treapta nervurilor')
+    v = points(new, i, 208)
+    gap(v[v[:, 1] > 725][:, 0].min()-v[v[:, 1] < 640][:, 0].min(), 25, 50, 'capătul înclinat')
 print('OK • perechile stânga și dreapta, lungimea peste bare, pragurile, spoilerul și jocul carenajelor față de anvelope')
 print('OK • banda decorativă este continuă peste rosturi, mânerele sunt negre')

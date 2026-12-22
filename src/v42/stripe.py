@@ -119,7 +119,7 @@ def wrap(p, rays, top, low, height):
         r = np.array([cast(p, np.array([o[0], y, o[1]]), np.array([d[0], 0, d[1]])) for y in ys])
         if np.isfinite(r).all():
             q = np.array([[o[0]+d[0]*k, y, o[1]+d[1]*k] for k, y in zip(r, ys)])
-            e = np.array([d[0], 0, d[1]])*.35
+            e = np.array([d[0], 0, d[1]])*.4
             rings.append(np.r_[q+e, (q-e)[::-1]])
     return loft(rings), np.array(rings)
 
@@ -127,7 +127,7 @@ def wrap(p, rays, top, low, height):
 def corner(atlas, i, side, line):
     """De la capătul liniei laterale, în jurul colțului, până la rostul portbagajului."""
     p, out, h = tris(atlas, i), [], float(line(2054.))
-    rays = [((2054., side*560.), (np.cos(a), side*np.sin(a))) for a in np.radians(np.arange(90, 7.5, -2.))]
+    rays = [((2054., side*560.), (np.cos(a), side*np.sin(a))) for a in np.radians(np.arange(91, 7.5, -.7))]
     for top, low in LINES:
         out.append(wrap(p, rays, top, low, h))
     return out
