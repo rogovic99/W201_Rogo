@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V39 • deschiderile ușilor • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V38. ID 110, 117, 123, 129, 298, 299, 303, 304, 306, 307, 311, 312, 860, 861, 863, 865, 866, 868 și 938. Flanșele, bordurile și chederele ușilor urmează contururi continue. Bordura este textilă și albastră, ca pe un 190 D 1992. Ornamentele A, B și C intră sub ea, iar căptușeala se oprește pe flanșă. Surse: un Evolution I, un 190 D 1992 albastru, chedere demontate și planșele 63/015, 69/015, 72/015, 73/015. Cod în src/v39, surse și ipoteze în docs/V39.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V39.csv.
+
+Au trecut src/v39/check.py (1.254 poziții, 3.714.515 triunghiuri, 1.235 noduri identice cu V38), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat montantul A cu fotografia. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Atlasul are 94,7 MB, aproape de limita de 100 MB. Urmează polița spate cu difuzoarele, scrumiera spate și capacele de sub bord.
+
 ## V38 • montanții, spătarul și centurile spate • 21 decembrie 2026
 
 Claude • claude/festive-planck-6cr0kd • bază V37. ID 134, 408–410, 416–418, 860, 863–865, 868, 869 și 938. Ornamentele montanților A și C sunt refăcute. Chinga spate iese prin fanta panoului, iar ruloul stă sub poliță. Spătarul coboară cu 131 mm, la nivelul poliței. Căptușeala ajunge la lunetă. Surse: un Evolution I, un 190 D 1992 albastru, 25269, 42979 și planșele 69/015, 92/015, 97/045. Cod în src/v38, surse și ipoteze în docs/V38.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V38.csv.

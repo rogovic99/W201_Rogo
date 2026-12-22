@@ -51,6 +51,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V38 · Montanții, spătarul și centurile spate](docs/V38.md) reface ornamentele montanților A și C, trece centurile spate prin fantele lor, coboară spătarul la nivelul poliței și duce căptușeala până la lunetă.
 
+[V39 · Deschiderile ușilor](docs/V39.md) reface flanșele, bordura textilă albastră și chederele ușilor pe contururi continue, fără treptele din V8.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
