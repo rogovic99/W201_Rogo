@@ -39,6 +39,22 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V32 · Trecerile centurilor prin montanții B](docs/V32.md) adaugă fantele chingilor, locașurile pivoților și plăcile de reglaj pe ambele părți.
 
+[V33 · Ornamentele montanților B și glisorul centurii](docs/V33.md) reface ornamentul lung, capacul de prag și glisorul după piese demontate, inclusiv un capac de pe un 190 D.
+
+[V34 · Baza montanților B, pragurile și relieful materialelor](docs/V34.md) lărgește montanții și pragurile după proporțiile din fotografii, reface ornamentele de prag și adaugă granulația plasticului și țesătura centurii.
+
+[V35 · Fețele de uși](docs/V35.md) reface panourile, cotierele, mânerele, buzunarele și comutatoarele după piese demontate, inclusiv un panou și un mâner albastre.
+
+[V36 · Plafonul](docs/V36.md) reface traversa din față, parasolarele, plafonierele, oglinda și mânerele după piese demontate, multe de pe un 190 D cu interior albastru.
+
+[V37 · Comenzile de la bord](docs/V37.md) reface comutatorul de lumini, contactul, carcasa coloanei, comenzile de încălzire și scrumiera după fotografii și adaugă martorii roșii ai plafonierei.
+
+[V38 · Montanții, spătarul și centurile spate](docs/V38.md) reface ornamentele montanților A și C, trece centurile spate prin fantele lor, coboară spătarul la nivelul poliței și duce căptușeala până la lunetă.
+
+[V39 · Deschiderile ușilor](docs/V39.md) reface flanșele, bordura textilă albastră și chederele ușilor pe contururi continue, fără treptele din V8.
+
+[V40 · Polița spate și scrumiera](docs/V40.md) reface polița cu trusa și difuzoarele, scrumiera spate și capacul de sub bord după piese demontate.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.

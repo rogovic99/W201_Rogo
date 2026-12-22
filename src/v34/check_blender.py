@@ -1,0 +1,138 @@
+"""Control după redeschiderea scenei V34: număr de fețe, materiale și identificatori.
+
+blender -b src/v34/generated/W201_V34.blend --disable-autoexec --python-exit-code 1 -P src/v34/check_blender.py
+"""
+import csv
+from functools import lru_cache
+from mathutils import Vector
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+
+
+out = Path(__file__).resolve().parent/'generated'
+scene = bpy.data.scenes[0]
+data = np.load(out/'piese.npz')
+with (out/'Geometrie_V34.csv').open(encoding='utf-8-sig') as file:
+    rows = {int(r[0]): r for r in list(csv.reader(file, delimiter=';'))[1:]}
+objects = {o.name: o for o in scene.objects if o.type == 'MESH' and not o.name.startswith('Studio')}
+
+
+def find(i):
+    name = str(data[f'{i}_name'])
+    if name in objects:
+        return objects[name]
+    return next(o for n, o in objects.items() if len(n) > 40 and name.startswith(n))
+
+
+ids = sorted(int(k.split('_')[0]) for k in data.files if k.endswith('_name'))
+target = {i: find(i) for i in ids}
+assert len({o.name for o in target.values()}) == len(ids)
+for i, o in target.items():
+    assert len(o.data.polygons) == int(rows[i][11]), (i, len(o.data.polygons), rows[i][11])
+    assert all(o.data.materials) and o.data.has_custom_normals, i
+print('OK •', len(ids), 'obiecte cu fețele din inventar')
+
+
+@lru_cache(None)
+def tree(obj):
+    vertices = [obj.matrix_world @ v.co for v in obj.data.vertices]
+    return BVHTree.FromPolygons(vertices, [p.vertices[:] for p in obj.data.polygons])
+
+
+def part(i):
+    if rows[i][2] in objects:
+        return objects[rows[i][2]]
+    prefix = rows[i][2]+' · '+format(i-min(k for k in rows if rows[k][2]==rows[i][2]),'02')
+    return next(o for n,o in objects.items() if n.startswith(prefix))
+
+
+@lru_cache(None)
+def bounds(obj):
+    p = np.array([obj.matrix_world @ Vector(v) for v in obj.bound_box])
+    return p.min(0),p.max(0)
+
+
+# Fixările și traversările vizibile sunt limitate la zonele respective.
+# Chingile și pivoții trebuie să treacă liber prin deschideri.
+for k,pillar,trim,lower,slider,rear,sill in [(0,308,861,862,864,863,309),(8,300,866,867,869,868,301)]:
+    reel,strap,guide,anchor,latch = range(403+k,408+k)
+    zones = {
+        reel:{pillar:(440,460),strap:(430,540)},
+        strap:{reel:(490,530),
+               anchor:(270,290)},
+        guide:{pillar:(975,1125)},
+        anchor:{771:(248,266),773:(248,266),sill:(248,266),strap:(270,290)},
+        trim:{},
+        lower:{pillar:(350,358)},          # ambele șuruburi intră în tabla montantului
+        slider:{rear:(1035,1055)},         # inelul spate moștenit
+        latch:{1191:(322,342),771:(322,342),773:(322,342)},
+    }
+    for i,neighbors in zones.items():
+        expected = {part(j): limits for j,limits in neighbors.items()}
+        obj = part(i)
+        a,b = bounds(obj)
+        for other in objects.values():
+            c,d = bounds(other)
+            if obj==other or (a>d).any() or (c>b).any():
+                continue
+            hits = tree(obj).overlap(tree(other))
+            if hits:
+                assert other in expected,(i,other.name)
+                if i==guide and other==part(pillar):
+                    # Numai cele două blocuri de sprijin din spate ating șina.
+                    mat = other.data.materials
+                    assert all(mat[other.data.polygons[h].material_index].name=='Vopsea 355'
+                               for _,h in hits)
+                    assert all(min(abs(1000*(other.matrix_world @ other.data.vertices[v].co).z-y)
+                                   for y in (1053,1112))<8 for _,h in hits
+                               for v in other.data.polygons[h].vertices)
+                lo,hi = expected.pop(other)
+                heights = [1000*(obj.matrix_world @ obj.data.vertices[v].co).z
+                           for h,_ in hits for v in obj.data.polygons[h].vertices]
+                assert lo<=min(heights)<=max(heights)<=hi,(i,other.name,min(heights),max(heights))
+        assert not expected,(i,[o.name for o in expected])
+# Ornamentele de prag ating numai garnitura de sub treaptă și, la capătul din spate, peretele de sub banchetă.
+for front,rear,seals,loom in [(782,783,(311,312),True),(784,785,(303,304),False)]:
+    for i,allowed in [(front,{seals[0]}),(rear,{seals[1],958,1103}|({275} if loom else set()))]:
+        a,b = bounds(part(i))
+        for other in objects.values():
+            c,d = bounds(other)
+            if other==part(i) or (a>d).any() or (c>b).any():
+                continue
+            if tree(part(i)).overlap(tree(other)):
+                assert other in {part(j) for j in allowed},(i,other.name)
+print('OK • contacte localizate la montanți, praguri, tunel și feronerie pe ambele părți')
+
+# Verificăm separat porțiunile de chingă. Pliurile cusute ating intenționat banda.
+for i,expected in [(404,1),(412,1),(861,1),(866,1),(862,3),(867,3)]:
+    obj = part(i)
+    pts = np.array([v.co[:] for v in obj.data.vertices])
+    faces = np.array([p.vertices[:] for p in obj.data.polygons
+                      if i>800 or obj.data.materials[p.material_index].name=='Chingă centură'])
+    vertices,idx = np.unique(pts[faces].reshape(-1,3),axis=0,return_inverse=True)
+    faces = idx.reshape(-1,3)
+    near = [[] for _ in vertices]
+    for k,face in enumerate(faces):
+        for v in face:
+            near[v].append(k)
+    unused = set(range(len(faces)))
+    count = 0
+    while unused:
+        group = [unused.pop()]
+        for k in group:
+            for v in faces[k]:
+                for j in near[v]:
+                    if j in unused:
+                        unused.remove(j)
+                        group.append(j)
+        tris = faces[group]
+        bvh = BVHTree.FromPolygons(vertices.tolist(),tris.tolist(),all_triangles=True)
+        for a,b in bvh.overlap(bvh):
+            if a<b:
+                assert set(tris[a]) & set(tris[b]),(i,a,b)
+        count += 1
+    assert count==expected,(i,count)
+print('OK • fără autointersecții în chingi și ornamentele montanților')

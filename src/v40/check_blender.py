@@ -1,0 +1,234 @@
+"""Control după redeschiderea scenei V40: număr de fețe, materiale și identificatori.
+
+blender -b src/v40/generated/W201_V40.blend --disable-autoexec --python-exit-code 1 -P src/v40/check_blender.py
+"""
+import csv
+from functools import lru_cache
+from mathutils import Vector
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+
+
+out = Path(__file__).resolve().parent/'generated'
+scene = bpy.data.scenes[0]
+data = np.load(out/'piese.npz')
+with (out/'Geometrie_V40.csv').open(encoding='utf-8-sig') as file:
+    rows = {int(r[0]): r for r in list(csv.reader(file, delimiter=';'))[1:]}
+objects = {o.name: o for o in scene.objects if o.type == 'MESH' and not o.name.startswith('Studio')}
+
+
+def find(i):
+    name = str(data[f'{i}_name'])
+    if name in objects:
+        return objects[name]
+    return next(o for n, o in objects.items() if len(n) > 40 and name.startswith(n))
+
+
+ids = sorted(int(k.split('_')[0]) for k in data.files if k.endswith('_name'))
+target = {i: find(i) for i in ids}
+assert len({o.name for o in target.values()}) == len(ids)
+for i, o in target.items():
+    assert len(o.data.polygons) == int(rows[i][11]), (i, len(o.data.polygons), rows[i][11])
+    assert all(o.data.materials) and o.data.has_custom_normals, i
+print('OK •', len(ids), 'obiecte cu fețele din inventar')
+
+
+@lru_cache(None)
+def tree(obj):
+    vertices = [obj.matrix_world @ v.co for v in obj.data.vertices]
+    return BVHTree.FromPolygons(vertices, [p.vertices[:] for p in obj.data.polygons])
+
+
+def part(i):
+    if rows[i][2] in objects:
+        return objects[rows[i][2]]
+    prefix = rows[i][2]+' · '+format(i-min(k for k in rows if rows[k][2]==rows[i][2]),'02')
+    return next(o for n,o in objects.items() if n.startswith(prefix))
+
+
+@lru_cache(None)
+def bounds(obj):
+    p = np.array([obj.matrix_world @ Vector(v) for v in obj.bound_box])
+    return p.min(0),p.max(0)
+
+
+# Fixările și traversările vizibile sunt limitate la zonele respective.
+# Chingile și pivoții trebuie să treacă liber prin deschideri.
+for k,pillar,trim,lower,slider,rear,sill,fs,rs in [(0,308,861,862,864,863,309,311,312),(8,300,866,867,869,868,301,303,304)]:
+    reel,strap,guide,anchor,latch = range(403+k,408+k)
+    zones = {
+        reel:{pillar:(440,460),strap:(430,540)},
+        strap:{reel:(490,530),
+               anchor:(270,290)},
+        guide:{pillar:(975,1125)},
+        anchor:{771:(248,266),773:(248,266),sill:(248,266),strap:(270,290)},
+        trim:{fs:(330,1330),rs:(330,1330),938:(1215,1330),pillar:(1215,1330)},   # marginile sub borduri, capătul pe montant și sub căptușeală
+        lower:{pillar:(350,358)},          # ambele șuruburi intră în tabla montantului
+        slider:{rear:(1010,1050)},         # rama fantei din panoul C
+        latch:{1191:(322,342),771:(322,342),773:(322,342)},
+    }
+    for i,neighbors in zones.items():
+        expected = {part(j): limits for j,limits in neighbors.items()}
+        obj = part(i)
+        a,b = bounds(obj)
+        for other in objects.values():
+            c,d = bounds(other)
+            if obj==other or (a>d).any() or (c>b).any():
+                continue
+            hits = tree(obj).overlap(tree(other))
+            if hits:
+                assert other in expected,(i,other.name)
+                if i==guide and other==part(pillar):
+                    # Numai cele două blocuri de sprijin din spate ating șina.
+                    mat = other.data.materials
+                    assert all(mat[other.data.polygons[h].material_index].name=='Vopsea 355'
+                               for _,h in hits)
+                    assert all(min(abs(1000*(other.matrix_world @ other.data.vertices[v].co).z-y)
+                                   for y in (1053,1112))<8 for _,h in hits
+                               for v in other.data.polygons[h].vertices)
+                lo,hi = expected.pop(other)
+                heights = [1000*(obj.matrix_world @ obj.data.vertices[v].co).z
+                           for h,_ in hits for v in obj.data.polygons[h].vertices]
+                assert lo<=min(heights)<=max(heights)<=hi,(i,other.name,min(heights),max(heights))
+        assert not expected,(i,[o.name for o in expected])
+# Ornamentele de prag ating numai garnitura de sub treaptă și, la capătul din spate, peretele de sub banchetă.
+for front,rear,seals,loom in [(782,783,(311,312),True),(784,785,(303,304),False)]:
+    for i,allowed in [(front,{seals[0]}),(rear,{seals[1],958,1103}|({275} if loom else set()))]:
+        a,b = bounds(part(i))
+        for other in objects.values():
+            c,d = bounds(other)
+            if other==part(i) or (a>d).any() or (c>b).any():
+                continue
+            if tree(part(i)).overlap(tree(other)):
+                assert other in {part(j) for j in allowed},(i,other.name)
+print('OK • contacte localizate la montanți, praguri, tunel și feronerie pe ambele părți')
+
+# Panourile de uși: contacte permise numai cu piesele prinse în ele și cu garniturile de pe contur.
+KIN = [(range(875, 880), (110, 303)), (range(881, 886), (117, 311)), (range(887, 892), (123, 304)), (range(893, 898), (129, 312))]
+for own, seals in KIN:
+    allowed = {part(j) for j in (*own, *seals)}
+    for i in own:
+        a, b = bounds(part(i))
+        for other in objects.values():
+            c, d = bounds(other)
+            if other in allowed or (a > d).any() or (c > b).any():
+                continue
+            hits = tree(part(i)).overlap(tree(other))
+            assert not hits, (i, other.name, len(hits))
+print('OK • panourile nu ating mecanismele, tabla, bordul sau montanții')
+
+# Plafonul: fiecare piesă atinge numai piesele de care se prinde.
+SEAT = {
+    899: {900}, 901: {902},
+    900: {899, 903}, 902: {901, 903},                   # lagărul și clema stau pe traversă
+    903: {900, 902, 905, 906, 938},                      # talpa oglinzii, rama și marginea căptușelii
+    904: {905}, 905: {903, 904}, 906: {903},
+    907: {908, 938}, 908: {907, 938},                    # fișa pe contacte, dispersorul pe căptușeală
+    909: {910, 938, 304, 312}, 910: {909, 938},
+}
+for i, seats in SEAT.items():
+    allowed = {part(j) for j in seats}
+    a, b = bounds(part(i))
+    for other in objects.values():
+        c, d = bounds(other)
+        if other == part(i) or other in allowed or (a > d).any() or (c > b).any():
+            continue
+        hits = tree(part(i)).overlap(tree(other))
+        assert not hits, (i, other.name, len(hits))
+print('OK • traversa, parasolarele, oglinda, plafonierele și mânerele ating numai prinderile lor')
+
+# Comenzile de la bord ating numai suportul și perechea lor.
+FIT = {
+    206: {203, 207}, 207: {203, 206, 208, 210},              # papucii și capacul inferior, moștenite
+    209: {203, 1218}, 1218: {203, 209, 1217},
+    359: {360}, 360: {203, 359, 1217},                       # capătul inferior intră în bord
+    438: {480, 499}, 439: set(), 440: set(), 441: {480}, 442: set(),
+    492: {480}, 495: {480}, 496: {480},
+}
+for i, seats in FIT.items():
+    allowed = {part(j) for j in seats}
+    a, b = bounds(part(i))
+    for other in objects.values():
+        c, d = bounds(other)
+        if other == part(i) or other in allowed or (a > d).any() or (c > b).any():
+            continue
+        hits = tree(part(i)).overlap(tree(other))
+        assert not hits, (i, other.name, len(hits))
+print('OK • comenzile de la bord ating numai prinderile lor')
+
+# Montanții, centurile spate și marginea căptușelii ating numai prinderile lor.
+REST = {
+    860: {311}, 865: {303},                                  # marginea sub bordura textilă
+    863: {312, 1108, 864, 938}, 868: {304, 1108, 869, 938},
+    408: {410}, 416: {418}, 409: {410}, 417: {418},          # chinga pe tambur și pe bara ghidajului
+    410: {408, 409, 1113}, 418: {416, 417, 1113},
+    134: {131, 132, 135, 295},
+}
+for i, seats in REST.items():
+    allowed = {part(j) for j in seats}
+    a, b = bounds(part(i))
+    for other in objects.values():
+        c, d = bounds(other)
+        if other == part(i) or other in allowed or (a > d).any() or (c > b).any():
+            continue
+        hits = tree(part(i)).overlap(tree(other))
+        assert not hits, (i, other.name, len(hits))
+# Bordura și chederul nu ating centurile, parbrizul, lunetele ori mecanismele de ușă. Cablajul motorului trece prin cheder.
+for i, near in {311: (405, 700, 912), 312: (740,), 303: (413,), 304: (), 117: (405,), 129: (), 110: (413,), 123: ()}.items():
+    for j in near:
+        assert not tree(part(i)).overlap(tree(part(j))), (i, j)
+print('OK • montanții, spătarul și centurile spate ating numai prinderile lor')
+
+# Polița, trusa, difuzoarele, scrumiera și capacul de sub bord.
+CABIN = {
+    963: {964, 965, 981, 419}, 964: {963, 965, 419}, 965: {963, 964}, 981: {963},
+    485: set(), 210: set(),
+}
+bad = {}
+for i, seats in CABIN.items():
+    allowed = {part(j) for j in seats}
+    a, b = bounds(part(i))
+    for other in objects.values():
+        c, d = bounds(other)
+        if other == part(i) or other in allowed or (a > d).any() or (c > b).any():
+            continue
+        hits = tree(part(i)).overlap(tree(other))
+        if hits:
+            q = np.array([part(i).matrix_world @ part(i).data.vertices[v].co for h, _ in hits for v in part(i).data.polygons[h].vertices])*1000
+            bad[i, other.name] = (len(hits), q.min(0).round().tolist(), q.max(0).round().tolist())
+assert not bad, '\n'.join(map(str, bad.items()))
+print('OK • polița, scrumiera și capacul de sub bord ating numai prinderile lor')
+
+# Verificăm separat porțiunile de chingă. Pliurile cusute ating intenționat banda.
+for i,expected in [(404,1),(412,1),(861,2),(866,2),(862,3),(867,3)]:
+    obj = part(i)
+    pts = np.array([v.co[:] for v in obj.data.vertices])
+    faces = np.array([p.vertices[:] for p in obj.data.polygons
+                      if i>800 or obj.data.materials[p.material_index].name=='Chingă centură'])
+    vertices,idx = np.unique(pts[faces].reshape(-1,3),axis=0,return_inverse=True)
+    faces = idx.reshape(-1,3)
+    near = [[] for _ in vertices]
+    for k,face in enumerate(faces):
+        for v in face:
+            near[v].append(k)
+    unused = set(range(len(faces)))
+    count = 0
+    while unused:
+        group = [unused.pop()]
+        for k in group:
+            for v in faces[k]:
+                for j in near[v]:
+                    if j in unused:
+                        unused.remove(j)
+                        group.append(j)
+        tris = faces[group]
+        bvh = BVHTree.FromPolygons(vertices.tolist(),tris.tolist(),all_triangles=True)
+        for a,b in bvh.overlap(bvh):
+            if a<b:
+                assert set(tris[a]) & set(tris[b]),(i,a,b)
+        count += 1
+    assert count==expected,(i,count)
+print('OK • fără autointersecții în chingi și ornamentele montanților')

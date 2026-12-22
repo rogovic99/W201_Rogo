@@ -1,5 +1,53 @@
 # Jurnal de predare
 
+## V40 • polița spate, scrumiera și capacul de sub bord • 22 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V39. ID 210, 485, 963, 964, 965 și 981, plus textura la 303 și 311. Polița este din mochetă, cu rulou, ramă neagră, zăvor și marginea curbată după lunetă. Trusa stă în tava ei, iar difuzoarele au grile cu nervuri fine. Scrumiera și capacul de sub bord urmează piese albastre demontate. Indicii care încap pe 16 biți sunt scriși așa. Cod în src/v40, surse și ipoteze în docs/V40.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V40.csv.
+
+Au trecut src/v40/check.py (1.254 poziții, 3.762.107 triunghiuri, 1.246 noduri identice cu V39), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Pagina locală se încarcă fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Atlasul are 93,2 MB. Rămân din V8 interiorul torpedoului, articulația cotierei, covorașele, pedalele și conductele de aer.
+
+## V39 • deschiderile ușilor • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V38. ID 110, 117, 123, 129, 298, 299, 303, 304, 306, 307, 311, 312, 860, 861, 863, 865, 866, 868 și 938. Flanșele, bordurile și chederele ușilor urmează contururi continue. Bordura este textilă și albastră, ca pe un 190 D 1992. Ornamentele A, B și C intră sub ea, iar căptușeala se oprește pe flanșă. Surse: un Evolution I, un 190 D 1992 albastru, chedere demontate și planșele 63/015, 69/015, 72/015, 73/015. Cod în src/v39, surse și ipoteze în docs/V39.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V39.csv.
+
+Au trecut src/v39/check.py (1.254 poziții, 3.714.515 triunghiuri, 1.235 noduri identice cu V38), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat montantul A cu fotografia. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Atlasul are 94,7 MB, aproape de limita de 100 MB. Urmează polița spate cu difuzoarele, scrumiera spate și capacele de sub bord.
+
+## V38 • montanții, spătarul și centurile spate • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V37. ID 134, 408–410, 416–418, 860, 863–865, 868, 869 și 938. Ornamentele montanților A și C sunt refăcute. Chinga spate iese prin fanta panoului, iar ruloul stă sub poliță. Spătarul coboară cu 131 mm, la nivelul poliței. Căptușeala ajunge la lunetă. Surse: un Evolution I, un 190 D 1992 albastru, 25269, 42979 și planșele 69/015, 92/015, 97/045. Cod în src/v38, surse și ipoteze în docs/V38.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V38.csv.
+
+Au trecut src/v38/check.py (1.254 poziții, 3.624.220 triunghiuri, 1.240 noduri identice cu V37), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat montanții A și C cu fotografiile. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Urmează chederele și ramele ușilor, care au încă trepte din V8.
+
+## V37 • comenzile de la bord • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V36. ID 203, 206, 207, 209, 359, 360, 438–442, 492, 495, 496, 906 și 1218. Comutatorul de lumini, contactul, carcasa coloanei, comenzile de încălzire, scrumiera, bricheta și lamelele laterale ale consolei sunt refăcute după fotografii. Bordul are locașuri decupate. Plafoniera are martori roșii. Proprietarul i-a confirmat, la fel ca rotița 0–3 și fața de încălzire din plastic albastru. Surse: un 190 D 1992 albastru, un 190 E suedez, un Evolution I, 53939 și planșele 46/105, 54/450, 68/180, 68/300, 82/165, 83/150. Cod în src/v37, surse și ipoteze în docs/V37.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V37.csv.
+
+Au trecut src/v37/check.py (1.254 poziții, 3.588.124 triunghiuri, 1.238 noduri identice cu V36), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat alăturat panoul de lumini și încălzirea cu fotografiile și am deschis pagina locală fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Rămân deschise fontul original al simbolurilor, lungimea lamelelor laterale și scrumiera spate, încă din V8.
+
+## V36 • plafonul • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V35. ID 899–910 și 938–940. Traversa din față, parasolarele, plafonierele, oglinda și mânerele sunt refăcute după piese demontate. Căptușeala este tăiată la traversă și are ton gri și trei benzi cusute la arcuri. Proprietarul a confirmat plafonul gri, fără trapă. Mânerele din spate sunt mutate lângă montantul B. Atlasul nu mai păstrează geometria înlocuită în versiunile trecute și scade la 91,1 MB. Surse: 25204, 25205, 42680, 25252–25254, 25193, 53939, 38838, 51432, 51444, patru mașini fotografiate, dintre care una fără trapă, și planșele 69/015, 69/030, 82/165. Cod în src/v36, surse și ipoteze în docs/V36.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V36.csv.
+
+Au trecut src/v36/check.py (1.254 poziții, 3.582.330 triunghiuri, 1.239 noduri identice cu V35), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat alăturat cinci piese cu fotografiile lor și am deschis pagina locală fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele și nuanța exactă de gri sunt estimate. Rămân deschise martorii roșii din plafonieră și contactele vechi ale căptușelii cu lonjeroanele. Fără test pe mașină sau pe iPhone.
+
+## V35 • fețele de uși • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V34. ID 875–879, 881–885, 887–891 și 893–897. Panourile, cotierele, mânerele de tragere, ramele, buzunarele, butoanele și comutatoarele spate sunt refăcute. Proprietarul a pierdut o variantă locală făcută cu alt instrument. Capturile ei au fost doar listă de repere, iar formele vin din fotografii. Proprietarul a confirmat geamurile electrice în spate. Surse: 42673, 10355, 36620, 10323, 36589, trei mașini fotografiate și planșele 72/200, 72/030, 73/075, 73/030, 82/045. Cod în src/v35, surse și ipoteze în docs/V35.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V35.csv.
+
+Au trecut src/v35/check.py (1.254 poziții, 3.472.023 triunghiuri, 1.234 noduri identice cu V34), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am comparat alăturat ușa spate cu 42673 și ușa față cu un 190 E 1989 și am deschis pagina locală fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Rămân deschise ornamentul negru al broaștei, care nu este în inventar, și desenul mai mărunt al stofei din fotografii. Fără test pe mașină sau pe iPhone.
+
+## V34 • baza montanților B, pragurile și relieful materialelor • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V33. ID 275, 300, 301, 303, 304, 308, 309, 311, 312, 404, 406, 412, 414, 771–773, 782–785, 861, 862, 866, 867 și 1189. Montanții se evazează spre prag, pragurile au perete interior, iar ornamentele de prag au treaptă striată și canal de cabluri. Ornamentele B au proporțiile din fotografii, 180 mm la rost și 300 mm la aripi, fără umărul retras din V33. Vizualizatorul și scenele Blender au relief de piele pe plasticul interior albastru și țesătură pe chingi. Surse: 14609, 31679, 38714, 38711, 30588, 39055 și planșele 63/015, 68/480. Cod în src/v34, surse și ipoteze în docs/V34.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V34.csv. AGENTS.md cere acum, la acordul proprietarului, comparația fotografie–model din același unghi.
+
+Au trecut src/v34/check.py (1.254 poziții, 3.287.529 triunghiuri, 1.229 noduri identice cu V33), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am inspectat șase randări, am comparat capacul cu 30588 din față și am deschis pagina locală fără erori. Proprietarul nu are măsurători, deci lățimile rămân estimate din fotografii. Rămân deschise conturul ușilor față de montantul nou, contactul cablului de antenă la capetele canalului și relieful în USDZ și în modul Fotorealist. Fără test pe mașină sau pe iPhone.
+
+## V33 • ornamentele montanților B și glisorul centurii • 21 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V32, main f70f941. ID 404, 405, 412, 413, 861, 862, 864, 866, 867 și 869. Ornamentul lung coboară acum de la plafon la capacul de prag, capacul 201 692 01 22 are forma scundă cu aripi, iar glisorul are cupolă nervurată și buton. Ghidajul și chinga trec pe sub cupolă. Surse: 25335 (190 D), 30588, 38711, 39055 și planșa 69/015. Cod în src/v33, surse și ipoteze în docs/V33.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V33.csv.
+
+Au trecut src/v33/check.py (1.254 poziții, 3.288.129 triunghiuri, 1.244 noduri identice cu V32), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Am inspectat cele șase randări și am rulat lanțul Blender și USDZ V17–V32 cu bpy 5.3.1. Rămân deschise lățimea reală a montantului (structura V8 este mai îngustă decât piesele fotografiate), umărul retras de lângă ancoră și poziția glisorului. Fără fotografie a montajului complet, măsurători pe mașină sau test pe iPhone.
+
 ## V32 • trecerile centurilor prin montanții B • 20 decembrie 2026
 
 Codex • codex/interior-v28 • bază V31 c5e32d3. Am decupat fețele interioare 300 și 308, am refăcut secțiunile în U ale ornamentelor 861 și 866 și am înlocuit ramele față de pe 864 și 869, păstrând inelele spate. Repere din 63/015, 69/015 și 97/015, ornamentele 38711 și 42653 și setul 39055. Generator în src/v32/pillars.py, surse și ipoteze în docs/V32.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V32.csv.

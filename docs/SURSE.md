@@ -57,6 +57,22 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V32](V32.md) compară ornamentele W201 stânga 38711 și dreapta 42653 cu două vederi ale glisorului și planșele 63/015, 69/015 și 97/015. Fantele și reazemele sunt estimate după traseul și șina din V31.
 
+[V33](V33.md) compară capacul 25335 de pe un 190 D și perechea lui 30588 de pe un 190 E, ornamentul 38711 și centura 39055 cu planșa 69/015. Lățimile sunt reduse după montantul din model.
+
+[V34](V34.md) compară ornamentele de prag 14609, 31679 și 38714 cu planșa 68/480 și montantul cu planșa 63/015. Proporțiile vin din 38711 și 30588, iar relieful din 38711, 30588 și 39055. Cotele sunt estimate din fotografii fără riglă.
+
+[V35](V35.md) compară fața ușii spate 42673, mânerul 10355, rama 36620 și buzunarele 10323 și 36589 cu trei mașini fotografiate și cu planșele 72/200, 73/075, 72/030, 73/030 și 82/045. Cotele sunt estimate din fotografii și limitate de ușile modelului.
+
+[V36](V36.md) compară parasolarele 25204, 25205 și 42680, mânerele 25252–25254, placa 25193, plafonierele 53939 și 38838 și oglinzile 51432 și 51444 cu patru mașini fotografiate, între care un Evolution I fără trapă, și cu planșele 69/015, 69/030 și 82/165.
+
+[V37](V37.md) compară comenzile de la bord cu un 190 D 1992 albastru, un 190 E suedez și un Evolution I și cu planșele 46/105, 54/450, 68/180, 68/300, 82/165 și 83/150.
+
+[V38](V38.md) compară montanții, spătarul și centurile spate cu un Evolution I și un 190 D 1992 albastru și cu planșele 69/015, 92/015 și 97/045.
+
+[V39](V39.md) compară bordura și chederele ușilor cu un Evolution I, un 190 D 1992 albastru, un cheder demontat 201 720 05 78 și planșele 63/015, 69/015, 72/015 și 73/015.
+
+[V40](V40.md) compară polița, tava trusei, scrumiera spate și capacul de sub bord cu piese demontate de la Classic Mercedes Parts, iar grila difuzorului cu un Evolution I.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
