@@ -66,7 +66,7 @@ rows42 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows42) == len(changed) and {r[5] for r in rows42} == {g[0] for g in rebuild.GROUPS}
 
 # 2. Forma pieselor, măsurată pe geometria exportată.
-assert len(changed) == 44 and new.g['materials'] == old.g['materials']
+assert len(changed) == 50 and new.g['materials'] == old.g['materials']
 for i, node in enumerate(new.g['nodes']):                # indici pe 32 de biți numai unde sunt necesari
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -83,8 +83,8 @@ def odd(atlas, p):
     return (count % 2).sum(), len(count)
 
 
-# Suprafețele refăcute sunt închise. Aripile rămân panouri deschise, ca în V41.
-for i in sorted(changed-{76, 77}):
+# Suprafețele refăcute sunt închise. Aripile și ușile rămân panouri deschise, ca în V41; banda lor e verificată mai jos.
+for i in sorted(changed-{76, 77, 78, 79, 1200, 1201, 1202, 1203}):
     for p in new.parts(i):
         a, b = odd(new, p)
         # 148, 709 și 957 păstrează câte o parte din V41, cu aceleași muchii deschise.
@@ -134,4 +134,22 @@ for i in tyres:
     side = liner[np.sign(liner[:, 2]) == np.sign(c[2])]
     r, q = np.hypot(*(v-c)[:, :2].T).max(), np.hypot(*(side-c)[:, :2].T).min()
     gap(q-r, 8, 90, 'carenaj și anvelopă')
+# Banda decorativă: închisă, continuă peste rosturi și lipită sub muchie; mânerele negre, butucul metalic.
+heights = {}
+for i in (76, 77, 78, 79, 1200, 1201, 1202, 1203):
+    p, = [p for p in new.parts(i) if p['material'] == 180]
+    assert odd(new, p)[0] == 0, i
+    for q, r in zip(new.parts(i), old.parts(i)):
+        if i >= 78 and q['material'] != 180:
+            assert np.array_equal(new.data_of(q)[0], old.data_of(r)[0]), i
+    heights[i] = points(new, i, 180)
+for side in ((77, 1201), (1201, 1203), (1203, 79), (76, 1200), (1200, 1202), (1202, 78)):
+    a, b = (heights[i] for i in side)
+    a, b = a[a[:, 0] > a[:, 0].max()-20], b[b[:, 0] < b[:, 0].min()+20]
+    gap(b[:, 0].min()-a[:, 0].max(), 5, 30, side)
+    assert abs(a[:, 1].max()-b[:, 1].max()) < 3 and abs(np.median(a[:, 2])-np.median(b[:, 2])) < 6, side
+for i in (836, 837, 838, 840, 841, 842, 844, 845, 846, 848, 849, 850):
+    used = {p['material'] for p in new.parts(i)}
+    assert 185 in used and (124 in used) == (i in (838, 842)), i
 print('OK • perechile stânga și dreapta, lungimea peste bare, pragurile, spoilerul și jocul carenajelor față de anvelope')
+print('OK • banda decorativă este continuă peste rosturi, mânerele sunt negre')
