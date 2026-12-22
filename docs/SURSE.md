@@ -79,6 +79,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V43](V43.md) compară instalația de încălzire și ventilație, conductele de aer, comutatorul de temperatură și căptușelile consolei cu piese demontate de la Classic Mercedes Parts. Diametrul rotorului și numărul de palete vin din catalogul NRF.
 
+[V44](V44.md) corectează finisajul barelor după indicația proprietarului, un 190 E 1989 și un 190 D 1992 de la Anglia Car Auctions.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.

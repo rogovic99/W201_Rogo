@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V44 • finisajul barelor • 22 decembrie 2026
+
+Claude • claude/determined-ptolemy-6518ys • bază V43. ID 149 și 153. Proprietarul a semnalat că barele nu sunt complet negre. V42 trecuse greșit pe negru spoilerul din față și fusta din spate. Acum au materialul 22, al panourilor Sacco, iar neagră rămâne numai banda, plus inserția din spatele fantelor. Forma este neschimbată. Surse: indicația proprietarului, un 190 E 1989 și un 190 D 1992, Anglia Car Auctions. Cod în src/v44, surse și limite în docs/V44.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V44.csv.
+
+Au trecut src/v44/check.py (1.254 poziții, 3.960.734 triunghiuri, 1.252 noduri identice cu V43), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py, tests/ui.py și tests/mobile.py, care verifică V12. Lanțurile USDZ și Blender au fost refăcute de la V17. Pagina locală se încarcă fără erori. Am comparat patru unghiuri cu fotografiile exemplarului din 1989. Atlasul are 99,6 MB (95,0 MiB), ca V43. Nuanța panourilor rămâne o aproximație vizuală. Fără test pe mașină sau pe iPhone.
+
 ## V43 • încălzirea și ventilația, conductele de aer și căptușelile consolei • 22 decembrie 2026
 
 Claude • claude/admiring-ride-n5rxfq • bază V42. ID 80, 83, 203, 270, 362–381, 443–446, 448–455, 475, 480, 486–489, 493, 669–671, 771, 773, 774, 776, 925, 929, 930, 1189 și 1221. Unitatea de încălzire, ventilatorul, robinetul de apă, furtunurile, conductele de aer, spatele comenzilor și căptușelile din mochetă ale consolei înlocuiesc volumele din V8. Vecinii au decupaje și trasee mutate. Surse: 53893, 42657, 38862, 36477, 53892, 53953, 53866, 25196, 36574, 25192, 30611, 25139, 33584, 33580, 25136, 33581, 33582, 25261, 25262 și 42647, plus planșele 83/045, 83/150, 83/165, 83/180, 68/300 și 62/120. Cod în src/v43, surse și ipoteze în docs/V43.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V43.csv.
