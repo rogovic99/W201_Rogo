@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V41 • torpedoul, articulația cotierei, covorașele și pedalierul • 22 decembrie 2026
+
+Claude • claude/tender-planck-n3cw0x • bază V40. ID 203, 503–505, 774–777, 916–923 și 1149–1162. Fața torpedoului era desenată în planșa 203. A trecut în piesele torpedoului, iar planșa are acum o deschidere. Capacul, cutia, lampa și comutatorul urmează piese demontate. Articulația cotierei are ax, tambur, arcuri și pârghie. Covorașele se mulează pe podea și au bordură. Pedalierul are suport turnat, brațe din platbandă, cauciucuri cu nervuri și pompa de ambreiaj în habitaclu. Surse: 25168, 42676, 14727, 33875, 31562, 54048, 54049, 42698, 33710, 30668, 26828, 31129, 30616, 31780, 42693, 25178, un Evolution I, instrucțiunile W201 e.V. și planșele 68/210, 91/195, 68/085, 29/015, 29/030, 30/015, 82/045, 82/165. Cod în src/v41, surse și ipoteze în docs/V41.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V41.csv.
+
+Au trecut src/v41/check.py (1.254 poziții, 3.814.807 triunghiuri, 1.224 noduri identice cu V40), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py, tests/ui.py și, pentru prima dată, tests/mobile.py, care verifică V12. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Pagina locală se încarcă fără erori. Am pus opt randări lângă fotografii din unghiuri apropiate. Cotele sunt estimate. Atlasul are 94,4 MB. Rămân din V8, printre altele, 482, 486–491, 778–781, 1018, 1024, 1030, 1036, 213 și conducta 475, care trece peste mochetă. Fără test pe mașină sau pe iPhone.
+
 ## V40 • polița spate, scrumiera și capacul de sub bord • 22 decembrie 2026
 
 Claude • claude/festive-planck-6cr0kd • bază V39. ID 210, 485, 963, 964, 965 și 981, plus textura la 303 și 311. Polița este din mochetă, cu rulou, ramă neagră, zăvor și marginea curbată după lunetă. Trusa stă în tava ei, iar difuzoarele au grile cu nervuri fine. Scrumiera și capacul de sub bord urmează piese albastre demontate. Indicii care încap pe 16 biți sunt scriși așa. Cod în src/v40, surse și ipoteze în docs/V40.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V40.csv.
