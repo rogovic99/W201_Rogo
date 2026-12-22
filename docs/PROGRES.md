@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V45 • compartimentul motor: frâne, ABS, siguranțe • 22 decembrie 2026
+
+Claude • claude/serene-cerf-npsgz7 • bază V44. ID 288, 472, 473, 475, 542–546, 653–656, 658, 932, 933, 983–985, 1078–1081 și 1192–1197. Servofrâna, pompa, rezervorul, unitatea ABS, cutia de siguranțe și releul de bujii înlocuiesc volumele vechi și stau ca în fotografii. Conductele și cablajele lor au capete noi. Peretele și chederul din stânga ocolesc servofrâna și cutia de siguranțe. Filtrul de aer este mai scurt și are gură deschisă spre față. Surse: 51651, 33273, 53925, 25357, 25247, 41579 și 45715, un 190 D 1992, un 190 D 2.5 Turbo 1987 și planșele 42/060, 54/330, 54/045, 54/030. Cod în src/v45, surse și ipoteze în docs/V45.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V45.csv.
+
+Au trecut src/v45/check.py (1.254 poziții, 3.986.483 triunghiuri, 1.225 noduri identice cu V44), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py, tests/ui.py și tests/mobile.py, care verifică V12. Abateri maxime după compresie de 0,0323 mm și 0,063° la normale. Lanțurile USDZ și Blender au fost refăcute de la V17, cu modulul bpy în locul aplicației Blender. Pagina locală se încarcă fără erori. Am comparat opt fotografii cu randări din unghiuri apropiate. Atlasul are 100,4 MB (95,8 MiB), iar limita de publicare este 100 MiB. Rămân deschise bateria, care în fotografii stă transversal, tijele accelerației și suporții motorului. Cotele sunt estimate. Fără test pe mașină sau pe iPhone.
+
 ## V44 • finisajul barelor • 22 decembrie 2026
 
 Claude • claude/determined-ptolemy-6518ys • bază V43. ID 149 și 153. Proprietarul a semnalat că barele nu sunt complet negre. V42 trecuse greșit pe negru spoilerul din față și fusta din spate. Acum au materialul 22, al panourilor Sacco, iar neagră rămâne numai banda, plus inserția din spatele fantelor. Forma este neschimbată. Surse: indicația proprietarului, un 190 E 1989 și un 190 D 1992, Anglia Car Auctions. Cod în src/v44, surse și limite în docs/V44.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V44.csv.

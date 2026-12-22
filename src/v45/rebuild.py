@@ -1,0 +1,101 @@
+"""Reconstrucție locală din V44. Export comun pentru atlas, inventar și Blender."""
+import csv
+import numpy as np
+from base import Atlas, BASE, OUT
+import engine_bay
+from compact import compact
+
+CMP = 'classicmercedesparts.co.uk'
+BAY = '190 D 1992 (Anglia Car Auctions) și 190 D 2.5 Turbo 1987 cu volan pe stânga (Hagerty)'
+GROUPS = [
+    ('Servofrâna și pompa centrală', (1078, 1079, 1080, 1081), f'EPC 42/060, {CMP} 51651, 41579 și 45715, {BAY}'),
+    ('Conductele rigide de frână', (472, 473, 475), f'{CMP} 51651 și 33273, {BAY}'),
+    ('Unitatea hidraulică ABS', (1192, 1193, 1194, 1195, 1196, 1197), f'{CMP} 33273 (Bosch 0 265 200 043), {BAY}'),
+    ('Cutia de siguranțe', (542, 543, 544, 545, 546), f'EPC 54/330, {CMP} 53925 și 25357'),
+    ('Releul de bujii și cablurile lui', (983, 984, 985, 288), f'{CMP} 25247, {BAY}'),
+    ('Peretele despărțitor din stânga', (932, 933), BAY),
+    ('Filtrul de aer', (653, 654, 655, 656, 658), BAY),
+]
+
+
+def narrow(atlas):
+    """Indici pe 16 biți la primitivele cu mai puțin de 65536 de vârfuri. Valorile rămân aceleași."""
+    g, done = atlas.g, {}
+    for p in (q for m in g['meshes'] for q in m['primitives']):
+        k = p['indices']
+        if g['accessors'][k]['componentType'] != 5125 or g['accessors'][p['attributes']['POSITION']]['count'] >= 65536:
+            continue
+        if k not in done:
+            values = atlas.read(k)
+            assert values.max() < 65535                           # 65535 are rol special în WebGL
+            atlas.buf.extend(b'\0'*(-len(atlas.buf) % 4))
+            raw = values.astype('<u2').tobytes()
+            g['bufferViews'].append(dict(buffer=0, byteOffset=len(atlas.buf), byteLength=len(raw), target=34963))
+            atlas.buf.extend(raw)
+            g['accessors'].append(dict(bufferView=len(g['bufferViews'])-1, count=len(values), type='SCALAR', componentType=5123))
+            done[k] = len(g['accessors'])-1
+        p['indices'] = done[k]
+
+
+def build():
+    atlas = Atlas(BASE/'W201_V44.html')
+    OUT.mkdir(exist_ok=True)
+    with (BASE/'Geometrie_V44.csv').open(encoding='utf-8-sig', newline='') as source:
+        header, *rows = csv.reader(source, delimiter=';')
+    changed = engine_bay.update(atlas)
+    info = {i: g for g in GROUPS for i in g[1]}
+    assert set(info) == set(changed), set(info) ^ set(changed)
+
+    by_id = {int(r[0]): r for r in rows}
+    members = {}
+    for i in sorted(by_id):
+        members.setdefault(by_id[i][2], []).append(i)
+    registry = {r['name']: r for r in atlas.data['registry']}
+    arrays = {}
+    for i, text in changed.items():
+        title, _, source = info[i]
+        parts = atlas.parts(i)
+        meshes = [atlas.data_of(p) for p in parts]
+        points = np.vstack([v[np.unique(f)] for v, n, f, c, t in meshes])
+        size = np.ptp(points, axis=0)[[0, 2, 1]].round(2).tolist()
+        count = sum(len(m[2]) for m in meshes)
+        row, name = by_id[i], by_id[i][2]
+        row[5:12] = [text, source, 'Cote estimate din fotografii', *size, count]
+        row[-1] = 'V45'
+        entry = [*size, text, 45, title]
+        atlas.data['geo9'][name][members[name].index(i)] = entry
+        for k, (p, (v, n, f, color, uv)) in enumerate(zip(parts, meshes)):
+            for label, a in (('v', v.astype('f4')), ('n', n.astype('f4')), ('f', f.astype('i4')), ('c', color), ('t', uv)):
+                if a is not None:
+                    arrays[f'{i}_{k}_{label}'] = a
+            arrays[f'{i}_{k}_m'] = np.array(atlas.g['materials'][p['material']]['name'])
+            if uv is not None:
+                slot = atlas.g['materials'][p['material']]['pbrMetallicRoughness']
+                assert 'baseColorTexture' in slot
+        arrays[f'{i}_name'] = np.array(atlas.g['nodes'][i]['name'])
+    for name in {by_id[i][2] for i in changed}:
+        registry[name]['faces'] = sum(int(by_id[i][11]) for i in members[name])
+    for m in atlas.g['materials']:
+        arrays['material_'+m['name']] = np.array(m['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1, 1]))
+    np.savez_compressed(OUT/'piese.npz', **arrays)
+    order = {i: k for k, i in enumerate(changed)}
+    with (OUT/'Geometrie_V45.csv').open('w', encoding='utf-8-sig', newline='') as target:
+        csv.writer(target, delimiter=';').writerows([header]+sorted(rows, key=lambda r: order.get(int(r[0]), 10**6)))
+
+    def swap(text, old, new):
+        assert text.count(old) == 1, (old, text.count(old))
+        return text.replace(old, new)
+    atlas.pre = swap(swap(atlas.pre, 'ATLAS 3D 44', 'ATLAS 3D 45'), 'W201 Atlas V44', 'W201 Atlas V45')
+    post = swap(atlas.post, "entry[4]===44?", "entry[4]===45?'COMPARTIMENT MOTOR REVIZUIT ÎN V45':entry[4]===44?")
+    post = swap(post, "v[4]===44?v[5]", "v[4]===45?v[5]:v[4]===44?'V44 · '+v[5]")
+    post = swap(post, 'EXTERIOR V44 · 2 COMPONENTE', f'MOTOR V45 · {len(changed)} COMPONENTE')
+    assert post.count('3[0-9]|4[0-3])/') == 2
+    atlas.post = post.replace('3[0-9]|4[0-3])/', '3[0-9]|4[0-4])/')
+    narrow(atlas)
+    freed = compact(atlas)
+    atlas.save(OUT/'W201_V45.html')
+    print('V45', len(changed), 'piese,', sum(int(r[11]) for r in rows), 'triunghiuri,', len(rows), 'poziții •', round(freed/2**20, 1), 'MB nefolosiți scoși')
+
+
+if __name__ == '__main__':
+    build()

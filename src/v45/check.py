@@ -1,0 +1,149 @@
+"""Controale pe atlasul V45 reconstruit: integritate, piese păstrate, forme și racorduri."""
+import csv
+
+import numpy as np
+
+import rebuild  # pune căile versiunilor anterioare
+from base import Atlas, BASE, OUT
+
+new, old = Atlas(OUT/'W201_V45.html'), Atlas(BASE/'W201_V44.html')
+with (OUT/'Geometrie_V45.csv').open(encoding='utf-8-sig', newline='') as f:
+    header, *rows = csv.reader(f, delimiter=';')
+with (BASE/'Geometrie_V44.csv').open(encoding='utf-8-sig', newline='') as f:
+    before = {int(r[0]): r for r in list(csv.reader(f, delimiter=';'))[1:]}
+rows = {int(r[0]): r for r in rows}
+changed = {i for g in rebuild.GROUPS for i in g[1]}
+assert len(rows) == 1254 and set(rows) == set(before)
+assert {i for i, r in rows.items() if r[-1] == 'V45'} == changed
+
+
+def points(atlas, i, material=None):
+    return np.vstack([(lambda d: d[0][np.unique(d[2])])(atlas.data_of(p)) for p in atlas.parts(i)
+                      if material is None or p['material'] == material])
+
+
+def tris(atlas, i, material=None):
+    return np.concatenate([(lambda d: d[0][d[2]])(atlas.data_of(p)) for p in atlas.parts(i)
+                           if material is None or p['material'] == material])
+
+
+# 1. Toate nodurile: indici valizi, valori finite, inventar corect; nodurile neatinse sunt identice.
+total = 0
+for i, node in enumerate(new.g['nodes']):
+    if 'mesh' not in node:
+        continue
+    count = 0
+    if i in changed:
+        for p in new.parts(i):
+            v, n, f, c, t = new.data_of(p)
+            assert t is None or np.isfinite(t).all(), i
+            a, b, d = v[f].transpose(1, 0, 2)
+            assert np.all(np.linalg.norm(np.cross(b-a, d-a), axis=1) > 0), i
+            assert len(f) and f.min() >= 0 and f.max() < len(v) and np.isfinite(v).all() and np.isfinite(n).all(), i
+            assert np.allclose(np.linalg.norm(n, axis=1), 1, atol=.02), i
+            a = new.g['accessors'][p['attributes']['POSITION']]
+            assert np.allclose(a['min'], v.min(0)/1000, atol=1e-6) and np.allclose(a['max'], v.max(0)/1000, atol=1e-6), i
+            count += len(f)
+        assert np.allclose(np.ptp(points(new, i), axis=0)[[0, 2, 1]], [float(x) for x in rows[i][8:11]], atol=.02), i
+    else:
+        assert node == old.g['nodes'][i], i
+        assert len(new.parts(i)) == len(old.parts(i)), i
+        for p, q in zip(new.parts(i), old.parts(i)):
+            assert p['material'] == q['material'] and p['attributes'].keys() == q['attributes'].keys(), i
+            # Indicii au aceleași valori; numai lățimea lor scade de la 32 la 16 biți.
+            assert np.array_equal(new.read(p['indices']), old.read(q['indices'])), i
+            for a, b in [(p['attributes'][k], q['attributes'][k]) for k in p['attributes']]:
+                x, y = new.read(a), old.read(b)
+                assert x.dtype == y.dtype and np.array_equal(x, y), i
+            count += new.g['accessors'][p['indices']]['count']//3
+    assert count == int(rows[i][11]), i
+    total += count
+for i in changed:
+    assert new.g['nodes'][i] == old.g['nodes'][i] and rows[i][:5] == before[i][:5], i
+print('OK •', len(rows), 'poziții •', total, 'triunghiuri •', len(rows)-len(changed), 'noduri identice cu V44')
+
+rows45 = [row for group in new.data['geo9'].values() for row in group if row and len(row) > 5 and row[4] == 45]
+assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in rebuild.GROUPS}
+
+
+# 2. Un singur material nou și indici pe 32 de biți numai unde sunt necesari.
+fresh = new.g['materials'][len(old.g['materials']):]
+assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and len(fresh) == 1 and fresh[0]['alphaMode'] == 'BLEND'
+for i, node in enumerate(new.g['nodes']):
+    for p in new.parts(i) if 'mesh' in node else ():
+        wide = new.g['accessors'][p['indices']]['componentType'] == 5125
+        assert wide == (new.g['accessors'][p['attributes']['POSITION']]['count'] >= 65536), i
+
+
+def odd(atlas, p):
+    """Muchii cu număr impar de fețe; zero la o suprafață închisă."""
+    v, _, f, *_ = atlas.data_of(p)
+    _, k = np.unique(v.round(3), axis=0, return_inverse=True)
+    k = k.ravel()[f]
+    edge = np.concatenate([k[:, [0, 1]], k[:, [1, 2]], k[:, [2, 0]]])
+    return (np.unique(np.sort(edge, axis=1), axis=0, return_counts=True)[1] % 2).sum()
+
+
+# Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
+KEPT = {473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658}
+for i in sorted(changed-KEPT):
+    for p in new.parts(i):
+        assert odd(new, p) == 0, (i, p['material'], odd(new, p))
+
+
+def box(*ids, material=None):
+    v = np.vstack([points(new, i, material) for i in ids])
+    return v.min(0), v.max(0)
+
+
+def near(i, target, limit, what):
+    d = np.linalg.norm(points(new, i)-np.asarray(target, float), axis=1).min()
+    assert d < limit, (what, i, d)
+
+
+# 3. Conductele și cablurile ajung la piesele lor.
+import brakes, hydraulics
+for q, i in ((brakes.PORTS[0], 472), (brakes.PORTS[1], 472), *((hydraulics.PORT[k], i) for k, i in (('tur 1', 472), ('tur 2', 472), ('roată stânga', 473), ('roată dreapta', 473), ('punte spate', 475)))):
+    near(i, q, 8, 'racord')
+    near(1192 if q[0] < -1600 else 1080, q, 12, 'port')
+near(1196, (-1787, 580, 558), 9, 'cablajul în capacul ABS')
+near(1196, (-1208, 754, 505), 9, 'cablajul la cutia de siguranțe')
+near(985, (-1656, 620, 564), 12, 'cablajul bujiilor la releu')
+near(288, (-1630, 620, 564), 12, 'ramificația la releu')
+near(288, (-1050, 793.5, 474), 8, 'ramificația la cutia de siguranțe')
+
+
+def joined(i, low, high, step=12):
+    """Traseul nu are goluri: secțiuni la fiecare pas pe X."""
+    v = np.vstack([t.reshape(-1, 9) for t in [tris(new, i)]]).reshape(-1, 3, 3)
+    v = v[(v.max(1) >= low).all(1) & (v.min(1) <= high).all(1)]
+    a, b = v[:, :, 0].min(1), v[:, :, 0].max(1)
+    for x in np.arange(low[0], high[0], step):
+        assert ((a <= x) & (b >= x)).any(), (i, x)
+
+
+joined(473, (-1684, 500, 400), (-1310, 720, 500))
+joined(475, (-1800, 220, 330), (-1050, 460, 420))
+joined(985, (-1650, 570, 150), (-1512, 625, 575), 6)
+joined(1196, (-1700, 680, 440), (-1212, 800, 580), 6)
+
+# 4. Proporțiile citite din fotografii.
+a, b = np.minimum(box(1192, material=0)[0], box(1193)[0]), np.maximum(box(1192)[1], box(1193)[1])
+assert 1.05 < (b[2]-a[2])/(b[1]-a[1]) < 1.3, 'lungimea față de înălțimea unității ABS (1,17 în 33273)'
+a, b = box(544)                                                          # fără urechi
+assert 1.9 < (b[0]-a[0])/(b[2]-a[2]) < 2.3, 'lungimea față de lățimea cutiei de siguranțe'
+assert box(542)[0][2] > 440 and box(1192)[1][2] < box(1193)[1][2]+4      # blocul spre motor, capacul spre aripă
+a, b = box(1078)
+assert abs((a[1]+b[1])/2-660) < 1 and abs((a[2]+b[2])/2-440) < 1         # axa servofrânei, neschimbată
+front = [box(i, material=96)[0][0] for i in (653, 655)]
+assert np.allclose(front, [-1749, -1747], atol=1) and box(653, material=96)[1][0] < box(1080)[0][0]-8   # filtrul se termină înaintea pompei
+
+# 5. Partea din dreapta a peretelui și mijlocul chederului rămân cele vechi.
+for i, m in ((932, 15), (933, 14), (933, 210), (933, 185)):
+    f = lambda t: t[(t[:, :, 2] < 380).all(1)].reshape(-1, 9)
+    x, y = f(tris(new, i, m)), f(tris(old, i, m))
+    assert len(x) == len(y) and np.array_equal(x[np.lexsort(x.T)], y[np.lexsort(y.T)]), (i, m)
+# Racordurile galeriei nu se mută odată cu filtrul.
+for m in (14, 17, 182):
+    assert np.array_equal(points(new, 653, m), points(old, 653, m)), m
+print('OK • racorduri, trasee continue, proporții și vecini păstrați')

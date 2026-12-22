@@ -81,6 +81,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V44](V44.md) corectează finisajul barelor după indicația proprietarului, un 190 E 1989 și un 190 D 1992 de la Anglia Car Auctions.
 
+[V45](V45.md) compară frânele, unitatea ABS, cutia de siguranțe și releul de bujii cu piesele demontate 51651, 33273, 53925, 25357, 25247, 41579 și 45715 de la Classic Mercedes Parts. Montajul vine de la un 190 D 1992 și un 190 D 2.5 Turbo 1987 cu volan pe stânga.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
