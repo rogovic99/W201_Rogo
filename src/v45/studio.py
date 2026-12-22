@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–261.
+"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–263.
 
 blender -b src/v44/generated/W201_V44.blend --disable-autoexec --python-exit-code 1 -P src/v45/studio.py [-- --fara-randari]
 """
@@ -163,5 +163,9 @@ mounted = select(64, 65, 66, 44, 47, 48, 49, 50, 983, 984)
 render('260   Turnul amortizorului stânga', (-1.53, -.52, .64), (-2.3, -1.0, 1.5), .5, 'Turn_stanga.png', 1100)
 mounted = select(69, 70, 71, 34, 37, 38, 39, 40)
 render('261   Turnul amortizorului dreapta', (-1.5, .52, .64), (-2.3, 1.0, 1.5), .5, 'Turn_dreapta.png', 1100)
+mounted = select(163, 164, 165, 166, 427, 932, 933, 69, 70, 71, 39, 40)
+render('262   Bateria și peretele din dreapta', (-1.25, .36, .7), (-1.6, -.9, 2.1), .75, 'Baterie.png', 1100)
+mounted = select(798, 799, 653, 655, 656)+[find(i) for i in (800, 801, 820)]
+render('263   Capacul motorului și filtrul de aer', (-1.5, -.2, .72), (-1.4, -1.2, 1.9), .8, 'Capac_motor.png', 1100)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V45.blend'),compress=True)

@@ -66,9 +66,9 @@ rows45 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Un singur material nou și indici pe 32 de biți numai unde sunt necesari.
+# 2. Două materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
-assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and len(fresh) == 1 and fresh[0]['alphaMode'] == 'BLEND'
+assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -86,7 +86,7 @@ def odd(atlas, p):
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
-KEPT = {473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
+KEPT = {164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -137,13 +137,62 @@ assert box(542)[0][2] > 440 and box(1192)[1][2] < box(1193)[1][2]+4      # blocu
 a, b = box(1078)
 assert abs((a[1]+b[1])/2-660) < 1 and abs((a[2]+b[2])/2-440) < 1         # axa servofrânei, neschimbată
 front = [box(i, material=96)[0][0] for i in (653, 655)]
-assert np.allclose(front, [-1749, -1747], atol=1) and box(653, material=96)[1][0] < box(1080)[0][0]-8   # filtrul se termină înaintea pompei
+assert np.allclose(front, [-1749, -1749.5], atol=1) and box(653, material=96)[1][0] < box(1080)[0][0]-8   # filtrul se termină înaintea pompei
 
-# 5. Partea din dreapta a peretelui și mijlocul chederului rămân cele vechi.
-for i, m in ((932, 15), (933, 14), (933, 210), (933, 185)):
-    f = lambda t: t[(t[:, :, 2] < 380).all(1)].reshape(-1, 9)
-    x, y = f(tris(new, i, m)), f(tris(old, i, m))
-    assert len(x) == len(y) and np.array_equal(x[np.lexsort(x.T)], y[np.lexsort(y.T)]), (i, m)
+# 5. Mijlocul chederului rămâne cel vechi; corecțiile după mașina proprietarului.
+from scipy.spatial import cKDTree
+for m in (210, 185):
+    f = lambda t: t[(t[:, :, 2] < 380).all(1) & (t[:, :, 2] > (-200 if m == 210 else -350)).all(1)].reshape(-1, 9)
+    x, y = f(tris(new, 933, m)), f(tris(old, 933, m))
+    assert len(x) == len(y) and np.array_equal(x[np.lexsort(x.T)], y[np.lexsort(y.T)]), m
+a, b = box(163)
+assert (b-a)[2] > 1.4*(b-a)[0], 'bateria stă transversal'
+wall = points(new, 932, 15)
+wall = wall[wall[:, 2] < 0]
+for i in (40, 71):                                                       # turnul rămâne în compartimentul bateriei
+    v = points(new, i)
+    v = v[v[:, 1] > 700]
+    w = wall[abs(wall[:, 0]+1486) < 25]
+    assert v[:, 2].max() < w[:, 2].max()+1, i
+t = tris(new, 655, 96)                                                    # capacul filtrului nu are fante: fiecare verticală întâlnește o față de sus
+for x in np.arange(-1735, -1290, 35):
+    for z in np.arange(296, 445, 4):
+        p, q, r = t[:, 0][:, [0, 2]], t[:, 1][:, [0, 2]], t[:, 2][:, [0, 2]]
+        side = [(b[:, 0]-a[:, 0])*(z+.013-a[:, 1])-(b[:, 1]-a[:, 1])*(x+.017-a[:, 0]) for a, b in ((p, q), (q, r), (r, p))]
+        hit = (np.min(side, axis=0) >= 0) | (np.max(side, axis=0) <= 0)
+        assert t[hit][:, :, 1].max() > 755, ('fantă în capacul filtrului', x, z)
+a, b = box(656)
+assert b[0]-a[0] > 180 and b[1]-a[1] > 180, 'tub de admisie lung'
+near(164, points(new, 163, 25)[points(new, 163, 25)[:, 2] > -400].mean(0), 30, 'borna plus')
+near(165, points(new, 163, 25)[points(new, 163, 25)[:, 2] < -500].mean(0), 30, 'borna minus')
+joined(933, (-1560, 780, -650), (-1115, 880, -240))
+
+
+def gap(i, j, step=3, reach=25):
+    """Distanța minimă dintre două piese, cu fețele eșantionate la `step` mm în zona comună; peste `reach` întoarce `reach`."""
+    a, b = tris(new, i), tris(new, j)
+    lo, hi = (np.maximum(a.min((0, 1)), b.min((0, 1)))-reach, np.minimum(a.max((0, 1)), b.max((0, 1)))+reach)
+    clouds = []
+    for t in (a, b):
+        t = t[((t.max(1) >= lo) & (t.min(1) <= hi)).all(1)]
+        if not len(t):
+            return reach
+        edge = np.linalg.norm(t-np.roll(t, 1, 1), axis=2).max(1)
+        count, out = np.maximum(np.ceil(edge/step), 1).astype(int), []
+        for n in np.unique(count):
+            u, v = np.meshgrid(np.arange(n+1), np.arange(n+1), indexing='ij')
+            m = u+v <= n
+            q = np.einsum('wj,tjk->twk', np.c_[u[m], v[m], n-u[m]-v[m]]/n, t[count == n]).reshape(-1, 3)
+            out.append(q[((q >= lo) & (q <= hi)).all(1)])
+        clouds.append(np.vstack(out))
+    if not all(map(len, clouds)):
+        return reach
+    return min(reach, cKDTree(clouds[0]).query(clouds[1], distance_upper_bound=reach)[0].min())
+
+
+for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0)):
+    d = gap(i, j)
+    assert d >= least, ('distanță', i, j, round(d, 1))
 # 6. Turnurile: axul din fotografie, simetria și marginea de lângă aripă.
 from towers import CX, CZ, LEDGE, TOP_R, X1, hug, rail
 for nut, wing, s in ((40, 76, -1), (50, 77, 1)):
