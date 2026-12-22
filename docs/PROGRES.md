@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V40 • polița spate, scrumiera și capacul de sub bord • 22 decembrie 2026
+
+Claude • claude/festive-planck-6cr0kd • bază V39. ID 210, 485, 963, 964, 965 și 981, plus textura la 303 și 311. Polița este din mochetă, cu rulou, ramă neagră, zăvor și marginea curbată după lunetă. Trusa stă în tava ei, iar difuzoarele au grile cu nervuri fine. Scrumiera și capacul de sub bord urmează piese albastre demontate. Indicii care încap pe 16 biți sunt scriși așa. Cod în src/v40, surse și ipoteze în docs/V40.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V40.csv.
+
+Au trecut src/v40/check.py (1.254 poziții, 3.762.107 triunghiuri, 1.246 noduri identice cu V39), usd.py, check_blender.py după redeschidere, tools/publish.py local, tests/check.py, tests/current.py, tests/publish.py și tests/ui.py. Abateri maxime după compresie de 0,0322 mm și 0,059° la normale. Pagina locală se încarcă fără erori. tests/mobile.py nu a rulat, lipsește modulul Playwright pentru Python. Cotele sunt estimate. Atlasul are 93,2 MB. Rămân din V8 interiorul torpedoului, articulația cotierei, covorașele, pedalele și conductele de aer.
+
 ## V39 • deschiderile ușilor • 21 decembrie 2026
 
 Claude • claude/festive-planck-6cr0kd • bază V38. ID 110, 117, 123, 129, 298, 299, 303, 304, 306, 307, 311, 312, 860, 861, 863, 865, 866, 868 și 938. Flanșele, bordurile și chederele ușilor urmează contururi continue. Bordura este textilă și albastră, ca pe un 190 D 1992. Ornamentele A, B și C intră sub ea, iar căptușeala se oprește pe flanșă. Surse: un Evolution I, un 190 D 1992 albastru, chedere demontate și planșele 63/015, 69/015, 72/015, 73/015. Cod în src/v39, surse și ipoteze în docs/V39.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V39.csv.

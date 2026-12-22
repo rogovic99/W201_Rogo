@@ -71,6 +71,8 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V39](V39.md) compară bordura și chederele ușilor cu un Evolution I, un 190 D 1992 albastru, un cheder demontat 201 720 05 78 și planșele 63/015, 69/015, 72/015 și 73/015.
 
+[V40](V40.md) compară polița, tava trusei, scrumiera spate și capacul de sub bord cu piese demontate de la Classic Mercedes Parts, iar grila difuzorului cu un Evolution I.
+
 ## Ce s-a recuperat
 
 Codul inițial și V3 este în legacy, iar pachetele originale sunt în istoric. V4 este disponibilă în două fișiere HTML distincte, păstrate sub numele originale. Pentru V5 până la V9 sunt disponibile stări succesive ale proiectului. Nu s-au recuperat un V2 separat, toate scripturile de generare pentru V4 până la V9, proiectul frontend original necompilat sau fiecare fotografie externă consultată. V9 este cel mai timpuriu punct din care fluxul recent a fost reprodus integral pentru HTML și CSV. Materialele extrase din V12 nu sunt reconstituiri ale scripturilor lipsă.
