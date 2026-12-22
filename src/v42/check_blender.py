@@ -228,7 +228,7 @@ print('OK • torpedoul, cotiera, covorașele și pedalele ating numai prinderil
 # Exteriorul: contacte numai cu piesele prinse, în lista de mai jos.
 OUT = {
     139: {1103}, 140: {1103},                                     # capătul bandoului pe marginea pragului
-    149: {74, 150, 1123, 1125}, 150: {146, 148, 149, 1098, 1122, 1124},
+    149: {74, 148, 150, 1123, 1125}, 150: {146, 148, 149, 1098, 1122, 1124},
     153: {1129, 1131}, 1120: set(), 1121: set(), 1128: set(),
     1127: {1129, 1130, 1131, 1132},
     957: set(), 1099: {956, 1407, 1408},

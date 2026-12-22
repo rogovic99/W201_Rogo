@@ -75,7 +75,7 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V41](V41.md) compară torpedoul, covorașele și pedalierul cu piese demontate de la Classic Mercedes Parts și cu un Evolution I cu volan pe stânga și cutie manuală, iar articulația cotierei cu instrucțiunile de montaj ale W201 e.V. Suportul și pedala de ambreiaj sunt completate cu piese W123.
 
-[V42](V42.md) compară exteriorul cu desenul cotat de fabrică, cu un 190 D 1992 și un 190 E 1991 de la Anglia Car Auctions și cu piese demontate de la Classic Mercedes Parts.
+[V42](V42.md) compară exteriorul cu desenul cotat de fabrică, cu un 190 D 1992 și un 190 E 1991 de la Anglia Car Auctions și cu piese demontate de la Classic Mercedes Parts. Șase fotografii ale mașinii proprietarului, păstrate în afara depozitului, dau linia cromată a barelor, banda decorativă, grila, locașurile și capacele de roți.
 
 ## Ce s-a recuperat
 

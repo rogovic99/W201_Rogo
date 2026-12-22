@@ -11,8 +11,8 @@ from solid import cylinder, hull
 
 CHROME, BLACK, RUBBER, DARK = 124, 185, 14, 88
 LENGTH, BLOCK = 235., 51.                                    # estimat din proporția fotografiei față de locașul ușii
-SETS = (((836, 837, 838), -1, (-66, 831, 786.8), -.29, True), ((840, 841, 842), 1, (-66, 831, 786.8), -.29, True),
-        ((844, 845, 846), -1, (853, 850, 781.6), -.37, False), ((848, 849, 850), 1, (853, 850, 781.6), -.37, False))
+SETS = (((836, 837, 838), -1, (-66, 823, 789.1), -.29, True), ((840, 841, 842), 1, (-66, 823, 789.1), -.29, True),
+        ((844, 845, 846), -1, (853, 843, 784.2), -.37, False), ((848, 849, 850), 1, (853, 843, 784.2), -.37, False))
 GRIP = [(0, 16), (50, 16), (95, 14.5), (LENGTH-BLOCK-34, 14.5), (LENGTH-BLOCK-14, 16), (LENGTH-BLOCK-1, 16), (LENGTH-BLOCK-1, -17),
         (LENGTH-BLOCK-14, -17), (LENGTH-BLOCK-36, -8.5), (63, -8.5), (48, -17), (0, -17)]
 

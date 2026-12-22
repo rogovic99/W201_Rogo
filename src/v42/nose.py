@@ -8,7 +8,9 @@ from manifold3d import CrossSection
 from skin import write
 from solid import cylinder, hull, loft, merge, mesh, sweep, circle
 
-CHROME, SATIN, SLAT, BACK = 52, 177, 185, 99
+CHROME, SATIN, BACK = 52, 177, 99
+GREY = dict(name='Plastic grilă (gri)', doubleSided=True,
+            pbrMetallicRoughness=dict(baseColorFactor=[.155, .15, .143, 1], metallicFactor=0, roughnessFactor=.52))   # fotografia proprietarului
 STRIPS = 619., 690.                                          # mijlocul baghetelor cromate 711 și 712
 PITCH = (STRIPS[1]-STRIPS[0])/4
 WIDTH = 324.
@@ -74,8 +76,10 @@ def medal():
 
 def update(atlas):
     disc, chrome = medal()
+    atlas.g['materials'].append(GREY)
+    grey = len(atlas.g['materials'])-1
     write(atlas, 709, {CHROME: bead()+chrome, SATIN: [disc]}, atlas.parts(709))
-    write(atlas, 710, {SLAT: [merge(*[mesh(s, 34) for s in slats()])], BACK: [back()]})
+    write(atlas, 710, {grey: [merge(*[mesh(s, 34) for s in slats()])], BACK: [back()]})
     return {
         709: 'Rama primește listelul interior și medalionul de sub stea.',
         710: 'Lamele late înclinate, câte patru pași între baghete, cu nervuri verticale la 23 mm. Înlocuiesc plasa fină.',

@@ -57,7 +57,7 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V41 · Torpedoul, cotiera, covorașele și pedalele](docs/V41.md) reface torpedoul cu tot cu cutie și mecanism, articulația cotierei, covorașele și pedalierul după piese demontate.
 
-[V42 · Exteriorul](docs/V42.md) reface barele, pragurile, aripile față, grila, mânerele, banda decorativă, oglinzile și carenajele după desenul de fabrică și fotografii.
+[V42 · Exteriorul](docs/V42.md) reface barele, pragurile, aripile față, grila, mânerele, banda decorativă, capacele de roți, oglinzile și carenajele după desenul de fabrică și fotografii.
 
 ## Colaborare
 

@@ -4,6 +4,7 @@ import csv
 import numpy as np
 
 import rebuild  # pune căile versiunilor anterioare
+import details
 from base import Atlas, BASE, OUT
 
 new, old = Atlas(OUT/'W201_V42.html'), Atlas(BASE/'W201_V41.html')
@@ -66,7 +67,8 @@ rows42 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows42) == len(changed) and {r[5] for r in rows42} == {g[0] for g in rebuild.GROUPS}
 
 # 2. Forma pieselor, măsurată pe geometria exportată.
-assert len(changed) == 50 and new.g['materials'] == old.g['materials']
+assert len(changed) == 59 and new.g['materials'][:-1] == old.g['materials']
+assert new.g['materials'][-1]['name'] == 'Plastic grilă (gri)'
 for i, node in enumerate(new.g['nodes']):                # indici pe 32 de biți numai unde sunt necesari
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -83,12 +85,18 @@ def odd(atlas, p):
     return (count % 2).sum(), len(count)
 
 
+# Capacele de roți își schimbă numai materialul.
+COVERS = {326, 327, 330, 331, 334, 335, 338, 339}
+for i in COVERS:
+    for p, q in zip(new.parts(i), old.parts(i), strict=True):
+        assert np.array_equal(new.data_of(p)[0], old.data_of(q)[0]) and np.array_equal(new.data_of(p)[2], old.data_of(q)[2]), i
+
 # Suprafețele refăcute sunt închise. Aripile și ușile rămân panouri deschise, ca în V41; banda lor e verificată mai jos.
-for i in sorted(changed-{76, 77, 78, 79, 1200, 1201, 1202, 1203}):
+for i in sorted(changed-{76, 77, 78, 79, 1200, 1201, 1202, 1203}-COVERS):
     for p in new.parts(i):
         a, b = odd(new, p)
-        # 148, 709 și 957 păstrează câte o parte din V41, cu aceleași muchii deschise.
-        assert a == 0 or i in (148, 709, 957) and (a, b) in [odd(old, q) for q in old.parts(i)], (i, p['material'], a, b)
+        # 148, 709, 874 și 957 păstrează câte o parte din V41, cu aceleași muchii deschise.
+        assert a == 0 or i in (148, 709, 874, 957) and (a, b) in [odd(old, q) for q in old.parts(i)], (i, p['material'], a, b)
 
 
 def box(*ids, material=None):
@@ -140,8 +148,12 @@ for i in (76, 77, 78, 79, 1200, 1201, 1202, 1203):
     p, = [p for p in new.parts(i) if p['material'] == 180]
     assert odd(new, p)[0] == 0, i
     for q, r in zip(new.parts(i), old.parts(i)):
-        if i >= 78 and q['material'] != 180:
+        if i in (78, 79) and q['material'] != 180:
             assert np.array_equal(new.data_of(q)[0], old.data_of(r)[0]), i
+        if i >= 1200 and q['material'] != 180:                # ușa se schimbă numai în jurul locașului
+            a, b = ({tuple(x) for x in w.round(2)} for w in (new.data_of(q)[0], old.data_of(r)[0]))
+            for x in a ^ b:
+                assert details.CUPS[i][1]-150 < x[0] < details.CUPS[i][1]+100 and abs(x[1]-details.CUPS[i][2]) < 60, (i, x)
     heights[i] = points(new, i, 180)
 for side in ((77, 1201), (1201, 1203), (1203, 79), (76, 1200), (1200, 1202), (1202, 78)):
     a, b = (heights[i] for i in side)
@@ -151,5 +163,18 @@ for side in ((77, 1201), (1201, 1203), (1203, 79), (76, 1200), (1200, 1202), (12
 for i in (836, 837, 838, 840, 841, 842, 844, 845, 846, 848, 849, 850):
     used = {p['material'] for p in new.parts(i)}
     assert 185 in used and (124 in used) == (i in (838, 842)), i
+# Banda trece de pe aripi pe portbagaj la aceeași înălțime.
+lid = points(new, 874, 180)
+lid = lid[(lid[:, 1] > 750) & (abs(lid[:, 2]) > 560)]
+for i, s in ((78, -1), (79, 1)):
+    c = heights[i][(heights[i][:, 0] > 2090)]
+    e = lid[lid[:, 2]*s > 0]
+    gap(abs(c[:, 2]).min()-abs(e[:, 2]).max(), 2, 40, 'rostul portbagajului')
+    assert abs(c[:, 1].max()-e[:, 1].max()) < 1 and abs(c[:, 1].min()-e[:, 1].min()) < 1, i
+# Linia cromată înconjoară ambele bare și iese în fața benzii.
+for i, s in ((150, -1), (153, 1)):
+    c, b = points(new, i, 177), points(new, i, 178)
+    assert np.ptp(c[:, 2]) > 1500 and abs(c[:, 2].max()+c[:, 2].min()) < .6, i
+    gap(abs(c[:, 0]).max()-abs(b[:, 0]).max(), 1, 3, 'listelul barei')
 print('OK • perechile stânga și dreapta, lungimea peste bare, pragurile, spoilerul și jocul carenajelor față de anvelope')
 print('OK • banda decorativă este continuă peste rosturi, mânerele sunt negre')

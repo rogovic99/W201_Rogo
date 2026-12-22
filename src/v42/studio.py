@@ -25,8 +25,8 @@ def material(name):
         m = bpy.data.materials.new(name)
         m.use_nodes = True
         m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = data['material_'+name].tolist()
-        m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1
-        m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .35
+        m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0 if 'Plastic' in name else 1
+        m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .52 if 'Plastic' in name else .35
     return bpy.data.materials[name]
 
 

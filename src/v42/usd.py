@@ -5,7 +5,7 @@ import zipfile
 from zlib import crc32
 
 import numpy as np
-from pxr import Sdf, Usd, UsdGeom, UsdUtils, Vt
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade, UsdUtils, Vt
 
 from base import Atlas, BASE, OUT
 
@@ -78,6 +78,19 @@ def convert(mesh, st, uv):
     assert np.abs(M@K-target).max() < .002, (material, np.abs(M@K-target).max())
     return np.c_[uv, np.ones(len(uv))]@K
 
+
+for m in sorted(set(after)-set(before)):                      # materialele noi primesc propriul grup
+    slot = new.g['materials'][m]['pbrMetallicRoughness']
+    look = UsdShade.Material.Define(stage, f'/Model/Looks/M{m}')
+    shader = UsdShade.Shader.Define(stage, f'/Model/Looks/M{m}/PBR')
+    shader.CreateIdAttr('UsdPreviewSurface')
+    shader.CreateInput('diffuseColor', Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*slot['baseColorFactor'][:3]))
+    shader.CreateInput('roughness', Sdf.ValueTypeNames.Float).Set(slot['roughnessFactor'])
+    shader.CreateInput('metallic', Sdf.ValueTypeNames.Float).Set(float(slot['metallicFactor']))
+    look.CreateSurfaceOutput().ConnectToSource(shader.CreateOutput('surface', Sdf.ValueTypeNames.Token))
+    pad = UsdGeom.Mesh.Define(stage, f'/Model/Part{m}')
+    pad.CreateSubdivisionSchemeAttr('none')
+    UsdShade.MaterialBindingAPI.Apply(pad.GetPrim()).Bind(look)
 
 done = set()
 for prim in list(stage.Traverse()):

@@ -1,4 +1,4 @@
-"""Barele de protecție: înveliș, bandă în două trepte, spoiler cu trei fante și bandourile din spatele roților.
+"""Barele de protecție: înveliș, bandă în două trepte, linie cromată, spoiler cu fante înguste și bandourile din spatele roților.
 
 Fiecare nivel Y are propriul contur în plan: linia din față, colțul (Bézier) și latura.
 Coloanele nivelurilor: Y, retragerea frontală, retragerea laterală. Milimetri. Cotele X și Y sunt citite din desenul cotat
@@ -10,7 +10,7 @@ from sides import hem
 from skin import body, ramp, warp, write
 from solid import box, hull
 
-CLADDING, BLACK = 22, 185
+CLADDING, BLACK, CHROME, RUBBER = 22, 185, 177, 178
 OP = OpType.Add
 
 FRONT = dict(sign=-1, nose=2209, side=lambda dx: 817-7e-4*np.maximum(dx, 0)**2, at=1780, corner=126, run=125)
@@ -113,7 +113,16 @@ def ends(solid, limit):
     return solid.trim_by_plane([-s, 0, 0], -abs(limit))
 
 
-ROWS = ((364, 346), (338, 320), (312, 300))                      # cele trei fante ale spoilerului
+def line(spec, y, span):
+    """Bagheta barei: suport negru în relief și listel cromat în jumătatea de jos."""
+    e = lambda gap: tuple((a, b+gap) for a, b in span)
+    base = [(y+9, 2.5), (y+8, -1), (y+6.5, -2.2), (y-6.5, -2.2), (y-8, -1), (y-9, 2.5)]
+    chrome = [(y+1.8, 0), (y+1, -3.2), (y-.5, -4), (y-3.5, -4), (y-5, -3.2), (y-5.8, 0)]
+    level = lambda rows: [(q, d, d) for q, d in rows]
+    return sheet(grid(spec, level(base), e(0)), 2.5), sheet(grid(spec, level(chrome), e(3)), 2)
+
+
+ROWS = ((335, 325), (320.5, 310.5), (306, 297))                  # fantele înguste din fotografia mașinii proprietarului
 
 
 def reach(y):
@@ -142,19 +151,21 @@ def front(atlas):
     skin = sheet(skirt)
     for s in slots():
         skin -= s
-    low = [r for r in SPOILER if 290 <= r[0] <= 382]
-    back = sheet(grid(FRONT, low, end), 2, 7.5) ^ box((-2230, 292, -642), (-1950, 372, 642))
+    low = [r for r in SPOILER if 275 <= r[0] <= 352]
+    back = sheet(grid(FRONT, low, end), 2, 7.5) ^ box((-2230, 293, -642), (-1950, 341, 642))
     ribs = sheet(grid(FRONT, low, end), 4.8, 3.)
-    posts = Manifold.batch_boolean([box((-2230, 292, z-2.5), (-1950, 372, z+2.5)) for z in (-477, -250, 0, 250, 477)], OP)
-    lips = Manifold.batch_boolean([box((-2230, y-1.5, -640), (-1950, y+1.5, 640)) for a, b in ROWS for y in (a+3, b-3)], OP)
+    posts = Manifold.batch_boolean([box((-2230, 293, z-2.5), (-1950, 341, z+2.5)) for z in (-440, 0, 440)], OP)
+    lips = Manifold.batch_boolean([box((-2230, y-1, -640), (-1950, y+1, 640)) for a, b in ROWS for y in (a+2, b-2)], OP)
     insert = back+(ribs ^ (posts+lips))
-    write(atlas, 150, {CLADDING: [ledge, strip], BLACK: [band]})
-    write(atlas, 149, {CLADDING: [skin], BLACK: [insert]})
+    seat, chrome = line(FRONT, 466, tuple((a, b+16) for a, b in inner))
+    write(atlas, 150, {CLADDING: [ledge, strip], BLACK: [band], RUBBER: [seat], CHROME: [chrome]})
+    write(atlas, 149, {BLACK: [skin, insert]})               # pe mașina proprietarului, partea de jos este închisă la culoare
 
     # suportul numărului: aceeași formă, așezat sub buza benzii; umărul din spate îl leagă de treapta de jos
     old = atlas.parts(148)
-    moved = [atlas.move(p, np.eye(3), [26, 0, 0]) for p in old]
-    write(atlas, 148, {BLACK: [hull([(x, y, z) for x, y in ((-2174, 440), (-2174, 389), (-2130, 398), (-2150, 440)) for z in (-248, 248)])]}, moved)
+    moved = [atlas.move(p, np.eye(3), [24, -36, 0]) for p in old]   # numărul stă sub linia cromată
+    arm = CrossSection([[(-2182, 452), (-2182, 352), (-2122, 356), (-2122, 387), (-2146, 388), (-2166, 398), (-2178, 414)]])
+    write(atlas, 148, {BLACK: [arm.extrude(400).translate([0, 0, -200])]}, moved)
 
     # armătura și absorbantul stau în spatele benzii și al inserției
     parts = [atlas.move(p, np.eye(3), np.array([13, 60., 0])) for p in atlas.parts(1121)]
@@ -191,7 +202,8 @@ def rear(atlas):
     strip = ends(sheet(grid(REAR, STRIP_R, span(6)), 2.5), 2070)
     ledge = sheet(grid(REAR, LEDGE_R, span(6)), 2.5)
     skin = sheet(grid(REAR, SKIRT, span(6)))
-    write(atlas, 153, {CLADDING: [ledge, strip, skin], BLACK: [band]})
+    seat, chrome = line(REAR, 455, span(28))
+    write(atlas, 153, {CLADDING: [ledge, strip], BLACK: [band, skin], RUBBER: [seat], CHROME: [chrome]})
 
     def drop(v):
         """Bandoul coboară până la linia de jos din desen; capetele urmează rostul și pasajul."""
@@ -225,7 +237,7 @@ def update(atlas):
     rear(atlas)
     lateral = 'Partea de jos coboară la linia din desen și urmează rostul barei. Segmentul din fața roții se oprește la rostul pragului.'
     return {
-        148: 'Mutat cu 26 mm spre spate, sub buza benzii, cu umărul de prindere pe treapta de jos.',
+        148: 'Coborât sub linia cromată, cu suport scurt în spatele numărului.',
         149: 'Spoiler înclinat spre spate, cu trei fante late cu capete oblice și inserție neagră cu nervuri.',
         150: 'Bandă în două trepte, cu șanț la Y ≈ 441 mm, capăt teșit și înveliș vizibil deasupra și în spatele ei.',
         153: 'Bandă în două trepte, cu șanț la Y ≈ 435 mm. Învelișul continuă până la linia de jos a bandourilor.',

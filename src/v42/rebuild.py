@@ -4,6 +4,7 @@ import numpy as np
 from base import Atlas, BASE, OUT
 import arches
 import bumpers
+import details
 import handles
 import nose
 import sides
@@ -13,18 +14,19 @@ from compact import compact
 DRAW = 'desenul cotat de fabrică din references (vedere laterală și din față)'
 CARS = '190 D 1992 și 190 E 1991, Anglia Car Auctions'
 PARTS = 'Classic Mercedes Parts'
-OWNER = 'fotografia mașinii proprietarului (partea stângă)'
+OWNER = 'fotografiile mașinii proprietarului'
 GROUPS = [
     ('Aripile față și banda decorativă', (76, 77), f'{OWNER}, Rostul cu ușile din V41, {DRAW}, {CARS}'),
-    ('Bandourile laterale', (137, 138, 139, 140, 141, 142, 143, 144), f'{DRAW}, {CARS}'),
+    ('Bandourile laterale', (137, 138, 139, 140, 141, 142, 143, 144), f'{OWNER}, {DRAW}, {CARS}'),
     ('Pragurile', (957, 1099, 1407, 1408), f'{DRAW}, {CARS}'),
-    ('Bara față', (148, 149, 150), f'{DRAW}, {CARS}, barele 42976 și 30900, {PARTS}'),
-    ('Bara spate', (153,), f'{DRAW}, {CARS}'),
+    ('Bara față', (148, 149, 150), f'{OWNER}, {DRAW}, {CARS}, barele 42976 și 30900, {PARTS}'),
+    ('Bara spate', (153,), f'{OWNER}, {DRAW}, {CARS}'),
     ('Armăturile barelor', (1120, 1121, 1127, 1128, 1129, 1131, 1172), 'Adaptate la volumul barelor din V42 (estimat)'),
-    ('Grila radiatorului', (709, 710), f'{DRAW}, {CARS}, setul de baghete 54563, {PARTS}'),
+    ('Grila radiatorului', (709, 710), f'{OWNER}, {DRAW}, {CARS}, setul de baghete 54563, {PARTS}'),
     ('Mânerele exterioare', (836, 837, 838, 840, 841, 842, 844, 845, 846, 848, 849, 850), f'{OWNER}, {CARS}'),
-    ('Banda decorativă', (78, 79, 1200, 1201, 1202, 1203), f'{OWNER}; partea dreaptă în oglindă'),
+    ('Banda decorativă și locașurile mânerelor', (78, 79, 874, 1200, 1201, 1202, 1203), f'{OWNER}'),
     ('Oglinzile exterioare', (852, 853, 856, 857), f'{DRAW}'),
+    ('Capacele de roți', (326, 327, 330, 331, 334, 335, 338, 339), f'{OWNER}'),
     ('Carenajele pasajelor față', (1098,), f'Carenajele 54218 (201 884 01 35, 1989) și 14716 (1991), {PARTS}'),
 ]
 
@@ -54,7 +56,7 @@ def build():
     with (BASE/'Geometrie_V41.csv').open(encoding='utf-8-sig', newline='') as source:
         header, *rows = csv.reader(source, delimiter=';')
     changed = {}
-    for module in (sides, bumpers, nose, handles, arches, stripe):
+    for module in (sides, bumpers, nose, handles, arches, details, stripe):
         changed.update(module.update(atlas))
     info = {i: g for g in GROUPS for i in g[1]}
     assert set(info) == set(changed), set(info) ^ set(changed)

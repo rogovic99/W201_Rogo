@@ -10,6 +10,7 @@ from solid import loft
 ENAMEL = 180
 SETS = ((76, -1), (77, 1), (78, -1), (79, 1), (1200, -1), (1201, 1), (1202, -1), (1203, 1))
 SPAN = {76: (-1848, None), 77: (-1848, None), 78: (None, 2057), 79: (None, 2057)}      # capetele de la faruri, ca în V41
+REAR = 874
 # Căutarea muchiei pornește de la aceste înălțimi, citite din secțiuni prin panouri.
 GUIDE = ((-1700, 721), (-1450, 729), (-1200, 738), (-900, 749), (-500, 757), (-130, 765), (160, 769), (500, 777), (900, 785),
          (1250, 791), (1600, 792), (2080, 791))
@@ -89,12 +90,64 @@ def stripes(atlas):
     return out, line
 
 
+def cast(p, origin, d):
+    """Cea mai depărtată lovitură a unei raze orizontale în pânza de triunghiuri."""
+    a, e1, e2 = p[:, 0], p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]
+    h = np.cross(d, e2)
+    det = (e1*h).sum(1)
+    det = np.where(abs(det) < 1e-9, np.nan, det)
+    s = origin-a
+    u = (s*h).sum(1)/det
+    q = np.cross(s, e1)
+    v, t = q@d/det, (e2*q).sum(1)/det
+    with np.errstate(invalid='ignore'):
+        ok = (u >= -1e-6) & (v >= -1e-6) & (u+v <= 1+1e-6) & (t > 0)
+    return t[ok].max() if ok.any() else np.nan
+
+
+def tris(atlas, i):
+    p = np.concatenate([(lambda d: d[0][d[2]])(atlas.data_of(q)) for q in atlas.parts(i)
+                        if atlas.g['materials'][q['material']]['name'] == 'Vopsea 355'])
+    return p[(p[:, :, 1].max(1) > 700) & (p[:, :, 1].min(1) < 850) & (p[:, :, 0].max(1) > 1900)]
+
+
+def wrap(p, rays, top, low, height):
+    """Folia pe colț sau pe spate: `rays` dă originea și direcția pentru fiecare stație."""
+    rings = []
+    for o, d in rays:
+        ys = height+top+(low-top)*np.linspace(0, 1, 4)
+        r = np.array([cast(p, np.array([o[0], y, o[1]]), np.array([d[0], 0, d[1]])) for y in ys])
+        if np.isfinite(r).all():
+            q = np.array([[o[0]+d[0]*k, y, o[1]+d[1]*k] for k, y in zip(r, ys)])
+            e = np.array([d[0], 0, d[1]])*.35
+            rings.append(np.r_[q+e, (q-e)[::-1]])
+    return loft(rings), np.array(rings)
+
+
+def corner(atlas, i, side, line):
+    """De la capătul liniei laterale, în jurul colțului, până la rostul portbagajului."""
+    p, out, h = tris(atlas, i), [], float(line(2054.))
+    rays = [((2054., side*560.), (np.cos(a), side*np.sin(a))) for a in np.radians(np.arange(90, 7.5, -2.))]
+    for top, low in LINES:
+        out.append(wrap(p, rays, top, low, h))
+    return out
+
+
 def update(atlas):
     from solid import merge, mesh
     changed = {}
-    for i, solids in stripes(atlas)[0].items():
+    found, line = stripes(atlas)
+    for i, side in ((78, -1), (79, 1)):
+        found[i] += [s for s, _ in corner(atlas, i, side, line)]
+    p, h = tris(atlas, REAR), float(line(2054.))
+    zs = np.linspace(-572, 572, 90)
+    found[REAR] = [wrap(p, [((2000., z), (1., 0.)) for z in zs], top, low, h)[0] for top, low in LINES]
+    for i, solids in found.items():
         parts = atlas.parts(i)
         old = [k for k, p in enumerate(parts) if p['material'] == ENAMEL]
+        if i == REAR:                                          # aici emailul negru ține și literele numărului
+            parts.append(atlas.primitive(ENAMEL, *merge(*[mesh(s, 34) for s in solids])))
+            continue
         assert len(old) == 1, (i, old)
         parts[old[0]] = atlas.primitive(ENAMEL, *merge(*[mesh(s, 34) for s in solids]))
         changed[i] = 'Banda neagră din două linii este lipită sub muchia curbată a caroseriei, ca pe mașina proprietarului.'
