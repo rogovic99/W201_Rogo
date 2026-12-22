@@ -57,6 +57,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V41 · Torpedoul, cotiera, covorașele și pedalele](docs/V41.md) reface torpedoul cu tot cu cutie și mecanism, articulația cotierei, covorașele și pedalierul după piese demontate.
 
+[V42 · Exteriorul](docs/V42.md) reface barele, pragurile, aripile față, grila, mânerele, banda decorativă, stopurile, capacele de roți, oglinzile și carenajele după desenul de fabrică și fotografii.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
