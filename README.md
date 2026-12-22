@@ -63,7 +63,7 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V44 · Finisajul barelor](docs/V44.md) trece spoilerul din față și fusta din spate din negru în culoarea panourilor Sacco. Neagră rămâne numai banda de protecție.
 
-[V45 · Compartimentul motor](docs/V45.md) reface servofrâna, pompa, unitatea ABS, cutia de siguranțe, releul de bujii și peretele despărțitor din stânga, după piese demontate și două mașini fotografiate.
+[V45 · Compartimentul motor](docs/V45.md) reface servofrâna, pompa, unitatea ABS, cutia de siguranțe, releul de bujii, peretele despărțitor din stânga și turnurile amortizoarelor față, după piese demontate și două mașini fotografiate.
 
 ## Colaborare
 

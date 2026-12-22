@@ -313,9 +313,14 @@ print('OK • încălzirea, ventilatorul, conductele, comenzile și căptușelil
 # Compartimentul motor: piesele din V45 ating numai prinderile și racordurile lor.
 BAY = {
     1078: {1079, 1080, 1082}, 1079: {1078}, 1080: {472, 1078, 1081}, 1081: {1080}, 472: {1080, 1192},
-    1192: {472, 473, 475, 1193, 1195, 1197}, 1193: {1192, 1196}, 1194: set(), 1195: {1192}, 1196: {542, 1193}, 1197: {1192},
+    1192: {472, 473, 475, 1193, 1195, 1197}, 1193: {1192, 1196}, 1194: set(), 1195: {1192}, 1196: {542, 1193, 1061}, 1197: {1192},
     542: {288, 544, 545, 546, 1196}, 543: set(), 544: {542}, 545: {542}, 546: {542},
     983: {65, 288, 984, 985}, 984: {983}, 985: {983}, 288: {287, 542, 932, 983},
+    # Cablajul 427 și furtunele 1010 trec prin capătul din față al panoului și în V44.
+    64: {65, 77, 427}, 69: {70, 76, 427, 1010}, 65: {64, 66, 87, 89, 95, 474, 983, 288, 985}, 70: {69, 71, 90, 92, 166, 427, 474, 1010},
+    66: {65, 67, 49, 93, 1055, 1057, 1058, 1059, 1060}, 71: {70, 72, 39, 1065, 1067, 1068, 1069, 1070},
+    49: {50, 66, 1396}, 39: {40, 71, 1387}, 50: {49, 1396}, 40: {39, 1387},
+    1061: {1059, 1196}, 1071: {1069}, 36: set(), 46: set(),
     656: {653}, 654: {653, 655}, 655: {653, 654, 820}, 658: {1310},
 }
 def component(i):
@@ -338,4 +343,4 @@ for i, seats in BAY.items():
         if hits:
             bad[i, other.name] = len(hits)
 assert not bad, '\n'.join(map(str, bad.items()))
-print('OK • frânele, unitatea ABS, cutia de siguranțe, releul și filtrul ating numai prinderile lor')
+print('OK • frânele, unitatea ABS, cutia de siguranțe, releul, filtrul și turnurile ating numai prinderile lor')

@@ -85,7 +85,8 @@ def odd(atlas, p):
 
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
-KEPT = {473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658}
+STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
+KEPT = {473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -143,6 +144,34 @@ for i, m in ((932, 15), (933, 14), (933, 210), (933, 185)):
     f = lambda t: t[(t[:, :, 2] < 380).all(1)].reshape(-1, 9)
     x, y = f(tris(new, i, m)), f(tris(old, i, m))
     assert len(x) == len(y) and np.array_equal(x[np.lexsort(x.T)], y[np.lexsort(y.T)]), (i, m)
+# 6. Turnurile: axul din fotografie, simetria și marginea de lângă aripă.
+from towers import CX, CZ, LEDGE, TOP_R, X1, hug, rail
+for nut, wing, s in ((40, 76, -1), (50, 77, 1)):
+    a, b = box(nut, material=183)
+    c = (a+b)/2
+    assert np.hypot(c[0]-CX, c[2]-s*CZ) < 1, 'piulița pe axul turnului'
+    v = points(new, wing)
+    edge = abs(v[abs(v[:, 0]-CX) < 40][:, 2]).min()
+    assert abs(abs(c[2])/edge-.745) < .02, ('distanța dintre piulițe față de marginile aripilor (0,745 în vederea 76)', abs(c[2])/edge)
+for l, r in ((64, 69), (65, 70), (66, 71), (49, 39)):
+    (a, b), (c, d) = box(l), box(r)
+    assert np.allclose(a[:2], c[:2], atol=.01) and np.allclose(b[:2], d[:2], atol=.01) and np.allclose([a[2], b[2]], [-d[2], -c[2]], atol=.01), (l, r)
+for i in (64, 65, 69, 70):
+    v = points(new, i, 15)
+    top = v[(abs(v[:, 2]) > 689.5) & (v[:, 1] > 740)]
+    assert (top[:, 1] < rail(top[:, 0])+2).all(), (i, 'marginea de sus')
+for i in (65, 70):                                                       # în spatele turnului panoul este cel vechi
+    f = lambda t: t[(t[:, :, 0] > X1+.01).all(1)].reshape(-1, 9)
+    x, y = {tuple(q) for q in f(tris(new, i)).round(2)}, {tuple(q) for q in f(tris(old, i)).round(2)}
+    assert y <= x, (i, len(y-x))
+for i, s in ((34, -1), (44, 1)):                                         # fuzeta nu se mută
+    f = lambda t: t[t[:, 1] < 430]
+    assert np.allclose(np.sort(f(points(new, i)), axis=0), np.sort(f(points(old, i)), axis=0), atol=.01), i
+v = points(new, 473, 3)
+v = v[(v[:, 1] > 690) & (abs(v[:, 0]-CX) < 70)]
+assert np.hypot(v[:, 0]-CX, abs(v[:, 2])-CZ).min() > TOP_R+1, 'conducta trece pe lângă turn'
+joined(473, (-1600, 690, 430), (-1330, 710, 480))
+joined(473, (-1600, 690, -480), (-1330, 710, -430))
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
     assert np.array_equal(points(new, 653, m), points(old, 653, m)), m

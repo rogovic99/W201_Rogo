@@ -3,7 +3,9 @@ import brakes
 import bulkhead
 import electrics
 import hydraulics
+import towers
 
 
 def update(atlas):
-    return {**brakes.update(atlas, hydraulics.PORT), **hydraulics.update(atlas), **electrics.update(atlas), **bulkhead.update(atlas)}
+    return {**brakes.update(atlas, hydraulics.PORT), **hydraulics.update(atlas), **electrics.update(atlas), **bulkhead.update(atlas),
+            **towers.update(atlas)}
