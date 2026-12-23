@@ -86,7 +86,7 @@ def odd(atlas, p):
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
-KEPT = {164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
+KEPT = {657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -190,7 +190,9 @@ def gap(i, j, step=3, reach=25):
     return min(reach, cKDTree(clouds[0]).query(clouds[1], distance_upper_bound=reach)[0].min())
 
 
-for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0)):
+for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
+                   (820, 657, 3), (820, 817, 3), (820, 1310, 3), (820, 1316, 3), (820, 1322, 3), (820, 1328, 3), (820, 1137, 2), (820, 1138, 2), (820, 800, 3), (820, 655, 1),
+                   (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 1), (975, 968, 1), (975, 651, 5), (651, 820, 2), (651, 1082, 0)):
     d = gap(i, j)
     assert d >= least, ('distanță', i, j, round(d, 1))
 # 6. Turnurile: axul din fotografie, simetria și marginea de lângă aripă.
@@ -221,6 +223,20 @@ v = v[(v[:, 1] > 690) & (abs(v[:, 0]-CX) < 70)]
 assert np.hypot(v[:, 0]-CX, abs(v[:, 2])-CZ).min() > TOP_R+1, 'conducta trece pe lângă turn'
 joined(473, (-1600, 690, 430), (-1330, 710, 480))
 joined(473, (-1600, 690, -480), (-1330, 710, -430))
+# 7. Galeria: flanșele vechi, tuburi separate, capete în manșoane; supapa EGR și capul filtrului.
+import intake
+assert np.array_equal(points(new, 820, 3), points(old, 820, 3)), 'șuruburile galeriei'
+for i, fresh_ in ((820, (183, 17, 14)), (821, (182, 14)), (651, (0, 17, 183, 155)), (975, (14,))):   # corpurile noi sunt închise
+    for p in new.parts(i):
+        assert p['material'] not in fresh_ or p in old.parts(i) or odd(new, p) == 0, (i, p['material'])
+v = tris(new, 820, 199).reshape(-1, 3)
+x = np.sort(v[(v[:, 1] > 742) & (abs(v[:, 2]-222) < 6)][:, 0])             # tuburi separate: patru goluri mari, deasupra punților
+assert (np.diff(x) > 20).sum() == 4, np.diff(x)[np.diff(x) > 8]
+for x in intake.BOOT:
+    near(820, (x, 703, 264), 24, 'tubul în manșon')
+near(821, (-1586, 662, -168), 24, 'burduful EGR pe galerie')
+assert box(821)[1][1] < box(798)[1][1]+25, 'supapa EGR nu depășește mult capacul'
+assert all(p['material'] != 190 for p in new.parts(820)), 'interior vechi rămas în galerie'
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
     assert np.array_equal(points(new, 653, m), points(old, 653, m)), m

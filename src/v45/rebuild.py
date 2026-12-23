@@ -21,6 +21,7 @@ GROUPS = [
     ('Filtrul de aer', (653, 654, 655, 656, 658), f'{BAY}, {OWN}'),
     ('Bateria și compartimentul ei', (163, 164, 165, 166, 427), OWN),
     ('Capacul motorului', (798, 799), OWN),
+    ('Galeriile, supapa EGR și filtrul de motorină', (820, 821, 651, 975, 657, 800), f'{CMP} 25388 și 26816, {OWN}'),
 ]
 
 

@@ -3,10 +3,11 @@ import brakes
 import bulkhead
 import electrics
 import hydraulics
+import intake
 import owncar
 import towers
 
 
 def update(atlas):
     return {**brakes.update(atlas, hydraulics.PORT), **hydraulics.update(atlas), **electrics.update(atlas), **bulkhead.update(atlas),
-            **towers.update(atlas), **owncar.update(atlas)}
+            **towers.update(atlas), **owncar.update(atlas), **intake.update(atlas)}

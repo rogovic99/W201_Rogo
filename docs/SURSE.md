@@ -81,7 +81,7 @@ Pentru oglinzile V19, fotografiile Benzwerk 1–5 arată capacul, rama și sticl
 
 [V44](V44.md) corectează finisajul barelor după indicația proprietarului, un 190 E 1989 și un 190 D 1992 de la Anglia Car Auctions.
 
-[V45](V45.md) compară frânele, unitatea ABS, cutia de siguranțe și releul de bujii cu piesele demontate 51651, 33273, 53925, 25357, 25247, 41579 și 45715 de la Classic Mercedes Parts. Montajul vine de la un 190 D 1992 și un 190 D 2.5 Turbo 1987 cu volan pe stânga. Poziția turnurilor este citită din vederea frontală 76 a celei de-a doua mașini. Bateria, peretele din dreapta, capacul motorului, capacul și admisia filtrului de aer și eticheta servofrânei urmează două fotografii trimise de proprietar, păstrate în afara depozitului.
+[V45](V45.md) compară frânele, unitatea ABS, cutia de siguranțe și releul de bujii cu piesele demontate 51651, 33273, 53925, 25357, 25247, 41579 și 45715 de la Classic Mercedes Parts, iar galeria de admisie cu 25388, de pe un 190 D. Montajul vine de la un 190 D 1992 și un 190 D 2.5 Turbo 1987 cu volan pe stânga. Poziția turnurilor este citită din vederea frontală 76 a celei de-a doua mașini. Bateria, peretele din dreapta, capacul motorului, capacul și admisia filtrului de aer, supapa EGR, filtrul de motorină, furtunul radiatorului și eticheta servofrânei urmează două fotografii trimise de proprietar, păstrate în afara depozitului.
 
 ## Ce s-a recuperat
 
