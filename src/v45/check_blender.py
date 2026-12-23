@@ -324,8 +324,8 @@ BAY = {
     # Capătul vechi al cablului 164 la electromotor și capacul 798 cu vecinii lui sunt ca în V44; cadrul 166 stă pe marginea scutului 1046.
     163: {164, 165, 166}, 164: {163, 932, 616, 385}, 165: {163, 932}, 166: {163, 932, 1046}, 932: {164, 165, 288, 71, 930, 933},
     933: {932, 343, 930, 1082}, 798: {797, 799, 800, 801, 975, 1272}, 799: {798},
-    # Flanșele la chiulasă 797, carcasa distribuției 801 și cuplajele la tobă 1230/1231 sunt cele vechi.
-    657: {653, 655, 800}, 800: {657, 798}, 820: {653, 797}, 821: {797, 822, 1230, 1231}, 651: {384, 1082, 1356}, 975: {651, 797, 798, 801, 824, 1298, 1299, 1300, 1358},
+    # Conducta scurtă a filtrului intră în pompa 814, furtunul crem în returul 816. Flanșele la chiulasă 797, bujiile 819, alternatorul 0 cu suportul 827, placa 828, carcasa distribuției 801 și cuplajele la tobă 1230/1231 sunt cele vechi.
+    657: {653, 655, 800}, 800: {657, 798}, 820: {653, 797, 819}, 821: {0, 797, 822, 827, 828, 1230, 1231}, 651: {384, 814, 816, 1082, 1356}, 975: {651, 797, 798, 801, 824, 1298, 1299, 1300, 1358},
     656: {653}, 654: {653, 655}, 655: {653, 654, 657, 820}, 658: {1310},
 }
 def component(i):
