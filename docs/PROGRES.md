@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## Publicare • limita de 100 MB mutată pe site/ • 23 decembrie 2026
+
+Claude • claude/wizardly-goldberg-u4b0hu • de la 5881357 (main după PR 19). Fără ID-uri rezervate, geometria nu se schimbă. `tools/publish.py` verifica mărimea atlasului necomprimat, care nu ajunge pe Vercel. Acum `weigh` adună toate fișierele din `site/`, fără `.vercel`, și oprește publicarea la 100 MB, limita planului Hobby folosit de proprietar. V44 încarcă 34,9 MB din 100, deci V45 nu mai trebuie să elibereze loc, cum scrie la V43. La densitatea actuală ar încăpea de 4–5 ori mai multe triunghiuri, dar memoria telefonului poate fi limita reală și nu a fost măsurată.
+
+Au trecut tools/publish.py local, cu lanțul refăcut de la V17, src/v44/check.py, tests/current.py, tests/publish.py și tests/ui.py. Pagina rezultată este identică octet cu octet cu cea online. Testul nou respinge un `site/` peste limită și acceptă un atlas brut mai mare. Fără test pe iPhone. Etapa propusă: modelul separat de pagină, împărțit pe ansambluri, cu două niveluri de detaliu.
+
 ## V44 • finisajul barelor • 22 decembrie 2026
 
 Claude • claude/determined-ptolemy-6518ys • bază V43. ID 149 și 153. Proprietarul a semnalat că barele nu sunt complet negre. V42 trecuse greșit pe negru spoilerul din față și fusta din spate. Acum au materialul 22, al panourilor Sacco, iar neagră rămâne numai banda, plus inserția din spatele fantelor. Forma este neschimbată. Surse: indicația proprietarului, un 190 E 1989 și un 190 D 1992, Anglia Car Auctions. Cod în src/v44, surse și limite în docs/V44.md, docs/SURSE.md și docs/Surse.csv. Inventar local Geometrie_V44.csv.
