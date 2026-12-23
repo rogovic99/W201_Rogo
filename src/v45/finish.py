@@ -15,8 +15,8 @@ def update(atlas):
     names = len(atlas.g['materials'])
     atlas.g['materials'] += [ALUMINIUM, DULL, TANK]
     alu, dull, tank = names, names+1, names+2
-    rules = [((798, 801, 820, 651, 824, 803, 1411), {COVER: alu, CAST: alu, ALU: alu}),
-             ((797, 820, 651, 384, 818, 1134, 1135, 1136, *LINES), {GALV: dull, ZINC: dull}),
+    rules = [((798, 801, 820, 651, 824, 803, 1411, 0, 802, 827, 383, 1116, 1117), {COVER: alu, CAST: alu, ALU: alu}),
+             ((1, 797, 820, 651, 384, 818, 1134, 1135, 1136, *LINES), {GALV: dull, ZINC: dull}),
              ((1081,), {CREAM_TANK: tank})]
     for ids, swap in rules:
         for i in ids:

@@ -289,7 +289,7 @@ AIR = {
     362: {1221}, 363: set(), 364: {1221}, 365: {929}, 372: set(), 374: set(),
     375: set(), 378: set(), 379: set(), 380: set(), 369: set(), 370: {925, 930},
     371: set(), 376: set(), 377: set(), 381: set(), 366: {1198, 1221}, 367: {925},
-    368: {1198}, 373: set(), 669: {797, 827, 930, 1350}, 670: {793}, 671: {925, 930}, 448: {929},
+    368: {1198}, 373: set(), 669: {802, 930}, 670: {793}, 671: {925, 930}, 448: {929},
     449: {211}, 450: set(), 451: set(), 452: {211}, 493: {185, 203, 270}, 453: {771, 773},
     454: {771, 773}, 455: {771, 773}, 443: set(), 444: set(), 445: set(), 446: set(),
     486: {1036}, 487: {771, 773, 1191}, 488: {1183}, 489: {771, 773, 1191},
@@ -336,10 +336,15 @@ BAY = {
     656: {653}, 654: {653, 655}, 655: {653, 654, 657, 820}, 658: {1310},
     # Injecția și accelerația: piulițele pe injectoare și pe racordurile pompei, conductele în coliere și în clema albă.
     # Capătul vechi al trunchiului 284 prin peretele 925 și ramificația 287 la electromotorul 613/617 sunt ca în V44.
-    284: {285, 287, 289, 798, 925, 986}, 287: {164, 284, 288, 385, 613, 617, 826}, 289: {284}, 384: {383, 1356}, 1356: {384}, 814: {383, 651, 810, 1340}, 824: {825}, 825: {824},
+    284: {285, 287, 289, 798, 925, 986}, 287: {164, 284, 288, 385, 613, 617, 826}, 289: {284}, 384: {383, 1356}, 1356: {384}, 814: {651, 810, 1340}, 824: {825}, 825: {824},
     817: {811, 815, 818}, 1310: {658, 818, 1305, 1332}, 1316: {818, 1311, 1334}, 1322: {818, 1317, 1336}, 1328: {818, 1323, 1338},
     818: {817, 820, 968, 1310, 1316, 1322, 1328}, 816: {651, 798, 815, 1305, 1311, 1317, 1323},
     806: {805}, 972: {971, 1207}, 823: {793, 827},
+    # Agregatele: axul, fulia și înfășurările stau în carcasă, limbile suportului între urechi, corpul pompei pe talpa rezervorului.
+    # Șuruburile vechi ale pompei de apă 802 ating lanțul 1299, iar capătul din spate al returului 400 atinge furtunul 398, ca în V44.
+    0: {1, 2, 3, 4, 827, 1350, 1351, 1352, 1353}, 1: {0, 808, 1353}, 2: {0}, 3: {0, 5}, 4: {0, 5}, 5: {3, 4, 6}, 827: {0, 793}, 1350: {0, 1351},
+    383: {384, 395, 801, 1354, 1355}, 1354: {383, 808}, 395: {383, 396}, 400: {384, 393, 398, 399}, 802: {669, 801, 976, 1299, 1345, 1346, 1347},
+    1116: {793, 1117, 1164}, 1117: {1116},
     1134: {923, 930, 1135, 1136}, 1135: {820, 1134, 1136}, 1136: {1134, 1135, 1137}, 1137: {1136}, 1138: {1139, 805, 812},
 }
 def component(i):
@@ -362,4 +367,4 @@ for i, seats in BAY.items():
         if hits:
             bad[i, other.name] = len(hits)
 assert not bad, '\n'.join(map(str, bad.items()))
-print('OK • frânele, unitatea ABS, cutia de siguranțe, releul, filtrul, turnurile, bateria și capacul motorului ating numai prinderile lor')
+print('OK • frânele, agregatele, suporții motorului, unitatea ABS, cutia de siguranțe, releul, filtrul, turnurile, bateria și capacul motorului ating numai prinderile lor')

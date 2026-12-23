@@ -137,6 +137,12 @@ def reservoir(atlas):
         v = atlas.data_of(p)[0]
         filt.append(atlas.place(p, np.c_[(v[:, 0]+1781)*.85+TANK[0], 642+(v[:, 1]-638)*.7, (v[:, 2]-260)*.85+TANK[2]]))
     hose = [p if p['material'] != RUBBER else atlas.keep(p, atlas.data_of(p)[0][atlas.data_of(p)[2]].mean(1)[:, 1] < 634) for p in atlas.parts(814)]
+    for k, p in enumerate(hose):                                    # ocolește prin spate corpul pompei de servodirecție
+        if p['material'] == RUBBER:
+            v = atlas.data_of(p)[0].copy()
+            t = np.clip((v[:, 1]-545)/35, 0, 1)
+            v[:, 0] += 18*t*t*(3-2*t)*(v[:, 0] < -1700)
+            hose[k] = atlas.place(p, v)
     return {ENAMEL: [can], GALV: [lid], MACHINED: [rod], SATIN: [knob]}, filt, hose
 
 
@@ -181,5 +187,5 @@ def update(atlas):
         825: 'Cartușul vechi, micșorat și mutat în carcasa nouă',
         384: 'Mutat lângă filtrul de motorină, cu capac gri presat și buton negru în stea',
         1356: 'Filtrul vechi, micșorat și mutat odată cu rezervorul',
-        814: 'Pompa veche; furtunul se oprește sub filtrul de motorină',
+        814: 'Pompa veche; furtunul ocolește pompa de servodirecție și se oprește sub filtrul de motorină',
     }

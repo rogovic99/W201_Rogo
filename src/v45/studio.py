@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–276.
+"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–280.
 
 blender -b src/v44/generated/W201_V44.blend --disable-autoexec --python-exit-code 1 -P src/v45/studio.py [-- --fara-randari]
 """
@@ -200,5 +200,13 @@ mounted = select(651, 384, 1356, 814, 975, 1082, 798, 820, 653, 655, 801, 803)+[
 render('275   Filtrul de motorină și rezervorul servodirecției', (-1.79, -.27, .7), (-1.3, .3, 3.1), .42, 'Rezervor_servodirectie.png', 1100)
 mounted = select(930, 669, 284, 289, 821, 798, 932, 933)+[find(i) for i in (797,)]
 render('276   Peretele din fața ventilatorului și conducta de încălzire', (-1.33, .17, .76), (-2, .1, 2.2), .56, 'Incalzire.png', 1200)
+ALTERNATOR = [0, 1, 2, 3, 4, 5, 827, 1350, 1351, 1353]
+mounted = select(*(i for i in ALTERNATOR if i != 1351))
+render('277   Alternatorul', (-1.75, .21, .5), (-2.6, 1.05, .78), .3, 'Alternator.png', 1100)
+render('278   Alternatorul, din spate', (-1.72, .22, .5), (.8, .45, .2), .27, 'Alternator_spate.png', 1100)
+mounted = select(383, 384, 395, 400, 1354, 1356)
+render('279   Pompa de servodirecție', (-1.79, -.28, .59), (-2.3, -1.5, .85), .36, 'Pompa_servodirectie.png', 1100)
+mounted = select(1116, 1117)+[find(i) for i in (793, 794, 1164)]
+render('280   Suportul motorului, dreapta', (-1.476, .22, .31), (-1.95, 1.1, .7), .34, 'Suport_motor.png', 1100)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V45.blend'),compress=True)

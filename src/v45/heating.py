@@ -8,7 +8,7 @@ from bay import *
 
 FRONT, SEAT = -1189., (745., -158.)
 PIPE = [(-1177, 745, -158), (-1216, 743, -168), (-1275, 724, -258), (-1330, 706, -276), (-1540, 670, -270)]
-HOSE = [(-1520, 673.5, -270.6), (-1542, 670, -270), (-1596, 653, -266), (-1641, 635, -260), (-1677, 618, -252), (-1703, 603, -240), (-1720, 590, -226), (-1728, 579, -209), (-1737, 565, -186), (-1739, 562, -182)]
+HOSE = [(-1520, 673.5, -270.6), (-1542, 670, -270), (-1596, 653, -266), (-1641, 635, -260), (-1677, 618, -252), (-1707, 607, -236), (-1735, 607, -214), (-1770, 614, -175), (-1812, 622, -150), (-1814, 646, -121)]
 
 
 def wall():
@@ -62,6 +62,6 @@ def update(atlas):
     put(atlas, 669, group, keep)
     put(atlas, 930, wall(), list(atlas.parts(930)))
     return {
-        669: 'Țeavă neagră cu ureche de prindere, care vine de la supapă și iese din perete printr-un manșon rotund, colier și furtun de cauciuc; traseul din față este cel vechi',
+        669: 'Țeavă neagră cu ureche de prindere, care vine de la supapă și iese din perete printr-un manșon rotund, colier și furtun de cauciuc; furtunul din față ajunge la racordul pompei de apă',
         930: 'Izolația veche, plus peretele negru din fața ventilatorului, cu buza crestată, garniturile, șuruburile și manșonul conductei',
     }
