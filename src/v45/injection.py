@@ -1,4 +1,4 @@
-"""Injecția și accelerația după fotografiile proprietarului: 797, 800, 816–818, 1134–1138, 1310, 1316, 1322, 1328.
+"""Injecția și accelerația după fotografiile proprietarului: 797, 816–818, 1134–1138, 1310, 1316, 1322, 1328.
 
 Conductele 1–3 urcă de la injectoare spre spate, se întorc în buclă și coboară în fascicul prin fața galeriei, prinse de un suport
 perforat. Conductele 4 și 5 coboară printre tuburi. Cotele sunt estimate; piulițele și racordurile pompei rămân cele vechi.
@@ -98,7 +98,7 @@ def rail():
         clip += rbox((-1615, 799, z-1.5), (-1605, 808, z+1.5), 1)
     clip += rbox((-1612, 778, 149), (-1608, 792, 152), 1)
     yellow = rbox((-1731, 741, 184), (-1724, 750, 198), 1.5)
-    return {GALV: [union([web, lip, tab]+ears)], ZINC: bolts, WHITE: [clip], BRAID: pad+[yellow]}
+    return {GALV: [union([web, lip, tab]+ears)]+bolts, WHITE: [clip], BRAID: pad+[yellow]}
 
 
 def returns():
@@ -112,23 +112,6 @@ def returns():
         q = smooth_path([arc[-1], (m+e, 766, 99), (b-24, 757.5, 96), (b-14, 757, 95)], 4, 9)
         out.append(sweep(np.vstack([p[:-1], arc, q[1:]]), circle(4.3, 14)))
     return out
-
-
-def breather():
-    """800: cotul cu garnitură din capac, manșonul gofrat și furtunul care coboară printre injectoarele 2 și 3."""
-    o = np.array([-1598., 801, 5])
-    cap = turned([(-2, 21), (3, 21), (5, 18), (5, 15), (28, 15), (31, 13)], o, (0, 1, 0), 40)
-    path = smooth_path([(-1598, 821, 5), (-1580, 823, 45), (-1541, 816, 80), (-1536, 803, 110), (-1545, 772, 134), (-1561, 771, 165), (-1561, 771, 204)], 2.2, 20)
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    r = np.where(s < 26, 13, np.where(s < 62, 11.6+1.1*np.sin(2*np.pi*(s-26)/6), 10.6))
-    hose = tube(path, r)
-    q = np.searchsorted(s, s[-1]-52)
-    d = path[q+1]-path[q]
-    d /= np.linalg.norm(d)
-    band_ = turned([(-5, 10.4), (-5, 11.7), (5, 11.7), (5, 10.4)], path[q], d, 40)
-    side = np.cross(d, [0, 1, 0])
-    screw = cylinder(path[q]+[0, 12.5, 0]-side*7, path[q]+[0, 12.5, 0]+side*7, 3, n=16)
-    return {RUBBER: [hose, cap], ZINC: [band_+screw]}
 
 
 def tube(path, r, n=28):
@@ -151,7 +134,7 @@ def lever_group():
     rivets = [cylinder((-1357, yy, zz), (-1350, yy, zz), 3.6, n=18) for zz, yy in ((160, 772), (208, 818))]
     switch = rbox((-1351, 806, 190), (-1332, 822, 226), 1.5)
     plug = rbox((-1349, 821, 199), (-1334, 838, 221), 1.5)+rbox((-1347, 836, 203), (-1336, 842, 217), 1)
-    bracket = {GALV: [union([plate, flange, foot, seat])], ZINC: [bolt]+rivets, PLASTIC: [plug], CAST: [switch]}
+    bracket = {GALV: [union([plate, flange, foot, seat]), bolt]+rivets, PLASTIC: [plug], CAST: [switch]}
 
     sleeve = turned([(0, 12), (6, 12), (8, 9.5), (46, 8), (47, 11)], (-1336, 767, 168), (0, 1, 0), 36)
     head = rbox((-1350, 812, 152), (-1322, 826, 184), 5)+rbox((-1347, 825, 155), (-1325, 829, 181), 5)
@@ -204,19 +187,18 @@ def rods(atlas):
 
 def eye():
     """Urechea de ridicare din spatele chiulasei."""
-    c = CrossSection.batch_hull([CrossSection.circle(15, 40).translate([126, 838]), poly([(108, 738), (146, 738), (146, 744), (108, 744)])])
+    c = CrossSection.batch_hull([CrossSection.circle(15, 40).translate([126, 838]), poly([(108, 738), (142, 738), (142, 744), (108, 744)])])
     c -= CrossSection.batch_hull([CrossSection.circle(6.5, 28).translate([126, 838]), CrossSection.circle(6.5, 28).translate([126, 795])])
-    plate = upright(c, -1262, -1258)+rbox((-1262, 736.5, 96), (-1236, 740.5, 128), 1)
-    return {GALV: [plate], ZINC: [cylinder((-1246, 740, 112), (-1246, 742, 112), 9, n=28)+nut((-1246, 741.5, 112), (-1246, 749, 112), 13)]}
+    plate = upright(c, -1226, -1222)+rbox((-1252, 736.5, 96), (-1222, 740.5, 122), 1)
+    return {GALV: [plate, cylinder((-1240, 740, 109), (-1240, 742, 109), 9, n=28)+nut((-1240, 741.5, 109), (-1240, 749, 109), 13)]}
 
 
 def update(atlas):
     nuts = lambda lo, hi, m: hi[1]-lo[1] < 60
-    for k, i in enumerate(LINES):
-        put(atlas, i, {GALV: [line(k)]}, kept(atlas, i, nuts))
+    for k, i in enumerate(LINES):                             # piulițele sunt gri, nu galbene, ca în fotografie
+        put(atlas, i, {GALV: [line(k)]}, [dict(p, material=GALV) if p['material'] == ZINC else p for p in kept(atlas, i, nuts)])
     put(atlas, 818, rail(), atlas.parts(818))
     put(atlas, 816, {BRAID: returns()}, kept(atlas, 816, lambda lo, hi, m: hi[0]-lo[0] < 30))
-    put(atlas, 800, breather(), [])
     bracket, lever = lever_group()
     rod, (old, arm) = rods(atlas)
     put(atlas, 1134, cable(), [])
@@ -232,7 +214,6 @@ def update(atlas):
         1328: 'Coboară printre tuburile 4 și 5; partea de sus este mai joasă, sub pârghia accelerației',
         818: 'Suport zincat perforat pe tuburile 1 și 3, clemă albă și cleme galbene; colierele vechi de la pompă sunt păstrate',
         816: 'Patru furtunuri textile crem, în arc între injectoare; capetele sunt cele vechi',
-        800: 'Cot cu garnitură în capac, manșon gofrat și furtun care coboară pe sub conductele de injecție',
         1134: 'Miez, dop pătrat, reglaj alb, cămașă neagră și manșon spre peretele despărțitor',
         1135: 'Placă zincată pe tubul 4, cu flanșă pentru cablu și microîntrerupător',
         1136: 'Ax în bucșă de plastic crem, pârghie de tablă cu arc și braț inferior',

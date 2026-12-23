@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–273.
+"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–275.
 
 blender -b src/v44/generated/W201_V44.blend --disable-autoexec --python-exit-code 1 -P src/v45/studio.py [-- --fara-randari]
 """
@@ -25,8 +25,8 @@ def material(name):
         m = bpy.data.materials.new(name)
         m.use_nodes = True
         m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = data['material_'+name].tolist()
-        m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0 if 'Plastic' in name else 1
-        m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .52 if 'Plastic' in name else .35
+        for slot, value in zip(('Metallic', 'Roughness'), data['finish_'+name].tolist()):
+            m.node_tree.nodes['Principled BSDF'].inputs[slot].default_value = value
         if data['material_'+name][3] < 1:
             m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = float(data['material_'+name][3])
             m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .12
@@ -194,5 +194,9 @@ mounted = select(1134, 1135, 1136, 1137, 1138, 820, 798, 1322, 1328, 797)
 render('272   Mecanismul accelerației', (-1.35, -.19, .8), (-2.15, -.09, 1.78), .24, 'Acceleratie.png', 1200)
 mounted = select(806, 972, 823, 1207, 1411, 1412, 975, 801, 798)
 render('273   Ventilatorul, carcasa și joja', (-1.86, 0, .62), (-2.9, -.45, 1.35), .72, 'Ventilator.png', 1200)
+mounted = select(284, 287, 289, 657, 800, 824, 820, 798, 653, 655, 1134, 1135, 1136, 1137, 797)
+render('274   Cablajele, aerisirea și filtrul de ulei', (-1.36, -.17, .78), (-1.5, -1.2, 1.7), .62, 'Cablaje_aerisire.png', 1200)
+mounted = select(651, 384, 1356, 814, 975, 1082, 798, 820, 653, 655, 801, 803)+[find(i) for i in (383, 656)]
+render('275   Filtrul de motorină și rezervorul servodirecției', (-1.79, -.27, .7), (-1.3, .3, 3.1), .42, 'Rezervor_servodirectie.png', 1100)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V45.blend'),compress=True)

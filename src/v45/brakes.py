@@ -87,7 +87,7 @@ def tank():
     lid = knurl.extrude(13).transform(frame(cap, (0, 0, 1), (1, 0, 0)))+cylinder(cap+[0, 13, 0], cap+[0, 16, 0], 20.5, 17, 48)
     plugs = [cylinder((x, 757, z), (x, 772, z), 8.5, n=26)+cylinder((x, 772, z), (x, 778, z), 8.5, 4, 26) for x, z in ((-1152, 418), (-1152, 450))]
     levels = [box((-1230, y, z1-.4), (-1212, y+1.6, z1+.6)) for y in (748, 706)]
-    return {155: [body+seam+union(neck)+union(levels)], WHITE: [lid], RUBBER: plugs}
+    return {155: [body+seam+union(neck)+union(levels)], BLACK: [lid], RUBBER: plugs}
 
 
 def lines(atlas, block):

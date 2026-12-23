@@ -64,7 +64,7 @@ def manifold(atlas):
     rod = cylinder((-1640, 799, 266), (-1606, 799, 266), 2.6, n=12)
     plate = rbox((-1612, 776, 258), (-1594, 801, 274), 2, axis=2)
     foot = rbox((-1678, 772, 258), (-1662, 784, 274), 2)
-    hose = pipe([(-1686, 799, 266), (-1702, 799, 265), (-1722, 792, 254), (-1727, 782, 232), (-1722, 772, 214), (-1706, 768, 206)], 4, 12, 12, 5)
+    hose = pipe([(-1686, 799, 266), (-1704, 799, 264), (-1722, 798, 250), (-1722, 797, 226), (-1690, 799, 226), (-1610, 797, 236), (-1588, 789, 262)], 5, 14, 12, 5)
     return keep, {ALU: [union(cast), foot], ZINC: bolts, GALV: [pot, rod, plate], RUBBER: [hose]}
 
 
@@ -131,9 +131,12 @@ def egr():
 
 def fuel_filter(atlas):
     """651: recipientul vechi; cap turnat cu un colț drept și unul rotunjit, trei racorduri, șurub central și brațul furtunului galben."""
-    keep = [p for p in atlas.parts(651) if p['material'] in (95, 180)]
+    keep = [dict(p, material=GALV if p['material'] == 95 else p['material']) for p in atlas.parts(651) if p['material'] in (95, 180)]
     old = [p for p in atlas.parts(651) if p['material'] == MACHINED]
     keep += [atlas.keep(p, k) for p in old for k in [atlas.data_of(p)[0][atlas.data_of(p)[2]].mean(1)[:, 1] < 722] if k.any()]
+    for k, p in enumerate(keep):                              # recipientul zincat e mai lat, ca în fotografie
+        v = atlas.data_of(p)[0]
+        keep[k] = atlas.place(p, np.c_[(v[:, 0]+1785)*1.083-1785, v[:, 1], (v[:, 2]-236)*1.083+239])
     flat = lambda s, a, b: s.extrude(b-a).transform(np.array([[1, 0, 0, 0], [0, 0, 1, a], [0, 1, 0, 0]], float))
     cx, cz = -1785., 236.
     disc = CrossSection.circle(36, 64).translate([cx, cz])
@@ -152,7 +155,7 @@ def fuel_filter(atlas):
     bolt = nut((cx, 757, cz), (cx, 767, cz), 22, 1)+cylinder((cx, 757, cz), (cx, 759, cz), 14, n=32)
     # Furtunul crem ajunge la returul injectorului 1, iar conducta scurtă la pompa de alimentare.
     cream = pipe([(-1762, 769, 204), (-1761, 776, 192), (-1749, 786, 180), (-1740.5, 789, 160), (-1740.5, 786, 135), (-1730, 773, 108), (-1712, 767, 100.5)], 4.3, 14, 12, 5)
-    feed = pipe([(-1756, 769, 233), (-1744, 769, 234), (-1741, 756, 236), (-1741, 700, 238), (-1746, 672, 238)], 3.4, 9, 12, 5)
+    feed = pipe([(-1756, 769, 233), (-1744, 769, 234), (-1741, 756, 236), (-1741, 646, 238), (-1743, 635.4, 238), (-1758, 634.6, 238)], 2.4, 5, 12, 5)
     # Brațul galvanizat și inelul de cauciuc al furtunului 1082.
     arm = CrossSection([[(-1772, 268), (-1786, 280), (-1812, 275), (-1838, 268), (-1838, 257), (-1812, 262), (-1790, 262), (-1776, 258)]])
     arm = arm if arm.area() > 1 else CrossSection([[(-1776, 258), (-1790, 262), (-1812, 262), (-1838, 257), (-1838, 268), (-1812, 275), (-1786, 280), (-1772, 268)]])
@@ -161,27 +164,11 @@ def fuel_filter(atlas):
     return keep, {CAST: [head], STEEL: union_+[feed], MACHINED: [bolt], YELLOW_HOSE: [cream], GALV: [bracket], ZINC: [screw]}
 
 
-def breather(atlas):
-    """657: furtunul de aerisire trece prin golul dintre tuburile 2 și 3."""
-    for i in (657,):
-        parts = []
-        for p in atlas.parts(i):
-            v = atlas.data_of(p)[0]
-            parts.append(atlas.place(p, v-np.c_[17*smooth(np.clip((v[:, 2]-55)/110, 0, 1)), np.zeros((len(v), 2))]))
-        atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = parts
-
-
-def smooth(t):
-    return t*t*(3-2*t)
-
-
 def update(atlas):
     for i, (keep, group) in ((820, manifold(atlas)), (651, fuel_filter(atlas))):
         put(atlas, i, group, keep)
-    breather(atlas)
     put(atlas, 821, egr(), atlas.parts(821))
     return {
-        657: 'Mutat cu 17 mm spre față, prin golul dintre tuburile 2 și 3 ale galeriei',
         820: 'Cinci tuburi late, separate, curbate în S și unite prin punți nervurate, cu capsulă de vacuum; flanșele sunt cele vechi',
         821: 'Galeria veche, cu supapa EGR, burduful și capsula ei de vacuum',
         651: 'Cap turnat cu trei racorduri verticale, șurub central, furtun crem și braț pentru furtunul de vacuum; recipientul este cel vechi',

@@ -67,9 +67,10 @@ rows45 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Șase materiale noi și indici pe 32 de biți numai unde sunt necesari.
+# 2. Nouă materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
-assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic', 'Plastic turcoaz jojă']
+assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic', 'Plastic turcoaz jojă',
+    'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -87,7 +88,7 @@ def odd(atlas, p):
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
-KEPT = {797, 806, 817, 1310, 1316, 1322, 1328, 818, 1138, 801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
+KEPT = {284, 287, 825, 814, 1356, 797, 806, 817, 1310, 1316, 1322, 1328, 818, 1138, 801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -201,7 +202,8 @@ for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3),
                    (798, 1299, .3), (798, 1298, .3), (798, 817, 2), (798, 651, 0), (803, 651, 1), (803, 384, 3), (986, 798, 0),
                    (817, 798, 2), (1310, 817, 1), (1316, 1310, 1), (1316, 817, 1), (1322, 1138, .5), (1328, 819, .5), (1328, 1136, 1), (1322, 1136, 1), (1322, 1135, 1), (817, 800, 1), (1310, 800, 1), (1316, 800, 1),
                    (816, 817, 1), (816, 1310, 1), (816, 1316, 1), (816, 1322, 1), (816, 1328, 1), (816, 1136, 1), (818, 800, 2), (818, 657, 1), (818, 651, 2), (806, 972, 3), (972, 1411, 2), (972, 808, 3), (972, 975, 1), (823, 1411, 2), (823, 284, 1), (823, 976, 2), (823, 0, 2), (823, 1412, 2), (1411, 1207, 3), (1411, 1204, 2), (1411, 669, 1), (1411, 1412, 0),
-                   (1134, 655, 5), (1134, 718, 5), (1136, 718, 5), (797, 718, 5), (1134, 287, 1), (1134, 288, 1), (1134, 1082, 1), (1134, 933, 1), (1137, 820, 1)):
+                   (1134, 655, 5), (1134, 718, 5), (1136, 718, 5), (797, 718, 5), (1134, 287, 1), (1134, 288, 1), (1134, 1082, 1), (1134, 933, 1), (1137, 820, 1),
+                   (384, 651, 1), (384, 653, 1), (384, 1354, .5), (384, 808, 2), (384, 975, 1), (384, 1082, 1), (824, 820, 1), (824, 985, .5), (824, 968, 1), (824, 818, 1), (824, 1322, 1), (284, 820, 1), (284, 932, .5), (284, 933, .5), (284, 1136, 1), (800, 1138, 1), (800, 817, 1), (657, 820, 1)):
     d = gap(i, j)
     assert d >= least, ('distanță', i, j, round(d, 1))
 # 6. Turnurile: axul din fotografie, simetria și marginea de lângă aripă.
@@ -236,10 +238,11 @@ joined(473, (-1575, 690, -480), (-1330, 710, -430))
 import front
 import intake
 assert np.array_equal(points(new, 820, 3), points(old, 820, 3)), 'șuruburile galeriei'
-for i, fresh_ in ((820, (183, 17, 14)), (821, (182, 14)), (651, (0, 17, 183, 155)), (975, (14,))):   # corpurile noi sunt închise
+AGED, DULL = (next(k for k, m in enumerate(new.g['materials']) if m['name'] == s) for s in ('Aluminiu turnat îmbătrânit', 'Oțel zincat mat'))
+for i, fresh_ in ((820, (DULL, 14)), (821, (182, 14)), (651, (AGED, DULL, 155)), (975, (14,))):   # corpurile noi sunt închise
     for p in new.parts(i):
         assert p['material'] not in fresh_ or p in old.parts(i) or odd(new, p) == 0, (i, p['material'])
-v = tris(new, 820, 199).reshape(-1, 3)
+v = tris(new, 820, AGED).reshape(-1, 3)
 x = np.sort(v[(v[:, 1] > 742) & (abs(v[:, 2]-222) < 6)][:, 0])             # tuburi separate: patru goluri mari, deasupra punților
 assert (np.diff(x) > 20).sum() == 4, np.diff(x)[np.diff(x) > 8]
 for x in intake.BOOT:
@@ -258,7 +261,7 @@ for y in range(465, 695, 6):
 # 9. Fața motorului: brațul în L acoperă lanțul, pompa ASD stă pe axa arborelui cu came, pompa de vacuum pe pinionul pompei de injecție.
 a, b = box(798)
 assert b[2]-104 > 60 and a[0] < -1812 and box(1299)[1][1] < b[1]+1, 'capacul în L'
-low = points(new, 801, 0)
+low = max((new.data_of(p)[0] for p in new.parts(801) if p['material'] == AGED), key=len)      # fără ochiul de ridicare
 assert low[:, 1].max() < 723, 'carcasa se termină sub garnitură'
 cam = points(new, 1298)
 c = (cam.min(0)+cam.max(0))/2
@@ -297,4 +300,20 @@ for x in np.arange(-1330, -1000, 6):
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
     assert np.array_equal(points(new, 653, m), points(old, 653, m)), m
+# 11. Aerisirea leagă capacul de caseta rotundă și de filtru; cablajul trece pe perete; rezervorul servodirecției stă lângă filtrul de motorină.
+import looms
+for x in np.arange(-1700, -1290, 10):
+    assert (abs(points(new, 800)[:, 0]-x) < 12).any(), ('conducta de aerisire', x)
+near(800, looms.CASE+[0, 738, 30], 40, 'caseta de aerisire')
+near(657, (-1262, 738, 291), 12, 'furtunul casetei la filtru')
+for q in looms.TRUNK:
+    near(284, q, 24, 'trunchiul cablajului')
+a, b = box(384)
+assert (a+b)[2]/2-239 > 75 and np.ptp(points(new, 1356), axis=0).max() < 80, 'rezervorul lângă filtru'
+a, b = box(1356)
+c, d = box(384)
+assert (a > c-.1).all() and (b < d+.1).all(), 'filtrul în rezervor'
+a, b = box(825)
+c, d = box(824)
+assert (a > c).all() and (b < d).all(), 'cartușul în carcasă'
 print('OK • racorduri, trasee continue, proporții și vecini păstrați')

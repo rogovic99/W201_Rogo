@@ -3,15 +3,19 @@ import brakes
 import bulkhead
 import cooling
 import electrics
+import finish
 import front
 import hydraulics
 import injection
 import intake
+import looms
 import tanks
 import owncar
 import towers
 
 
 def update(atlas):
-    return {**brakes.update(atlas, hydraulics.PORT), **hydraulics.update(atlas), **electrics.update(atlas), **bulkhead.update(atlas),
-            **towers.update(atlas), **owncar.update(atlas), **intake.update(atlas), **tanks.update(atlas), **front.update(atlas), **injection.update(atlas), **cooling.update(atlas)}
+    out = {**brakes.update(atlas, hydraulics.PORT), **hydraulics.update(atlas), **electrics.update(atlas), **bulkhead.update(atlas),
+           **towers.update(atlas), **owncar.update(atlas), **intake.update(atlas), **tanks.update(atlas), **front.update(atlas), **injection.update(atlas), **cooling.update(atlas), **looms.update(atlas)}
+    finish.update(atlas)                                      # după module: schimbă numai materialele
+    return out

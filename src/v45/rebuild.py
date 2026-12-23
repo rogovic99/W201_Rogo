@@ -22,9 +22,13 @@ GROUPS = [
     ('Filtrul de aer', (653, 654, 655, 656, 658), f'{BAY}, {OWN}'),
     ('Bateria și compartimentul ei', (163, 164, 165, 166, 427), OWN),
     ('Capacul motorului și carcasa distribuției', (798, 799, 801, 286, 986, 1343, 1344), OWN),
-    ('Galeriile, supapa EGR și filtrul de motorină', (820, 821, 651, 657, 800, 797), f'{CMP} 25388 și 26816, {OWN}'),
+    ('Galeriile, supapa EGR și filtrul de motorină', (820, 821, 651, 797), f'{CMP} 25388 și 26816, {OWN}'),
     ('Conductele de injecție și returul', (817, 1310, 1316, 1322, 1328, 818, 816), OWN),
     ('Timoneria accelerației', (1134, 1135, 1136, 1137, 1138), f'{CMP} 25179 și 25380, consultate, {OWN}'),
+    ('Cablajele motorului', (284, 287, 289), OWN),
+    ('Aerisirea carterului', (657, 800), OWN),
+    ('Filtrul de ulei', (824, 825), f'{CMP} 25364 (601 184 06 02), {OWN}'),
+    ('Rezervorul servodirecției', (384, 1356, 814), OWN),
     ('Vasul de expansiune', (1204, 1205, 1206, 1207), f'{CMP} 42986 și 53871, {OWN}'),
     ('Pompa de vacuum și traseele ei', (967, 968, 1082), f'{CMP} 25361, {OWN}'),
     ('Termostatul și furtunul radiatorului', (803, 975, 1348), f'{CMP} 25363, {OWN}'),
@@ -93,6 +97,8 @@ def build():
     for name in {by_id[i][2] for i in changed}:
         registry[name]['faces'] = sum(int(by_id[i][11]) for i in members[name])
     for m in atlas.g['materials']:
+        slot = m['pbrMetallicRoughness']
+        arrays['finish_'+m['name']] = np.array([slot.get('metallicFactor', 1), slot.get('roughnessFactor', 1)])
         arrays['material_'+m['name']] = np.array(m['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1, 1]))
     np.savez_compressed(OUT/'piese.npz', **arrays)
     order = {i: k for k, i in enumerate(changed)}
