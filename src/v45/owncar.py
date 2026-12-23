@@ -300,7 +300,6 @@ def update(atlas):
         427: 'Traseul vechi, cu capătul legat la o clemă pe pasajul roții, în spatele turnului',
         655: 'Capac cu un rând de pene triunghiulare spre motor și față netedă spre aripă; clemele sunt cele din V45',
         656: 'Tub lung gofrat, de la carcasa filtrului în jos printre filtrul de ulei și unitatea ABS',
-        798: 'Capacul vechi cu partea din față înălțată, trei nervuri, stea în cerc și gulerul gurii de ulei',
         799: 'Bușon negru lat, cu mâner transversal',
         932: 'Perete diagonal în dreapta, cu nervură ondulată, care lasă turnul în compartimentul bateriei; în stânga, linia din V45',
         933: 'Chederul din dreapta urmează peretele diagonal și ocolește turnul prin față, iar cablajul coboară la un conector albastru; în stânga ocolește servofrâna',

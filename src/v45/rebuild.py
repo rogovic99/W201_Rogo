@@ -3,6 +3,7 @@ import csv
 import numpy as np
 from base import Atlas, BASE, OUT
 import engine_bay
+import front
 from compact import compact
 
 CMP = 'classicmercedesparts.co.uk'
@@ -20,9 +21,12 @@ GROUPS = [
     ('Cablurile senzorilor față', (*range(1055, 1062), *range(1065, 1072)), BAY),
     ('Filtrul de aer', (653, 654, 655, 656, 658), f'{BAY}, {OWN}'),
     ('Bateria și compartimentul ei', (163, 164, 165, 166, 427), OWN),
-    ('Capacul motorului', (798, 799), OWN),
-    ('Galeriile, supapa EGR și filtrul de motorină', (820, 821, 651, 975, 657, 800), f'{CMP} 25388 și 26816, {OWN}'),
+    ('Capacul motorului și carcasa distribuției', (798, 799, 801, 286, 986, 1343, 1344), OWN),
+    ('Galeriile, supapa EGR și filtrul de motorină', (820, 821, 651, 657, 800, 816), f'{CMP} 25388 și 26816, {OWN}'),
     ('Vasul de expansiune', (1204, 1205, 1206, 1207), f'{CMP} 42986 și 53871, {OWN}'),
+    ('Pompa de vacuum și traseele ei', (967, 968, 1082), f'{CMP} 25361, {OWN}'),
+    ('Termostatul și furtunul radiatorului', (803, 975, 1348), f'{CMP} 25363, {OWN}'),
+    ('Hidraulica ASD', (1411, 1412), f'{CMP} 28496 (A 116 236 00 08) și 32521 (A 000 989 91 03), {OWN}'),
     ('Rezervorul spălătorului', (1006, 1007, 1008, 1009, 1010), f'{CMP} 53873, {OWN}'),
 ]
 
@@ -51,6 +55,7 @@ def build():
     OUT.mkdir(exist_ok=True)
     with (BASE/'Geometrie_V44.csv').open(encoding='utf-8-sig', newline='') as source:
         header, *rows = csv.reader(source, delimiter=';')
+    front.add_nodes(atlas, rows)
     changed = engine_bay.update(atlas)
     info = {i: g for g in GROUPS for i in g[1]}
     assert set(info) == set(changed), set(info) ^ set(changed)

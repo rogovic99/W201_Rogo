@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–266.
+"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–270.
 
 blender -b src/v44/generated/W201_V44.blend --disable-autoexec --python-exit-code 1 -P src/v45/studio.py [-- --fara-randari]
 """
@@ -45,7 +45,13 @@ def object_for(i, name):
     if found:
         assert len(found) == 1, (name, [o.name for o in found])
         return found[0]
-    raise KeyError(name)
+    assert i in (1411, 1412), name                              # pozițiile adăugate în V45
+    obj = bpy.data.objects.new(name, bpy.data.meshes.new(name))
+    home = object_for(967, str(data['967_name']))
+    obj.matrix_world = home.matrix_world
+    for collection in home.users_collection:
+        collection.objects.link(obj)
+    return obj
 
 
 for i in ids:
@@ -135,7 +141,7 @@ def find(i):
     """Obiectul unui nod, după numele din inventar."""
     row = rows[i][2]
     first = min(k for k in rows if rows[k][2] == row)
-    found = [o for o in scene.objects if o.type == 'MESH' and (o.name == row or o.name.startswith(f'{row} · {i-first:02}'))]
+    found = [o for o in scene.objects if o.type == 'MESH' and (o.name == row or o.name.startswith(f'{row} · {i-first:02} '))]
     assert len(found) == 1, (i, row, [o.name for o in found])
     return found[0]
 
@@ -165,13 +171,22 @@ mounted = select(69, 70, 71, 34, 37, 38, 39, 40)
 render('261   Turnul amortizorului dreapta', (-1.5, .52, .64), (-2.3, 1.0, 1.5), .5, 'Turn_dreapta.png', 1100)
 mounted = select(163, 164, 165, 166, 427, 932, 933, 69, 70, 71, 39, 40)
 render('262   Bateria și peretele din dreapta', (-1.25, .36, .7), (-1.6, -.9, 2.1), .75, 'Baterie.png', 1100)
-mounted = select(798, 799, 653, 655, 656)+[find(i) for i in (800, 801, 820)]
+mounted = select(798, 799, 653, 655, 656)+[find(i) for i in (800, 801, 803, 820)]
 render('263   Capacul motorului și filtrul de aer', (-1.5, -.2, .72), (-1.4, -1.2, 1.9), .8, 'Capac_motor.png', 1100)
 mounted = select(820, 653, 655, 798)+[find(797)]
 render('264   Galeria de admisie', (-1.5, -.2, .73), (-1.1, -.5, 1.7), .62, 'Galerie_admisie.png', 1100)
 mounted = select(821, 798)+[find(i) for i in (797, 822)]
 render('265   Supapa EGR', (-1.5, .16, .69), (-1.1, .9, 1.5), .5, 'Supapa_EGR.png', 1100)
-mounted = select(651, 975, 820, 798)+[find(i) for i in (801, 824, 1082)]
+mounted = select(651, 975, 820, 798)+[find(i) for i in (801, 824, 1082, 803)]
 render('266   Filtrul de motorină', (-1.81, -.22, .72), (-1.3, -.5, 1.6), .42, 'Filtru_motorina.png', 1100)
+mounted = select(1204, 1205, 1206, 1207)
+render('267   Vasul de expansiune', (-1.68, .4, .69), (-1.7, 1.5, 1.2), .34, 'Vas_expansiune.png', 1100)
+mounted = select(1006, 1007, 1008, 1009, 1010, 1412)
+render('268   Rezervorul spălătorului și rezervorul ASD', (-1.82, .43, .6), (-2, -1.3, 1), .48, 'Rezervoare.png', 1100)
+FRONT = [798, 799, 801, 803, 967, 968, 975, 1082, 1207, 1343, 1344, 1411, 651]
+mounted = select(*FRONT)+[find(i) for i in (793, 797, 804, 808, 809, 384, 383)]
+render('269   Fața motorului', (-1.8, -.06, .62), (-2.4, -.5, .7), .72, 'Fata_motorului.png', 1200)
+mounted = select(1411, 798)
+render('270   Pompa hidraulică ASD', (-1.83, 0, .75), (-2, -.4, 1.5), .3, 'Pompa_ASD.png', 1000)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V45.blend'),compress=True)

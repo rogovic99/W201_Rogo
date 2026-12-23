@@ -93,17 +93,17 @@ def level_sensor():
 
 
 def hoses(atlas):
-    keep = [atlas.keep(p, k) for p in atlas.parts(1207) if p['material'] == GALV
-            for v, _, f, *_ in [atlas.data_of(p)] for k in [v[f][:, :, 0].max(1) < -1880] if k.any()]
-    vent = pipe([VENT-[6, 0, 0], VENT-[26, 0, 0], (-1752, 726, -372), (-1790, 721, -335), (-1835, 717, -304), (-1876, 718, -280), (-1912, 710, -269), (-1931, 698, -269), (-1941, 692.5, -269)], 7.4, 24, 18, 5)
-    out = pipe([OUTLET-[8, 0, 0], OUTLET-[40, 0, 0], (-1770, 586, -366), (-1806, 540, -338), (-1822, 480, -312), (-1818, 420, -284), (-1811.5, 345, -250)], 14, 40, 22, 6)
+    """Furtunul de aerisire trece peste inelul ventilatorului la termostat, ca în fotografiile proprietarului."""
+    vent = pipe([VENT-[6, 0, 0], VENT-[26, 0, 0], (-1756, 727, -366), (-1788, 730, -312), (-1812, 742, -270), (-1858, 772, -205), (-1893, 798, -125), (-1898, 812, -50), (-1896, 812, 40),
+                 (-1882, 800, 108), (-1846, 772, 166), (-1826, 744, 183), (-1813, 728, 183), (-1802, 722.3, 183)], 7.4, 30, 18, 5)
+    out = pipe([OUTLET-[8, 0, 0], OUTLET-[40, 0, 0], (-1764, 584, -372), (-1776, 540, -345), (-1808, 478, -316), (-1818, 420, -284), (-1811.5, 345, -250)], 14, 40, 22, 6)
     spill = pipe([(NECK[0]-42, 755, NECK[2]-10.5), (NECK[0]-66, 754, NECK[2]-14), (-1719, 726, -352), (-1722, 660, -340), (-1716, 580, -322), (-1712, 500, -310)], 5.2, 16, 12, 5)
     clamps = []
-    for q, d, r in ((VENT-[13, 0, 0], [-1, 0, 0], 7.4), (OUTLET-[18, 0, 0], [-1, 0, 0], 14)):
+    for q, d, r in ((VENT-[13, 0, 0], [-1, 0, 0], 7.4), (OUTLET-[18, 0, 0], [-1, 0, 0], 14), ((-1807, 724.4, 183), [-.92, .39, 0], 7.4)):
         q, d = np.asarray(q, float), np.asarray(d, float)
         clamps.append(turned([(-4, r-.6), (-4, r+1.4), (4, r+1.4), (4, r-.6)], q, d, 32))
         clamps.append(rbox(q+[-5, r+.6, -5], q+[5, r+7, 7], 1.2)+cylinder(q+[0, r+4, -9], q+[0, r+4, 9], 2.6, n=14))
-    return keep, {RUBBER: [vent, out, spill], GALV: clamps}
+    return None, {RUBBER: [vent, out, spill], GALV: clamps}
 
 
 # ---------------------------------------------------------------- rezervorul spălătorului
@@ -236,7 +236,7 @@ def update(atlas):
         1204: 'Vas din două jumătăți sudate, cu gât lateral, fund înclinat, adâncitură, ureche de prindere și racorduri',
         1205: 'Capac ambutisat cu inele și două urechi',
         1206: 'Senzor cu inel de cauciuc, corp alb și fișă neagră, pe fața dinspre rezervorul spălătorului',
-        1207: 'Furtunul de aerisire, cel de jos și preaplinul, cu coliere; capetele de la radiator sunt cele vechi',
+        1207: 'Furtunul de aerisire trece peste ventilator la termostat; furtunul de jos și preaplinul, cu coliere',
         1006: 'Rezervor cu spatele curbat după pasajul roții, umăr înclinat spre far, nișă pentru pompă și număr turnat',
         1007: 'Capac plat, înclinat, cu trei puncte în relief și clapetă',
         1008: 'Senzor rotund cu fișă neagră sub capac, cu cablu spre aripă',

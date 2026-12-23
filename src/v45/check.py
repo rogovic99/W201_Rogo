@@ -13,7 +13,8 @@ with (BASE/'Geometrie_V44.csv').open(encoding='utf-8-sig', newline='') as f:
     before = {int(r[0]): r for r in list(csv.reader(f, delimiter=';'))[1:]}
 rows = {int(r[0]): r for r in rows}
 changed = {i for g in rebuild.GROUPS for i in g[1]}
-assert len(rows) == 1254 and set(rows) == set(before)
+FRESH = {1411, 1412}                                                     # pompa și rezervorul hidraulicii ASD
+assert len(rows) == 1256 and set(rows)-set(before) == FRESH and set(before) <= set(rows)
 assert {i for i, r in rows.items() if r[-1] == 'V45'} == changed
 
 
@@ -58,7 +59,7 @@ for i, node in enumerate(new.g['nodes']):
             count += new.g['accessors'][p['indices']]['count']//3
     assert count == int(rows[i][11]), i
     total += count
-for i in changed:
+for i in changed-FRESH:
     assert new.g['nodes'][i] == old.g['nodes'][i] and rows[i][:5] == before[i][:5], i
 print('OK •', len(rows), 'poziții •', total, 'triunghiuri •', len(rows)-len(changed), 'noduri identice cu V44')
 
@@ -66,9 +67,9 @@ rows45 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Patru materiale noi și indici pe 32 de biți numai unde sunt necesari.
+# 2. Cinci materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
-assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit']
+assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -86,7 +87,7 @@ def odd(atlas, p):
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
-KEPT = {1009, 1010, 1207, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
+KEPT = {801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -192,9 +193,12 @@ def gap(i, j, step=3, reach=25):
 
 for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
                    (820, 657, 3), (820, 817, 3), (820, 1310, 3), (820, 1316, 3), (820, 1322, 3), (820, 1328, 3), (820, 1137, 2), (820, 1138, 2), (820, 800, 3), (820, 655, 1),
-                   (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 1), (975, 968, 1), (975, 651, 5), (651, 820, 2), (651, 817, 5), (651, 1082, 0),
+                   (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 2), (975, 968, 1), (975, 651, 5), (975, 972, 1), (975, 808, 3), (975, 1354, 3), (651, 820, 2), (651, 817, 2), (651, 1082, 0),
                    (1204, 1006, 2), (1204, 70, 1), (1204, 473, 2), (1206, 1006, 1), (1207, 0, 3), (1207, 1, 3), (1207, 1006, 2), (1006, 69, 5), (1006, 70, 3), (1006, 621, 3),
-                   (1008, 621, 1), (1008, 627, 1), (1009, 70, 3), (1205, 933, 5)):
+                   (1008, 621, 1), (1008, 627, 1), (1009, 70, 3), (1205, 933, 5),
+                   (1411, 972, 2), (1411, 806, 3), (1411, 808, 2), (1411, 1343, 2), (1411, 804, 2), (1412, 1207, 2), (1412, 0, 3), (1412, 1, 3), (1412, 621, 2), (1412, 1171, 2), (1412, 972, 2), (1412, 808, 2),
+                   (967, 808, 1), (967, 1354, 1), (967, 972, 2), (967, 1344, .5), (1082, 1344, 1), (1082, 1207, 2), (1082, 798, 1), (1082, 801, .5), (1207, 718, 2), (1207, 972, 1), (1207, 1411, 5),
+                   (798, 1299, .3), (798, 1298, .3), (798, 817, 2), (798, 651, 0), (803, 651, 1), (803, 384, 3), (986, 798, 0)):
     d = gap(i, j)
     assert d >= least, ('distanță', i, j, round(d, 1))
 # 6. Turnurile: axul din fotografie, simetria și marginea de lângă aripă.
@@ -247,6 +251,24 @@ assert 1.9 < (b[1]-a[1])/(b[2]-a[2]) < 2.2 and 2.0 < (b[1]-a[1])/(b[0]-a[0]) < 2
 v = points(new, 473, 3)
 for y in range(465, 695, 6):
     assert (np.hypot(v[:, 0]+1583, v[:, 2]+452) < 70)[abs(v[:, 1]-y) < 45].any(), y
+# 9. Fața motorului: brațul în L acoperă lanțul, pompa ASD stă pe axa arborelui cu came, pompa de vacuum pe pinionul pompei de injecție.
+a, b = box(798)
+assert b[2]-104 > 60 and a[0] < -1812 and box(1299)[1][1] < b[1]+1, 'capacul în L'
+low = points(new, 801, 0)
+assert low[:, 1].max() < 723, 'carcasa se termină sub garnitură'
+cam = points(new, 1298)
+c = (cam.min(0)+cam.max(0))/2
+a, b = box(1411, material=182)
+assert np.hypot(738-c[1], c[2]) < 6, c
+pin = points(new, 1297)
+c = (pin.min(0)+pin.max(0))/2
+near(967, (-1812, c[1], c[2]), 45, 'pompa de vacuum pe pinion')
+near(1082, (-1820.5, 520, 187), 9, 'furtunul servofrânei la pompa de vacuum')
+near(1207, (-1802, 722, 183), 9, 'furtunul de aerisire la termostat')
+near(975, (-1840, 690, 181), 20, 'furtunul radiatorului la termostat')
+near(1412, (-1836, 772, -73), 12, 'aspirația la pompa ASD')
+for x in np.arange(-1890, -1712, 6):
+    assert (abs(points(new, 1207)[:, 0]-x) < 8).any(), x
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
     assert np.array_equal(points(new, 653, m), points(old, 653, m)), m

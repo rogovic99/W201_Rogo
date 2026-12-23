@@ -149,7 +149,7 @@ def fuel_filter(atlas):
         union_.append(cylinder((-1762, 762, z), (-1762, 764, z), 10, n=24)+cylinder((-1762, 764, z), (-1762, 774, z), 8.8, n=24)+nut((-1762, 774, z), (-1762, 783, z), 16, 1))
     bolt = nut((cx, 757, cz), (cx, 767, cz), 22, 1)+cylinder((cx, 757, cz), (cx, 759, cz), 14, n=32)
     # Furtunul crem ajunge la returul injectorului 1, iar conducta scurtă la pompa de alimentare.
-    cream = pipe([(-1762, 769, 204), (-1762, 774, 190), (-1752, 782, 170), (-1748, 780, 145), (-1744, 775, 124), (-1738, 773.5, 115)], 4.3, 14, 12, 5)
+    cream = pipe([(-1762, 769, 204), (-1761, 776, 192), (-1748, 786, 180), (-1739, 789, 160), (-1738, 786, 130), (-1728, 773, 108), (-1712, 767, 100.5)], 4.3, 14, 12, 5)
     feed = pipe([(-1756, 769, 233), (-1744, 769, 234), (-1741, 756, 236), (-1741, 700, 238), (-1746, 672, 238)], 3.4, 9, 12, 5)
     # Brațul galvanizat și inelul de cauciuc al furtunului 1082.
     arm = CrossSection([[(-1772, 268), (-1786, 280), (-1812, 275), (-1838, 268), (-1838, 257), (-1812, 262), (-1790, 262), (-1776, 258)]])
@@ -157,14 +157,6 @@ def fuel_filter(atlas):
     bracket = flat(arm, 754, 757)
     screw = nut((-1787, 757, 268), (-1787, 763, 268), 10)
     return keep, {CAST: [head], STEEL: union_+[feed], MACHINED: [bolt], YELLOW_HOSE: [cream], GALV: [bracket], ZINC: [screw]}
-
-
-def radiator_hose(atlas):
-    """975: capetele și colierele vechi; între ele furtunul trece peste ventilator, prin fața filtrelor."""
-    keep = [p for p in atlas.parts(975) if p['material'] != RUBBER]
-    route = [(-1797, 684, 47), (-1777, 728, 80), (-1779, 764, 104), (-1812, 772, 134), (-1852, 768, 176), (-1880, 734, 214), (-1889, 703, 252), (-1889, 690, 290), (-1909, 690, 305)]
-    p = smooth_path(route, 5, 24)
-    return keep, {RUBBER: [sweep(p, circle(18, 28))]}
 
 
 def breather(atlas):
@@ -182,7 +174,7 @@ def smooth(t):
 
 
 def update(atlas):
-    for i, (keep, group) in ((820, manifold(atlas)), (651, fuel_filter(atlas)), (975, radiator_hose(atlas))):
+    for i, (keep, group) in ((820, manifold(atlas)), (651, fuel_filter(atlas))):
         put(atlas, i, group, keep)
     breather(atlas)
     put(atlas, 821, egr(), atlas.parts(821))
@@ -192,5 +184,4 @@ def update(atlas):
         820: 'Cinci tuburi late, separate, curbate în S și unite prin punți nervurate, cu capsulă de vacuum; flanșele sunt cele vechi',
         821: 'Galeria veche, cu supapa EGR, burduful și capsula ei de vacuum',
         651: 'Cap turnat cu trei racorduri verticale, șurub central, furtun crem și braț pentru furtunul de vacuum; recipientul este cel vechi',
-        975: 'Furtun care trece prin fața filtrelor, nu peste ele; capetele și colierele sunt cele vechi',
     }
