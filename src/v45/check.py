@@ -67,10 +67,10 @@ rows45 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Nouă materiale noi și indici pe 32 de biți numai unde sunt necesari.
+# 2. Douăsprezece materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
 assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic', 'Plastic turcoaz jojă',
-    'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit']
+    'Tablă de aluminiu oxidată', 'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit', 'Vopsea 355 prăfuită', 'Vopsea neagră mată']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -88,7 +88,8 @@ def odd(atlas, p):
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
-KEPT = {1, 5, 400, 802, 1353, 284, 669, 930, 287, 825, 814, 1356, 797, 806, 817, 1310, 1316, 1322, 1328, 818, 1138, 801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
+DUSTY = next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Vopsea 355 prăfuită')
+KEPT = {95, 971, 972, 1170, 64, 69, 72, 73, 925, 926, 927, 928, 929, 931, 1098, 1101, 1167, 1171, 1, 5, 400, 802, 1353, 284, 669, 930, 287, 825, 814, 1356, 797, 806, 817, 1310, 1316, 1322, 1328, 818, 1138, 801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -109,7 +110,7 @@ import brakes, hydraulics
 for q, i in ((brakes.PORTS[0], 472), (brakes.PORTS[1], 472), *((hydraulics.PORT[k], i) for k, i in (('tur 1', 472), ('tur 2', 472), ('roată stânga', 473), ('roată dreapta', 473), ('punte spate', 475)))):
     near(i, q, 8, 'racord')
     near(1192 if q[0] < -1600 else 1080, q, 12, 'port')
-near(1196, (-1787, 580, 558), 9, 'cablajul în capacul ABS')
+near(1196, np.array([-1787, 580, 558])+hydraulics.SHIFT, 9, 'cablajul în capacul ABS')
 near(1196, (-1208, 754, 505), 9, 'cablajul la cutia de siguranțe')
 near(985, (-1656, 620, 564), 12, 'cablajul bujiilor la releu')
 near(288, (-1630, 620, 564), 12, 'ramificația la releu')
@@ -128,7 +129,7 @@ def joined(i, low, high, step=12):
 joined(473, (-1684, 500, 400), (-1310, 720, 500))
 joined(475, (-1800, 220, 330), (-1050, 460, 420))
 joined(985, (-1650, 570, 150), (-1512, 625, 575), 6)
-joined(1196, (-1700, 680, 440), (-1212, 800, 580), 6)
+joined(1196, (-1700, 680, 440), (-1212, 800, 660), 6)
 
 # 4. Proporțiile citite din fotografii.
 a, b = np.minimum(box(1192, material=0)[0], box(1193)[0]), np.maximum(box(1192)[1], box(1193)[1])
@@ -149,7 +150,7 @@ for m in (210, 185):
     assert len(x) == len(y) and np.array_equal(x[np.lexsort(x.T)], y[np.lexsort(y.T)]), m
 a, b = box(163)
 assert (b-a)[2] > 1.4*(b-a)[0], 'bateria stă transversal'
-wall = points(new, 932, 15)
+wall = points(new, 932, DUSTY)
 wall = wall[wall[:, 2] < 0]
 for i in (40, 71):                                                       # turnul rămâne în compartimentul bateriei
     v = points(new, i)
@@ -221,7 +222,7 @@ for l, r in ((64, 69), (65, 70), (66, 71), (49, 39)):
     (a, b), (c, d) = box(l), box(r)
     assert np.allclose(a[:2], c[:2], atol=.01) and np.allclose(b[:2], d[:2], atol=.01) and np.allclose([a[2], b[2]], [-d[2], -c[2]], atol=.01), (l, r)
 for i in (64, 65, 69, 70):
-    v = points(new, i, 15)
+    v = points(new, i, DUSTY)
     top = v[(abs(v[:, 2]) > 689.5) & (v[:, 1] > 740)]
     assert (top[:, 1] < rail(top[:, 0])+2).all(), (i, 'marginea de sus')
 for i in (65, 70):                                                       # în spatele turnului panoul este cel vechi
@@ -351,4 +352,24 @@ for s in (-1, 1):
 c = points(new, 1354)
 r = np.hypot(c[:, 1]-units.PUMP[0], c[:, 2]-units.PUMP[1])
 assert abs(r.max()-71) < .3 and not ((r > 36) & (r < 58) & (c[:, 0] > -1836)).any(), 'fulia este un disc închis'
+# 14. Radiatorul se vede între traversă și carcasă, chederul e neîntrerupt, iar unitatea ABS stă la locul din fotografii.
+top = points(new, 971, next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Tablă de aluminiu oxidată'))
+panel = points(new, 1170)
+assert panel[(abs(panel[:, 2]) < 280) & (abs(panel[:, 2]) > 40)][:, 0].max() < top[:, 0].min()-5, 'traversa acoperă radiatorul'
+assert points(new, 974)[:, 0].min() > -1988 and top[:, 1].max() < 760
+seal_ = points(new, 933, 14)
+for z in np.arange(-560, 541, 10):
+    assert (abs(seal_[:, 2]-z) < 9).any(), ('cheder întrerupt', z)
+for z, q in ((-200, 0), (0, 0), (300, 0)):
+    w = seal_[abs(seal_[:, 2]-z) < 9]
+    assert w[:, 0].max() < -1125 and 875 < w[:, 1].max() < 884, z
+dome = points(new, 1192, 0)
+dome = dome[dome[:, 1] > dome[:, 1].max()-1].mean(0)
+assert abs(dome[1]-732) < 12 and abs(dome[2]-514) < 45 and abs(dome[0]+1718) < 45, ('domul ABS față de triangulație', dome)
+for i, j in ((69, 64),):                                                  # pasajele rămân simetrice
+    a, b = points(new, i), points(new, j)
+    assert np.allclose(np.sort(a[:, 0]), np.sort(b[:, 0]), atol=.2) and abs(a[:, 2].max()+b[:, 2].min()) < .5
+only = __import__('finish').ONLY
+for i in only:
+    assert np.array_equal(np.sort(points(new, i), 0), np.sort(points(old, i), 0)), ('formă schimbată', i)
 print('OK • racorduri, trasee continue, proporții și vecini păstrați')

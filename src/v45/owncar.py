@@ -14,7 +14,7 @@ YELLOW = dict(name='Etichetă galbenă', doubleSided=True, pbrMetallicRoughness=
 # ---------------------------------------------------------------- tubul de admisie
 def intake():
     """Tub gofrat de la carcasa filtrului în jos, printre filtrul de ulei și unitatea ABS, până lângă radiator."""
-    p = smooth_path([(-1700, 689, 414), (-1775, 687, 419), (-1826, 655, 444), (-1848, 590, 458), (-1866, 545, 452), (-1897, 508, 424)], 2, 45)
+    p = smooth_path([(-1700, 689, 414), (-1722, 689, 412), (-1762, 688, 403), (-1826, 662, 408), (-1858, 598, 420), (-1863, 548, 414), (-1884, 504, 404)], 2, 45)
     d = np.gradient(p, axis=0)
     d /= np.linalg.norm(d, axis=1)[:, None]
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
