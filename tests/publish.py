@@ -63,6 +63,25 @@ with tempfile.TemporaryDirectory() as work:
     (site/'index.html').write_text('x')
     publish.clean(site)
     assert [p.name for p in site.iterdir()] == ['.vercel'] and (site/'.vercel/project.json').is_file()
+# limita se aplică pe tot ce se încarcă din site/, nu pe atlasul necomprimat
+with tempfile.TemporaryDirectory() as work:
+    site, limit = Path(work)/'site', publish.LIMIT
+    for name, count in {'index.html': 60, 'epc/a.png': 39, '.vercel/project.json': 50}.items():
+        (site/name).parent.mkdir(parents=True, exist_ok=True)
+        (site/name).write_bytes(b'x'*count)
+    (Path(work)/'brut.html').write_text(page(17) + 'x'*200, encoding='utf8')
+    try:
+        publish.LIMIT = 100
+        assert publish.weigh(site) == 99, 'se numără tot, în afară de .vercel'
+        publish.check(Path(work)/'brut.html', 17)  # atlasul brut poate depăși limita
+        (site/'epc/b.png').write_bytes(b'x')
+        try:
+            publish.weigh(site)
+            raise SystemExit('un site prea mare trebuia respins')
+        except AssertionError as e:
+            assert 'peste limita Vercel' in str(e), e
+    finally:
+        publish.LIMIT = limit
 # indexarea e oprită implicit și pornită doar la cerere
 keys = lambda c: [h['key'] for h in c['headers'][0]['headers']]
 assert 'X-Robots-Tag' in keys(publish.config()) and 'X-Robots-Tag' not in keys(publish.config(True))
