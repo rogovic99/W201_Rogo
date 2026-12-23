@@ -50,6 +50,8 @@ def manifold(atlas):
         cast.append(rbox((HEAD[k]+8, y-9, z-5), (HEAD[k+1]-8, y+9, z+5), 2.5))
     cast.append(Manifold.batch_hull([box((-1396, 722, 232), (-1304, 736, 236)), box((-1392, 716, 262), (-1318, 728, 268))]))
     cast.append(cylinder((-1355, 728, 250), (-1355, 741, 250), 7, n=20))  # ochiul de pe placa dintre tuburile 4 și 5
+    for x, y, z in ((-1701, 789, 208), (-1487, 789, 208), (-1387, 779, 203)):   # bosajele suportului conductelor și al accelerației
+        cast.append(cylinder((x, 762 if y > 780 else 750, z), (x, y, z), 13, 11, 32))
     bolts = []
     for k in (0, 1, 3):                                                  # urechile cu șurub de pe tuburi
         q = np.array([BOOT[k]+15., TOP[k]+15, 238])
@@ -149,7 +151,7 @@ def fuel_filter(atlas):
         union_.append(cylinder((-1762, 762, z), (-1762, 764, z), 10, n=24)+cylinder((-1762, 764, z), (-1762, 774, z), 8.8, n=24)+nut((-1762, 774, z), (-1762, 783, z), 16, 1))
     bolt = nut((cx, 757, cz), (cx, 767, cz), 22, 1)+cylinder((cx, 757, cz), (cx, 759, cz), 14, n=32)
     # Furtunul crem ajunge la returul injectorului 1, iar conducta scurtă la pompa de alimentare.
-    cream = pipe([(-1762, 769, 204), (-1761, 776, 192), (-1748, 786, 180), (-1739, 789, 160), (-1738, 786, 130), (-1728, 773, 108), (-1712, 767, 100.5)], 4.3, 14, 12, 5)
+    cream = pipe([(-1762, 769, 204), (-1761, 776, 192), (-1749, 786, 180), (-1740.5, 789, 160), (-1740.5, 786, 135), (-1730, 773, 108), (-1712, 767, 100.5)], 4.3, 14, 12, 5)
     feed = pipe([(-1756, 769, 233), (-1744, 769, 234), (-1741, 756, 236), (-1741, 700, 238), (-1746, 672, 238)], 3.4, 9, 12, 5)
     # Brațul galvanizat și inelul de cauciuc al furtunului 1082.
     arm = CrossSection([[(-1772, 268), (-1786, 280), (-1812, 275), (-1838, 268), (-1838, 257), (-1812, 262), (-1790, 262), (-1776, 258)]])
@@ -160,8 +162,8 @@ def fuel_filter(atlas):
 
 
 def breather(atlas):
-    """657 și 800: furtunul de aerisire trece prin golul dintre tuburile 2 și 3."""
-    for i in (657, 800):
+    """657: furtunul de aerisire trece prin golul dintre tuburile 2 și 3."""
+    for i in (657,):
         parts = []
         for p in atlas.parts(i):
             v = atlas.data_of(p)[0]
@@ -180,7 +182,6 @@ def update(atlas):
     put(atlas, 821, egr(), atlas.parts(821))
     return {
         657: 'Mutat cu 17 mm spre față, prin golul dintre tuburile 2 și 3 ale galeriei',
-        800: 'Capătul dinspre filtru mutat cu 17 mm spre față, prin golul dintre tuburile 2 și 3 ale galeriei',
         820: 'Cinci tuburi late, separate, curbate în S și unite prin punți nervurate, cu capsulă de vacuum; flanșele sunt cele vechi',
         821: 'Galeria veche, cu supapa EGR, burduful și capsula ei de vacuum',
         651: 'Cap turnat cu trei racorduri verticale, șurub central, furtun crem și braț pentru furtunul de vacuum; recipientul este cel vechi',

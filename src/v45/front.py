@@ -12,6 +12,7 @@ GREEN = dict(name='Etichetă verde ulei hidraulic', doubleSided=True, pbrMetalli
 GASKET, FACE = 724., -1813.
 CAM = np.array([-1812., 738., 0.])                       # capătul arborelui cu came
 BOTTLE = np.array([-1846., 0., -350.])
+SUCTION = np.array([-1838., 671., -66.])                  # capătul țevii de aspirație, sub pompă
 OUT_T = np.array([-1845., 690., 181.])                   # ieșirea termostatului
 AX = np.array([-1., 0, 0])
 
@@ -101,7 +102,8 @@ def asd_pump():
     port = CAM+AX*42
     out = ray(4)
     lid += cylinder(port+out*14, port+out*50, 7, 9.5, 28)+cylinder(port+out*50, port+out*63, 11, n=32)
-    pressure = pipe([port+out*62, port+out*82, port+out*94+[6, -4, 0], (-1836, 728, 95), (-1826, 705, 88), (-1819.5, 678, 86), (-1819.5, 640, 87), (-1819.5, 575, 87)], 4.6, 12, 14, 4)
+    # Țeava din stânga trece pe sub pompă la furtunul de aspirație; cea din dreapta coboară la racordul furtunului gros.
+    intake = pipe([port+out*62, port+out*82, port+out*94+[6, -4, 0], (-1838, 728, 95), (-1838, 690, 86), (-1838, 672, 62), (-1838, 671, -30), SUCTION], 5.5, 13, 16, 4)
     fittings = [nut(port+out*62, port+out*74, 17)+cylinder(port+out*73, port+out*79, 6.4, 5, 24)]
     side = ray(142)
     base = CAM+AX*19
@@ -109,8 +111,13 @@ def asd_pump():
     fittings.append(nut(base+side*57, base+side*65, 19)+cylinder(base+side*65, base+side*77, 8.5, n=32)+nut(base+side*77, base+side*86, 19))
     eye = base+side*71
     down = np.array([-.25, -.45, -.86])
-    fittings.append(cylinder(eye, eye+down/np.linalg.norm(down)*26, 6, n=24))
-    return {CAST: [flange, lid], MACHINED: [body], STEEL: screws+[pressure], GALV: fittings}, eye+down/np.linalg.norm(down)*18
+    down /= np.linalg.norm(down)
+    fittings.append(cylinder(eye, eye+down*22, 6, n=24))
+    q = np.array([-1856., 722, -112])
+    fittings.append(pipe([eye+down*14, eye+down*34, q+[0, 4, 22], q+[0, 0, 6], q-[0, 0, 4]], 4.6, 10, 14, 4))
+    ferrule = union([nut(q, q-[0, 0, 12], 18), turned([(12, 8.6), (24, 8.6), (25, 11.2), (27, 12), (62, 12), (64, 10.4)], q, (0, 0, -1), 40)])
+    hose = pipe([q-[0, 0, 58], q-[0, 0, 74], (-1850, 735, -222), (-1800, 712, -272), (-1740, 708, -294), (-1640, 706, -297), (-1570, 702, -304), (-1510, 640, -318), (-1484, 540, -322), (-1481, 485, -323)], 10, 34, 22, 6)
+    return {CAST: [flange, lid], MACHINED: [body], STEEL: screws+[intake], GALV: fittings, 200: [ferrule], RUBBER: [hose]}, SUCTION
 
 
 def asd_reservoir(eye):
@@ -124,15 +131,15 @@ def asd_reservoir(eye):
     # Numărul uleiului, așezat pe umărul buteliei spre motor.
     text = []
     for k, ch in enumerate('0009899103'):
-        a = np.radians(-52+(k+(k > 2)*.5+(k > 5)*.5+(k > 7)*.5)*11.2)
+        a = np.radians(66-(k+(k > 2)*.5+(k > 5)*.5+(k > 7)*.5)*11.2)
         rad, tan = np.array([np.sin(a), 0, np.cos(a)]), np.array([np.cos(a), 0, -np.sin(a)])
         slope = np.array([0, 4.7, 0])-rad*6.3
         slope /= np.linalg.norm(slope)
         n = np.cross(tan, slope)
         n = n if n[1] > 0 else -n
         o = c+[0, 702.6, 0]+rad*38.2
-        s, t = (slope, tan) if np.cross(tan, slope)@n > 0 else (slope, -tan)
-        text.append(letters(ch, np.c_[t, s, n, o-t*1.8], 5.6, .5, .16))
+        s, t = -slope, -tan                                          # citit în sensul acelor de ceasornic, cu baza spre capac
+        text.append(letters(ch, np.c_[t, s, n, o+slope*5.8-t*1.8], 5.6, .5, .16))
     cap = turned([(700, 29), (701, 30), (716, 30), (718, 28), (718, 14)], c, up, 72)
     for k in range(20):
         a = 2*np.pi*k/20
@@ -146,7 +153,7 @@ def asd_reservoir(eye):
         cap += cylinder(a, a+[-20, 0, 0], 3.6, n=16)
         sleeves.append(cylinder(a+[-9, 0, 0], a+[-25, 0, 0], 5.6, n=20))
         hoses.append(pipe([a+[-14, 0, 0], a+[-34, 0, 0], *end], 3.4, 10, 12, 5))
-    suction = pipe([foot+[0, -5, -2], foot-[0, 24, 0], (-1846, 512, -330), (-1850, 520, -290), (-1851, 610, -215), (-1846, 692, -140), (-1841, 738, -98), eye], 7.5, 22, 18, 5)
+    suction = pipe([foot+[0, -5, -2], foot-[0, 24, 0], (-1846, 512, -330), (-1850, 520, -290), (-1851, 600, -215), (-1845, 668, -130), eye-[0, 0, 24], eye+[0, 0, 12]], 7.5, 22, 18, 5)
     clamps = [turned([(-4, 7), (-4, 9), (4, 9), (4, 7)], foot-[0, 9, 0], (0, 1, 0), 28)]
     return {'wax': [bottle], 'green': [ring], BLACK: [cap, *sleeves, union(text)], RUBBER: hoses+[suction], GALV: clamps}
 
@@ -267,7 +274,6 @@ def update(atlas):
         798: 'Capac în L, cu brațul din față peste lanțul de distribuție; nervuri, stea și guler ca pe mașina proprietarului',
         801: 'Partea de sus este o masă plană sub garnitura capacului, cu ureche de ridicare; restul carcasei este cel vechi',
         803: 'Corp turnat pe partea stângă a chiulasei, cu ieșire lungă spre față și două racorduri',
-        816: 'Furtunul vechi, fără bucata din față, pe care o înlocuiește furtunul crem',
         967: 'Pompă cu placă rotundă și corp excentric, mutată pe carcasa distribuției, în fața pompei de injecție',
         968: 'Racord în T la furtunul servofrânei; restul traseului este cel vechi',
         975: 'Furtun de la termostat, pe lângă inelul ventilatorului, la radiator; colierul radiatorului este cel vechi',

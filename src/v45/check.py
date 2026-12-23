@@ -67,9 +67,9 @@ rows45 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Cinci materiale noi și indici pe 32 de biți numai unde sunt necesari.
+# 2. Șase materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
-assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic']
+assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic', 'Plastic turcoaz jojă']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -87,7 +87,7 @@ def odd(atlas, p):
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
-KEPT = {801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
+KEPT = {797, 806, 817, 1310, 1316, 1322, 1328, 818, 1138, 801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -192,13 +192,16 @@ def gap(i, j, step=3, reach=25):
 
 
 for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
-                   (820, 657, 3), (820, 817, 3), (820, 1310, 3), (820, 1316, 3), (820, 1322, 3), (820, 1328, 3), (820, 1137, 2), (820, 1138, 2), (820, 800, 3), (820, 655, 1),
-                   (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 2), (975, 968, 1), (975, 651, 5), (975, 972, 1), (975, 808, 3), (975, 1354, 3), (651, 820, 2), (651, 817, 2), (651, 1082, 0),
+                   (820, 657, 3), (820, 817, 3), (820, 1310, 3), (820, 1316, 3), (820, 1322, 3), (820, 1328, 3), (820, 1137, 1), (820, 1138, 1), (820, 800, 3), (820, 655, 1),
+                   (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 2), (975, 968, 1), (975, 651, 5), (975, 972, 1), (975, 808, 3), (975, 1354, 3), (651, 820, 2), (651, 817, 1), (651, 1082, 0),
                    (1204, 1006, 2), (1204, 70, 1), (1204, 473, 2), (1206, 1006, 1), (1207, 0, 3), (1207, 1, 3), (1207, 1006, 2), (1006, 69, 5), (1006, 70, 3), (1006, 621, 3),
                    (1008, 621, 1), (1008, 627, 1), (1009, 70, 3), (1205, 933, 5),
                    (1411, 972, 2), (1411, 806, 3), (1411, 808, 2), (1411, 1343, 2), (1411, 804, 2), (1412, 1207, 2), (1412, 0, 3), (1412, 1, 3), (1412, 621, 2), (1412, 1171, 2), (1412, 972, 2), (1412, 808, 2),
-                   (967, 808, 1), (967, 1354, 1), (967, 972, 2), (967, 1344, .5), (1082, 1344, 1), (1082, 1207, 2), (1082, 798, 1), (1082, 801, .5), (1207, 718, 2), (1207, 972, 1), (1207, 1411, 5),
-                   (798, 1299, .3), (798, 1298, .3), (798, 817, 2), (798, 651, 0), (803, 651, 1), (803, 384, 3), (986, 798, 0)):
+                   (967, 808, 1), (967, 1354, 1), (967, 972, 2), (967, 1344, .5), (1082, 1344, 1), (1082, 1207, 2), (1082, 798, 1), (1082, 801, .5), (1207, 718, 2), (1207, 1411, 5),
+                   (798, 1299, .3), (798, 1298, .3), (798, 817, 2), (798, 651, 0), (803, 651, 1), (803, 384, 3), (986, 798, 0),
+                   (817, 798, 2), (1310, 817, 1), (1316, 1310, 1), (1316, 817, 1), (1322, 1138, .5), (1328, 819, .5), (1328, 1136, 1), (1322, 1136, 1), (1322, 1135, 1), (817, 800, 1), (1310, 800, 1), (1316, 800, 1),
+                   (816, 817, 1), (816, 1310, 1), (816, 1316, 1), (816, 1322, 1), (816, 1328, 1), (816, 1136, 1), (818, 800, 2), (818, 657, 1), (818, 651, 2), (806, 972, 3), (972, 1411, 2), (972, 808, 3), (972, 975, 1), (823, 1411, 2), (823, 284, 1), (823, 976, 2), (823, 0, 2), (823, 1412, 2), (1411, 1207, 3), (1411, 1204, 2), (1411, 669, 1), (1411, 1412, 0),
+                   (1134, 655, 5), (1134, 718, 5), (1136, 718, 5), (797, 718, 5), (1134, 287, 1), (1134, 288, 1), (1134, 1082, 1), (1134, 933, 1), (1137, 820, 1)):
     d = gap(i, j)
     assert d >= least, ('distanță', i, j, round(d, 1))
 # 6. Turnurile: axul din fotografie, simetria și marginea de lângă aripă.
@@ -230,6 +233,7 @@ assert np.hypot(v[:, 0]-CX, abs(v[:, 2])-CZ).min() > TOP_R+1, 'conducta trece pe
 joined(473, (-1600, 690, 430), (-1330, 710, 480))
 joined(473, (-1575, 690, -480), (-1330, 710, -430))
 # 7. Galeria: flanșele vechi, tuburi separate, capete în manșoane; supapa EGR și capul filtrului.
+import front
 import intake
 assert np.array_equal(points(new, 820, 3), points(old, 820, 3)), 'șuruburile galeriei'
 for i, fresh_ in ((820, (183, 17, 14)), (821, (182, 14)), (651, (0, 17, 183, 155)), (975, (14,))):   # corpurile noi sunt închise
@@ -266,9 +270,30 @@ near(967, (-1812, c[1], c[2]), 45, 'pompa de vacuum pe pinion')
 near(1082, (-1820.5, 520, 187), 9, 'furtunul servofrânei la pompa de vacuum')
 near(1207, (-1802, 722, 183), 9, 'furtunul de aerisire la termostat')
 near(975, (-1840, 690, 181), 20, 'furtunul radiatorului la termostat')
-near(1412, (-1836, 772, -73), 12, 'aspirația la pompa ASD')
+near(1412, front.SUCTION, 9, 'aspirația la pompa ASD')
 for x in np.arange(-1890, -1712, 6):
     assert (abs(points(new, 1207)[:, 0]-x) < 8).any(), x
+# 10. Conductele: continue de la injector la pompă, la aceeași distanță de coliere; furtunurile textile închid arcul; cablul ajunge la pârghie.
+import injection
+for k, i in enumerate(injection.LINES):
+    old_, new_ = points(old, i), points(new, i)
+    assert np.allclose([old_.min(0)[1], old_[old_[:, 1] < 590].mean(0)[0]], [new_.min(0)[1], new_[new_[:, 1] < 590].mean(0)[0]], atol=1.5), i
+    near(i, (injection.HEAD[k], 797, 116), 4, 'conducta la injector')
+    v = points(new, i)
+    for y in range(600, 795, 5):
+        assert (abs(v[:, 1]-y) < 12).any(), ('conductă întreruptă', i, y)
+    near(815 if k == 0 else (1305, 1311, 1317, 1323)[k-1], (injection.HEAD[k], 778, 105), 8, 'injectorul')
+    assert v[:, 1].max() < 842, i
+v = points(new, 816, 155)
+for a, b in zip(injection.HEAD[:-1], injection.HEAD[1:]):
+    for x in np.arange(a+18, b-16, 6):
+        assert (abs(v[:, 0]-x) < 5).any(), ('retur', x)
+near(1136, (-1370, 804.5, 122), 5, 'cablul în pârghie')
+near(1134, (-1370, 804.5, 122), 5, 'cablul în pârghie')
+near(1134, (-994, 727, 304), 6, 'cablul la pedală')
+near(923, (-994, 727, 304), 9, 'cablul la pedală')
+for x in np.arange(-1330, -1000, 6):
+    assert (abs(points(new, 1134)[:, 0]-x) < 6).any(), x
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
     assert np.array_equal(points(new, 653, m), points(old, 653, m)), m

@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–270.
+"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–273.
 
 blender -b src/v44/generated/W201_V44.blend --disable-autoexec --python-exit-code 1 -P src/v45/studio.py [-- --fara-randari]
 """
@@ -188,5 +188,11 @@ mounted = select(*FRONT)+[find(i) for i in (793, 797, 804, 808, 809, 384, 383)]
 render('269   Fața motorului', (-1.8, -.06, .62), (-2.4, -.5, .7), .72, 'Fata_motorului.png', 1200)
 mounted = select(1411, 798)
 render('270   Pompa hidraulică ASD', (-1.83, 0, .75), (-2, -.4, 1.5), .3, 'Pompa_ASD.png', 1000)
+mounted = select(817, 1310, 1316, 1322, 1328, 818, 816, 800, 798, 820, 651)+[find(i) for i in (797, 815)]
+render('271   Conductele de injecție și suportul lor', (-1.59, -.14, .77), (-2.15, -.09, 1.78), .36, 'Conducte_injectie.png', 1200)
+mounted = select(1134, 1135, 1136, 1137, 1138, 820, 798, 1322, 1328, 797)
+render('272   Mecanismul accelerației', (-1.35, -.19, .8), (-2.15, -.09, 1.78), .24, 'Acceleratie.png', 1200)
+mounted = select(806, 972, 823, 1207, 1411, 1412, 975, 801, 798)
+render('273   Ventilatorul, carcasa și joja', (-1.86, 0, .62), (-2.9, -.45, 1.35), .72, 'Ventilator.png', 1200)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V45.blend'),compress=True)
