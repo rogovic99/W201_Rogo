@@ -66,9 +66,9 @@ rows45 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Două materiale noi și indici pe 32 de biți numai unde sunt necesari.
+# 2. Patru materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
-assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă']
+assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -86,7 +86,7 @@ def odd(atlas, p):
 
 # Nodurile care păstrează geometrie veche sau doar mută vârfuri nu intră aici; piesele noi sunt închise.
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
-KEPT = {657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
+KEPT = {1009, 1010, 1207, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
 for i in sorted(changed-KEPT):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
@@ -192,7 +192,9 @@ def gap(i, j, step=3, reach=25):
 
 for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
                    (820, 657, 3), (820, 817, 3), (820, 1310, 3), (820, 1316, 3), (820, 1322, 3), (820, 1328, 3), (820, 1137, 2), (820, 1138, 2), (820, 800, 3), (820, 655, 1),
-                   (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 1), (975, 968, 1), (975, 651, 5), (651, 820, 2), (651, 817, 5), (651, 1082, 0)):
+                   (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 1), (975, 968, 1), (975, 651, 5), (651, 820, 2), (651, 817, 5), (651, 1082, 0),
+                   (1204, 1006, 2), (1204, 70, 1), (1204, 473, 2), (1206, 1006, 1), (1207, 0, 3), (1207, 1, 3), (1207, 1006, 2), (1006, 69, 5), (1006, 70, 3), (1006, 621, 3),
+                   (1008, 621, 1), (1008, 627, 1), (1009, 70, 3), (1205, 933, 5)):
     d = gap(i, j)
     assert d >= least, ('distanță', i, j, round(d, 1))
 # 6. Turnurile: axul din fotografie, simetria și marginea de lângă aripă.
@@ -222,7 +224,7 @@ v = points(new, 473, 3)
 v = v[(v[:, 1] > 690) & (abs(v[:, 0]-CX) < 70)]
 assert np.hypot(v[:, 0]-CX, abs(v[:, 2])-CZ).min() > TOP_R+1, 'conducta trece pe lângă turn'
 joined(473, (-1600, 690, 430), (-1330, 710, 480))
-joined(473, (-1600, 690, -480), (-1330, 710, -430))
+joined(473, (-1575, 690, -480), (-1330, 710, -430))
 # 7. Galeria: flanșele vechi, tuburi separate, capete în manșoane; supapa EGR și capul filtrului.
 import intake
 assert np.array_equal(points(new, 820, 3), points(old, 820, 3)), 'șuruburile galeriei'
@@ -237,6 +239,14 @@ for x in intake.BOOT:
 near(821, (-1586, 662, -168), 24, 'burduful EGR pe galerie')
 assert box(821)[1][1] < box(798)[1][1]+25, 'supapa EGR nu depășește mult capacul'
 assert all(p['material'] != 190 for p in new.parts(820)), 'interior vechi rămas în galerie'
+# 8. Vasele: proporțiile din 42986 și 53873, conducta de frână continuă prin spatele vasului.
+a, b = box(1204)
+assert 1.15 < (b[2]-a[2])/(b[1]-a[1])/1.45 < 1.35, (b-a)
+a, b = box(1006)
+assert 1.9 < (b[1]-a[1])/(b[2]-a[2]) < 2.2 and 2.0 < (b[1]-a[1])/(b[0]-a[0]) < 2.4, (b-a)
+v = points(new, 473, 3)
+for y in range(465, 695, 6):
+    assert (np.hypot(v[:, 0]+1583, v[:, 2]+452) < 70)[abs(v[:, 1]-y) < 45].any(), y
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
     assert np.array_equal(points(new, 653, m), points(old, 653, m)), m

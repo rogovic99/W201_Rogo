@@ -22,6 +22,8 @@ GROUPS = [
     ('Bateria și compartimentul ei', (163, 164, 165, 166, 427), OWN),
     ('Capacul motorului', (798, 799), OWN),
     ('Galeriile, supapa EGR și filtrul de motorină', (820, 821, 651, 975, 657, 800), f'{CMP} 25388 și 26816, {OWN}'),
+    ('Vasul de expansiune', (1204, 1205, 1206, 1207), f'{CMP} 42986 și 53871, {OWN}'),
+    ('Rezervorul spălătorului', (1006, 1007, 1008, 1009, 1010), f'{CMP} 53873, {OWN}'),
 ]
 
 
