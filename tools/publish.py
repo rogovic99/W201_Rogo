@@ -11,7 +11,8 @@ site/ conține index.html, vercel.json, robots.txt și imaginile din atlas:
 galerie/ (randările, WebP, plus miniaturi) și epc/ (planșele PNG, neschimbate),
 descărcate doar când sunt deschise. Interfața din tools/web/ui se pune acum,
 prin tools/ui.py. Modelul din index.html este comprimat cu
-meshopt și verificat vârf cu vârf de tools/web/optimize.mjs. Atlasul din
+meshopt și verificat vârf cu vârf de tools/web/optimize.mjs. Limita Vercel se
+aplică pe totalul din site/, nu pe atlasul necomprimat. Atlasul din
 releases/ sau generated rămâne neatins. Nu copiază Blender, USDZ, EPC brut,
 referințe sau fotografii. site/ este ignorat de Git.
 
@@ -46,7 +47,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 SITE = ROOT / 'site'
 WEB = Path(__file__).resolve().parent / 'web'
 MARK = '<script>window.W201='
-LIMIT = 100 * 1024 * 1024  # prag prudent pentru un singur fișier încărcat prin CLI
+LIMIT = 100 * 10**6  # Vercel Hobby: 100 MB pentru toate fișierele unei încărcări
 
 VERCEL = {
     'cleanUrls': True,
@@ -118,15 +119,23 @@ def atlas(version, force=False):
 
 
 def check(html, version):
-    """Controale minime înainte de publicare. Ridică AssertionError."""
-    size = html.stat().st_size
-    assert size < LIMIT, f'atlasul are {size/2**20:.1f} MB, peste pragul de {LIMIT/2**20:.0f} MB'
+    """Controale minime înainte de publicare. Ridică AssertionError.
+
+    Mărimea nu se verifică aici: atlasul necomprimat nu se încarcă. Vezi weigh.
+    """
     text = html.read_text(encoding='utf8')
     assert f'<title>W201 Atlas V{version} ' in text, f'titlul nu indică V{version}'
     assert '<script>window.W201=' in text, 'lipsește modelul înglobat'
     # VIN Mercedes W201: WDB201 urmat de 8 caractere; nu trebuie să apară în clar
     vin = re.findall(r'WDB201[0-9A-HJ-NPR-Z]{8}', text)
     assert not vin, f'atlasul conține {len(vin)} identificatori de vehicul în clar'
+
+
+def weigh(site):
+    """Octeții din site/ care ajung pe Vercel. Ridică AssertionError peste limita planului."""
+    size = sum(p.stat().st_size for p in site.rglob('*')
+               if p.is_file() and p.relative_to(site).parts[0] != '.vercel')
+    assert size < LIMIT, f'site/ are {size/1e6:.1f} MB, peste limita Vercel de {LIMIT/1e6:.0f} MB'
     return size
 
 
@@ -193,7 +202,8 @@ def main():
     args = parser.parse_args()
     version = args.versiune or versions()[-1]
     path = atlas(version, args.rebuild)
-    size = check(path, version)
+    check(path, version)
+    size = path.stat().st_size
     head, data, tail, files = split(path.read_text(encoding='utf8'))
     head, tail = ui.dress(head, tail, *ui.build())
     report = compress(data)
@@ -207,11 +217,13 @@ def main():
     (SITE / 'vercel.json').write_text(json.dumps(config(args.indexare), indent=2) + '\n', encoding='utf8')
     (SITE / 'robots.txt').write_text('User-agent: *\n' + ('Allow: /' if args.indexare else 'Disallow: /') + '\n',
                                      encoding='utf8')
+    total = weigh(SITE)
     print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html '
           f'{size/1e6:.1f} → {(SITE / "index.html").stat().st_size/1e6:.1f} MB • '
           f'{len(files)} imagini separate, {sum(map(len, files.values()))/1e6:.1f} MB')
     print(f'Model verificat: {report["piese"]} piese, {report["triunghiuri"]} triunghiuri, '
           f'abatere maximă {report["abatere_mm"]} mm și {report["normala_grade"]}° la normale')
+    print(f'Total de încărcat: {total/1e6:.1f} din {LIMIT/1e6:.0f} MB')
     print('Publicare: npx vercel@latest deploy site --project w201-atlas --prod')
 
 
