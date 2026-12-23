@@ -123,7 +123,8 @@ def egr():
         can -= cylinder(neck+d*9+e*19, neck+d*9+e*30, 5.5, n=16)
     tip = neck+d*40
     nipple = cylinder(tip+[0, 8, 0], tip+[0, 24, 0], 3, n=12)
-    hose = pipe([tip+[0, 18, 0], tip+[2, 30, 1], tip+[22, 34, 16], (-1332, 789, -160), (-1300, 776, -146)], 4.2, 12, 12, 5)
+    hose = pipe([tip+[0, 18, 0], tip+[2, 30, 1], tip+[14, 34, -14], (-1376, 770, -262), (-1352, 742, -304), (-1330, 737, -318), (-1312, 742, -314)], 4.2, 14, 12, 5)
+    hose += cylinder((-1331, 727, -317.5), (-1331, 737, -317.5), 4.2, n=16)+rbox((-1341, 720, -324), (-1319, 729, -311), 2)   # ramificația în T de lângă conectorul albastru
     lugs = [ring_(p[-1]-d*2, d), ring_(dense[np.searchsorted(t, 5)], [0, 1, 0])]
     lugs.append(nut(a-d*2+[0, 0, -18], a-d*2+[0, 0, -30], 9))
     return {BROWN: [body+arm+foot, base], MACHINED: [tube, bellows, can, nipple]+lugs, ZINC: [nut(screw, screw+[0, 0, 7], 11)], RUBBER: [hose]}

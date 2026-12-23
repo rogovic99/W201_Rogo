@@ -28,6 +28,7 @@ GROUPS = [
     ('Cablajele motorului', (284, 287, 289), OWN),
     ('Aerisirea carterului', (657, 800), OWN),
     ('Filtrul de ulei', (824, 825), f'{CMP} 25364 (601 184 06 02), {OWN}'),
+    ('Peretele din fața ventilatorului și conducta de încălzire', (669, 930), OWN),
     ('Rezervorul servodirecției', (384, 1356, 814), OWN),
     ('Vasul de expansiune', (1204, 1205, 1206, 1207), f'{CMP} 42986 și 53871, {OWN}'),
     ('Pompa de vacuum și traseele ei', (967, 968, 1082), f'{CMP} 25361, {OWN}'),
