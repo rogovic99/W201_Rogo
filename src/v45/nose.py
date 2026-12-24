@@ -9,7 +9,10 @@ from cooling import crest
 
 TOP = dict(name='Tablă de aluminiu oxidată', pbrMetallicRoughness=dict(baseColorFactor=[.56, .52, .46, 1], metallicFactor=.25, roughnessFactor=.72))
 REAR = -1989.                                              # muchia din spate a traversei, înaintea radiatorului
-Y = 758.                                                   # fața de sus a plăcii radiatorului
+Y = 708.                                                   # fața de sus a plăcii radiatorului: 702-706 triangulat în cinci puncte
+SEAL = 752.                                                # cordonul 974 stă sus, pe muchia traversei
+WIDE = 1.075                                               # capetele radiatorului sunt la circa z 330-345, nu 305
+
 
 
 def clipped(atlas, p, planes):
@@ -145,41 +148,47 @@ LABEL_GREY = 183
 
 def radiator():
     """Placa de sus cu margini îndoite, găuri ovale și cleme la capete."""
-    cap = rbox((-1976, 737, -297), (-1931.5, Y, 297), 1.6)-box((-1974.6, 700, -300), (-1932.9, Y-1.4, 300))
-    for z in (-196, -20, 178):
+    cap = rbox((-1976, Y-21, -319), (-1931.5, Y, 319), 1.6)-box((-1974.6, Y-60, -322), (-1932.9, Y-1.4, 322))
+    for z in (-217, 178):
         cap -= hull([(x, y, z+dz) for y in (Y-4, Y+4) for a in np.linspace(0, 2*np.pi, 17)[:-1] for x, dz in [(-1954+5.5*np.cos(a), 3.6*np.sin(a))]])
     for s in (-1, 1):
         for x in (-1970, -1962, -1954, -1946, -1938):
-            cap -= box((x-2.4, Y-3, 288*s-5), (x+2.4, Y+3, 288*s+5))
-        cap -= box((-1936, Y-9, 120*s-13), (-1925, Y+3, 120*s+13))        # crestăturile agrafelor
+            cap -= box((x-2.4, Y-3, 309*s-5), (x+2.4, Y+3, 309*s+5))
+    for z in CLAMPS:                                                    # crestăturile agrafelor
+        cap -= box((-1936, Y-9, z-13), (-1925, Y+3, z+13))
+    for z in (-248, -150, -40, 114, 263):                               # fante înguste pe muchia din spate
+        cap -= box((-1941, Y-3, z-1.5), (-1925, Y+3, z+1.5))
     ends = []
     for s in (-1, 1):
-        z0, z1 = sorted((297.5*s, 305*s))
-        ends.append(rbox((-1967, 744.5, z0), (-1927, Y+4, z1), 1.6))
-    dark = [rbox((-1972, 726, -296), (-1935, Y-4, 296), 2)]
+        z0, z1 = sorted((319.5*s, 328*s))
+        ends.append(rbox((-1978, Y-14, z0), (-1925, Y+5, z1), 1.6))
+    dark = [rbox((-1972, Y-32, -318), (-1935, Y-4, 318), 2)]
     return {'top': [cap], GALV: ends, BLACK: dark}
 
 
 def strip():
     """Profilul 134: cordon tubular pe muchia din față a radiatorului, ținut de două cleme."""
     t = np.linspace(0, 2*np.pi, 17)[:-1]
-    ring = [(-1981.6+3.9*np.cos(a), Y+3.5+4.2*np.sin(a)) for a in t]
+    ring = [(-1981.6+3.9*np.cos(a), SEAL+3.5+4.2*np.sin(a)) for a in t]
     cord = CrossSection([ring])
     if cord.area() < 1:
         cord = CrossSection([ring[::-1]])
-    foot = CrossSection([[(-1982.6, Y-13), (-1977, Y-13), (-1977, Y+1), (-1982.6, Y+1)]])
+    foot = CrossSection([[(-1982.6, SEAL-44), (-1977, SEAL-44), (-1977, SEAL+1), (-1982.6, SEAL+1)]])
     body = (cord+foot).extrude(556).transform(np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -278]], float))
     clips = []
-    for z in (-238, 232):
-        clips += [box((-1986.8, Y-10, z-11), (-1985.8, Y+8.8, z+11)), box((-1986.8, Y+7.9, z-11), (-1970, Y+8.8, z+11)), hull([(x, y, z+d) for d in (-11, 11) for x, y in ((-1971, Y+8.8), (-1970, Y+8.8), (-1966, Y+.4), (-1967, Y+.4))])]
+    for z in (-205, 167):
+        clips += [box((-1986.8, SEAL-10, z-11), (-1985.8, SEAL+8.8, z+11)), box((-1986.8, SEAL+7.9, z-11), (-1970, SEAL+8.8, z+11)), hull([(x, y, z+d) for d in (-11, 11) for x, y in ((-1971, SEAL+8.8), (-1970, SEAL+8.8), (-1966, SEAL-12), (-1967, SEAL-12))])]
     return {RUBBER: [body], SATIN: [union(clips)]}
+
+
+CLAMPS = (-150, 205)
 
 
 def clamps():
     """Agrafele 74, de la placa radiatorului peste puntea carcasei."""
     out = []
-    for z in (-120, 120):
-        h = float(crest(z))
+    for z in CLAMPS:
+        h = float(crest(z)) if z < 60 else 704.
         for (a, b) in (((-1940, Y+.4), (-1931, Y+.4)), ((-1931, Y+.4), (-1927, h+5)), ((-1927, h+5), (-1906, h+4)), ((-1906, h+4), (-1901, h+.3))):
             d = np.array([b[0]-a[0], b[1]-a[1]])
             m = np.array([-d[1], d[0]])/np.linalg.norm(d)*1.3
@@ -205,12 +214,45 @@ def cable(atlas):
 CABLE_PATH = [(-1994, 787, 225), (-1994, 786.5, 262), (-1983, 788.5, 290), (-1960, 779, 324), (-1936, 757, 364), (-1911, 751, 420), (-1895, 753, 480), (-1882, 752, 540), (-1864, 744, 590), (-1830, 740, 616), (-1790, 739, 621.5), (-1745, 743, 622)]
 
 
+def core(atlas, i=971):
+    """Miezul și bazinele vechi, aduse la înălțimea și lățimea din fotografii."""
+    out = []
+    for p in atlas.parts(i):
+        v = atlas.data_of(p)[0].copy()
+        v[:, 1] = 286+(v[:, 1]-286)*(Y-26-286)/(744-286)
+        v[:, 2] *= WIDE*.94
+        out.append(atlas.place(p, v))
+    return out
+
+
+NECK = np.array([[-1952., 640, 346], [-1949, 664, 356], [-1936, 690, 366], [-1925, 706, 371]])      # gâtul bazinului, spre furtunul de sus
+
+
+def neck(atlas):
+    """1358: gâtul de sus pornește din capătul bazinului și urcă oblic; restul este neschimbat."""
+    keep = []
+    for p in atlas.parts(1358):
+        v, _, f, *_ = atlas.data_of(p)
+        k = v[f].mean(1)[:, 1] < 600
+        if k.any():
+            keep.append(atlas.keep(p, k))
+    d = NECK[-1]-NECK[-2]
+    d /= np.linalg.norm(d)
+    tube = pipe(NECK, 16, 20, 32, 5)
+    root = hull([(x, y, z) for x in (-1978, -1932) for y, z in ((600, 330), (672, 330), (655, 366), (600, 358))])
+    fin = hull([(x, y, z) for x in (-1986, -1984) for y, z in ((676, 326), (704, 326), (704, 344), (668, 374))])
+    return keep, {185: [union([root, tube, fin])], RUBBER: []}
+
+
 def update(atlas):
     top = len(atlas.g['materials'])
     atlas.g['materials'].append(TOP)
     keep, group = crossmember(atlas)
     put(atlas, 1170, group, keep)
-    put(atlas, 971, {top if m == 'top' else m: s for m, s in radiator().items()}, atlas.parts(971))
+    put(atlas, 971, {top if m == 'top' else m: s for m, s in radiator().items()}, core(atlas))
+    atlas.g['meshes'][atlas.g['nodes'][1357]['mesh']]['primitives'] = core(atlas, 1357)
+    keep, group = neck(atlas)
+    put(atlas, 1358, {m: g for m, g in group.items() if g}, keep)
     put(atlas, 974, strip())
     put(atlas, 972, {SATIN: clamps()}, atlas.parts(972))
     cable(atlas)
@@ -224,7 +266,9 @@ def update(atlas):
         95: 'Cablul trece pe traversă și pe sub marginea panoului de peste far',
         1101: 'Panou lat peste faruri, cu prag, bușon galben, gaură pătrată și locaș rotund cu tampon',
         1171: 'Au rămas stâlpii; arcul din spatele farurilor nu există pe mașină',
-        971: 'Placă de aluminiu deasupra, cu găuri și cleme la capete; miezul și bazinele sunt cele vechi',
+        971: 'Placă de aluminiu deasupra, cu găuri și cleme la capete; miezul și bazinele vechi, la înălțimea și lățimea triangulate',
+        1357: 'Lamelele vechi, la înălțimea și lățimea triangulate',
+        1358: 'Gâtul de sus pornește oblic din capătul bazinului, ca în fotografii; cel de jos este neschimbat',
         974: 'Cordon de cauciuc pe muchia din față a radiatorului, cu două cleme',
         1170: 'Se oprește înaintea radiatorului, cu buză îndoită; plăcuța a trecut pe partea dreaptă și nu are text',
     }

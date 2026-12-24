@@ -2,15 +2,18 @@
 
 0–5, 827, 1350, 1353: alternatorul Bosch 0120489323 cu fulia diesel 601 155 01 15 (piesele 54198 și 42738; planșa 54/030).
 383, 1354, 395, 400: pompa Vickers de servodirecție (42720), fulia 201 460 04 79 de la un 190 D (25372) și planșa 46/060.
-802: racordul de aspirație al pompei de apă, la care ajung furtunul radiatorului și returul încălzirii (planșa 83/180, poziția 24).
-Proporțiile vin din fotografii. Cotele, suportul alternatorului și racordul pompei de apă sunt estimate.
+Proporțiile vin din fotografii. Cotele și suportul alternatorului sunt estimate. Alternatorul este
+desenat pe axa veche și mutat în drive.py.
 """
 from bay import *
+from engine import body
 from manifold3d import Mesh
 
 Y, Z = 500., -225.                       # axa alternatorului
 EYES = ((570., -184.), (430., -184.))    # prinderile lui, spre motor
-PUMP = (583.4, 260.)                     # axa pompei de servodirecție
+PUMP = (591.1, 289.2)                    # axa pompei de servodirecție, în reperul caroseriei (13.10-342/6); pompa stă dreaptă
+PUMP_SHIFT = np.array([0, 7.7, 29.2])
+ALTERNATOR = np.array([0, 444.65-500, -183.87+225])       # din locul vechi în cel din desenul curelei, reperul motorului
 X = (1, 0, 0)
 
 
@@ -122,6 +125,14 @@ def terminals():
     return {5: [stud], STEEL: [nuts, ring]}, {6: [shell]}
 
 
+def away(atlas, p):
+    """Capătul din dreapta trece prin spatele turnului lățit, cu tot cu fișa lui."""
+    v = atlas.data_of(p)[0].copy()
+    t = np.clip((-428-v[:, 2])/42, 0, 1)
+    v[:, 0] += 46*t*t*(3-2*t)*(v[:, 1] > 440)
+    return atlas.place(p, v)
+
+
 def cable(atlas):
     keep = []
     for p in atlas.parts(5):
@@ -130,8 +141,9 @@ def cable(atlas):
         if m.any():
             keep.append(atlas.keep(p, m))
     v = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(5)])
+    keep = [away(atlas, p) for p in keep]
     start = v[(v[:, 0] > -1604) & (v[:, 0] < -1592)].mean(0)
-    plug, stud = np.array([-1637, *PLUG_AT]), np.array([-1647, *STUD])
+    plug, stud = body(np.array([-1637, *PLUG_AT])+ALTERNATOR), body(np.array([-1647, *STUD])+ALTERNATOR)
     out = pipe([start+[4, 0, 0], start+[-10, 6, 2], plug+[18, -14, -4], plug+[8, -2, 0], plug+[1, 0, 0]], 5, 10, 16, 3)
     out += pipe([start+[2, 2, 2], start+[-8, 18, 14], stud+[18, 6, 6], stud+[4, 13, 3], stud+[-1.5, 8, 1]], 3, 9, 14, 3)
     out += pipe([start+[-13, 2, 1], start+[2, 0, 0], start+[24, 0, 0]], 9, 9, 20, 3)          # manșonul peste ramificație
@@ -140,7 +152,7 @@ def cable(atlas):
 
 def bracket():
     """Suport turnat, estimat: limbile intră între urechile alternatorului și se prind de bloc printr-o talpă cu patru șuruburi."""
-    cast = rbox((-1771, 408, -112), (-1692, 592, -104.4), 7, 2)-rbox((-1748, 452, -130), (-1710, 548, -100), 10, 2)
+    cast = rbox((-1771, Y-92, -112), (-1692, Y+92, -104.4), 7, 2)-rbox((-1748, Y-48, -130), (-1710, Y+48, -100), 10, 2)
     bolts = Manifold()
     for y, z in EYES:
         s = np.sign(y-Y)
@@ -148,7 +160,7 @@ def bracket():
         cast += hull([(-1752, y-s*4, z+16), (-1752, y+s*8, z+16), (-1752, y-s*4, -106), (-1752, y+s*8, -106), (-1700, y-s*4, -108), (-1700, y+s*8, -108)])
         cast -= cyl(-1780, -1745, y, z, 5.4)
         bolts += cyl(-1801, -1733, y, z, 5)+cyl(-1808, -1800.5, y, z, 8.5, 6)+cyl(-1733.8, -1726, y, z, 8.5, 6)+cyl(-1800.2, -1798.2, y, z, 10.5, 28)
-    for y in (424, 576):
+    for y in (Y-76, Y+76):
         bolts += cylinder((-1702, y, -112.5), (-1702, y, -118), 7, n=6)+cylinder((-1702, y, -111.5), (-1702, y, -113), 9, n=28)
     return {ALU: [cast], STEEL: [bolts]}
 
@@ -170,25 +182,25 @@ def pump():
     for k in range(6):                                                           # nervurile gâtului conic
         a = k*np.pi/3+.3
         body += hull([(x, y+r*np.sin(a)+d*np.cos(a), z+r*np.cos(a)-d*np.sin(a)) for x, r in ((-1830, 13), (-1828, 16), (-1806, 38), (-1805, 12)) for d in (-1.8, 1.8)])
-    body += hull([(x, *q) for x in (-1800, -1766) for q in ((604, 296), (604, 318), (617.2, 288), (617.2, 330))])          # scaunul rezervorului
-    body += cylinder((-1764, 552, 292), (-1764, 552, 313), 13, 14, 36)            # ieșirea de presiune, spre exterior
-    body += cylinder((-1786, 556, 292), (-1786, 556, 307), 7, n=24)
+    body += hull([(x, *q) for x in (-1800, -1766) for q in ((y+20, z+20), (y+20, z+42), (y+34, z+10), (y+34, z+52))])          # scaunul rezervorului
+    body += cylinder((-1764, y-31.4, z+32), (-1764, y-31.4, z+53), 13, 14, 36)            # ieșirea de presiune, spre exterior
+    body += cylinder((-1786, y-27.4, z+32), (-1786, y-27.4, z+47), 7, n=24)
     body += cyl(-1754, -1750, y, z, 24)
-    for q in (548, 612):                                                          # urechile spre bloc
-        body += hull([(x, q+a, b) for x in (-1800, -1784) for a in (-8, 8) for b in (224, 206)])
+    for q in (y-35, y+29):                                                        # urechile spre bloc
+        body += hull([(x, q+a, z+b) for x in (-1800, -1784) for a in (-8, 8) for b in (-36, -54)])
     body -= cyl(-1803.4, -1767.6, y, z, 36.6, 72)+cyl(-1840, -1740, y, z, 10.2)
     bolts = Manifold()
     for a in (-31.5, 31.5):
         for b in (-31.5, 31.5):
             bolts += cyl(-1812, -1806, y+a, z+b, 7, 6)+cyl(-1807, -1805.8, y+a, z+b, 8.4, 24)
-    for q in (548, 612):
-        bolts += cylinder((-1792, q, 206.5), (-1792, q, 200), 4.8, n=20)
+    for q in (y-35, y+29):
+        bolts += cylinder((-1792, q, z-53.5), (-1792, q, z-60), 4.8, n=20)
     shaft = cyl(-1840, -1753, y, z, 9.8)+turned([(-1836, .5), (-1836, 32), (-1832.4, 32), (-1832.4, .5)], (0, y, z), X, 60)
     for k in range(6):
         a = k*np.pi/3
         shaft -= cylinder((-1840, y+27*np.sin(a), z+27*np.cos(a)), (-1830, y+27*np.sin(a), z+27*np.cos(a)), 2.6, n=16)
-    plate = rbox((-1790, 566, 301.8), (-1760, 583, 303), 2, 2)
-    marks = [box((-1787, q, 303), (-1787+w, q+1, 303.3)) for q, w in ((578.5, 22), (574.5, 14), (570, 24))]
+    plate = rbox((-1790, y-17.4, z+41.8), (-1760, y-.4, z+43), 2, 2)
+    marks = [box((-1787, y+q-583.4, z+43), (-1787+w, y+q-582.4, z+43.3)) for q, w in ((578.5, 22), (574.5, 14), (570, 24))]
     return {ALU: [body], STEEL: [bolts], MACHINED: [shaft], BLACK: [plate], WHITE: marks}
 
 
@@ -211,7 +223,7 @@ def pulley():
 
 def hoses(atlas):
     """14: presiune, cu racord și mufă sertizată; 35, 26 și 23: capăt metalic, colier și furtun de retur."""
-    a = np.array([-1764, 552, 313])
+    a = np.array([-1764, 552, 313])+PUMP_SHIFT
     pressure = {MACHINED: [pipe([a+[0, 0, 1], a+[0, 0, 11], a+[2, -12, 15], a+[4, -26, 14]], 5, 9, 18, 3)],
                 FITTING: [union_nut(a+[0, 0, 0], (0, 0, 1), 12, 19)],
                 STEEL: [cylinder(a+[3.8, -24, 14.2], a+[8, -50, 11], 9.5, n=28)],
@@ -222,29 +234,14 @@ def hoses(atlas):
         m = v[f].mean(1)[:, 0] > -1500
         if m.any():
             keep.append(atlas.keep(p, m))
-    b = np.array([-1780, 634, 358.])
+    b = np.array([-1787, 664, 368.])                                  # racordul lateral al rezervorului
     d = np.array([.1, 0, .995])
     back = {MACHINED: [pipe([b, b+d*8, b+d*15+[0, -9, 0], b+d*15+[0, -32, 0]], 7, 9, 20, 3)],
             FITTING: [union_nut(b+d*1, d, 11, 19)],
-            RUBBER: [pipe([b+d*15+[0, -20, 0], b+d*15+[1, -52, -1], (-1752, 505, 352), (-1737, 450, 341), (-1735, 429, 341.5)], 9.8, 30, 24, 4)],
+            RUBBER: [pipe([b+d*15+[0, -20, 0], b+d*15+[1, -52, -1], (-1764, 540, 372), (-1737, 450, 341), (-1735, 429, 341.5)], 9.8, 30, 24, 4)],
             GALV: [cylinder(b+d*15+[0, -24, 0], b+d*15+[.2, -32, 0], 11.2, n=32)+rbox(b+d*15+[-17, -32, -5], b+d*15+[-10, -24, 6], 1.5),
                    cylinder((-1737.6, 453, 342), (-1736.8, 445, 341), 11.2, n=32)+rbox((-1744, 445, 351), (-1731, 453, 357), 1.5)]}
     return pressure, keep, back
-
-
-NECK = (-1810., 646., -116.)
-
-
-def neck(atlas):
-    """Racordul turnat al pompei de apă, cu nipluri pentru furtunul radiatorului și pentru returul încălzirii."""
-    ring = lambda y, r: [(-1794+r*np.cos(t), y, -103+r*np.sin(t)) for t in np.linspace(0, 6.28, 28)]
-    cast = hull(ring(629.6, 14.6)+ring(648, 13))
-    cast += hull(ring(634, 14)+ring(652, 11)+[(x, y, -87) for x in (-1824, -1812) for y in (634, 656)])
-    cast += hull([(x, y, -88) for x in (-1824, -1812) for y in (634, 656)]+[(x, y, -52) for x in (-1824, -1812) for y in (604, 646)])
-    cast += hull([(x, y, z) for x in (-1824, -1803) for y in (600, 636) for z in (-52, -42)])
-    cast += cylinder((-1801, 646, -98), (-1814, 646, -124), 10.5, n=32)
-    clamp = cylinder((-1794, 612, -103), (-1794, 622, -103), 19.6, n=48)-cylinder((-1794, 600, -103), (-1794, 640, -103), 18.3, n=48)+rbox((-1800, 611, -128), (-1788, 623, -121), 1.5)
-    return list(atlas.parts(802)), {ALU: [cast], GALV: [clamp]}
 
 
 def update(atlas):
@@ -254,6 +251,7 @@ def update(atlas):
     stud, plug = terminals()
     put(atlas, 3, stud)
     put(atlas, 4, plug)
+    atlas.g['meshes'][atlas.g['nodes'][6]['mesh']]['primitives'] = [away(atlas, p) for p in atlas.parts(6)]
     keep, group = cable(atlas)
     put(atlas, 5, group, keep)
     put(atlas, 827, bracket())
@@ -270,8 +268,7 @@ def update(atlas):
     pressure, keep, back = hoses(atlas)
     put(atlas, 395, pressure)
     put(atlas, 400, back, keep)
-    keep, group = neck(atlas)
-    put(atlas, 802, group, keep)
+    atlas.g['meshes'][atlas.g['nodes'][1355]['mesh']]['primitives'] = [atlas.place(p, atlas.data_of(p)[0]+PUMP_SHIFT) for p in atlas.parts(1355)]
     return {
         0: 'Carcasă Bosch 0120489323: capac de aluminiu în față cu două picioare, tambur închis în spate, cu fante în arc',
         1: 'Ventilator ambutisat cu 12 palete și fulia diesel adâncă, cu piulița în interior',
@@ -279,10 +276,11 @@ def update(atlas):
         3: 'Borna B+ mutată unde o lasă liberă regulatorul',
         4: 'Priză dreptunghiulară cu trei contacte, lângă butucul din spate',
         5: 'Capetele cablului duse la priza și la borna mutate',
+        6: 'Fișa veche, mutată odată cu capătul cablului, în spatele turnului',
         383: 'Pompă Vickers: corp dreptunghiular, flanșă cu patru șuruburi, gât conic cu nervuri, flanșă de antrenare și plăcuță',
         395: 'Capăt metalic cotit cu piuliță olandeză, mufă sertizată și furtun',
         400: 'Capăt metalic cu piuliță olandeză și colier, din rezervor până la conducta de retur',
-        802: 'Racord turnat pentru furtunul radiatorului și pentru returul încălzirii',
+        1355: 'Rotorul vechi, mutat odată cu pompa',
         827: 'Suport turnat cu talpă și două limbi, estimat',
         1350: 'Pachetul statorului, vizibil ca bandă îngustă ruginită între capace',
         1353: 'Capătul axului nu mai iese din fulie',

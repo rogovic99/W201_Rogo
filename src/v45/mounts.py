@@ -4,6 +4,7 @@ Surse: planșa EPC 24/015 (5 tampon, 8 scut, 11 și 14 șuruburi), brațul 601 0
 un 190 D (Classic Mercedes Parts). Cotele și poziția brațelor sunt estimate; brațul din dreapta este oglindit.
 """
 from bay import *
+from engine import body, tilted
 
 CX, CZ = -1476., 258.
 
@@ -28,19 +29,20 @@ def arm(s):
     """Braț în formă de jgheab: talpă, doi pereți și două nervuri, cu trei prinderi în bloc."""
     b = -1432 if s > 0 else -1453                                          # în dreapta trece cablul de masă 290
     q = lambda x0, x1, y0, y1, z: [(x, y, s*z) for x in (x0, x1) for y in (y0, y1)]
+    near = lambda *a: [tuple(body(p)) for p in q(*a)]                      # prinderile din bloc se înclină odată cu motorul
     outer = hull(ring(300.8, 17, s*CZ)+ring(322, 17, s*CZ)+q(-1504, -1448, 302, 324, 212))
-    outer += hull(q(-1504, -1448, 302, 324, 212)+q(-1520, b, 304, 386, 136))
-    outer += hull(q(-1520, b, 314, 386, 118)+q(-1520, b, 310, 386, 141))                # talpa, până la peretele blocului
-    inner = hull(q(-1499, -1453, 309, 330, 212)+q(-1514, b-6, 311, 400, 147))+hull(q(-1499, -1453, 309, 330, 212.5)+q(-1486, -1466, 309, 330, 234))
+    outer += hull(q(-1504, -1448, 302, 324, 212)+near(-1520, b, 304, 386, 136))
+    outer += hull(near(-1520, b, 314, 386, 118)+near(-1520, b, 310, 386, 141))                # talpa, până la peretele blocului
+    inner = hull(q(-1499, -1453, 309, 330, 212)+near(-1514, b-6, 311, 400, 147))+hull(q(-1499, -1453, 309, 330, 212.5)+q(-1486, -1466, 309, 330, 234))
     for x in (-1489, (b-1476)/2+4):
         inner -= hull([(x+d, y, s*z) for d in (-2.2, 2.2) for y, z in ((300, 140), (300, 226), (318, 226), (366, 146))])
     inner -= box((-1520, 300, min(s*186, s*190)), (-1430, 326, max(s*186, s*190)))
-    body = outer-inner
+    cast = outer-inner
     bolts = Manifold()
     for x, y in ((-1504, 322), (b-16, 322), ((b-1520)/2, 372)):
-        body += cylinder((x, y, s*140), (x, y, s*156), 11, n=32)
-        bolts += cylinder((x, y, s*155.5), (x, y, s*158), 10.5, n=28)+cylinder((x, y, s*157.5), (x, y, s*165), 8, n=6)
-    return body, bolts
+        cast += tilted(cylinder((x, y, s*140), (x, y, s*156), 11, n=32))
+        bolts += tilted(cylinder((x, y, s*155.5), (x, y, s*158), 10.5, n=28)+cylinder((x, y, s*157.5), (x, y, s*165), 8, n=6))
+    return cast, bolts
 
 
 def shield():

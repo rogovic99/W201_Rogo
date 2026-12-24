@@ -4,6 +4,7 @@ Cotele sunt estimate din proporțiile fotografiilor și din locul liber dintre p
 """
 from bay import *
 from manifold3d import JoinType
+from towers import swollen
 
 AGED = dict(name='Plastic vas expansiune îmbătrânit', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.31, .225, .125, 1], metallicFactor=0, roughnessFactor=.45))
 WAX = dict(name='Plastic spălător îngălbenit', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.62, .59, .36, 1], metallicFactor=0, roughnessFactor=.45))
@@ -13,7 +14,14 @@ VENT, OUTLET, SENSOR = np.array([-1698., 747, -381]), np.array([-1700., 606, -38
 
 
 # Locurile din triangulația celor două fotografii ale proprietarului, cât permit turnul și capota. Formele sunt construite în locul vechi, apoi mutate.
-MOVE, WASH = np.array([53., 29, -4]), np.array([52., 26, 0])
+MOVE, WASH = np.array([140., 4, -75]), np.array([144., -4, -88])
+LOW = np.array([4., -4, -75])                              # partea de jos rămâne în fața pasajului roții
+
+
+def lean(v):
+    """Partea de sus a rezervorului trece peste pasajul roții, iar cea de jos rămâne în fața lui; grosimea scade la 140 mm."""
+    v = np.asarray(v, float)
+    return np.c_[v[:, 0]+LOW[0]+(WASH[0]-LOW[0])*ease((v[:, 1]-540)/150), v[:, 1]+WASH[1], -655+(v[:, 2]+576)*.897]
 
 
 def ease(t):
@@ -71,7 +79,8 @@ def expansion():
     spill = cylinder((NECK[0]-20, 752, NECK[2]), (NECK[0]-42, 753, NECK[2]+1), 4, n=14)
     ear = Manifold.batch_hull([box((-1668, 703, -584), (-1636, 709, -578)), box((-1664, 676, -596), (-1640, 680, -592))])
     tab = rbox((-1666, 674, -622), (-1638, 678, -590), 8)-Manifold.batch_hull([cylinder((-1657, 670, -608), (-1657, 682, -608), 4, n=16), cylinder((-1647, 670, -608), (-1647, 682, -608), 4, n=16)])
-    return {None: [union([upper-dimple, neck, saddle, rim, *stamp, lower, spout, seat, nipple, spill, ear, tab])]}
+    tank = union([upper-dimple, neck, saddle, rim, *stamp, lower, spout, seat, nipple, spill, ear, tab])-swollen(5).translate((-MOVE).tolist())      # fundul urmează pasajul roții
+    return {None: [max(tank.decompose(), key=lambda m: m.volume())]}
 
 
 def pressure_cap():
@@ -96,28 +105,26 @@ def level_sensor():
     return {RUBBER: [ring], 146: [body], BLACK: [plug], CABLE: [wire]}
 
 
-VENT_PATH = smooth_path([VENT+MOVE-[6, 0, 0], (-1666, 781, -382), (-1680, 777, -381), (-1696, 757, -382), (-1712, 739, -381), (-1730, 725, -374), (-1749, 712, -365), (-1768, 701, -356), (-1787, 693, -344), (-1802, 691, -323),
-                         (-1827, 696, -305), (-1849, 704, -286), (-1865, 722, -268), (-1874, 752, -252), (-1889, 780, -236), (-1909, 792, -214), (-1924, 790, -186), (-1929, 789, -140),
-                         (-1929, 794, -70), (-1929, 797, 0), (-1927, 795, 38), (-1919, 802, 66), (-1902, 808, 84), (-1882, 801, 102), (-1861, 786, 121), (-1842, 762, 136), (-1826, 738, 133), (-1815, 728, 130.6), (-1804, 726.5, 130)], 5, 30)
+VENT_PATH = smooth_path([VENT+MOVE-[6, 0, 0], VENT+MOVE-[22, 2, 4], (-1597, 742, -469), (-1631, 706, -472), (-1666, 668, -466), (-1710, 647, -450), (-1764, 652, -409), (-1825, 680, -353), (-1866, 730, -298),
+                         (-1895, 763, -252), (-1913, 788, -200), (-1918, 799, -150), (-1916, 803, -110), (-1907, 795, -60), (-1895, 778, -18), (-1872, 759, 11), (-1844, 740, 36), (-1820, 733.5, 49), (-1806, 733, 55)], 5, 30)      # triangulat
 
 
 def hoses(atlas):
     """Furtunul de aerisire trece peste inelul ventilatorului la termostat, ca în fotografiile proprietarului."""
     vent = sweep(VENT_PATH, circle(8.6, 22))
-    out = pipe([OUTLET+MOVE-[8, 0, 0], OUTLET+MOVE-[40, 0, 0], (-1712, 596, -382), (-1764, 584, -372), (-1776, 540, -345), (-1808, 478, -316), (-1818, 420, -284), (-1811.5, 345, -250)], 14, 40, 22, 6)
-    spill = pipe([(-1573, 782, -360), (-1590, 784, -358), (-1606, 782, -355), (-1620, 774, -353), (-1633, 762, -353), (-1646, 745, -355), (-1658, 730, -359), (-1675, 719, -362), (-1697, 716.5, -364), (-1718, 714, -368), (-1735, 706, -378),
-                  (-1753, 693, -397), (-1770, 685, -407), (-1788, 672, -409), (-1797, 640, -407), (-1799, 580, -402), (-1795, 520, -394)], 5.2, 12, 14, 5)
+    out = pipe([OUTLET+MOVE-[8, 0, 0], OUTLET+MOVE-[40, 0, 0], (-1650, 584, -430), (-1724, 566, -392), (-1782, 530, -345), (-1814, 478, -318), (-1834, 440, -296), (-1842, 412, -291)], 14, 40, 22, 6)
+    spill = pipe([(-1473, 760, -434), (-1498, 766, -432), (-1525, 750, -434), (-1546, 722, -440), (-1573, 694, -455), (-1592, 668, -464), (-1616, 652, -484), (-1640, 615, -484), (-1652, 560, -478)], 5.2, 12, 14, 5)
     clamps = []
-    for q, d, r in ((VENT+MOVE-[14, -3.5, 0], [-1, .2, .1], 8.6), (OUTLET+MOVE-[18, 0, 0], [-1, 0, 0], 14), ((-1809, 727, 130), [-1, .05, 0], 8.6)):
+    for q, d, r in ((VENT+MOVE-[14, -3.5, 0], [-1, .2, .1], 8.6), (OUTLET+MOVE-[18, 0, 0], [-1, 0, 0], 14), ((-1812, 733, 53), VENT_PATH[-1]-VENT_PATH[-3], 8.6)):
         q, d = np.asarray(q, float), np.asarray(d, float)
         clamps.append(turned([(-4, r-.6), (-4, r+1.4), (4, r+1.4), (4, r-.6)], q, d, 32))
         up = -1 if q[0] < -1800 else 1                                  # sub urechea carcasei șurubul stă dedesubt
         clamps.append(rbox(q+[-5, min(up*(r+.6), up*(r+7)), -5], q+[5, max(up*(r+.6), up*(r+7)), 7], 1.2)+cylinder(q+[0, up*(r+4), -9], q+[0, up*(r+4), 9], 2.6, n=14))
     # Coliere de plastic care leagă furtunul de aerisire de cel al pompei ASD.
     from front import ASD_LINE
-    big = smooth_path([(-1857, 722.5, -200), *ASD_LINE], 2, 34)
+    big = smooth_path(ASD_LINE, 2, 34)
     ties = []
-    for z in (-352, -250):
+    for z in (-352, -449):
         a = VENT_PATH[int(np.argmin(abs(VENT_PATH[:, 2]-z)+1e3*(VENT_PATH[:, 1] > 760)))]
         k = int(np.argmin(np.linalg.norm(big-a, axis=1)))
         ties.append(tie(big[k], 12.3, a, 8.6, big[k+1]-big[k], 1 if z < -300 else -1))
@@ -125,11 +132,11 @@ def hoses(atlas):
 
 
 # ---------------------------------------------------------------- rezervorul spălătorului
-# Conturul lateral (x, y) pe mașină: partea de sus este plată și lungă, ca în fotografii și în 86/015; jos urmează pasajul roții.
-SIDE = [(x-WASH[0], y-WASH[1]) for x, y in (
+# Conturul lateral (x, y) înainte de mutarea WASH: partea de sus este plată și lungă, ca în fotografii și în 86/015; jos urmează pasajul roții.
+SIDE = [(x-52, y-26) for x, y in (
     (-1705, 451), (-1683, 466), (-1680, 491), (-1689, 536), (-1691, 586), (-1687, 638), (-1676, 690), (-1666, 726), (-1661, 750), (-1666, 765), (-1684, 769), (-1720, 769.5), (-1760, 769.5),
     (-1800, 768), (-1822, 760), (-1832, 742), (-1831, 718), (-1824, 690), (-1819, 640), (-1816, 608), (-1794, 566), (-1760, 523), (-1736, 481), (-1722, 458))]
-LID, SLOPE = np.array([-1713., 770., -460.])-WASH, np.array([-.03, .999, .02])/np.linalg.norm([-.03, .999, .02])
+LID, SLOPE = np.array([-1765., 744., -492.]), np.array([-.03, .999, .02])/np.linalg.norm([-.03, .999, .02])
 PUMP = np.array([-1798., 450., -470.])
 
 
@@ -173,12 +180,13 @@ def washer():
     tank += turned([(0, 12), (5, 12)], (-1786, 450, PUMP[2]), (1, 0, 0), 24)
     x = face(642)-.8                                                      # numărul turnat pe fața dinspre far
     text = letters('2018690620', np.array([[0, 0, -1, x], [0, 1, 0, 636], [1, 0, 0, -547.]]), 11, 1.6, .15)
-    return {None: [tank, text]}
+    tank = tank.refine_to_length(24).warp_batch(lean)-swollen(6)-swollen(6).translate([2, 6, -6])-turned([(520, 58), (712, 58), (716, 54)], (-1785, 0, -476), (0, 1, 0), 56)
+    return {None: [max(tank.decompose(), key=lambda m: m.volume()), text.warp_batch(lean)^tank.translate([-2, 0, 0])]}
 
 
 def sensor_seat():
     """Locul senzorului de nivel, în fața capacului, pe partea plată."""
-    return np.array([-1783., 768.5, -466.])-WASH, np.array([-.08, .997, 0])/np.linalg.norm([-.08, .997, 0])
+    return np.array([-1835., 742.5, -478.]), np.array([-.08, .997, 0])/np.linalg.norm([-.08, .997, 0])
 
 
 def washer_cap():
@@ -202,7 +210,7 @@ def washer_sensor():
     frame = np.c_[side, up, m, o+m*8]
     plug = rbox((0, -7, 0), (34, 7, 11), 2, axis=2).transform(frame)+rbox((9, 7, 2), (25, 9, 8), 1, axis=2).transform(frame)
     a = o+m*13.5+WASH
-    wire = pipe([np.array(q, float)-WASH for q in (a+side*30, a+side*44, (-1788, 780, -414), (-1793, 768, -406), (-1795, 748, -404), (-1793, 730, -401), (-1786, 714, -393), (-1776, 700, -385), (-1772, 660, -380), (-1770, 610, -378))], 2.6, 12, 12, 4)
+    wire = pipe([np.array(q, float)-WASH for q in (a+side*30, a+side*44, (-1696, 750, -489), (-1701, 738, -481), (-1703, 718, -478), (-1712, 690, -474), (-1722, 640, -478), (-1726, 580, -480))], 2.6, 12, 12, 4)
     return {None: [disc], BLACK: [plug], CABLE: [wire]}
 
 
@@ -210,8 +218,23 @@ def pump(atlas):
     """1009: pompa veche, rotită cu fișa spre motor și mutată în nișa din fața rezervorului."""
     turn = np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])                    # −Z devine +X
     old = np.array([-1830., 450, -385])
-    parts = [atlas.move(p, turn, PUMP+WASH-turn@old) for p in atlas.parts(1009)]
+    parts = [atlas.move(p, turn, PUMP+LOW-turn@old) for p in atlas.parts(1009)]
     atlas.g['meshes'][atlas.g['nodes'][1009]['mesh']]['primitives'] = parts
+
+
+def outside(atlas, p):
+    """Cele două furtunuri vechi de pe lângă aripă trec prin jgheabul de lângă muchie, în afara rezervorului și a vasului."""
+    from towers import rail
+    v = atlas.data_of(p)[0].copy()
+    x, y, z = v.T
+    low = np.interp(x, [-1804, -1756, -1696, -1636, -1576, -1516, -1456, -1408], [656, 673, 691, 708, 723, 738, 752, 763])
+    high = np.interp(x, [-1816, -1756, -1636, -1516, -1408], [738, 744, 760, 775, 789])
+    top = abs(y-high) < abs(y-low)
+    w = ease((x+1838)/34)*ease((-1408-x)/60)*(z < -608)
+    to = rail(x)-.36*np.where(top, 34, 25)+5.5
+    v[:, 1] += w*(to-np.where(top, high, low))
+    v[:, 2] += w*np.where(top, -656+621, -665+632)
+    return atlas.place(p, v)
 
 
 def washer_hoses(atlas):
@@ -221,9 +244,9 @@ def washer_hoses(atlas):
         v, _, f, *_ = atlas.data_of(p)
         c = v[f].mean(1)
         k = ~((c[:, 1] < 700) & (c[:, 0] < -1700)) if p['material'] == BLACK else ~((c[:, 0] < -1800) & (c[:, 2] > -617))
-        keep.append(atlas.keep(p, k))
-    q = PUMP+WASH+[0, 48, 0]
-    return keep, {RUBBER: [pipe([q, q+[-2, 22, 0], (-1786, 548, -486), (-1790, 546, -555), (-1782, 566, -586), (-1812, 620, -587), (-1815, 660, -585), (-1815.5, 706, -584)], 3.4, 16, 12, 4)]}
+        keep.append(outside(atlas, atlas.keep(p, k)))
+    q = PUMP+LOW+[0, 48, 0]
+    return keep, {RUBBER: [pipe([q, q+[-16, 12, -2], (-1864, 530, -565), (-1864, 580, -575), (-1840, 640, -582), (-1815.5, 706, -584)], 3.4, 16, 12, 4)]}
 
 
 def brake_line(atlas):
@@ -245,7 +268,7 @@ def update(atlas):
     store(1204, expansion(), by=MOVE)
     atlas.g['materials'].append(WAX)
     own += 1
-    store(1006, washer(), by=WASH)
+    store(1006, washer())
     store(1205, pressure_cap(), by=MOVE)
     store(1206, level_sensor(), by=MOVE)
     for i, (keep, group) in ((1207, hoses(atlas)), (1010, washer_hoses(atlas)), (473, brake_line(atlas))):

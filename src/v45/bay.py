@@ -129,3 +129,21 @@ def tie(c1, r1, c2, r2, d, tail=1):
     q = c2+side*(r2+2.4)
     head = Manifold.batch_hull([cylinder(q+w*k-d*3.6, q+w*k+d*3.6, 2.6, n=12) for k in (-3.5, 3.5)])
     return pair(1.3, 2.3)-pair(.15, 4)+head+Manifold.batch_hull([cylinder(q+w*k+side*1-d*2, q+w*k+side*1+d*2, .8, n=8) for k in (3, 17)])
+
+
+def area(points, holes=()):
+    c = CrossSection([points])
+    c = c if c.area() > 1 else CrossSection([points[::-1]])
+    for h in holes:
+        c -= h
+    return c
+
+
+def across(c, x0, x1):
+    """Profil (z, y) extrudat pe X."""
+    return c.extrude(x1-x0).transform(np.array([[0, 0, 1, x0], [0, 1, 0, 0], [1, 0, 0, 0]], float))
+
+
+def flat(c, y0, y1):
+    """Profil (x, z) extrudat pe Y."""
+    return c.extrude(y1-y0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, y0], [0, 1, 0, 0]], float))

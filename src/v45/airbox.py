@@ -8,9 +8,11 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 OLD = np.array([-1708., -1609, -1514, -1405, -1305])
-BOOT = np.array([-1708., -1621, -1537, -1441, -1353])     # axele manșoanelor
-X0, X1, CUT_X, CUT_Z = -1747., -1312., 80., 342.          # capetele și colțul tăiat
-CLIPS = (-1664., -1491., -1346.)
+BOOT = np.array([-1640., -1560, -1480, -1401, -1322])     # axele manșoanelor, triangulate
+BOOT_Z = 256.
+X0, X1, CUT_X, CUT_Z = -1683., -1310., 80., 342.          # capetele și colțul tăiat
+CLIPS = (-1636., -1482., -1355.)
+DOWN = np.array([0, -10., -8.])                         # filtrul stă mai jos și mai spre motor decât în prima variantă; triangulat
 CASE = 96
 
 

@@ -1,23 +1,26 @@
-"""Fața motorului: carcasa distribuției 801, pompa de vacuum 967 și traseele ei, termostatul 803 cu furtunul 975,
+"""Fața motorului: pompa de vacuum 967 și traseele ei, ieșirea din chiulasă 803 cu furtunul 975,
 pompa hidraulică ASD 1411 și rezervorul ei 1412.
 
 Formele vin din fotografiile proprietarului și din piesele 25361 (pompă de vacuum), 25363 (racord termostat),
 28496 (pompă hidraulică A 116 236 00 08) și 32521 (rezervor de ulei hidraulic A 000 989 91 03). Cotele sunt estimate.
 """
 from manifold3d import Manifold, Mesh
+import engine
 from bay import *
+from engine import PUMP, PUMP_OLD, body
+from head import slab
+
+E = engine.engine                            # punct din reperul caroseriei, folosit într-o piesă care se înclină cu motorul
 
 COVER, HOSE_GREEN = 113, None
 GREEN = dict(name='Etichetă verde ulei hidraulic', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.09, .23, .16, 1], metallicFactor=0, roughnessFactor=.5))
-GASKET, FACE = 724., -1813.
-ARM = 106.                                   # capătul brațului capacului; fotografiile dau z 85–105
-CAM = np.array([-1812., 738., 0.])                       # capătul arborelui cu came
-BOTTLE = np.array([-1852., 44., -360.])                 # triangulat; numerele de mai jos sunt cotele buteliei în locul vechi, cu 44 mm mai jos
-ASD_LINE = [(-1858, 722, -232), (-1832, 703, -270), (-1807, 692, -297), (-1782, 685, -320), (-1757, 678, -343), (-1729, 676, -360), (-1701, 684, -364), (-1677, 692, -361), (-1643, 690, -361),
-            (-1602, 680, -364), (-1563, 674, -365), (-1520, 671, -368), (-1483, 675, -368)]      # din cele două fotografii, eroare între raze sub 2 mm
-SUCTION = np.array([-1838., 671., -66.])                  # capătul țevii de aspirație, sub pompă
-LIFT = np.array([0., 28., -21.])                          # termostatul stă mai sus și mai spre motor decât în prima variantă; triangulat
-OUT_T = np.array([-1845., 690., 181.])+LIFT                   # ieșirea termostatului
+CAM = np.array([-1807.5, *engine.CAM])                    # capătul arborelui cu came
+BOTTLE = np.array([-1785., -8., -476.])                 # triangulat; numerele de mai jos sunt cotele buteliei în primul ei loc
+ASD_LINE = [(-1848, 695, -296), (-1826, 684, -322), (-1790, 675, -358), (-1747, 663, -394), (-1700, 648, -431), (-1653, 641, -457), (-1612, 644, -458), (-1575, 655, -444),
+            (-1538, 660, -435), (-1497, 657, -433), (-1453, 648, -432), (-1409, 650, -432)]      # triangulat în fotografii, în reperul caroseriei
+SUCTION = np.array([-1838., 695., -74.])                  # capătul țevii de aspirație, sub pompă
+FIRST = np.array([-1852., 44., -360.])                    # primul loc al buteliei
+ELBOW = np.array([-1800., 684., 184.])                    # ieșirea spre radiator, pe limba chiulasei; triangulată
 AX = np.array([-1., 0, 0])
 
 
@@ -39,35 +42,6 @@ def rings(rows):
         q = rounded(x1-x0, z1-z0, r, 6)+[(x0+x1)/2, (z0+z1)/2]
         pts.append(np.c_[q[:, 0], y(q[:, 1]) if callable(y) else np.full(len(q), y), q[:, 1]])
     return hull(np.vstack(pts))
-
-
-# ---------------------------------------------------------------- carcasa distribuției
-def timing_case(atlas):
-    """801: partea de sus nu mai este un arc în fața capacului, ci o masă plană sub garnitură, lungă cât brațul în L."""
-    body = solid_of(atlas, 801, CAST).trim_by_plane([0, -1, 0], -(GASKET-2))
-    shelf = hull([(x, y, z) for x in (-1812, -1761) for y, z in ((722, 40), (722, 118), (690, 118), (640, 131), (640, 40))])
-    shelf += hull([(x, y, z) for x in (-1812, -1761) for y, z in ((722, -60), (722, -104), (708, -104), (672, -86), (672, -60))])
-    # Locul termostatului: marginea carcasei coboară lângă capătul brațului.
-    pocket = CrossSection([[(112, 760), (113, 700), (121, 677), (190, 677), (190, 760)]])
-    pocket = pocket if pocket.area() > 1 else CrossSection([[(190, 760), (190, 677), (121, 677), (113, 700), (112, 760)]])
-    solid = body+shelf-pocket.extrude(80).transform(np.array([[0, 0, 1, -1830], [0, 1, 0, 0], [1, 0, 0, 0]], float))
-    # Buza prelucrată de lângă capac și urechea turnată din capătul ei, cu scobitura din față.
-    lip = rbox((-1811, 700, ARM+2.6), (-1757, 750, ARM+11), 3)-cylinder((-1764, 750, ARM+12), (-1764, 740, ARM+12), 5.5, n=28)
-    ear = hull([(x, y, z) for x, z in ((-1803, ARM+6), (-1781, ARM+6), (-1801, 141), (-1797, 145), (-1786, 145), (-1782, 141)) for y in (741.5, 750)]+[(x, 712, z) for x in (-1802, -1784) for z in (ARM+6, ARM+9)])
-    ear -= Manifold.sphere(1, 40).scale([8.5, 6.5, 11]).translate([-1804, 745, 129])
-    machined = hull([(x, y, z) for x, z in ((-1799, ARM+9), (-1783, ARM+9), (-1798, 141), (-1785, 142)) for y in (749.5, 750.3)])
-    solid += lip+ear+machined
-    # Suportul negru, piulița și ochiul de sârmă groasă din fața capătului de braț.
-    side = lambda c, x0, x1: c.extrude(x1-x0).transform(np.array([[0, 0, 1, x0], [0, 1, 0, 0], [1, 0, 0, 0]], float))
-    shape = [(70, 713), (69, 727), (98, 746), (118, 745), (122, 735), (117, 726), (100, 722), (84, 709)]
-    shape = CrossSection([shape]) if CrossSection([shape]).area() > 1 else CrossSection([shape[::-1]])
-    bracket = side(shape.offset(-3).offset(3)-CrossSection.circle(5.2, 28).translate([82, 722]), -1819.4, -1815.4)
-    stud = np.array([-1811., 735, 111.5])
-    spacer = cylinder(stud, stud-[4.6, 0, 0], 8, n=28)
-    fixing = nut(stud-[8.2, 0, 0], stud-[15.5, 0, 0], 15, 1)+cylinder(stud-[8.2, 0, 0], stud-[19.5, 0, 0], 4, n=20)
-    loop = pipe([(-1821.5, 742, 121), (-1822, 751, 112), (-1822, 749, 98), (-1822, 741, 88), (-1822, 737, 91), (-1821.8, 743, 101), (-1821.5, 742, 108)], 2.3, 4.5, 12, 3)
-    keep = [p for p in atlas.parts(801) if p['material'] != CAST]
-    return keep, {CAST: [solid], BLACK: [bracket, spacer], ZINC: [fixing], GALV: [loop]}
 
 
 # ---------------------------------------------------------------- pompa hidraulică ASD
@@ -100,7 +74,7 @@ def asd_pump():
     w = np.cross(AX, out)                                            # capătul racordului este un bloc dreptunghiular
     lid += hull([port+out*d+AX*a*k+w*b*k for d, k in ((38, .9), (42, 1), (60, 1), (62, .9)) for a, b in ((-9, -12), (-9, 12), (10, -12), (10, 12), (12, -8), (12, 8))])
     # Țeava din stânga trece pe sub pompă la furtunul de aspirație; cea din dreapta coboară la racordul furtunului gros.
-    intake = pipe([port+out*62, port+out*82, port+out*94+[6, -4, 0], (-1838, 728, 95), (-1838, 690, 86), (-1838, 672, 62), (-1838, 671, -30), SUCTION], 6.6, 15, 20, 4)
+    intake = pipe([port+out*62, port+out*82, port+out*94+[6, -4, 0], (-1838, 751, 88), (-1838, 713, 79), (-1838, 696, 54), (-1838, 695, -38), SUCTION], 6.6, 15, 20, 4)
     fittings = [nut(port+out*62, port+out*74, 17)+cylinder(port+out*73, port+out*79, 6.4, 5, 24)]
     side = ray(142)
     base = CAM+AX*19
@@ -111,13 +85,19 @@ def asd_pump():
     down = np.array([-.25, -.45, -.86])
     down /= np.linalg.norm(down)
     fittings.append(union([head, banjo, cylinder(eye, eye+down*22, 7.4, 6.6, 28), cylinder(eye+down*21, eye+down*25, 7.6, n=28)]))
-    q = np.array([-1856., 722, -112])
-    fittings.append(pipe([eye+down*14, eye+down*34, q+[0, 4, 22], q+[0, 0, 6], q-[0, 0, 4]], 5.2, 10, 14, 4))
-    ferrule = union([nut(q, q-[0, 0, 12], 18), turned([(12, 8.6), (24, 8.6), (25, 11.2), (27, 12), (62, 12), (64, 10.4)], q, (0, 0, -1), 40)])
-    hose = pipe([q-[0, 0, 58], q-[0, 0, 74], (-1857, 722.5, -200), *ASD_LINE], 12.3, 34, 26, 5)
-    grey = turned([(0, 12.6), (0, 14.6), (54, 14.6), (54, 12.6)], (-1541, 672.4, -367), (1, 0, 0), 32)     # manșonul textil de la capăt
-    end = np.array(ASD_LINE[-1], float)
-    fittings.append(union([turned([(-14, 12.6), (-14, 13.8), (2, 13.8), (2, 12.6)], end, (1, 0, 0), 32), nut(end+[2, 0, 0], end+[12, 0, 0], 17), pipe([end+[4, 0, 0], end+[20, 0, 0], (-1450, 655, -364), (-1458, 560, -336), (-1481, 485, -323)], 5, 14, 14, 5)]))
+    q, r = E([-1853., 703, -212]), E([-1853., 702, -275])                    # mufa sertizată, măsurată în ambele fotografii
+    aim = (r-q)/np.linalg.norm(r-q)
+    fittings.append(pipe([eye+down*14, eye+down*30, q-aim*18, q-aim*4, q+aim*4], 5.2, 10, 14, 4))
+    ferrule = union([nut(q, q+aim*12, 18), turned([(12, 8.6), (24, 8.6), (25, 11.2), (27, 12), (62, 12), (64, 10.4)], q, aim, 40)])
+    line = E(np.array(ASD_LINE, float))
+    hose = pipe([q+aim*58, q+aim*74, *line], 12.3, 34, 26, 5)
+    path = smooth_path(line, 5, 34)
+    far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    m = (far > far[-1]-62) & (far < far[-1]-8)
+    grey = sweep(path[m], circle(14.4, 28))                                  # manșonul textil de la capăt
+    end, d = line[-1], line[-1]-line[-2]
+    d = d/np.linalg.norm(d)
+    fittings.append(union([turned([(-14, 12.6), (-14, 13.8), (2, 13.8), (2, 12.6)], end, d, 32), nut(end+d*2, end+d*12, 17), pipe([end+d*4, end+d*20, E((-1385, 634, -430)), E((-1400, 560, -400)), E((-1440, 485, -340))], 5, 14, 14, 5)]))
     return {CAST: [flange, lid], MACHINED: [body], STEEL: screws+bolts, GALV: fittings+[intake], 200: [ferrule], RUBBER: [hose], 213: [grey]}, SUCTION
 
 
@@ -160,8 +140,9 @@ def asd_reservoir(eye):
             r = np.cross(out, [0, 1, 0])*np.cos(k*np.pi/6)+np.array([0, 1, 0])*np.sin(k*np.pi/6)
             s += cylinder(a+out*10+r*6, a+out*28+r*5.4, .7, n=8)
         sleeves.append(s)
-        hoses.append(pipe([a+out*14, a+out*36, *end], 3.4, 8, 12, 5))
-    suction = pipe([foot+[0, -5, -2], foot-[0, 26, 0], (-1858, 540, -335), (-1850, 520, -290), (-1851, 600, -215), (-1845, 668, -130), eye-[0, 0, 24], eye+[0, 0, 12]], 7.5, 22, 18, 5)
+        hoses.append(pipe([a+out*14, a+out*36, *(np.array(end, float)+BOTTLE-FIRST)], 3.4, 8, 12, 5))
+    a, b = body(eye-[0, 0, 24]), body(eye+[0, 0, 12])
+    suction = pipe([foot+[0, -5, -2], foot-[0, 26, 0], (-1800, 480, -440), (-1836, 472, -385), (-1846, 530, -315), (-1845, 612, -262), a+(a-b)*.6, a, b], 7.5, 22, 18, 5)
     clamps = [turned([(-4, 7), (-4, 9), (4, 9), (4, 7)], foot-[0, 9, 0], (0, 1, 0), 28)]
     return {'wax': [bottle], 'green': [ring], BLACK: [cap, *sleeves, wide(union(text))], RUBBER: hoses+[suction], GALV: clamps}
 
@@ -197,41 +178,56 @@ def vacuum_pump():
 
 def vacuum_lines(atlas, port):
     """1082 coboară între fulii la pompa de vacuum; 968 se leagă de el printr-un T, iar restul traseului este cel vechi."""
-    first = cut_start(atlas, 1082, lambda c, m: c[:, 2] > 200)
-    tee = np.array([-1819.6, 666, 161])
-    booster = pipe([(-1837, 741, 206), (-1834, 726, 198), (-1828, 700, 190), (-1822, 680, 172), tee+[0, 1, 1], (-1819.6, 652, 162), (-1819.6, 612, 168), (-1819.6, 575, 179), port+[0, 14, 0], port], 5.3, 16, 18, 5)
-    old = cut_start(atlas, 968, lambda c, m: (m == 4) & (c[:, 0] > -1748))
-    join = [cylinder(tee-[0, 9, 0], tee+[0, 7, 1], 7.4, n=24)+cylinder(tee, tee+[15, 3, -4], 4.6, n=20)]
-    line = pipe([tee+[8, 1.6, -2], tee+[22, 4.4, -7], (-1787, 650, 149), (-1764, 616, 164), (-1744, 608.4, 168.5), (-1736, 607, 170.5)], 3, 12, 12, 5)
+    first = cut_start(atlas, 1082, lambda c, m: c[:, 2] > 172)
+    p = body(port+[0, *(PUMP-PUMP_OLD)])
+    q = body(port+[0, *(PUMP-PUMP_OLD)]+[0, 14, 0])
+    tee = np.array([-1821., 662, 131])
+    booster = pipe([(-1833, 713, 176), (-1828, 700, 156), (-1822, 687, 140), tee+[0, 1, 1], (-1820, 640, 128), q, p], 5.3, 16, 18, 5)
+    old = cut_start(atlas, 968, lambda c, m: (m == 4) & (c[:, 0] > -1700))
+    join = [cylinder(tee-[0, 9, 1], tee+[0, 7, 2], 7.4, n=24)+cylinder(tee, tee+[13, 3, 8], 4.6, n=20)]
+    line = pipe([tee+[6, 1.6, 3], tee+[16, 4.4, 10], (-1790, 663, 172), (-1764, 650, 190), (-1730, 640, 190), (-1700, 634, 187)], 3, 12, 12, 5)
     return (first, {RUBBER: [booster]}), (old, {BLACK: [line, *join]})
 
 
-# ---------------------------------------------------------------- termostatul
-def thermostat():
-    """Corp turnat pe partea stângă a chiulasei, sub urechea carcasei, cu ieșirea lungă spre față și două racorduri, ca în 25363."""
-    lift = lambda m: m.translate(LIFT.tolist())
-    body = lift(rings([(653, -1796, -1746, 146, 196, 10), (657, -1798, -1744, 143, 198, 11), (700, -1798, -1744, 143, 198, 11), (707, -1795, -1747, 146, 195, 13), (710.5, -1788, -1754, 153, 188, 12)]))
-    body += rings([(680, -1758, -1743, 115, 160, 3), (724, -1758, -1743, 115, 160, 3)])
-    tube = lift(turned([(0, 17), (24, 16.5), (34, 16.2), (40, 16.2), (42, 17.6), (45, 17.6), (47, 16), (54, 15.5), (54, 12.5), (20, 12.5), (20, .5)], (-1792, 687.5, 181), AX, 40))
-    nozzle = np.array([-1812., 727., 130.])                                # racordul furtunului 1207, sub ureche
-    boss = cylinder((-1788, 727, 130), (-1801, 727, 130), 8.5, n=28)
-    pipe_ = cylinder((-1800, 727, 130), nozzle, 6, n=20)
-    plug = lift(cylinder((-1788, 709, 158), (-1792, 716, 156), 6, n=24)-box((-1800, 714.6, 155.2), (-1780, 720, 156.8)))   # șurubul crestat de pe umăr
-    sensor = lift(nut((-1758, 711, 176), (-1758, 720, 176), 13)+cylinder((-1758, 720, 176), (-1758, 727, 176), 4.5, n=20))
-    return {ALU: [body+boss, tube], GALV: [pipe_], ZINC: [plug], STEEL: [sensor]}, nozzle
+# ---------------------------------------------------------------- ieșirea spre radiator
+NOZZLE = np.array([-1808., 706., 148.])                                # racordul furtunului 1207, sub ureche; reperul motorului
+
+
+def outlet():
+    """803: cot turnat pe limba chiulasei, prin care pleacă furtunul de sus al radiatorului (20.10-005/1, poziția 3)."""
+    x, y, z = ELBOW
+    flange = slab([(-1799, 142), (-1722, 142), (-1722, 200), (-1799, 200)], 662.2, 670, 9)
+    dome = rings([(668, -1786, -1734, 150, 206, 12), (700, -1786, -1734, 150, 206, 13), (709, -1782, -1738, 154, 202, 14), (714, -1774, -1746, 162, 194, 12)])
+    tube = turned([(-18, 22), (4, 19), (14, 17), (22, 16.2), (28, 16.2), (30, 17.6), (33, 17.6), (35, 16), (42, 15.5), (42, 12.5), (8, 12.5), (8, .5), (-18, .5)], (x+14, y, z), AX, 40)
+    boss = cylinder((-1772, *NOZZLE[1:]), (-1796, *NOZZLE[1:]), 9, n=28)
+    pipe_ = cylinder((-1794, *NOZZLE[1:]), NOZZLE, 6, n=20)
+    plug = cylinder((-1758, 712, 190), (-1757, 719, 191), 6, n=24)-box((-1766, 717, 189.6), (-1750, 722, 191.4))
+    sensor = nut((-1750, 708, 170), (-1750, 718, 170), 13)+cylinder((-1750, 718, 170), (-1750, 726, 170), 4.5, n=20)
+    return {ALU: [flange+dome+boss, tube], GALV: [pipe_], ZINC: [plug], STEEL: [sensor]}
 
 
 def radiator_hose(atlas):
-    """975: cot strâns la termostat, apoi traversează spre aripa stângă, peste puntea ventilatorului, la colierul vechi al radiatorului."""
-    keep = [p for p in atlas.parts(975) if p['material'] != RUBBER]
-    hose = pipe([(-1824, 715.5, 160), (-1840, 717, 161), (-1854, 717, 173), (-1859, 715, 194), (-1862, 717, 216), (-1865, 724, 245), (-1870, 729, 272), (-1880, 727, 293), (-1893, 715, 302), (-1902, 702, 304), (-1909, 690, 305)], 16.8, 26, 28, 5)
-    q = np.array([-1831., 716.2, 160.4])
-    band_ = turned([(-6, 17.4), (-6, 19), (6, 19), (6, 17.4)], q, (-1, .06, .03), 48)
+    """975: cot strâns la chiulasă, apoi traversează spre aripa stângă, peste puntea ventilatorului, la colierul vechi al radiatorului."""
+    from nose import NECK
+    end = NECK[-1]
+    e = (NECK[-1]-NECK[-2])/np.linalg.norm(NECK[-1]-NECK[-2])
+    a, d = body(ELBOW-[8, 0, 0]), np.array([-1., 0, 0])
+    path = [a, a+d*26, (-1846, 700, 108), (-1859, 683, 123), (-1865, 664, 147), (-1865, 659, 175), (-1866, 663, 208), (-1868, 672, 240), (-1871, 685, 272), (-1874, 701, 303), (-1880, 719, 334), (-1893, 727, 356), end+e*7, end-e*16]
+    hose = pipe(path, 19.5, 30, 28, 8)-cylinder(end-e*40, end+e*1, 16.6, n=40)
+    q = a+d*10
+    band_ = turned([(-6, 19.7), (-6, 21.3), (6, 21.3), (6, 19.7)], q, d, 48)
     for k in range(9):                                                      # filetul melcat al colierului
-        a = np.radians(62+3.4*k)
-        band_ += cylinder(q+[-4, 19*np.sin(a), 19*np.cos(a)], q+[4, 19*np.sin(a), 19*np.cos(a)], .45, n=8)
+        t = np.radians(62+3.4*k)
+        band_ += cylinder(q+[-4, 21.3*np.sin(t), 21.3*np.cos(t)], q+[4, 21.3*np.sin(t), 21.3*np.cos(t)], .45, n=8)
     screw = rbox(q+[-6.5, 13, 13], q+[6.5, 21, 21], 1.5)+cylinder(q+[0, 20, 8], q+[0, 10, 24], 3.4, n=16)
-    return keep, {RUBBER: [hose], GALV: [band_, screw]}
+    c = end-e*8                                                             # colierul de la radiator, cu șurubul spre motor
+    second = turned([(-6, 19.7), (-6, 21.3), (6, 21.3), (6, 19.7)], c, e, 48)
+    w = np.cross(e, [0, 0, 1.])
+    w /= np.linalg.norm(w)
+    w *= -1 if w[1] < 0 else 1
+    s_ = w*.9+np.array([0, 0, -.43])
+    second += cylinder(c+s_*24+[0, 0, 13], c+s_*24-[0, 0, 13], 5, n=16)+cylinder(c+s_*24-[0, 0, 12], c+s_*24-[0, 0, 17], 6.5, n=6)
+    return [], {RUBBER: [hose], GALV: [band_, screw, second]}
 
 
 def shift(atlas, i, d):
@@ -255,8 +251,6 @@ def update(atlas):
     names = [m['name'] for m in atlas.g['materials']]
     atlas.g['materials'].append(GREEN)
     special = {'wax': names.index('Plastic spălător îngălbenit'), 'green': len(names)}
-    keep, group = timing_case(atlas)
-    put(atlas, 801, group, keep)
     group, eye = asd_pump()
     put(atlas, 1411, group)
     put(atlas, 1412, {special.get(m, m): s for m, s in asd_reservoir(eye).items()})
@@ -264,28 +258,21 @@ def update(atlas):
     put(atlas, 967, group)
     for i, (keep, group) in zip((1082, 968), vacuum_lines(atlas, port)):
         put(atlas, i, group, keep)
-    put(atlas, 803, thermostat()[0])
+    put(atlas, 803, outlet())
     keep, group = radiator_hose(atlas)
     put(atlas, 975, group, keep)
     front = cut_start(atlas, 816, lambda c, m: c[:, 0] > -1713)
     atlas.g['meshes'][atlas.g['nodes'][816]['mesh']]['primitives'] = front
     shift(atlas, 286, [-9, -2, -6])
-    shift(atlas, 1348, [20, 53.5+LIFT[1], 274+LIFT[2]])
-    shift(atlas, 1343, [-5, 0, 0])
-    shift(atlas, 1344, [-5, 0, -6])
-    probe = [atlas.place(p, atlas.data_of(p)[0]+[4, -4, -98]) for p in atlas.parts(986) if p['material'] in (3, 6)]
-    put(atlas, 986, {8: [pipe([(-1799, 744, -112), (-1801, 730, -122), (-1785, 716, -127), (-1771, 708, -120), (-1771, 700, -118)], 3, 9, 12, 4)]}, probe)
+    probe = [atlas.place(p, atlas.data_of(p)[0]+[4, -14, -79]) for p in atlas.parts(986) if p['material'] in (3, 6)]
+    put(atlas, 986, {8: [pipe([(-1799, 734, -93), (-1801, 720, -103), (-1785, 706, -108), (-1771, 698, -101), (-1771, 690, -99)], 3, 9, 12, 4)]}, probe)
     return {
         286: 'Conectorii vechi, mutați 9 mm spre față, în fața capacului nou',
         986: 'Senzorul vechi, mutat pe fața dreaptă a chiulasei, cu cablu nou',
-        1343: 'Amortizorul vechi, mutat 5 mm spre față',
-        1344: 'Arcul vechi, mutat 5 mm spre față și 6 mm spre dreapta',
-        1348: 'Termostatul vechi, mutat în corpul nou de pe partea stângă',
-        801: 'Partea de sus este o masă plană sub garnitura capacului, cu buză prelucrată, ureche turnată, suport negru și ochi de sârmă lângă termostat; restul carcasei este cel vechi',
-        803: 'Corp turnat pe partea stângă a chiulasei, cu ieșire lungă spre față și două racorduri',
-        967: 'Pompă cu placă rotundă și corp excentric, mutată pe carcasa distribuției, în fața pompei de injecție',
+        803: 'Cot turnat pe limba din fața chiulasei: ieșirea spre radiator, cu racordul furtunului de aerisire',
+        967: 'Pompă cu placă rotundă și corp excentric, pe carcasa distribuției, în fața pinionului pompei de injecție',
         968: 'Racord în T la furtunul servofrânei; restul traseului este cel vechi',
-        975: 'Furtun de la termostat, pe lângă inelul ventilatorului, la radiator; colierul radiatorului este cel vechi',
+        975: 'Furtun de la chiulasă, pe lângă inelul ventilatorului, la radiator; colierul radiatorului este cel vechi',
         1082: 'Capătul din față coboară la pompa de vacuum; restul furtunului este cel vechi',
         1411: 'Piesă nouă: cilindru prelucrat cu capac nervurat, în capătul arborelui cu came, cu racord de presiune și aspirație',
         1412: 'Piesă nouă: butelie de plastic cu caneluri, etichetă verde cu numărul uleiului, capac canelat și furtune',

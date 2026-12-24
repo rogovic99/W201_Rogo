@@ -15,7 +15,7 @@ def path():
     """Puncte (x, y, z, jumătate de înălțime), de la turnul din dreapta la cel din stânga."""
     r, _, _ = owncar.track()
     r = r[r[:, 0] < -1188]
-    half = np.where(r[:, 1] < -532, np.interp(r[:, 1], [-640, -532], [8.5, 14]), np.interp(r[:, 0], [-1515, -1426], [14, 16.5]))
+    half = np.where(r[:, 1] < -560, np.interp(r[:, 1], [-664, -560], [9, 14]), np.interp(r[:, 0], [-1440, -1360], [14, 16.5]))
     right = np.c_[r[:, 0], owncar.seal_height(r[:, 0], r[:, 1]), r[:, 1], half]
     right = right[np.argsort(right[:, 2])]
     left = bulkhead.track()
@@ -41,7 +41,7 @@ def seal():
     t = np.linspace(0, 2*np.pi, 25)[:-1]
     bulb = loft([np.c_[c[0]+m[0]*10*np.cos(t)*(1+.12*np.sin(t)), c[1]+c[3]*np.sin(t), c[2]+m[1]*10*np.cos(t)*(1+.12*np.sin(t))] for c, m in zip(p, n)])
     foot = []
-    for lo, hi in ((-586, -262), (416, 553)):                        # piciorul care îmbracă tabla; la mijloc chederul stă pe buza peretelui
+    for lo, hi in ((-620, -262), (416, 553)):                        # piciorul care îmbracă tabla; la mijloc chederul stă pe buza peretelui
         on = (p[:, 2] > lo) & (p[:, 2] < hi)
         foot.append(loft([np.array([[c[0]+m[0]*a, c[1]+b, c[2]+m[1]*a] for a, b in ((-4, -5), (-4, -24), (4, -24), (4, -5))]) for c, m in zip(p[on], n[on])]))
     return [bulb]+foot

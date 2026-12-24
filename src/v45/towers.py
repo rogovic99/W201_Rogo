@@ -4,16 +4,18 @@ Tabla este o singură ambutisare, calculată ca suprafață de nivel: turn cu um
 Poziția turnului vine din vederea frontală 76 Hagerty: distanța dintre piulițe / distanța dintre marginile aripilor = 970/1302 = 0,745,
 iar marginea aripii este la z 696 în model, deci axul este la circa 520 mm de mijlocul mașinii (înainte 550).
 """
+from functools import lru_cache
+
 from bay import *
 from manifold3d import Error, Mesh
 from brakes import STEEL as ROUTE
 
 PAINT = 15
-CX, CZ = -1426., 520.
-BACK = 60.                        # cu cât a trecut axul spre spate față de V44, după triangulația din cele două fotografii ale proprietarului
-LEDGE, TOP_R = 733., 70.
+CX, CZ = -1370., 528.
+BACK = 116.                       # cu cât a trecut axul spre spate față de V44, după triangulația din cele două fotografii ale proprietarului
+LEDGE, TOP_R = 769., 70.
 OLD_Z, PIVOT = 551.5, 430.        # axul vechi la nivelul suportului și înălțimea fuzetei, unde amortizorul nu se mută
-X0, XS, X1 = -1845., -1699.5, -1312.
+X0, XS, X1 = -1845., -1699.5, -1256.
 SHEET = 1.8
 
 
@@ -44,10 +46,10 @@ def ease(t, knots, values, w):
 def shelf(x, z):
     """Înălțimea tablei între jgheab și marginea dinspre motor."""
     back = rail(x)-.36*(690-z)
-    high = ease(x, [-1845, -1764, -1716, -1660, -1610, -1560, -1505, -1460, -1380, -1350], [470, 572, 604, 645, 662, 672, 686, 698, 704, 716], 20)
-    high = high+(back-high)*np.maximum(step(-1728, -1808, x), step(-1364, X1-4, x))      # se leagă de tabla veche
+    high = ease(x, [-1845, -1764, -1716, -1660, -1610, -1560, -1505, -1449, -1404, -1324, -1294], [470, 572, 604, 645, 662, 675, 694, 712, 726, 738, 748], 20)
+    high = high+(back-high)*np.maximum(step(-1728, -1808, x), step(-1308, X1-4, x))      # se leagă de tabla veche
     low = smin(high, ease(z, [470, 540, 575, 592], [560, 583, 593, 625], 6), 16)
-    near = step(-1590, -1488, x)*step(488, 566, z)                       # lângă turn umărul rămâne sus și lat
+    near = step(-1534, -1432, x)*step(488, 566, z)                       # lângă turn umărul rămâne sus și lat
     t = step(570, 608, z)
     return low+(high-low)*(1-(1-t)*(1-near))
 
@@ -59,8 +61,8 @@ def body(p):
     s = shelf(x, z)
     slope = np.hypot((shelf(x+e, z)-shelf(x-e, z))/(2*e), (shelf(x, z+e)-shelf(x, z-e))/(2*e))
     belly = step(478, 575, y)
-    inner = 594-belly*ease(x, [-1845, -1692, -1662, -1630, -1570, -1500, -1440, -1350, X1], [0, 0, 62, 92, 116, 108, 60, 0, 0], 12)
-    arch = smax((y-s)/np.sqrt(1+slope**2), inner-z, np.interp(x, [-1365, X1], [30, 11]))
+    inner = 594-belly*ease(x, [-1845, -1692, -1662, -1630, -1570, -1444, -1384, -1294, X1], [0, 0, 62, 92, 116, 108, 60, 0, 0], 12)
+    arch = smax((y-s)/np.sqrt(1+slope**2), inner-z, np.interp(x, [-1309, X1], [30, 11]))
     gutter = smax(y-(rail(x)-.36*(690-z)), 663-z, 14)
     arch = np.maximum(smin(arch, gutter, 20), y-(rail(x)-.36*(690-z)))     # racordul nu ridică marginea de sus
     flare = step(620, 472, y)
@@ -73,9 +75,10 @@ def grad(p, e=.4):
     return g/np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
 
 
+@lru_cache(1)
 def solid():
     """Suprafața de nivel zero pe o grilă de 7 mm, prin tetraedre, cu vârfurile așezate apoi exact pe suprafață."""
-    lo, h, shape = np.array([X0-20, 270., 400.]), 7., np.array([82, 81, 47])
+    lo, h, shape = np.array([X0-20, 270., 400.]), 7., np.array([90, 89, 47])
     axes = [lo[k]+h*np.arange(shape[k]) for k in range(3)]
     p = np.stack(np.meshgrid(*axes, indexing='ij'), -1).reshape(-1, 3)
     f = body(p)
@@ -120,20 +123,31 @@ def solid():
     free = (v > lo+2*h).all(1) & (v < lo+h*(shape-3)).all(1)
     for _ in range(3):
         v[free] -= np.clip(body(v[free]), -1, 1)[:, None]*grad(v[free])
-    make = lambda w: Manifold(Mesh(w.astype('f4'), faces.astype('u4')))
-    outer, inner = make(v), make(v-SHEET*grad(v))
-    assert outer.status() == inner.status() == Error.NoError, (outer.status(), inner.status())
-    return outer, inner
+    return v, faces
+
+
+def make(v, faces):
+    m = Manifold(Mesh(v.astype('f4'), faces.astype('u4')))
+    assert m.status() == Error.NoError, m.status()
+    return m
+
+
+def swollen(d, side=-1):
+    """Volumul de sub pasajul roții, umflat cu d mm; `side` −1 este dreapta mașinii."""
+    v, faces = solid()
+    w = v+d*grad(v)
+    return make(w*[1, 1, -1], faces[:, ::-1]) if side < 0 else make(w, faces)
 
 
 def pressed():
-    outer, inner = solid()
+    v, faces = solid()
+    outer, inner = make(v, faces), make(v-SHEET*grad(v), faces)
     s = outer-inner
-    s = s ^ box((X0, 280, 400), (X1, 830, 690))
+    s = s ^ box((X0, 280, 400), (X1, 880, 690))
     s -= box((-1700, 270, 400), (X1+1, 472, 588))                       # sub turn rămâne inelul 67 / 72
     s -= box((-1585, 270, 400), (X1+1, 430, 700))
     s -= box((X0-1, 270, 400), (X1+1, 300, 700))
-    s -= cylinder((CX, 700, CZ), (CX, 760, CZ), 44, n=48)
+    s -= cylinder((CX, 736, CZ), (CX, 796, CZ), 44, n=48)
     return s.simplify(.12)
 
 
@@ -293,15 +307,15 @@ def brake_line(atlas):
         keep = np.ones(len(f), bool)
         for side in (1, -1):
             z = v[:, 2]*side
-            top = (v[:, 1] > 692) & (z > 455) & (z < 482) & (v[:, 0] > -1612) & (v[:, 0] < -1290)
+            top = (v[:, 1] > 692) & (z > 455) & (z < 482) & (v[:, 0] > -1612) & (v[:, 0] < -1222)
             if not top.any():
                 continue
             xs = np.sort(v[top, 0])
             groups = np.split(xs, np.where(np.diff(xs) > 1.5)[0]+1)
             rings = [g.mean() for g in groups]
-            if not min(rings) < -1580 < -1336 < max(rings):
+            if not min(rings) < -1520 < -1322 < max(rings):
                 continue                                                  # conductele noi din mănunchi
-            a, b = max(r for r in rings if r < -1580), min(r for r in rings if r > -1336)
+            a, b = max(r for r in rings if r < -1520), min(r for r in rings if r > -1322)
             centre = lambda r: v[top & (abs(v[:, 0]-r) < 1.6)].mean(0)
             m = v[f][:, :, 0]
             inside = top[f].all(1) & (m.min(1) > a-1.7) & (m.max(1) < b+1.7) & (np.ptp(m, axis=1) > 2)
@@ -317,7 +331,7 @@ def brake_line(atlas):
     put(atlas, 473, {ROUTE: runs}, old)
 
 
-GAS_END, GAS_TOP = np.array([-1364., 764., 590.]), -1080.              # capătul de jos, triangulat din cele două fotografii
+GAS_END, GAS_TOP = np.array([-1294., 802., 596.]), -1080.              # capătul de jos, triangulat din cele două fotografii
 
 
 def gas_spring(atlas):
@@ -343,7 +357,7 @@ def update(atlas):
     sheet = pressed()
     front, rear = sheet.trim_by_plane([-1, 0, 0], -XS), sheet.trim_by_plane([1, 0, 0], XS)
     # Turnul este nodul separat 66 / 71: discul din jurul axului, restul rămâne la pasaj.
-    around = cylinder((CX, 440, CZ+8), (CX, 760, CZ+8), 108, n=96)^box((-1700, 440, 400), (-1240, 760, 588))
+    around = cylinder((CX, 440, CZ+8), (CX, 796, CZ+8), 108, n=96)^box((-1700, 440, 400), (-1240, 796, 588))
     tower, rear = rear ^ around, rear-around
     for side, ids in ((1, (64, 65, 66)), (-1, (69, 70, 71))):
         for i, s in zip(ids, (front, rear, tower)):
@@ -390,7 +404,7 @@ def update(atlas):
     text = {93: 'Telescopul vechi, cu capătul de jos pe un știft în spatele turnului, ca pe mașina proprietarului'}
     for side, (f, r, t, base, first, name) in ((1, (64, 65, 66, 44, 1055, 'stânga')), (-1, (69, 70, 71, 34, 1065, 'dreapta'))):
         text[f] = text[r] = 'Tablă ambutisată cu umăr larg și rotunjit spre motor, jgheab lângă aripă; marginea de sus este cea veche'
-        text[t] = 'Turn cu umeri rotunjiți unit cu pasajul, axul cu 32 mm mai spre motor și cu 60 mm mai în spate, inel de întărire cu ureche crestată'
+        text[t] = 'Turn cu umeri rotunjiți unit cu pasajul, axul cu 24 mm mai spre motor și cu 116 mm mai în spate, inel de întărire cu ureche crestată'
         for k in (base, base+2, base+3, base+4, *((1396, 1397, 1398) if side > 0 else (1387, 1388, 1389))):
             text[k] = 'Forma veche, înclinată spre motor și spre spate în jurul fuzetei până la noul turn'
         text[base+5] = 'Flanșă cu trei prezoane și corp de cauciuc în două trepte'
