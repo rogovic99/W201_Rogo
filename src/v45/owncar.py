@@ -15,13 +15,13 @@ YELLOW = dict(name='Etichetă galbenă', doubleSided=True, pbrMetallicRoughness=
 # ---------------------------------------------------------------- tubul de admisie
 def intake():
     """Tub gofrat de la carcasa filtrului în jos, printre filtrul de ulei și unitatea ABS, până lângă radiator."""
-    p = smooth_path([(-1700, 689, 414), (-1722, 689, 412), (-1762, 688, 403), (-1826, 662, 408), (-1858, 598, 420), (-1863, 548, 414), (-1884, 504, 404)], 2, 45)
+    p = smooth_path([(-1700, 689, 414), (-1722, 689, 412), (-1762, 688, 403), (-1826, 662, 408), (-1858, 598, 420), (-1863, 548, 414), (-1884, 504, 404)], 1.04, 45)
     d = np.gradient(p, axis=0)
     d /= np.linalg.norm(d, axis=1)[:, None]
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     u, out, bore = np.cross(d[0], [0, 1, 0]), [], []
-    ribbed = step(78, 84, s)*step(s[-1]-52, s[-1]-58, s)
-    r = 35.5+ribbed*(.6+2.1*np.sin(2*np.pi*s/8))+1.6*(s > s[-1]-10)
+    ribbed = step(60, 64, s)*step(216, 210, s)                          # nervuri dese, apoi manșoane netede, ca în fotografii
+    r = 35.3+ribbed*(.7+1.6*np.sin(2*np.pi*s/5.4))+1.6*(s > s[-1]-10)+1.8*(abs(s-222) < 5)+1.2*(s > 262)
     c = circle(1, 40)
     for q, e, k in zip(p, d, r):
         u = u-e*(u@e)

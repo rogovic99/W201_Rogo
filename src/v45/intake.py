@@ -1,7 +1,7 @@
 """Partea de sus a motorului după fotografiile proprietarului și galeria demontată 25388: 820, 821, 651, 975, 657, 800.
 
 Galeria are cinci tuburi late, separate, care coboară fiecare în manșonul lui de la filtrul de aer. Pe galeria de evacuare stă
-supapa EGR. Filtrul de motorină are cap turnat cu trei racorduri verticale. Furtunul radiatorului trece prin fața filtrelor.
+supapa EGR. Filtrul de motorină are cap turnat cu trei racorduri orizontale, spre spate. Furtunul radiatorului trece prin fața filtrelor.
 Cotele sunt estimate; flanșele galeriei și manșoanele 653 rămân cele vechi și fixează capetele tuburilor.
 """
 from bay import *
@@ -12,6 +12,7 @@ TOP = [762, 762, 762, 749, 742]                        # tuburile 4 și 5 stau m
 ARCH = [20, 20, 14, 10, 1]                              # cât urcă mijlocul tubului peste umeri, din fotografiile proprietarului
 BULGE = [-12, -20, 14, 13, 4]                             # curba în S, văzută de sus în 25388, imaginea 02
 YELLOW_HOSE, BROWN = 155, 212
+from brakes import RING
 
 
 def ovals(path, wide, high, n=28):
@@ -132,39 +133,65 @@ def egr():
     return {BROWN: [body+arm+foot, base], MACHINED: [tube, bellows, can, nipple]+lugs, ZINC: [nut(screw, screw+[0, 0, 7], 11)], RUBBER: [hose]}
 
 
+RISE = 18.                                                # capul filtrului stă mai sus decât în V44; măsurat în fotografii
+
+
 def fuel_filter(atlas):
-    """651: recipientul vechi; cap turnat cu un colț drept și unul rotunjit, trei racorduri, șurub central și brațul furtunului galben."""
+    """651: cap turnat, pătrat spre motor și rotund spre aripă, cu trei racorduri spre spate, inscripție, șurub central și suportul furtunului galben."""
     keep = [dict(p, material=GALV if p['material'] == 95 else p['material']) for p in atlas.parts(651) if p['material'] in (95, 180)]
     old = [p for p in atlas.parts(651) if p['material'] == MACHINED]
     keep += [atlas.keep(p, k) for p in old for k in [atlas.data_of(p)[0][atlas.data_of(p)[2]].mean(1)[:, 1] < 722] if k.any()]
-    for k, p in enumerate(keep):                              # recipientul zincat e mai lat, ca în fotografie
+    for k, p in enumerate(keep):                              # recipientul zincat e mai lat și mai sus, ca în fotografie
         v = atlas.data_of(p)[0]
-        keep[k] = atlas.place(p, np.c_[(v[:, 0]+1785)*1.083-1785, v[:, 1], (v[:, 2]-236)*1.083+239])
+        keep[k] = atlas.place(p, np.c_[(v[:, 0]+1785)*1.083-1783, v[:, 1]+RISE, (v[:, 2]-236)*1.083+239])
     flat = lambda s, a, b: s.extrude(b-a).transform(np.array([[1, 0, 0, 0], [0, 0, 1, a], [0, 1, 0, 0]], float))
-    cx, cz = -1785., 236.
-    disc = CrossSection.circle(36, 64).translate([cx, cz])
-    block = CrossSection([[(-1786, 199), (-1750, 199), (-1750, 268), (-1786, 268)]])
-    block = block if block.area() > 1 else CrossSection([[(-1786, 268), (-1750, 268), (-1750, 199), (-1786, 199)]])
-    plan = CrossSection.batch_hull([disc, block.offset(-5).offset(5)])
-    head = flat(plan, 724, 744)+hull(np.vstack([np.c_[q[:, 0], np.full(len(q), y), q[:, 1]] for y, g in ((743.5, 0), (751, -3), (754, -8)) for q in [plan.offset(g).to_polygons()[0]]]))
-    arc = CrossSection.circle(25, 48)-CrossSection.circle(20.5, 48)
-    arc = arc ^ CrossSection.square([60, 60]).translate([-60, -30])
-    head += flat(arc.translate([cx, cz]), 753, 757)
-    head += cylinder((cx, 750, cz), (cx, 757.5, cz), 15, 14, 40)
-    union_, washers = [], []
-    for z in (210, 233, 256):
-        head += cylinder((-1762, 748, z), (-1762, 762, z), 9.5, n=28)
-        union_.append(cylinder((-1762, 762, z), (-1762, 764, z), 10, n=24)+cylinder((-1762, 764, z), (-1762, 774, z), 8.8, n=24)+nut((-1762, 774, z), (-1762, 783, z), 16, 1))
-    bolt = nut((cx, 757, cz), (cx, 767, cz), 22, 1)+cylinder((cx, 757, cz), (cx, 759, cz), 14, n=32)
-    # Furtunul crem ajunge la returul injectorului 1, iar conducta scurtă la pompa de alimentare.
-    cream = pipe([(-1762, 769, 204), (-1761, 776, 192), (-1749, 786, 180), (-1740.5, 789, 160), (-1740.5, 786, 135), (-1730, 773, 108), (-1712, 767, 100.5)], 4.3, 14, 12, 5)
-    feed = pipe([(-1756, 769, 233), (-1744, 769, 234), (-1741, 756, 236), (-1741, 646, 238), (-1743, 635.4, 238), (-1758, 634.6, 238)], 2.4, 5, 12, 5)
-    # Brațul galvanizat și inelul de cauciuc al furtunului 1082.
-    arm = CrossSection([[(-1772, 268), (-1786, 280), (-1812, 275), (-1838, 268), (-1838, 257), (-1812, 262), (-1790, 262), (-1776, 258)]])
-    arm = arm if arm.area() > 1 else CrossSection([[(-1776, 258), (-1790, 262), (-1812, 262), (-1838, 257), (-1838, 268), (-1812, 275), (-1786, 280), (-1772, 268)]])
-    bracket = flat(arm, 754, 757)
-    screw = nut((-1787, 757, 268), (-1787, 763, 268), 10)
-    return keep, {CAST: [head], STEEL: union_+[feed], MACHINED: [bolt], YELLOW_HOSE: [cream], GALV: [bracket], ZINC: [screw]}
+    plan = lambda q, a, b: flat(CrossSection([q]) if CrossSection([q]).area() > 1 else CrossSection([q[::-1]]), a, b)
+    cx, cz, top = -1783., 239., 772.
+    rect = lambda x0, x1, z0, z1: CrossSection.square([x1-x0, z1-z0]).translate([x0, z0])
+    outline = CrossSection.batch_hull([CrossSection.circle(37, 72).translate([cx, cz]), rect(-1811, -1753, 188, 236).offset(-7).offset(7)])
+    soft = lambda q, rows: hull(np.vstack([np.c_[r[:, 0], np.full(len(r), y), r[:, 1]] for y, g in rows for r in [q.offset(g).to_polygons()[0]]]))
+    head = flat(outline, 742, 763)+soft(outline, ((762.5, 0), (768, -1.2), (771, -4), (top, -7)))
+    ring = CrossSection.circle(29.5, 64)-CrossSection.circle(26.5, 64)      # treapta rotundă din jurul șurubului
+    head += flat((ring ^ rect(-29.5, 29.5, -40, 26)).translate([cx, cz]), top-1, top+1.6)
+    head += cylinder((cx, top-1, cz), (cx, top+6, cz), 14.5, 13.4, 44)
+    ends, clamps, hoses = [], [], []
+    for z, r in ((206, 9), (234, 9.5), (260, 9.5)):                        # cele trei racorduri, ca nervuri rotunde pe cap
+        head += cylinder((-1776, 766, z), (-1748, 768.5, z), r, n=32)+Manifold.sphere(r, 32).translate([-1776, 766, z])
+    head += hull([(x, y, z) for x, y, z in ((-1786, 771, 203), (-1786, 771, 209), (-1757, 771, 198), (-1757, 771, 215), (-1764, 778.5, 203), (-1757, 778.5, 209))])
+    for x, z, y in ((-1766, 206, 776), (-1763, 234, 775)):                   # dopurile mici de turnare
+        head += cylinder((x, y-4, z), (x, y+2.4, z), 5, 4.6, 24)
+    text = lambda t, x, z, h, w: letters(t, np.array([[1, 0, 0, x], [0, 0, 1, top], [0, -1, 0, z]], float), h, .7, w)
+    head += text('MERCEDES-BENZ', -1802, 196.6, 3.6, .17)+text('601 092', -1806, 202.2, 3.6, .17)
+    head += (cylinder((-1806, top-.3, 194.8), (-1806, top+.7, 194.8), 2.1, n=24)-cylinder((-1806, top, 194.8), (-1806, top+1, 194.8), 1.6, n=24))
+    bolt = nut((cx, top+5.5, cz), (cx, top+14.5, cz), 19.5, 1)+cylinder((cx, top+5.5, cz), (cx, top+7, cz), 12.4, n=36)
+    # Racordul 1: inel cu șurub și furtunul textil crem către returul injectorului 1.
+    ends.append(cylinder((-1748, 768.5, 206), (-1746.5, 768.5, 206), 8.6, n=28)+cylinder((-1746.5, 768.5, 206), (-1739.5, 768.5, 206), 7.6, n=28)+nut((-1739.5, 768.5, 206), (-1735, 768.5, 206), 14))
+    route = smooth_path([(-1743, 769, 200), (-1743, 772, 193), (-1743.5, 782, 183), (-1742, 789.5, 170), (-1740.5, 789, 155), (-1740.5, 786, 135), (-1730, 773, 108), (-1712, 767, 100.5)], 3, 14)
+    cream = [sweep(route, circle(4.2, 14)), *woven(route, 4.1, 7, 24, .3)]
+    # Racordurile 2 și 3: ștuțuri cu coliere. Conducta spre pompa de alimentare este cea veche; furtunul al treilea coboară pe un drum presupus.
+    for z in (234, 260):
+        ends.append(cylinder((-1748, 768.5, z), (-1741, 768.5, z), 4.4, n=24))
+    line = lambda z, last: [(-1746.5, 768.5, z), (-1743, 767.5, z+.2), (-1741.5, 757, z+1), (-1741.5, 742, z+2)]+last
+    hoses.append(pipe(line(234, [(-1741.5, 726, 237.5)]), 5.6, 7, 18, 4))
+    hoses.append(pipe(line(260, [(-1742, 700, 262), (-1744, 664, 262)]), 5.6, 7, 18, 4))
+    feed = pipe([(-1741.5, 740, 236), (-1741.4, 720, 238), (-1741, 646, 238), (-1743, 635.4, 238), (-1758, 634.6, 238)], 2.4, 5, 12, 5)
+    clamps.append(turned([(-3, 5.4), (-3, 6.6), (3, 6.6), (3, 5.4)], (-1741.5, 731, 237), (0, 1, -.12), 28))
+    # Suportul: ureche îndoită în spate, placă lată cu două șuruburi, apoi braț îngust care coboară la inelul de cauciuc.
+    plate_ = plan([(-1744, 252), (-1744, 271), (-1757, 274), (-1764, 280), (-1777, 278), (-1788, 279), (-1793, 278), (-1791, 270), (-1786, 262), (-1777, 259), (-1768, 260), (-1760, 252)], 777.5, 779.7)
+    rows = [((-1788, 778.6, 271), 7.6), ((-1797, 784, 275), 6), ((-1807, 787.4, 279), 5.2), ((-1816, 786, 283), 5), ((-1823, 780.5, 287), 5), ((-1827.5, 773, 290.5), 5), ((-1830, 766, 293), 4.6)]
+    pts, wide = np.array([q for q, _ in rows], float), [w for _, w in rows]
+    t = np.gradient(pts, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    across = np.cross(t, [0, 1., 0])
+    across /= np.linalg.norm(across, axis=1)[:, None]
+    n = np.cross(across, t)
+    edge = [np.array([q+a*w-m*1.1, q+a*w+m*1.1, q-a*w+m*1.1, q-a*w-m*1.1]) for q, a, m, w in zip(pts, across, n, wide)]
+    arm = union([hull(np.vstack(edge[k:k+2])) for k in range(len(edge)-1)])
+    tab = box((-1746.2, 777.5, 254), (-1744, 786, 270))+box((-1746, 784, 254), (-1735, 786, 270))-box((-1743, 780, 260), (-1738, 790, 264))
+    post = cylinder((-1780, top-1, 268), (-1780, 777.5, 268), 7, n=28)+cylinder((-1752, 766, 266), (-1752, 777.5, 266), 6.4, n=28)
+    screws = [nut((-1780, 779.7, 268), (-1780, 786, 268), 10)+cylinder((-1780, 779.6, 268), (-1780, 780.9, 268), 7.4, n=28)]
+    ring_ = turned([(-6, 6.4), (-6, 14), (-5, 15), (-1.8, 15), (-1.4, 12), (1.4, 12), (1.8, 15), (5, 15), (6, 14), (6, 6.4)], RING, (-.13, -.12, -1), 40)
+    return keep, {CAST: [head, post], STEEL: ends+[feed], MACHINED: [bolt], YELLOW_HOSE: cream, GALV: [plate_+tab, arm, *clamps], ZINC: screws, RUBBER: [ring_, *hoses]}
 
 
 def update(atlas):
@@ -174,5 +201,5 @@ def update(atlas):
     return {
         820: 'Cinci tuburi late, separate, curbate în S și unite prin punți nervurate, cu capsulă de vacuum; flanșele sunt cele vechi',
         821: 'Galeria veche, cu supapa EGR, burduful și capsula ei de vacuum',
-        651: 'Cap turnat cu trei racorduri verticale, șurub central, furtun crem și braț pentru furtunul de vacuum; recipientul este cel vechi',
+        651: 'Cap turnat cu inscripție și trei racorduri spre spate, șurub central, furtun crem împletit și suport cu inel de cauciuc pentru furtunul galben',
     }

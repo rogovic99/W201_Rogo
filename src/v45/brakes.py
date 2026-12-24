@@ -94,16 +94,9 @@ def tank():
     levels = [box((-1318, y, 448), (-1302, y+1.6, 452.5)) for y in (742, 724)]
     # Furtunul împletit al ambreiajului (29/030, poziția 26), cu manșonul 29 în perete. Drumul de sub cutia de siguranțe este presupus.
     route = smooth_path([(-1277, 757, 452), (-1272, 755, 466), (-1262, 749, 482), (-1249, 735, 502), (-1240, 700, 528), (-1232, 640, 548), (-1200, 618, 552), (-1040, 622, 552), (-1000, 632, 552), (-966, 634, 552)], 3, 26)
-    hose, braid = sweep(route, circle(4.6, 16)), []
-    d = np.gradient(route, axis=0)
-    d /= np.linalg.norm(d, axis=1)[:, None]
-    u = np.cross(d, [1., .2, 0])
-    u /= np.linalg.norm(u, axis=1)[:, None]
-    w, far = np.cross(d, u), np.r_[0, np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]
-    n = int(np.searchsorted(far, 125))                                   # împletitura se modelează numai pe partea vizibilă
-    for k in range(10):
-        t = 2*np.pi*(k//2)/5+(1 if k % 2 else -1)*far[:n]/6
-        braid.append(sweep(route[:n]+4.6*(np.cos(t)[:, None]*u[:n]+np.sin(t)[:, None]*w[:n]), circle(.55, 5)))
+    hose = sweep(route, circle(4.6, 16))
+    far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]
+    braid = woven(route[:int(np.searchsorted(far, 125))], 4.6)           # împletitura se modelează numai pe partea vizibilă
     spout = cylinder((-1279, 757, 444), (-1276.4, 756.7, 455), 5.4, 5, 24)
     boot = turned([(0, 11), (3, 11), (3, 8.5), (7, 8.5), (12, 5.6), (12, .5)], (-974, 633.4, 552), (-1, 0, 0), 28)
     return {155: ahead([low+high+seam+union(levels)])+neck+[spout], BLACK: ahead([lid, plug]), RUBBER: ahead([*plugs, cable])+[boot], WHITE: [hose, *braid]}
@@ -129,13 +122,13 @@ def yellow_hose(atlas):
         n = atlas.g['materials'][p['material']]['name']
         v, _, f, *_ = atlas.data_of(p)
         c = v[f].mean(1)
-        m = c[:, 0] < (-1700 if n.startswith('Poliamid') else -1675)
+        m = (c[:, 0] < -1705) & (not n.startswith('Poliamid'))
+        if n.startswith('Poliamid'):
+            HOSE[0] = p['material']
         if m.any():
             keep.append(atlas.keep(p, m))
-            color = p['material'] if n.startswith('Poliamid') else None
-            HOSE[0] = color or HOSE[0]
     a = FIT-[18., 0, 0]
-    path = smooth_path([a, a-[16, 0, 0], (-1287, 702, 362), (-1316, 744, 368), (-1336, 783, 390), (-1360, 798, 411), (-1392, 796, 430), (-1430, 795, 433), (-1480, 789, 431), (-1560, 790, 434), (-1640, 789.5, 433), (-1702, 788.5, 431.5)], 4, 45)
+    path = smooth_path([a, a-[16, 0, 0], (-1287, 702, 362), (-1316, 744, 368), (-1336, 783, 390), (-1360, 798, 411), (-1392, 796, 430), (-1430, 795, 433), (-1480, 789, 431), (-1560, 790, 434), (-1640, 789.5, 433), (-1706, 788.5, 430), (-1772, 783, 409), (-1806, 775, 378), (-1819, 769.5, 345), (-1826, 766, 318), RING, (-1838, 755, 258), (-1839.5, 748, 228), (-1836, 736, 204)], 4, 45)
     d = np.gradient(path, axis=0)
     d /= np.linalg.norm(d, axis=1)[:, None]
     k = int(np.argmin(abs(path[:, 0]+1440)))
@@ -145,17 +138,20 @@ def yellow_hose(atlas):
     side *= np.sign(side[2])
     valve += cylinder(o, o+side*20, 4.5, n=20)
     sleeve = cylinder(o+side*15, o+side*23, 6, 5, 20)
-    rings = [turned([(-3.5, 6.2), (-3.5, 7.4), (3.5, 7.4), (3.5, 6.2)], path[j], d[j], 28) for j in (int(np.argmin(abs(path[:, 0]+1700))), 6)]
+    rings = [turned([(-3.5, 6.2), (-3.5, 7.4), (3.5, 7.4), (3.5, 6.2)], path[j], d[j], 28) for j in (6, len(path)-4)]
     # Furtunul scurt al supapei continuă cu un tub roșu subțire, peste umărul turnului, până la mănunchiul de lângă aripă.
     q = o+side*21
     grey = [q-side*4, q+side*3, q+side*14+[-6, -3, 0], (-1476, 776, 480), (-1487, 762, 487)]
     red = [(-1484, 766, 485.4), (-1487, 762, 487), (-1496, 749, 494), (-1499, 744, 512), (-1493, 743, 546), (-1487, 742, 582), (-1490, 740, 606), (-1500, 738, 622)]
     tee = np.array([-1143., 618, 303])
     branch = pipe([tee, tee+[1, 14, 0], (-1155, 646, 297.5), (-1171, 666, 298.5), (-1174, 676, 308), (-1174, 677, 318)], 4, 14, 14, 3)
-    put(atlas, 1082, {HOSE[0]: [sweep(path, circle(6, 18))], RUBBER: [valve, sleeve, pipe(grey, 3.6, 14, 14, 4)], RED: [pipe(red, 1.7, 16, 10, 4)], GALV: rings, BLACK: [branch]}, keep)
+    near = np.linalg.norm(path-RING, axis=1)                            # furtunul este înnegrit de cauciucul suportului
+    k0, k1 = np.flatnonzero(near < 11)[[0, -1]]
+    put(atlas, 1082, {HOSE[0]: [sweep(path[:k0+1], circle(6, 18)), sweep(path[k1:], circle(6, 18))], BROWN: [sweep(path[k0:k1+1], circle(6, 18))], RUBBER: [valve, sleeve, pipe(grey, 3.6, 14, 14, 4)], RED: [pipe(red, 1.7, 16, 10, 4)], GALV: rings, BLACK: [branch]}, keep)
 
 
-HOSE = [None]
+HOSE, BROWN = [None], 212
+RING = np.array([-1832., 764, 293])        # inelul de cauciuc din capătul suportului de pe filtrul de motorină
 
 
 def lower(atlas):

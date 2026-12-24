@@ -278,9 +278,9 @@ for y in range(465, 695, 6):
     assert (np.hypot(v[:, 0]+1583, v[:, 2]+452) < 70)[abs(v[:, 1]-y) < 45].any(), y
 # 9. Fața motorului: brațul în L acoperă lanțul, pompa ASD stă pe axa arborelui cu came, pompa de vacuum pe pinionul pompei de injecție.
 a, b = box(798)
-assert b[2]-104 > 60 and a[0] < -1812 and box(1299)[1][1] < b[1]+1, 'capacul în L'
-low = max((new.data_of(p)[0] for p in new.parts(801) if p['material'] == AGED), key=len)      # fără ochiul de ridicare
-assert low[:, 1].max() < 723, 'carcasa se termină sub garnitură'
+assert 85 < b[2] < front.ARM+3 and a[0] < -1812 and box(1299)[1][1] < b[1]+1, 'capacul în L'
+low = max((new.data_of(p)[0] for p in new.parts(801) if p['material'] == AGED), key=len)
+assert low[low[:, 2] < front.ARM, 1].max() < 723, 'carcasa se termină sub garnitură'
 cam = points(new, 1298)
 c = (cam.min(0)+cam.max(0))/2
 a, b = box(1411, material=182)
@@ -289,8 +289,8 @@ pin = points(new, 1297)
 c = (pin.min(0)+pin.max(0))/2
 near(967, (-1812, c[1], c[2]), 45, 'pompa de vacuum pe pinion')
 near(1082, (-1820.5, 520, 187), 9, 'furtunul servofrânei la pompa de vacuum')
-near(1207, (-1802, 722, 183), 9, 'furtunul de aerisire la termostat')
-near(975, (-1840, 690, 181), 20, 'furtunul radiatorului la termostat')
+near(1207, (-1806, 727, 128), 9, 'furtunul de aerisire la termostat')
+near(975, front.OUT_T, 20, 'furtunul radiatorului la termostat')
 near(1412, front.SUCTION, 9, 'aspirația la pompa ASD')
 for x in np.arange(-1890, -1712, 6):
     assert (abs(points(new, 1207)[:, 0]-x) < 8).any(), x

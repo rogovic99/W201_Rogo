@@ -10,7 +10,8 @@ from injection import flat, tube
 OIL = np.array([-1548., 0, 205])
 TANK = np.array([-1784., 0, 321])
 CASE = np.array([-1214., 0, 205])
-LOOM, TAPE, PLUG = 7, 8, 6
+UP = 26.                                                  # capacul rezervorului servodirecției, ridicat după fotografii
+LOOM, TAPE, PLUG, BLUE = 7, 8, 6, 201
 TRUNK = [(-1112, 783, -262), (-1150, 786, -226), (-1153, 822, -198), (-1140, 829, -110), (-1138, 829, 60), (-1180, 825, 140), (-1245, 802, 222), (-1296, 787, 266)]
 
 
@@ -45,12 +46,25 @@ def trunk(atlas):
     """284: capătul vechi din compartimentul bateriei, apoi peretele despărțitor, diagonala și golul dintre galerie și filtru."""
     keep = cut_start(atlas, 284, lambda c, m: c[:, 0] > -1112)
     main, p = ribbed(TRUNK, 9)
-    front, q = ribbed([TRUNK[-1], (-1340, 785, 268), (-1564, 786, 267), (-1579, 738, 262)], 7)
+    front, q_ = ribbed([TRUNK[-1], (-1340, 785, 268), (-1564, 786, 267), (-1579, 738, 262)], 7)
     slim = pipe([(-1147, 825, -180), (-1190, 819, -160), (-1218, 790, -134), (-1236, 746, -124), (-1290, 742, -124), (-1760, 742, -123), (-1797, 743, -117), (-1806, 741, -113)], 4, 26, 12, 6)
     plug = rbox((-1420, 779, 260), (-1376, 793, 276), 1.5, axis=0)+rbox((-1376, 781, 262), (-1360, 791, 274), 1.2, axis=0)
     for x in (-1412, -1404, -1396):
         plug += box((x-1.5, 792, 262), (x+1.5, 794, 274))
-    return keep, {LOOM: [main, front, slim], TAPE: bands(p, 9)+bands(q, 7), PLUG: [plug]}
+    # Mănunchiul în tub lucios din fața capului filtrului de motorină, cu coliere și un inel albastru; capătul de jos este presupus.
+    wrap = smooth_path([(-1714, 736, 122), (-1736, 754, 116), (-1757, 770, 124), (-1778, 780, 143), (-1800, 780, 166), (-1819, 777, 191), (-1829, 775, 220), (-1826, 774, 250), (-1811, 772, 273), (-1788, 766, 286), (-1764, 759, 285), (-1751, 746, 280), (-1750, 690, 280)], 4, 22)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(wrap, axis=0), axis=1))]
+    ties = []
+    for q in ((-1772, 777, 137), (-1800, 780, 166), (-1824, 776, 207), (-1825, 774, 252)):
+        k = int(np.argmin(np.linalg.norm(wrap-q, axis=1)))
+        d = wrap[k+1]-wrap[k]
+        d /= np.linalg.norm(d)
+        ties.append(turned([(-2, 7), (-2, 8.5), (2, 8.5), (2, 7)], wrap[k], d, 28)+box((-2, 0, -2.4), (2, 5, 2.4)).translate((wrap[k]+[0, 8, 0]).tolist()))
+    collars = []
+    for q in ((-1770, 762, 285), (-1740, 757, 117)):
+        k = int(np.argmin(np.linalg.norm(wrap-q, axis=1)))
+        collars.append(turned([(-4, 7), (-4, 8.8), (4, 8.8), (4, 7)], wrap[k], wrap[k+1]-wrap[k], 32))
+    return keep, {LOOM: [main, front, slim], TAPE: bands(p, 9)+bands(q_, 7), PLUG: [plug], BLACK: [sweep(wrap, circle(7.4, 20)), *ties], BLUE: collars}
 
 
 def branch(atlas):
@@ -125,14 +139,14 @@ def oil_filter(atlas):
 
 def reservoir(atlas):
     """384, 1356 și 814: rezervorul negru al servodirecției stă lângă filtrul de motorină, cu capac gri presat și buton în stea."""
-    can = turned([(636, .5), (636, 30), (640, 36), (648, 38.5), (700, 38.5), (700, 36.5), (650, 36.5), (642, 34), (640, 28), (640, .5)], TANK, (0, 1, 0), 72)
+    can = turned([(636, .5), (636, 30), (640, 36), (648, 38.5), (700+UP, 38.5), (700+UP, 36.5), (650, 36.5), (642, 34), (640, 28), (640, .5)], TANK, (0, 1, 0), 72)
     can += cylinder((-1783, 618, 297), (-1783, 638, 297), 11, n=28)
-    lid = turned([(696, 38.7), (696, 40.3), (702, 40.3), (704, 38.5), (703, 35), (701.5, 33), (703, 30), (706, 14), (706, .5), (704, .5), (701, 30), (699.5, 34), (700.5, 38.7)], TANK, (0, 1, 0), 72)
+    lid = turned([(696, 38.7), (696, 40.3), (702, 40.3), (704, 38.5), (703, 35), (701.5, 33), (703, 30), (706, 14), (706, .5), (704, .5), (701, 30), (699.5, 34), (700.5, 38.7)], TANK+[0, UP, 0], (0, 1, 0), 72)
     lobes = CrossSection.circle(10, 40)
     for a in np.arange(5)*2*np.pi/5:
         lobes += CrossSection.circle(4, 20).translate([9.5*np.cos(a), 9.5*np.sin(a)])
-    knob = flat(lobes.translate([TANK[0], TANK[2]]), 706.2, 719)+turned([(719, 11), (724, 10), (726, 7), (726, .5), (719, .5)], TANK, (0, 1, 0), 40)
-    rod = cylinder(TANK+[0, 641, 0], TANK+[0, 706, 0], 3.5, n=20)
+    knob = flat(lobes.translate([TANK[0], TANK[2]]), 706.2+UP, 719+UP)+turned([(719, 11), (724, 10), (726, 7), (726, .5), (719, .5)], TANK+[0, UP, 0], (0, 1, 0), 40)
+    rod = cylinder(TANK+[0, 641, 0], TANK+[0, 706+UP, 0], 3.5, n=20)
     filt = []
     for p in atlas.parts(1356):
         v = atlas.data_of(p)[0]

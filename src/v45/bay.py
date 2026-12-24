@@ -27,6 +27,23 @@ def pipe(points, r, radius=22, n=12, step=5):
     return sweep(smooth_path(points, step, radius), circle(r, n))
 
 
+def woven(route, r, pairs=5, pitch=38, wire=.55):
+    """Fire încrucișate pe suprafața unui furtun împletit."""
+    d = np.gradient(route, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    u = [np.cross(d[0], [.31, .2, .93])]
+    for e in d[1:]:
+        u.append(u[-1]-e*(u[-1]@e))
+    u = np.array(u)
+    u /= np.linalg.norm(u, axis=1)[:, None]
+    w, far = np.cross(d, u), np.r_[0, np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]
+    out = []
+    for k in range(2*pairs):
+        t = 2*np.pi*(k//2)/pairs+(1 if k % 2 else -1)*2*np.pi*far/pitch
+        out.append(sweep(route+r*(np.cos(t)[:, None]*u+np.sin(t)[:, None]*w), circle(wire, 5)))
+    return out
+
+
 def turned(profile, origin, axis, n=72):
     """Corp de rotație din perechi (cotă pe axă, rază)."""
     m = np.asarray(axis, float)/np.linalg.norm(axis)

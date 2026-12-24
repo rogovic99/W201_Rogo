@@ -6,7 +6,7 @@ bușonul. În față, brațul în L acoperă lanțul. În catalogul din depozit 
 numai din fotografii. Cotele sunt estimate: lungimea și locul arborelui cu came sunt cele ale modelului.
 """
 from bay import *
-from front import FACE, GASKET, rings
+from front import ARM, FACE, GASKET, rings
 
 COVER, CAP = 113, 114
 FLOOR, RIM = 711., 738.3                     # fundul chiulasei și marginea ei ridicată
@@ -29,25 +29,25 @@ def shell(rows, top):
 def cover():
     flat = lambda x: np.full(len(x), 789.)
     slope = lambda x: np.interp(x, [-1720, STEP], [803.5, 797])
-    crest = lambda top: lambda z: np.minimum(top, top-.15*(z-52))
+    crest = lambda top: lambda z: np.minimum(top, top-.06*(z-40))
     rear = shell([(RIM+1.6, -1790, -1210, LEFT, RIGHT, 8), (770, -1790, -1211, LEFT+3, RIGHT-3, 12),
                   (783, -1790, -1214, LEFT+7, 44, 14), (-1.6, -1790, -1218, LEFT+12, 37, 14), (0, -1790, -1223, LEFT+17, 31, 14)], flat)
     raised = shell([(RIM+1.6, -1790, STEP+4, LEFT, RIGHT, 8), (770, -1790, STEP+3, LEFT+2, RIGHT-1, 12),
                     (-10, -1790, STEP+1.5, LEFT+5, 47, 14), (-1.8, -1790, STEP, LEFT+10, 41, 12), (0, -1790, STEP-3.5, LEFT+15, 36, 12)], slope)
     front = rings([(GASKET+1, FACE, -1716, -107, RIGHT, 9), (738, FACE, -1716, -107, RIGHT, 10), (770, FACE+4, -1716, -102, RIGHT-1, 14),
                    (790, FACE+5, -1716, -96, 48, 14), (800, FACE+9, -1716, -90, 42, 14), (804, FACE+16, -1716, -84, 36, 12)])
-    arm = rings([(GASKET+1, FACE, -1748, 0, 172, 11), (738, FACE, -1748, 0, 172, 12), (756, FACE+4, -1749, 0, 169, 13),
-                 (crest(788), FACE+9, -1752, 0, 162, 14), (crest(797), FACE+19, -1758, 0, 153, 14)])
+    arm = rings([(GASKET+1, FACE, -1748, 0, ARM, 11), (738, FACE, -1748, 0, ARM, 12), (756, FACE+4, -1749, 0, ARM-2, 13),
+                 (crest(792), FACE+9, -1752, 0, ARM-7, 14), (crest(802), FACE+19, -1758, 0, ARM-15, 14)])
     # Racordul dintre braț și fâșie, apoi peretele din dreapta, care coboară în jgheabul chiulasei.
-    corner = hull([(x, y, z) for x, z in ((-1754, 40), (-1754, 90), (-1712, 40)) for y in (FLOOR+.4, 770)]+[(-1758, 795, 40), (-1758, 789, 78), (-1724, 793, 40)])
-    corner -= hull([(-1712+30*np.cos(a), y, 90+38*np.sin(a)-.0) for a in np.linspace(0, 2*np.pi, 48) for y in (700, 800)])
+    corner = hull([(x, y, z) for x, z in ((-1754, 40), (-1754, 84), (-1712, 40)) for y in (FLOOR+.4, 770)]+[(-1758, 795, 40), (-1758, 789, 78), (-1724, 793, 40)])
+    corner -= hull([(-1712+30*np.cos(a), y, 84+32*np.sin(a)) for a in np.linspace(0, 2*np.pi, 48) for y in (700, 800)])
     skirt = box((-1754, FLOOR+.4, RIGHT-4), (-1220, RIM+4, RIGHT))+box((-1755, FLOOR+.4, 40), (-1748.5, RIM+4, 89.4))
     foot = box((-1746, FLOOR+.4, RIGHT-4), (-1221, FLOOR+3, RIGHT+2.2))
     solid = rear+raised+front+arm+corner+skirt+foot
     # Interiorul gol: arborele cu came și lagărele lui, apoi pinionul, lanțul și patina.
     solid -= shell([(700, -1753, -1216, LEFT+4.5, RIGHT-4, 6), (768, -1753, -1216, LEFT+7, RIGHT-6.5, 8), (778, -1753, -1220, LEFT+11, 40, 10), (784, -1753, -1225, LEFT+17, 30, 10)], flat)
     solid -= rings([(GASKET-4, -1809, -1755, -64, 47, 6), (770, -1808, -1755, -64, 49, 6), (795, -1803, -1755, -60, 34, 6), (800.5, -1801, -1757, -52, 26, 6)])
-    solid -= rings([(GASKET-4, -1809, -1755, 0, 118, 6), (744, -1807, -1755, 0, 112, 6), (780, -1801, -1757, 0, 70, 6)])-cylinder((FACE+8, 700, 113), (FACE+8, 810, 113), 17.5, n=40)
+    solid -= rings([(GASKET-4, -1809, -1755, 0, ARM-5, 6), (744, -1807, -1755, 0, ARM-6, 6), (780, -1801, -1757, 0, 70, 6)])-cylinder((FACE+8, 735.5, 88), (FACE+8, 810, 88), 16.5, n=40)
     solid -= cylinder((-1760, 738, 0), (-1745, 738, 0), 26, n=40)+cylinder((-1811.5, 738, 0), (-1800, 738, 0), 20, n=40)
     solid -= box((-1770, 700, -112), (-1205, RIM, 112))-box((-1754.6, 690, -89.6), (-1219.6, 750, 89.6))     # marginea chiulasei
     # Locașul bușonului, deschis spre galeria de evacuare, și gaura cotului de aerisire.
@@ -66,8 +66,8 @@ def cover():
         star.append(hull([STAR+d*29, STAR+d*29+[0, .8, 0], STAR+w*4.4, STAR-w*4.4, STAR-d*3.6, STAR+[0, 2.6, 0]]))
     solid += union(ribs)+union(star)
     bolts, black = [], []
-    for z in (-84, 113):                                 # locașurile șuruburilor din fața înclinată
-        solid -= cylinder((FACE+9, 739, z), (FACE-3, 805, z), 13, 15, 40)
+    for z in (-84, 88):                                  # locașurile șuruburilor din fața înclinată
+        solid -= cylinder((FACE+9, 739, z), (FACE-3, 805, z), 12.5, 14.5, 40)
         bolts.append(nut((FACE+10, 739, z), (FACE+10, 746, z), 13)+cylinder((FACE+10, 737.5, z), (FACE+10, 740, z), 9.5, n=28))
     for x in (-1722, -1602, -1420, -1262):               # prinderile de pe marginea din dreapta mașinii, cu tampon de cauciuc
         solid += hull([(x+a, y, z) for a, z in ((-11, LEFT+4), (11, LEFT+4), (-6, LEFT-4), (6, LEFT-4)) for y in (RIM+1.6, RIM+7)])
@@ -75,10 +75,10 @@ def cover():
         bolts.append(nut((x, RIM+14, LEFT+1), (x, RIM+20, LEFT+1), 10))
         solid -= cylinder((x, RIM+7, LEFT+1), (x, 780, LEFT+1), 8.2, n=32)
     seal = rings([(GASKET-2, FACE-1, -1769, -108, 104, 10), (GASKET+1.4, FACE-1, -1769, -108, 104, 10)])
-    seal += rings([(GASKET-2, FACE-1, -1769, 0, 173.5, 12), (GASKET+1.4, FACE-1, -1769, 0, 173.5, 12)])
+    seal += rings([(GASKET-2, FACE-1, -1769, 0, ARM+1.5, 12), (GASKET+1.4, FACE-1, -1769, 0, ARM+1.5, 12)])
     seal -= box((-1806, 700, -90), (-1600, 740, 118))
     seal += (rbox((-1767, RIM, LEFT-1), (-1209, RIM+1.6, -1), 6)-box((-1752, 730, LEFT+4), (-1215, 750, 10)))
-    seal += box((-1214, RIM, -4), (-1209, RIM+1.6, RIGHT+1))+box((-1767, RIM, -4), (-1755.5, RIM+1.6, 104))
+    seal += box((-1214, RIM, -4), (-1209, RIM+1.6, RIGHT+1))+box((-1767, RIM, -4), (-1755.5, RIM+1.6, 100))
     return {COVER: [solid], STEEL: bolts, RUBBER: [seal]+black}
 
 
