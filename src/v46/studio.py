@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–308.
+"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–318.
 
 blender -b src/v45/generated/W201_V45.blend --disable-autoexec --python-exit-code 1 -P src/v46/studio.py [-- --fara-randari]
 """
@@ -176,5 +176,17 @@ shot('302   Încuietoarea portbagajului', (1223,), (2125, 818, 0), (1, .1, .15),
 shot('303   Încuietoarea portbagajului, montată', (1223, 1224, 556), (2100, 800, 0), (-.8, .5, .6), 280, 'Incuietoare_portbagaj_montaj.png', 900)
 shot('304   Capacul portbagajului, văzut de jos', (324, 874, 99, 102, 323), (1850, 900, 0), (.18, -1, 0), 1420, 'Capac_portbagaj.png', 900)
 shot('305   Capacul portbagajului cu balamalele', (324, 97, 98, 99, 100, 101, 102, 103, 323), (1780, 900, 0), (-.55, -.6, .6), 1500, 'Capac_balamale.png', 1000)
+GEAR, LINKS = tuple(range(385, 394)), (170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 1405, 1406)
+COLUMN = (394, 429, 430, 431, 432, 433, 434, 435, 436)
+shot('309   Caseta de direcție', GEAR, (-1270, 400, 330), (-.45, .35, -1), 420, 'Caseta.png')
+shot('310   Caseta de direcție, spre lonjeron', GEAR, (-1270, 400, 330), (.2, .2, 1), 420, 'Caseta_spate.png')
+shot('311   Direcția și traversa, văzute de jos', (1164, 1165, 794, 613, *GEAR, *LINKS), (-1420, 250, 0), (.35, -1, .15), 1150, 'Directie_jos.png', 1000)
+shot('312   Levierele și barele de direcție', (1164, 1165, *GEAR, *LINKS), (-1330, 290, 0), (-.9, .55, .35), 1250, 'Directie.png', 900)
+shot('313   Coloana de direcție', (*COLUMN, 1217, 1218, 1219), (-790, 670, 360), (-.25, .35, 1), 1000, 'Coloana.png', 900)
+shot('314   Tubul gofrat, manșonul și cuplajul elastic', (394, 431, 432, 433, 434, 435, 436, 385), (-1050, 560, 360), (-.1, .25, 1), 520, 'Coloana_jos.png', 900)
+shot('315   Contactul cu blocarea volanului', (1217, 1218, 1219), (-690, 727, 270), (.45, .35, .8), 230, 'Contact.png', 1000)
+shot('316   Volanul și bordul', (203, 210, 209, 185, 359, 360, *range(1209, 1220)), (-600, 760, 330), (1, .25, -.25), 760, 'Volan_bord.png')
+shot('317   Carcasa coloanei', (359, 360, 1215), (-540, 790, 370), (.35, .3, 1), 320, 'Carcasa_coloanei.png', 1000)
+shot('318   Coloana prin peretele despărțitor', (925, 1078, 475, 524, *COLUMN, *GEAR), (-1090, 560, 340), (-.7, .4, -.6), 720, 'Perete.png')
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V46.blend'),compress=True)

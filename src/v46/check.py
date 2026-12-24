@@ -92,8 +92,9 @@ def odd(atlas, p):
 # Nodurile care păstrează geometrie veche, mutată sau decupată; celelalte sunt solide închise.
 import trim
 CARDS = {i for l in (*trim.FRONT, *trim.REAR) for i in (l, trim.RIGHT[l])}
-CARVED = {974, 1101, 1170, 1173, 556, 555}
-MOVED = {308, 300, 129, 123, 403, 411, 404, 412, 988, 512, 513, 117, 110, 312, 304, 275, 1010, 307, 299, 311, 303, 861, 866}
+CARVED = {974, 1101, 1170, 1173, 556, 555, 68, 73, 203, 349, 351, 352, 354, 355, 357, 778, 925, 926}
+MOVED = {308, 300, 129, 123, 403, 411, 404, 412, 988, 512, 513, 117, 110, 312, 304, 275, 1010, 307, 299, 311, 303, 861, 866,
+         400, 468, 469, 470, 475, 524, 794, 1230, 1221, *range(1209, 1212), *range(1213, 1217)}
 SHEETS = {1200, 1201, 1202, 1203}
 for i in sorted(changed-CARDS-CARVED-MOVED-SHEETS-{324}):
     assert sum(odd(new, p) for p in new.parts(i)) == 0, i
@@ -117,7 +118,7 @@ def near(i, target, limit, what):
 
 # 3. Stânga și dreapta sunt oglindite, cu excepția pieselor vechi asimetrice.
 PAIRS = [*zip(range(753, 758), range(747, 752)), *zip(range(765, 770), range(759, 764)), *zip(range(113, 117), range(106, 110)), *zip(range(125, 129), range(119, 123)),
-         *zip(range(254, 259), range(248, 253)), *zip(range(265, 269), range(260, 264)), (310, 302), (87, 90), (88, 91), (89, 92), (97, 100), (98, 101), (99, 102)]
+         *zip(range(254, 259), range(248, 253)), *zip(range(265, 269), range(260, 264)), (310, 302), (87, 90), (88, 91), (89, 92), (97, 100), (98, 101), (99, 102), *zip(range(174, 178), range(178, 182))]
 for l, r in PAIRS:
     a, b = points(new, l), points(new, r)*[1, 1, -1]
     assert len(a) == len(b) and cKDTree(a).query(b)[0].max() < .01, (l, r)
@@ -201,4 +202,37 @@ for i in trim.FRONT+trim.REAR:
         assert np.allclose(u[0][:2], v[0][:2], atol=.02) and np.allclose(u[1][:2], v[1][:2], atol=.02), ('conturul panoului', j)
         inner_new, inner_old = (u[0][2], v[0][2]) if s > 0 else (-u[1][2], -v[1][2])
         assert -.02 <= inner_old-inner_new <= 38.1, ('mutarea panoului', j, inner_old-inner_new)
-print('OK • oglindire, broaște în ochi, balamale prinse, distanțe, proporții și panouri')
+# 10. Direcția: axele se întâlnesc, levierele rămân paralele la bracare, iar piesele care se mișcă nu ating vecinii.
+import column
+import steering
+assert np.linalg.norm(column.point(805)*[1, 1, 0]-steering.END*[1, 1, 0]) < .5, 'coloana ajunge la casetă'
+assert np.degrees(np.arccos(-column.D@steering.A)) < 5, 'unghiul cuplajului elastic'
+axis = steering.at(*steering.HUB, steering.PLANE+28)
+assert np.allclose(np.linalg.norm(np.cross(steering.DRAG-axis, steering.S)), 190, atol=.5), 'brațul levierului'
+mid = box(170)
+assert abs(mid[0][2]+mid[1][2]) < 1 and abs(mid[1][2]-steering.DRAG[2]) < 30, 'bara centrală între leviere'
+assert steering.DRAG[0] < axis[0]-150, 'levierele merg spre fața mașinii'
+rim = points(new, 1209)
+rim = rim[np.linalg.norm(np.cross(rim-column.SEAT, column.D), axis=1) > 165]
+assert np.linalg.norm((rim.min(0)+rim.max(0))/2-[-394, 852, 371]) < 6, 'centrul volanului față de desenul de fabrică'
+for i, j, least in ((170, 1164, 25), (170, 794, 8), (182, 794, 8), (182, 613, 8), (174, 68, 5), (178, 73, 5), (172, 1230, 5), (1405, 1230, 3), (385, 1078, 5), (387, 1078, 5), (385, 615, 3), (385, 468, 1), (385, 470, 1), (385, 475, 2),
+                    (434, 925, 5), (434, 524, 2), (429, 203, 0), (1164, 794, 1), (1217, 1176, 3), (1209, 359, 1), (1209, 360, 1), (397, 398, 2)):
+    d = gap(i, j)
+    if d < least:
+        short.append((i, j, round(float(d), 2)))
+assert not short, ('distanțe la direcție', short)
+# Bracare: ±33° la levier. Axul e înclinat, deci bara centrală și urcă; se mută paralel cu ea însăși.
+rod = points(new, 170)
+near_rod = tris(new, 794)
+near_rod = near_rod[((near_rod.max(1) >= [-1420, 180, -420]) & (near_rod.min(1) <= [-1220, 300, 420])).all(1)]
+u, v = (g.ravel() for g in np.meshgrid(np.arange(21), np.arange(21)))
+w = np.c_[u, v, 20-u-v][u+v <= 20]/20
+floor = np.einsum('wj,tjk->wtk', w, near_rod).reshape(-1, 3)
+floor = cKDTree(floor[np.unique((floor/2).round().astype(int), axis=0, return_index=True)[1]])
+long = np.array([steering.DRAG*[1, 1, 0]+[11*np.cos(q), 11*np.sin(q), z] for z in range(-300, 301, 3) for q in np.arange(0, 2*np.pi, .3)])
+arm, k = steering.DRAG-axis, steering.S
+for turn in np.radians((-33, -16, 16, 33)):
+    turned = arm*np.cos(turn)+np.cross(k, arm)*np.sin(turn)+k*(k@arm)*(1-np.cos(turn))
+    d = floor.query(np.vstack([rod, long])+(turned-arm), distance_upper_bound=60, workers=-1)[0].min()
+    assert d > 3, ('bara centrală și baia de ulei, la bracare', round(np.degrees(turn)), round(float(d), 1))
+print('OK • oglindire, broaște în ochi, balamale prinse, distanțe, proporții, panouri și direcție')

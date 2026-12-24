@@ -19,6 +19,13 @@ GROUPS = [
     ('Încuietoarea capotei', (94, 974, 1101, 1170, 1173), f'EPC 88/120, {CMP} 42980, 33789 și 42835'),
     ('Capacul portbagajului și balamalele', (97, 98, 99, 100, 101, 102, 103, 323, 324, 512, 513, 555, 988), f'EPC 75/015, {CMP} 42840, 54023, 42824, 54186 și 25230'),
     ('Încuietoarea portbagajului', (1223, 1224, 556, 275), f'EPC 75/030, {CMP} 53933'),
+    ('Caseta de direcție', (*range(385, 395), 397, 398, 400, 168, 169), f'EPC 46/030 și 46/060, {CMP} 54200 și 54548, StarWiki'),
+    ('Legăturile direcției', (*range(170, 184), 1405, 1406), 'EPC 46/120, 190 E Evolution I (The MB Market), StarWiki'),
+    ('Traversa punții față', (1164, 1165), 'EPC 62/030, 190 E Evolution I (The MB Market)'),
+    ('Coloana de direcție', (*range(429, 437), 359, 360), f'EPC 46/075, {CMP} 38767, 42852, 53957, 53958, 38794 și 38765'),
+    ('Contactul cu blocarea volanului', (273, *range(1217, 1220), 1221), f'EPC 46/105, {CMP} 54080'),
+    ('Volanul, mutat pe coloana nouă', tuple(range(1209, 1217)), 'Desenul de fabrică 190 D și EPC 46/075'),
+    ('Treceri și trasee în jurul direcției', (68, 73, 203, 349, 351, 352, 354, 355, 357, 794, 468, 469, 470, 475, 524, 778, 925, 926, 1230), 'Forma din V45, ajustată după direcție'),
 ]
 
 

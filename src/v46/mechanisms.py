@@ -2,9 +2,13 @@
 import bonnet
 import boot
 import clear
+import column
 import hardware
 import materials
+import post
 import regulator
+import routes
+import steering
 import trim
 from shop import *
 
@@ -84,4 +88,32 @@ def update(atlas):
     text[275] = 'Ocolește ochiul de închidere al portbagajului'
     text[1010] = 'Furtunul subțire ocolește balamaua dreaptă a capotei'
     text[1173] = text[1101] = text[1170] = 'Decupaj pentru încuietoarea capotei'
+    direction(atlas, both, text)
     return text
+
+
+def direction(atlas, both, text):
+    """Direcția: caseta, legăturile, coloana, contactul și traversa; piesele prinse pe coloană o urmează."""
+    parts = {**steering.gear(), **steering.mounts(), **steering.linkage(), **steering.lines(), **steering.crossmember(), **column.build(steering.A, steering.END)}
+    about = {385: 'Casetă turnată cu levier forjat spre față, ax de ieșire canelat; oglindită după fotografii cu volan pe dreapta', 386: 'Șurub M10 de strângere și inel de siguranță', 387: 'Capac octogonal cu opt șuruburi M8, inel central și nervuri; arbore canelat',
+             388: 'Capac de aluminiu cu patru șuruburi', 389: 'Șurub de reglaj cu piuliță', 390: 'Șurubul poziției de mijloc', 391: 'Capacul supapei cu siguranță', 392: 'Racord de presiune cu hexagon lung', 393: 'Racord de retur', 394: 'Furca de jos a cuplajului, pe canelurile casetei',
+             397: 'Furtun nou până la racordul casetei', 398: 'Furtun nou până la racordul casetei', 168: 'Trei șuruburi prin lonjeron', 169: 'Tablă de protecție spre electromotor', 170: 'Bară centrală dreaptă, în spatele traversei, cu ureche pentru amortizor', 171: 'Articulații cu bolțul în sus, sub leviere',
+             182: 'Amortizor cu rezervor spre dreapta și ochi la capete', 1406: 'Tija, între rezervor și tubul de praf', 183: 'Consolă pe partea dreaptă și șuruburile amortizorului', 174: 'Țeavă cu filete la capete', 175: 'Brățară cu șurub și contrapiuliță', 176: 'Articulație deasupra levierului, cu piulița jos', 177: 'Articulație sub levierul fuzetei, cu piulița sus',
+             1164: 'Grindă dreaptă și cochilie arcuită spre bucșele din față, după vederea de jos', 1165: 'Șuruburi la consolele din spate', 429: 'Manta de 43 mm cu flanșă, urechi, placa comutatorului și ramura contactului', 430: 'Șuruburile coloanei', 431: 'Ax canelat de 25 mm', 432: 'Doi rulmenți, inel alb și siguranță',
+             433: 'Cuplaj elastic cu furcă și șurub M8', 434: 'Țeavă gofrată de siguranță cu capăt pătrat', 435: 'Burduf în trepte și inel alb', 436: 'Disc elastic și furca de sus', 359: 'Jumătatea de sus a carcasei, butoi îngustat spre bord', 360: 'Jumătatea de jos, cu locașul manetei', 273: 'Priză rotundă cu șapte contacte',
+             1212: 'Șurub cu cap înecat și locaș hexagonal', 1217: 'Corp de zamac în L cu gât de blocare și colier', 1218: 'Capac în două trepte și cilindru', 1219: 'Soclu cu șapte contacte'}
+    right = {174: 178, 175: 179, 176: 180, 177: 181}
+    for i, groups in parts.items():
+        both(i, right.get(i), groups, about[i])
+    for i, groups, t in zip((172, 173, 1405), steering.idler(), ('Levier pendular oglindit după cel al casetei', 'Suport ambutisat cu manșon, pe lonjeronul drept', 'Bucșe de cauciuc și distanțier')):
+        put(atlas, i, flipped(groups))
+        text[i] = t
+    turn = column.follow(np.eye(3))-column.follow(np.zeros((1, 3)))
+    for i in (1209, 1210, 1211, 1213, 1214, 1215, 1216):
+        out = []
+        for p in atlas.parts(i):
+            v, n, f, c, t = atlas.data_of(p)
+            out.append(atlas.primitive(p['material'], column.follow(v), n@turn, f, c, t))
+        atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
+        text[i] = 'Mutat odată cu coloana: cu circa 105 mm mai spre șofer și cu 7° mai vertical, după desenul de fabrică'
+    text.update(routes.update(atlas))

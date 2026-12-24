@@ -407,3 +407,27 @@ for i, seats in MECH.items():
             bad[i, other.name] = (len(hits), q.min(0).round().tolist(), q.max(0).round().tolist())
 assert not bad, '\n'.join(map(str, bad.items()))
 print('OK • macaralele, balamalele, opritoarele, broaștele, capota și portbagajul ating numai prinderile lor')
+
+# Direcția: fiecare piesă atinge numai piesele cu care se îmbină (șuruburi în filet, bolțuri în ochi, furtunuri pe racorduri).
+STEER = {
+    168: {68}, 169: set(), 170: {171, 182}, 171: {170, 385}, 172: set(), 173: {73}, 174: set(), 175: {177}, 176: {385}, 177: {175, 691},
+    178: set(), 179: {181}, 180: set(), 181: {179, 679}, 182: {170, 183}, 183: {182}, 1405: set(), 1406: set(), 1164: set(), 1165: set(),
+    385: {171, 176, 386, 387, 389, 390, 392, 393}, 386: {385}, 387: {385}, 388: set(), 389: {385}, 390: {385}, 391: set(), 392: {385, 397}, 393: {385, 398},
+    394: {436}, 397: {392, 396}, 398: {393, 399}, 429: {203, 1215, 1217}, 430: {203}, 431: {1212}, 432: set(), 433: {434}, 434: {433, 435, 436},
+    435: {434, 925}, 436: {394, 434}, 1212: {431}, 1217: {429, 1218, 1220, 1221}, 1218: {1217}, 1219: set(), 273: set(), 359: set(), 360: set(),
+}
+names = {i: component(i) for i in {*STEER, *(j for seats in STEER.values() for j in seats)}}
+trees = {}
+for i, seats in STEER.items():
+    allowed = {names[j].name for j in seats}
+    a, b = bounds(names[i])
+    for other in objects.values():
+        c, d = bounds(other)
+        if other == names[i] or other.name in allowed or (a > d).any() or (c > b).any():
+            continue
+        for o in (names[i], other):
+            if o.name not in trees:
+                trees[o.name] = tree(o)
+        hits = trees[names[i].name].overlap(trees[other.name])
+        assert not hits, (i, other.name, len(hits))
+print('OK • direcția: caseta, levierele, coloana și contactul ating numai piesele cu care se îmbină')
