@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–280.
+"""Actualizează scena Blender V44 cu piesele V45 și adaugă scenele de control 252–283.
 
 blender -b src/v44/generated/W201_V44.blend --disable-autoexec --python-exit-code 1 -P src/v45/studio.py [-- --fara-randari]
 """
@@ -151,8 +151,8 @@ ABS = select(1192, 1193, 1194, 1195, 1197)
 BRAKES = select(1078, 1079, 1080, 1081)
 FUSES = select(542, 543, 544, 545, 546)
 mounted = ABS
-render('252   Unitatea ABS, față', (-1.753, -.48, .54), (-2, .1, .65), .3, 'ABS_fata.png', 1100)
-render('253   Unitatea ABS, dinspre motor', (-1.753, -.48, .54), (0, 2, .6), .3, 'ABS_bloc.png', 1100)
+render('252   Unitatea ABS, față', (-1.757, -.54, .65), (-2, .1, .65), .3, 'ABS_fata.png', 1100)
+render('253   Unitatea ABS, dinspre motor', (-1.757, -.54, .65), (0, 2, .6), .3, 'ABS_bloc.png', 1100)
 mounted = BRAKES
 render('254   Servofrâna și pompa', (-1.11, -.44, .67), (-1.4, -1.9, 1), .42, 'Servofrana.png', 1100)
 mounted = select(1080)
@@ -208,5 +208,10 @@ mounted = select(383, 384, 395, 400, 1354, 1356)
 render('279   Pompa de servodirecție', (-1.79, -.28, .59), (-2.3, -1.5, .85), .36, 'Pompa_servodirectie.png', 1100)
 mounted = select(1116, 1117)+[find(i) for i in (793, 794, 1164)]
 render('280   Suportul motorului, dreapta', (-1.476, .22, .31), (-1.95, 1.1, .7), .34, 'Suport_motor.png', 1100)
+mounted = select(971, 972, 974, 975, 1170, 95)+select(1101, 1171)+[find(i) for i in (973,)]
+render('281   Radiatorul și traversa din față', (-1.94, 0, .68), (-1.5, -.5, 1.9), .8, 'Radiator_traversa.png', 1200)
+mounted = select(798, 799, 800)
+render('282   Capacul motorului, singur', (-1.52, 0, .76), (-2.1, -1.3, 1.7), .72, 'Capac_singur.png', 1200)
+render('283   Bușonul de ulei și cotul de aerisire', (-1.69, .04, .8), (-1.5, -.45, 1.6), .22, 'Buson.png', 1100)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V45.blend'),compress=True)

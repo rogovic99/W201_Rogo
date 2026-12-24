@@ -4,6 +4,7 @@
 este capacul filtrului de ulei (piesa 25364). Cotele sunt estimate. Traseele ascunse sunt presupuse.
 """
 from bay import *
+from rocker import VENT
 from injection import flat, tube
 
 OIL = np.array([-1548., 0, 205])
@@ -80,20 +81,20 @@ def clips():
 
 def breather():
     """800 și 657: cotul din capac, conducta lungă de lângă injectoare și caseta rotundă din spatele galeriei."""
-    o = np.array([-1598., 801, 5])
-    cap = turned([(-2, 21), (3, 21), (5, 18), (5, 15), (28, 15), (31, 13)], o, (0, 1, 0), 40)
-    path = smooth_path([(-1598, 821, 5), (-1580, 823, 45), (-1541, 816, 80), (-1536, 801, 108), (-1543, 768, 126), (-1545, 748, 126)], 2.2, 20)
+    o = VENT
+    cap = turned([(-2, 20), (3, 20), (5, 17), (5, 13.5), (25, 13.5), (28, 11.5)], o, (0, 1, 0), 40)
+    path = smooth_path([(-1647, 819, -44), (-1633, 822, -10), (-1592, 825, 48), (-1545, 818, 84), (-1536, 801, 108), (-1543, 768, 126), (-1545, 748, 126)], 2.2, 20)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    r = np.where(s < 26, 13, np.where(s < 62, 11.6+1.1*np.sin(2*np.pi*(s-26)/6), 10.6))
+    r = np.where(s < 24, 11.2, np.where(s < 58, 9.9+1.1*np.sin(2*np.pi*(s-24)/6), 9.2))
     hose = tube(path, r)
     k = np.searchsorted(s, s[-1]-24)
     d = path[k+1]-path[k]
     d /= np.linalg.norm(d)
     side = np.cross(d, [1, 0, 0])
     side /= np.linalg.norm(side)
-    clamp = turned([(-5, 10.4), (-5, 11.7), (5, 11.7), (5, 10.4)], path[k], d, 40)
+    clamp = turned([(-5, 9), (-5, 10.3), (5, 10.3), (5, 9)], path[k], d, 40)
     clamp += cylinder(path[k]+[-13, 0, 0]-side*7, path[k]+[-13, 0, 0]+side*7, 3, n=16)
-    main = smooth_path([(-1713, 703, 137), (-1706, 734, 129), (-1690, 745, 126), (-1310, 745, 126), (-1270, 744, 142), (-1240, 742, 172), (-1222, 742, 190)], 3, 22)
+    main = smooth_path([(-1713, 703, 137), (-1706, 734, 129), (-1690, 745, 126), (-1310, 745, 126), (-1270, 743, 141), (-1240, 742, 172), (-1222, 742, 190)], 3, 22)
     t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(main, axis=0), axis=1))]
     ring = (t > 60) & (t < 100) | (t > 330) & (t < 390)
     long = along(main, np.where(ring, 9+.9*np.sin(2*np.pi*t/7), 9), 24)

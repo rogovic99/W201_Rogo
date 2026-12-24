@@ -1,4 +1,4 @@
-"""Pasajele roților și turnurile amortizoarelor față: 64–66, 69–71, 34, 36–40, 44, 46–50, 1387–1389, 1396–1398.
+"""Pasajele roților și turnurile amortizoarelor față: 64–66, 69–71, 93, 34, 36–40, 44, 46–50, 1387–1389, 1396–1398.
 
 Tabla este o singură ambutisare, calculată ca suprafață de nivel: turn cu umeri rotunjiți, umăr larg spre față și jgheab lângă aripă.
 Poziția turnului vine din vederea frontală 76 Hagerty: distanța dintre piulițe / distanța dintre marginile aripilor = 970/1302 = 0,745,
@@ -9,10 +9,11 @@ from manifold3d import Error, Mesh
 from brakes import STEEL as ROUTE
 
 PAINT = 15
-CX, CZ = -1486., 520.
+CX, CZ = -1426., 520.
+BACK = 60.                        # cu cât a trecut axul spre spate față de V44, după triangulația din cele două fotografii ale proprietarului
 LEDGE, TOP_R = 733., 70.
 OLD_Z, PIVOT = 551.5, 430.        # axul vechi la nivelul suportului și înălțimea fuzetei, unde amortizorul nu se mută
-X0, XS, X1 = -1845., -1699.5, -1372.
+X0, XS, X1 = -1845., -1699.5, -1312.
 SHEET = 1.8
 
 
@@ -43,10 +44,10 @@ def ease(t, knots, values, w):
 def shelf(x, z):
     """Înălțimea tablei între jgheab și marginea dinspre motor."""
     back = rail(x)-.36*(690-z)
-    high = ease(x, [-1845, -1764, -1716, -1660, -1626, -1600, -1560, -1520, -1440, -1410], [470, 572, 604, 645, 662, 672, 686, 698, 704, 716], 20)
-    high = high+(back-high)*np.maximum(step(-1728, -1808, x), step(-1424, X1-4, x))      # se leagă de tabla veche
+    high = ease(x, [-1845, -1764, -1716, -1660, -1610, -1560, -1505, -1460, -1380, -1350], [470, 572, 604, 645, 662, 672, 686, 698, 704, 716], 20)
+    high = high+(back-high)*np.maximum(step(-1728, -1808, x), step(-1364, X1-4, x))      # se leagă de tabla veche
     low = smin(high, ease(z, [470, 540, 575, 592], [560, 583, 593, 625], 6), 16)
-    near = step(-1640, -1548, x)*step(488, 566, z)                       # lângă turn umărul rămâne sus și lat
+    near = step(-1590, -1488, x)*step(488, 566, z)                       # lângă turn umărul rămâne sus și lat
     t = step(570, 608, z)
     return low+(high-low)*(1-(1-t)*(1-near))
 
@@ -58,8 +59,8 @@ def body(p):
     s = shelf(x, z)
     slope = np.hypot((shelf(x+e, z)-shelf(x-e, z))/(2*e), (shelf(x, z+e)-shelf(x, z-e))/(2*e))
     belly = step(478, 575, y)
-    inner = 594-belly*ease(x, [-1845, -1692, -1662, -1634, -1600, -1560, -1500, -1410, X1], [0, 0, 62, 92, 116, 108, 60, 0, 0], 12)
-    arch = smax((y-s)/np.sqrt(1+slope**2), inner-z, np.interp(x, [-1425, X1], [30, 11]))
+    inner = 594-belly*ease(x, [-1845, -1692, -1662, -1630, -1570, -1500, -1440, -1350, X1], [0, 0, 62, 92, 116, 108, 60, 0, 0], 12)
+    arch = smax((y-s)/np.sqrt(1+slope**2), inner-z, np.interp(x, [-1365, X1], [30, 11]))
     gutter = smax(y-(rail(x)-.36*(690-z)), 663-z, 14)
     arch = np.maximum(smin(arch, gutter, 20), y-(rail(x)-.36*(690-z)))     # racordul nu ridică marginea de sus
     flare = step(620, 472, y)
@@ -74,7 +75,7 @@ def grad(p, e=.4):
 
 def solid():
     """Suprafața de nivel zero pe o grilă de 7 mm, prin tetraedre, cu vârfurile așezate apoi exact pe suprafață."""
-    lo, h, shape = np.array([X0-20, 270., 400.]), 7., np.array([73, 81, 47])
+    lo, h, shape = np.array([X0-20, 270., 400.]), 7., np.array([82, 81, 47])
     axes = [lo[k]+h*np.arange(shape[k]) for k in range(3)]
     p = np.stack(np.meshgrid(*axes, indexing='ij'), -1).reshape(-1, 3)
     f = body(p)
@@ -225,7 +226,9 @@ def clip(part, x):
 def lean(p, side):
     """Amortizorul se înclină spre motor în jurul fuzetei."""
     q = p.copy()
-    q[:, 2] -= side*(OLD_Z-CZ)*np.maximum(q[:, 1]-PIVOT, 0)/(LEDGE+17-PIVOT)
+    t = np.maximum(q[:, 1]-PIVOT, 0)/(LEDGE+17-PIVOT)
+    q[:, 0] += BACK*t
+    q[:, 2] -= side*(OLD_Z-CZ)*t
     return q
 
 
@@ -234,11 +237,12 @@ def around_tower(angle):
     def move(p, side):
         q = lean(p, side)
         t = step(500, 655, p[:, 1])
-        axis = CZ+(OLD_Z-CZ)*(1-np.clip((p[:, 1]-PIVOT)/(LEDGE+17-PIVOT), 0, 1))
+        up = np.clip((p[:, 1]-PIVOT)/(LEDGE+17-PIVOT), 0, 1)
+        axis, ax = CZ+(OLD_Z-CZ)*(1-up), CX-BACK*(1-up)
         a = np.radians(angle)*t
-        dx, dz = q[:, 0]-CX, q[:, 2]*side-axis
+        dx, dz = q[:, 0]-ax, q[:, 2]*side-axis
         out = q.copy()
-        out[:, 0] = CX+np.cos(a)*dx+np.sin(a)*dz
+        out[:, 0] = CX*t+ax*(1-t)+np.cos(a)*dx+np.sin(a)*dz
         out[:, 2] = side*(CZ*t+axis*(1-t)-np.sin(a)*dx+np.cos(a)*dz)
         return out
     return move
@@ -276,13 +280,13 @@ def brake_line(atlas):
         keep = np.ones(len(f), bool)
         for side in (1, -1):
             z = v[:, 2]*side
-            top = (v[:, 1] > 692) & (z > 455) & (z < 482) & (v[:, 0] > -1612) & (v[:, 0] < -1330)
+            top = (v[:, 1] > 692) & (z > 455) & (z < 482) & (v[:, 0] > -1612) & (v[:, 0] < -1290)
             if not top.any():
                 continue
             xs = np.sort(v[top, 0])
             groups = np.split(xs, np.where(np.diff(xs) > 1.5)[0]+1)
             rings = [g.mean() for g in groups]
-            a, b = max(r for r in rings if r < -1580), min(r for r in rings if r > -1396)
+            a, b = max(r for r in rings if r < -1580), min(r for r in rings if r > -1336)
             centre = lambda r: v[top & (abs(v[:, 0]-r) < 1.6)].mean(0)
             m = v[f][:, :, 0]
             inside = top[f].all(1) & (m.min(1) > a-1.7) & (m.max(1) < b+1.7) & (np.ptp(m, axis=1) > 2)
@@ -298,11 +302,33 @@ def brake_line(atlas):
     put(atlas, 473, {ROUTE: runs}, old)
 
 
+GAS_END, GAS_TOP = np.array([-1364., 764., 590.]), -1080.              # capătul de jos, triangulat din cele două fotografii
+
+
+def gas_spring(atlas):
+    """93: capătul de jos stă în spatele turnului, pe un știft cu piuliță și siguranță de sârmă; capătul de sus nu se mută."""
+    v = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(93)])
+    low = v[v[:, 0] < v[:, 0].min()+14].mean(0)
+
+    def change(p, side):
+        t = np.clip((GAS_TOP-p[:, :1])/(GAS_TOP-low[0]), 0, 1)
+        return p+(GAS_END-low)*t
+    moved(atlas, 93, change, 1)
+    q = GAS_END+[0, 0, -11]
+    foot = float(shelf(q[0], np.array(q[2]-8)))
+    plate = hull([(q[0]+a, y, q[2]-9+d) for a, y in ((-13, foot+1), (13, foot+1), (-9, q[1]+9), (9, q[1]+9)) for d in (0, 2.2)])
+    plate += box((q[0]-13, foot-.6, q[2]-24), (q[0]+13, foot+1.8, q[2]-6.8))
+    stud = cylinder(q-[0, 0, 26], q+[0, 0, 5], 3.8, n=20)+nut(q-[0, 0, 17], q-[0, 0, 9], 12)
+    wire = pipe([q+[-10, -8, -22], q+[-13, 14, -20], q+[-3, 20, -6], q+[7, 12, 3]], 1.1, 6, 8, 3)
+    put(atlas, 93, {GALV: [plate], ZINC: [stud], STEEL: [wire]}, atlas.parts(93))
+
+
 def update(atlas):
+    gas_spring(atlas)
     sheet = pressed()
     front, rear = sheet.trim_by_plane([-1, 0, 0], -XS), sheet.trim_by_plane([1, 0, 0], XS)
     # Turnul este nodul separat 66 / 71: discul din jurul axului, restul rămâne la pasaj.
-    around = cylinder((CX, 440, CZ+8), (CX, 760, CZ+8), 108, n=96)^box((-1700, 440, 400), (-1300, 760, 588))
+    around = cylinder((CX, 440, CZ+8), (CX, 760, CZ+8), 108, n=96)^box((-1700, 440, 400), (-1240, 760, 588))
     tower, rear = rear ^ around, rear-around
     for side, ids in ((1, (64, 65, 66)), (-1, (69, 70, 71))):
         for i, s in zip(ids, (front, rear, tower)):
@@ -321,7 +347,7 @@ def update(atlas):
         base = 44 if side > 0 else 34
         for k in (base, base+2, base+3, base+4, *((1396, 1397, 1398) if side > 0 else (1387, 1388, 1389))):
             moved(atlas, k, lean, side)
-        a, b = mount(), stop(32 if side > 0 else -14)
+        a, b = mount(), stop(16 if side > 0 else -14)
         put(atlas, base+5, a if side > 0 else mirrored(a))
         put(atlas, base+6, b if side > 0 else mirrored(b))
         first = 1055 if side > 0 else 1065
@@ -332,15 +358,15 @@ def update(atlas):
     v = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(1059)])
     a = np.array([v[:, 0].min()+8, 668, v[:, 2].min()+6])
     w = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(1196)])
-    w = w[abs(w[:, 0]+1590) < 30]
-    put(atlas, 1061, {4: [pipe([a, a+[-6, 14, -6], [a[0]-6, 715, a[2]-8], [-1584, 748, w[:, 2].mean()-2], [-1590, w[:, 1].mean(), w[:, 2].mean()]], 3, 14, 10, 5)]})
+    w = w[abs(w[:, 0]+1530) < 30]
+    put(atlas, 1061, {4: [pipe([a, a+[-6, 14, -6], [a[0]-6, 715, a[2]-8], [-1524, 748, w[:, 2].mean()-2], [-1530, w[:, 1].mean(), w[:, 2].mean()]], 3, 14, 10, 5)]})
     brake_line(atlas)
-    text = {}
+    text = {93: 'Telescopul vechi, cu capătul de jos pe un știft în spatele turnului, ca pe mașina proprietarului'}
     for side, (f, r, t, base, first, name) in ((1, (64, 65, 66, 44, 1055, 'stânga')), (-1, (69, 70, 71, 34, 1065, 'dreapta'))):
         text[f] = text[r] = 'Tablă ambutisată cu umăr larg și rotunjit spre motor, jgheab lângă aripă; marginea de sus este cea veche'
-        text[t] = 'Turn cu umeri rotunjiți unit cu pasajul, axul cu 32 mm mai spre motor, inel de întărire cu ureche crestată'
+        text[t] = 'Turn cu umeri rotunjiți unit cu pasajul, axul cu 32 mm mai spre motor și cu 60 mm mai în spate, inel de întărire cu ureche crestată'
         for k in (base, base+2, base+3, base+4, *((1396, 1397, 1398) if side > 0 else (1387, 1388, 1389))):
-            text[k] = 'Forma veche, înclinată spre motor în jurul fuzetei până la noul turn'
+            text[k] = 'Forma veche, înclinată spre motor și spre spate în jurul fuzetei până la noul turn'
         text[base+5] = 'Flanșă cu trei prezoane și corp de cauciuc în două trepte'
         text[base+6] = 'Placă opritoare dreptunghiulară cu buză ridicată și piuliță hexagonală'
         for k in range(first, first+7):

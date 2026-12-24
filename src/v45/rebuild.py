@@ -17,6 +17,7 @@ GROUPS = [
     ('Cutia de siguranțe', (542, 543, 544, 545, 546), f'EPC 54/330, {CMP} 53925 și 25357'),
     ('Releul de bujii și cablurile lui', (983, 984, 985, 288), f'{CMP} 25247, {BAY}'),
     ('Pereții despărțitori și chederul', (932, 933), f'{BAY}, {OWN}'),
+    ('Telescopul capotei', (93,), f'EPC 88/120, {OWN}'),
     ('Pasajele roților și turnurile', (64, 65, 66, 69, 70, 71), f'EPC 62/030, {BAY}'),
     ('Amortizoarele față', (34, 36, 37, 38, 39, 40, 44, 46, 47, 48, 49, 50, 1387, 1388, 1389, 1396, 1397, 1398), f'EPC 32/015, {BAY}'),
     ('Cablurile senzorilor față', (*range(1055, 1062), *range(1065, 1072)), BAY),

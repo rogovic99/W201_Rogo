@@ -155,7 +155,7 @@ wall = wall[wall[:, 2] < 0]
 for i in (40, 71):                                                       # turnul rămâne în compartimentul bateriei
     v = points(new, i)
     v = v[v[:, 1] > 700]
-    w = wall[abs(wall[:, 0]+1486) < 25]
+    w = wall[abs(wall[:, 0]+1426) < 25]
     assert v[:, 2].max() < w[:, 2].max()+1, i
 t = tris(new, 655, 96)                                                    # capacul filtrului nu are fante: fiecare verticală întâlnește o față de sus
 for x in np.arange(-1735, -1290, 35):
@@ -168,7 +168,7 @@ a, b = box(656)
 assert b[0]-a[0] > 180 and b[1]-a[1] > 180, 'tub de admisie lung'
 near(164, points(new, 163, 25)[points(new, 163, 25)[:, 2] > -400].mean(0), 30, 'borna plus')
 near(165, points(new, 163, 25)[points(new, 163, 25)[:, 2] < -500].mean(0), 30, 'borna minus')
-joined(933, (-1560, 780, -650), (-1115, 880, -240))
+joined(933, (-1500, 780, -650), (-1115, 880, -240))
 
 
 def gap(i, j, step=3, reach=25):
@@ -236,7 +236,9 @@ v = points(new, 473, 3)
 v = v[(v[:, 1] > 690) & (abs(v[:, 0]-CX) < 70)]
 assert np.hypot(v[:, 0]-CX, abs(v[:, 2])-CZ).min() > TOP_R+1, 'conducta trece pe lângă turn'
 joined(473, (-1600, 690, 430), (-1330, 710, 480))
-joined(473, (-1575, 690, -480), (-1330, 710, -430))
+joined(473, (-1500, 690, -480), (-1330, 710, -430))
+fuzeta, varf = points(new, 1387), points(new, 40)
+assert varf[:, 0].mean() > fuzeta[fuzeta[:, 1] < 460][:, 0].mean()+20, 'axul pivotului se înclină spre spate'
 # 7. Galeria: flanșele vechi, tuburi separate, capete în manșoane; supapa EGR și capul filtrului.
 import front
 import intake
@@ -303,6 +305,19 @@ for x in np.arange(-1330, -1000, 6):
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
     assert np.array_equal(points(new, 653, m), points(old, 653, m)), m
+# Capacul este îngust: spre injectoare rămâne chiulasa la vedere; bușonul stă îngropat, iar cotul de aerisire este lângă el.
+import rocker
+lid = points(new, 798, next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Aluminiu turnat îmbătrânit'))
+strip = lid[lid[:, 0] > -1700]
+assert strip[:, 2].max() < 56 and strip[:, 2].min() > -110 and len(lid) > 2000
+deck = lid[(abs(lid[:, 0]-rocker.OIL[0]) < 60) & (abs(lid[:, 2]-rocker.OIL[2]) < 60)][:, 1].max()
+assert 8 < box(799)[1][1]-deck < 14 and box(799)[0][1] < deck-4, 'bușonul în locaș'
+near(800, rocker.VENT, 22, 'cotul în capac')
+# Galeria: mijlocul tuburilor 1–3 urcă peste capacul filtrului, ca în fotografii.
+for x, low in ((-1694, 796), (-1599, 796), (-1500, 788)):
+    q = points(new, 820, next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Aluminiu turnat îmbătrânit'))
+    assert low < q[(abs(q[:, 0]-x) < 26) & (abs(q[:, 2]-216) < 12)][:, 1].max() < 808, x
+near(975, (-1864, 738, 214), 20, 'furtunul radiatorului trece pe deasupra')
 # 11. Aerisirea leagă capacul de caseta rotundă și de filtru; cablajul trece pe perete; rezervorul servodirecției stă lângă filtrul de motorină.
 import looms
 for x in np.arange(-1700, -1290, 10):

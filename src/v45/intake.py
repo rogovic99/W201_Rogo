@@ -9,6 +9,7 @@ from bay import *
 HEAD = [-1682, -1585, -1488, -1391, -1294]             # axele porturilor din chiulasă
 BOOT = [-1708, -1609, -1514, -1405, -1305]             # axele manșoanelor de la filtru
 TOP = [762, 762, 762, 749, 742]                        # tuburile 4 și 5 stau mai jos, sub tija accelerației 1137
+ARCH = [20, 20, 14, 10, 1]                              # cât urcă mijlocul tubului peste umeri, din fotografiile proprietarului
 BULGE = [-12, -20, 14, 6, 4]                             # curba în S, văzută de sus în 25388, imaginea 02
 YELLOW_HOSE, BROWN = 155, 212
 
@@ -28,7 +29,8 @@ def ovals(path, wide, high, n=28):
 
 def runner(k):
     x, e, y, b = HEAD[k], BOOT[k], TOP[k], BULGE[k]
-    p = smooth_path([(x, 672, 129), (x, 676, 148), (x+b, y, 190), (e+b*.5, y, 238), (e, y-12, 263), (e, 703, 264)], 6, 26)
+    h = ARCH[k]
+    p = smooth_path([(x, 672, 129), (x, 677, 148), (x+b*.7, y-h*.2, 180), (x+b, y+h, 214), (e+b*.4, y+h*.5, 242), (e, y-17, 264), (e, 703, 264)], 5, 24)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     s /= s[-1]
     wide = np.interp(s, [0, .12, .35, .7, .9, 1], [21, 22, 24.5, 24.5, 23, 22.5])
@@ -50,11 +52,11 @@ def manifold(atlas):
         cast.append(rbox((HEAD[k]+8, y-9, z-5), (HEAD[k+1]-8, y+9, z+5), 2.5))
     cast.append(Manifold.batch_hull([box((-1396, 722, 232), (-1304, 736, 236)), box((-1392, 716, 262), (-1318, 728, 268))]))
     cast.append(cylinder((-1355, 728, 250), (-1355, 741, 250), 7, n=20))  # ochiul de pe placa dintre tuburile 4 și 5
-    for x, y, z in ((-1701, 789, 208), (-1487, 789, 208), (-1387, 779, 203)):   # bosajele suportului conductelor și al accelerației
+    for x, y, z in ((-1701, 789, 190), (-1487, 789, 190), (-1387, 779, 203)):   # bosajele suportului conductelor și al accelerației
         cast.append(cylinder((x, 762 if y > 780 else 750, z), (x, y, z), 13, 11, 32))
     bolts = []
     for k in (0, 1, 3):                                                  # urechile cu șurub de pe tuburi
-        q = np.array([BOOT[k]+15., TOP[k]+15, 238])
+        q = np.array([BOOT[k]+15., TOP[k]+15+ARCH[k]*.45, 240])
         cast.append(rbox(q-[9, 16, 9], q+[9, 3, 9], 3))
         bolts.append(nut(q+[0, 2.8, 0], q+[0, 8.5, 0], 11)+cylinder(q+[0, 2.6, 0], q+[0, 4, 0], 7.5, n=20))
     # Capsula de vacuum: corp dublu cu margine sertizată, cu axa în lungul mașinii.
@@ -64,7 +66,7 @@ def manifold(atlas):
     rod = cylinder((-1640, 799, 266), (-1606, 799, 266), 2.6, n=12)
     plate = rbox((-1612, 776, 258), (-1594, 801, 274), 2, axis=2)
     foot = rbox((-1678, 772, 258), (-1662, 784, 274), 2)
-    hose = pipe([(-1686, 799, 266), (-1704, 799, 264), (-1722, 798, 250), (-1722, 797, 226), (-1690, 799, 226), (-1610, 797, 236), (-1588, 789, 262)], 5, 14, 12, 5)
+    hose = pipe([(-1686, 799, 266), (-1704, 799, 264), (-1724, 806, 250), (-1722, 813, 226), (-1690, 814, 220), (-1610, 812, 232), (-1586, 792, 262)], 5, 14, 12, 5)
     return keep, {ALU: [union(cast), foot], ZINC: bolts, GALV: [pot, rod, plate], RUBBER: [hose]}
 
 

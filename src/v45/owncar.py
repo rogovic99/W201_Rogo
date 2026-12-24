@@ -1,4 +1,4 @@
-"""Corecții după fotografiile compartimentului motor trimise de proprietar: 163–166, 427, 655, 656, 798, 799, 932, 933, 1078.
+"""Corecții după fotografiile compartimentului motor trimise de proprietar: 163–166, 427, 655, 656, 932, 933, 1078.
 
 Bateria stă transversal, iar peretele din dreapta merge în diagonală de la peretele frontal pe lângă turn, care rămâne în
 compartimentul bateriei. Tubul de admisie este lung și gofrat. Capacul motorului are nervuri, stea și prag. Cote estimate.
@@ -6,7 +6,7 @@ compartimentul bateriei. Tubul de admisie este lung și gofrat. Capacul motorulu
 from bay import *
 from towers import shelf, step
 
-PAINT, SEAL, GREY, COVER, CAP = 15, 14, 213, 113, 114
+PAINT, SEAL, GREY = 15, 14, 213
 GALV_OLD = 183                                                            # agrafele erau galbene; pe mașină sunt argintii
 YELLOW = dict(name='Etichetă galbenă', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.85, .68, .015, 1], metallicFactor=0, roughnessFactor=.42))
 
@@ -34,7 +34,7 @@ def intake():
 
 
 # ---------------------------------------------------------------- peretele din dreapta
-LINE = [(-1000., -246.), (-1100., -246.), (-1220., -291.), (-1486., -438.), (-1548., -474.), (-1573., -532.), (-1573., -640.)]
+LINE = [(-1000., -246.), (-1100., -246.), (-1220., -297.), (-1426., -430.), (-1490., -470.), (-1515., -532.), (-1515., -640.)]
 
 
 def track():
@@ -47,8 +47,8 @@ def track():
 
 def seal_height(x, z):
     """Mijlocul chederului, sub izolația capotei."""
-    y = np.interp(x, [-1573, -1545, -1486, -1400, -1300, -1200, -1150, -1112], [798, 803, 820, 841, 852, 859, 862, 862])
-    return np.where(z < -532, np.interp(z, [-640, -532], [796.5, 798]), y)
+    y = np.interp(x, [-1573, -1545, -1515, -1486, -1460, -1426, -1400, -1300, -1200, -1150, -1112], [796, 800, 805, 812, 820, 829.5, 838, 852, 859, 862, 862])
+    return np.where(z < -532, y+np.interp(z, [-640, -532], [-1.5, 0]), y)
 
 
 def wall(hole):
@@ -59,9 +59,9 @@ def wall(hole):
         if z < -588:
             break
         high = float(seal_height(x, z))-9 if x < -1108 else np.interp(x, [-1000, -1070, -1090, -1108], [801, 832, 838, 841])
-        low = np.interp(x, [-1556, -1506, -1498, -1440, -1386], [752, 752, 706, 640, 545])
-        if x < -1556:
-            low = max(low-(low-shelf(x, abs(z)))*step(-1556, -1572, x), shelf(x, abs(z)))
+        low = np.interp(x, [-1498, -1446, -1438, -1380, -1326], [752, 752, 706, 640, 545])
+        if x < -1498:
+            low = max(low-(low-shelf(x, abs(z)))*step(-1498, -1514, x), shelf(x, abs(z)))
         low = min(low, high-24)
         room = step(60, 120, high-low)
         mid = (high-46*room+6*np.sin(2*np.pi*t/62)*room) if room else (low+high)/2
@@ -95,7 +95,7 @@ def seal():
     keep = p[:, 0] < -1111
     p, side = p[keep], side[keep]
     y = seal_height(p[:, 0], p[:, 1])
-    half = np.where(p[:, 1] < -532, np.interp(p[:, 1], [-640, -532], [8.5, 14]), np.interp(p[:, 0], [-1573, -1486], [14, 16.5]))
+    half = np.where(p[:, 1] < -532, np.interp(p[:, 1], [-640, -532], [8.5, 14]), np.interp(p[:, 0], [-1515, -1426], [14, 16.5]))
     t = np.linspace(0, 2*np.pi, 25)[:-1]
     bulb = [np.c_[c[0]+n[0]*10*np.cos(t)*(1+.12*np.sin(t)), h+k*np.sin(t), c[1]+n[1]*10*np.cos(t)*(1+.12*np.sin(t))] for c, n, h, k in zip(p, side, y, half)]
     on = p[:, 1] > -586
@@ -212,42 +212,6 @@ def filter_lid():
     return {PLASTIC: [solid-flat(plan.offset(-3.5), 730, 755)]}
 
 
-# ---------------------------------------------------------------- capacul motorului
-def cover():
-    """Se adaugă pe capacul vechi: partea din față înălțată, trei nervuri, stea în cerc și gulerul gurii de ulei."""
-    def slab(x0, x1, y0, y1, z0, z1, e):
-        lo = rounded(x1-x0, z1-z0, 12, 6)
-        hi = rounded(x1-x0-2*e, z1-z0-2*e, 9, 6)
-        c = [(x0+x1)/2, (z0+z1)/2]
-        return hull(np.vstack([np.c_[q[:, 0]+c[0], np.full(len(q), y), q[:, 1]+c[1]] for q, y in ((lo, y0), (hi*[1.02, 1.02], y1-1.2), (hi, y1))]))
-    head = slab(-1774, -1505, 788.4, 794.5, -86, 75, 5)
-    head += turned([(788, 52), (795, 50), (797.6, 48.5), (797.6, 45)], (-1667, 0, -24), (0, 1, 0), 72)
-    head -= cylinder((-1598, 780, 5), (-1598, 800, 5), 24, n=40)          # locul cotului de aerisire
-    head += cylinder((-1667, 786, -24), (-1667, 797, -24), 44, n=64)
-    ribs = []
-    for z, rear in ((-54, -1328), (-14, -1322), (25, -1322)):
-        front = {-54: -1600, -14: -1632+58, 25: -1560}[z]
-        for x0, x1, y in ((front, -1512, 794.5), (-1508, rear, 790)):
-            ribs.append(hull([(x, h, z+w) for x, i in ((x0, 0), (x1, 0)) for h, g in ((y-1, 2.4), (y+.9, 2.), (y+1.7, 1.)) for w in (-g, g)]))
-    for z in (-34, 24):
-        ribs.append(hull([(x, h, z+w) for x in (-1238, -1222) for h, g in ((789, 2.2), (791.5, 1.)) for w in (-g, g)]))
-    c = np.array([-1282., 789.5, -6])
-    star = [cylinder(c, c+[0, 2, 0], 36, 35, 72)-cylinder(c-[0, 1, 0], c+[0, 4, 0], 32.6, n=72)]
-    for a in np.radians([0, 120, 240]):                                  # brațul din față-spate privește spre bord
-        d, w = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)])
-        star.append(hull([c+d*34, c+d*34+[0, .8, 0], c+w*5, c-w*5, c-d*4, c+[0, 2.6, 0]]))
-    return {COVER: [head, union(ribs), union(star)]}
-
-
-def oil_cap():
-    o, up = (-1667, 0, -24), (0, 1, 0)
-    disc = turned([(797, 41), (799, 43), (805, 43), (807.5, 41), (808, 38), (805.5, 36), (805.5, 0.5)], o, up, 72)
-    grip = hull([(-1667+x, y, -24+z) for y, a, b in ((804, 37, 14), (813, 35.5, 11.5), (815, 33, 9)) for x, z in ((a, b), (a, -b), (-a, b), (-a, -b))])
-    c, s = np.cos(np.radians(28)), np.sin(np.radians(28))
-    turn = np.array([[c, 0, s, -1667*(1-c)+24*s], [0, 1, 0, 0], [-s, 0, c, -24*(1-c)-1667*s]])
-    return {CAP: [disc+grip.transform(turn)]}
-
-
 # ---------------------------------------------------------------- eticheta servofrânei
 def label(atlas):
     from brakes import Y, Z, at
@@ -289,8 +253,6 @@ def update(atlas):
     put(atlas, 163, battery())
     parts = [turned_part(atlas, p) for p in atlas.parts(166)]
     atlas.g['meshes'][atlas.g['nodes'][166]['mesh']]['primitives'] = parts
-    put(atlas, 798, cover(), atlas.parts(798))
-    put(atlas, 799, oil_cap())
     label(atlas)
     return {
         163: 'Baterie așezată transversal, carcasă gri cu treaptă, locaș de mâner și bandă de etichetă, ca pe mașina proprietarului',
@@ -300,7 +262,6 @@ def update(atlas):
         427: 'Traseul vechi, cu capătul legat la o clemă pe pasajul roții, în spatele turnului',
         655: 'Capac cu un rând de pene triunghiulare spre motor și față netedă spre aripă; clemele sunt cele din V45',
         656: 'Tub lung gofrat, de la carcasa filtrului în jos printre filtrul de ulei și unitatea ABS',
-        799: 'Bușon negru lat, cu mâner transversal',
         932: 'Perete diagonal în dreapta, cu nervură ondulată, care lasă turnul în compartimentul bateriei; în stânga, linia din V45',
         933: 'Chederul din dreapta urmează peretele diagonal și ocolește turnul prin față, iar cablajul coboară la un conector albastru; în stânga ocolește servofrâna',
         1078: 'Servofrână cu două carcase ambutisate, margine sertizată, email negru și etichetă galbenă',

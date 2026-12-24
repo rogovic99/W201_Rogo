@@ -15,7 +15,7 @@ def path():
     """Puncte (x, y, z, jumătate de înălțime), de la turnul din dreapta la cel din stânga."""
     r, _, _ = owncar.track()
     r = r[r[:, 0] < -1188]
-    half = np.where(r[:, 1] < -532, np.interp(r[:, 1], [-640, -532], [8.5, 14]), np.interp(r[:, 0], [-1573, -1486], [14, 16.5]))
+    half = np.where(r[:, 1] < -532, np.interp(r[:, 1], [-640, -532], [8.5, 14]), np.interp(r[:, 0], [-1515, -1426], [14, 16.5]))
     right = np.c_[r[:, 0], owncar.seal_height(r[:, 0], r[:, 1]), r[:, 1], half]
     right = right[np.argsort(right[:, 2])]
     left = bulkhead.track()

@@ -11,9 +11,10 @@ from intake import HEAD
 
 LINES = (817, 1310, 1316, 1322, 1328)
 OUTLET = [-1688, -1655, -1622, -1589, -1556]                # axele racordurilor de la pompa de injecție
+IN = 18                                                     # rampa stă lângă injectoare, ca în fotografii; la coborâre conductele revin spre pompă
 RUN = [(-1718, 152), (-1725, 160), (-1732, 168)]            # x la coborâre și z în fascicul pentru conductele 1–3
 BRAID = 155
-BOSS = [(-1701, 789, 208), (-1487, 789, 208), (-1387, 779, 203)]   # bosajele de pe tuburile 1, 3 și 4; turnate în intake.py
+BOSS = [(-1701, 789, 190), (-1487, 789, 190), (-1387, 779, 203)]   # bosajele de pe tuburile 1, 3 și 4; turnate în intake.py
 
 
 def poly(points, holes=()):
@@ -64,8 +65,8 @@ def line(k):
     up = [(x, 780, 106), (x, 797, 116)]
     if k < 3:
         d, z = RUN[k]
-        top, side = [-1535, -1503, -1468][k], [131, 124, 123][k]
-        path = up+[(x+2, 812, side-4), (top, 834, side), (top, 835, z), (top-18, 796, z), (d, 796, z)]
+        top, side, w = [-1535, -1503, -1468][k], [115, 111, 110][k], z-IN
+        path = up+[(x+2, 812, side-4), (top, 834, side), (top, 835, w), (top-18, 796, w), (d, 796, w), (d, 777, w), (d, 744, z)]
         path += [[(d, 650, z), (d, 648, 177), (o, 640, 177)], [(d, 636, z), (d, 635, 166), (o, 634, 166), (o, 624, 177)],
                  [(d, 624, z), (d, 623, 157), (o, 622, 157), (o, 611, 177)]][k]
     elif k == 3:
@@ -83,20 +84,20 @@ def rail():
     slots += [hole(x, 12, 5) for x in (-1655, -1594, -1579, -1512)]
     web = poly(edge, slots).extrude(2)
     d, n = np.array([0, .894, .447]), np.array([0, -.447, .894])
-    web = web.transform(np.c_[[1, 0, 0], d, n, [0, 787, 174]])
-    lip = rbox((x0, 785.6, 173), (x1, 787.8, 180), .8)
+    web = web.transform(np.c_[[1, 0, 0], d, n, [0, 787, 174-IN]])
+    lip = rbox((x0, 785.6, 173-IN), (x1, 787.8, 180-IN), .8)
     ears, bolts = [], []
     for x, y, z in BOSS[:2]:
-        c = CrossSection.batch_hull([CrossSection.circle(15, 40).translate([x, z]), poly([(x-20, 175), (x+20, 175), (x+20, 180), (x-20, 180)])])
+        c = CrossSection.batch_hull([CrossSection.circle(15, 40).translate([x, z]), poly([(x-20, 175-IN), (x+20, 175-IN), (x+20, 180-IN), (x-20, 180-IN)])])
         ears.append(flat(c, y, y+2.4))
         bolts.append(cylinder((x, y+2, z), (x, y+4, z), 9, n=28)+nut((x, y+3.5, z), (x, y+10, z), 13))
     tab = upright(poly([(180, 740), (202, 740), (204, 791.4), (180, 791.4)], [poly([(186, y), (198, y), (198, y+7), (186, y+7)]) for y in (752, 766)]), -1727, -1725)
-    tab += rbox((-1727, 789, 180), (-1704, 791.4, 204), .8)
-    pad = [Manifold.cube([24, 13, 3]).transform(np.c_[[1, 0, 0], d, n, np.array([x, 787, 174])+d*6+n*1.6]) for x in (-1634, -1546)]
-    clip = rbox((-1618, 790.5, 147), (-1602, 801.5, 173), 2)
-    for z in (155.5, 164):
+    tab += rbox((-1727, 789, 180), (-1700, 791.4, 203), .8)
+    pad = [Manifold.cube([24, 13, 3]).transform(np.c_[[1, 0, 0], d, n, np.array([x, 787, 174-IN])+d*6+n*1.6]) for x in (-1634, -1546)]
+    clip = rbox((-1618, 790.5, 147-IN), (-1602, 801.5, 173-IN), 2)
+    for z in (155.5-IN, 164-IN):
         clip += rbox((-1615, 799, z-1.5), (-1605, 808, z+1.5), 1)
-    clip += rbox((-1612, 778, 149), (-1608, 792, 152), 1)
+    clip += rbox((-1612, 778, 149-IN), (-1608, 792, 152-IN), 1)
     yellow = rbox((-1731, 741, 184), (-1724, 750, 198), 1.5)
     return {GALV: [union([web, lip, tab]+ears)]+bolts, WHITE: [clip], BRAID: pad+[yellow]}
 

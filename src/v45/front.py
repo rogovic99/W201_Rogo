@@ -1,4 +1,4 @@
-"""Fața motorului: capacul în L 798, carcasa distribuției 801, pompa de vacuum 967 și traseele ei, termostatul 803 cu furtunul 975,
+"""Fața motorului: carcasa distribuției 801, pompa de vacuum 967 și traseele ei, termostatul 803 cu furtunul 975,
 pompa hidraulică ASD 1411 și rezervorul ei 1412.
 
 Formele vin din fotografiile proprietarului și din piesele 25361 (pompă de vacuum), 25363 (racord termostat),
@@ -37,34 +37,7 @@ def rings(rows):
     return hull(np.vstack(pts))
 
 
-# ---------------------------------------------------------------- capacul în L și carcasa distribuției
-def cover():
-    """Partea din față: lată cât capacul, plus brațul spre pompa de injecție, cu creasta care coboară spre capăt."""
-    main = rings([(GASKET+1, FACE, -1690, -107, 103, 9), (738, FACE, -1690, -107, 103, 10), (770, FACE+4, -1690, -102, 98, 14),
-                  (790, FACE+5, -1690, -95, 91, 16), (800, FACE+9, -1690, -87, 83, 16), (804, FACE+16, -1690, -79, 75, 16)])
-    # Creasta din față îmbracă pinionul și lanțul; bușonul stă într-un locaș decupat în ea.
-    main -= turned([(794.5, 51), (803, 53), (812, 53)], (-1667, 0, -24), (0, 1, 0), 72)
-    crest = lambda top: lambda z: np.minimum(top, top-.2*(z-62))
-    arm = rings([(GASKET+1, FACE, -1750, 0, 172, 11), (738, FACE, -1750, 0, 172, 12), (756, FACE+4, -1751, 0, 169, 13),
-                 (crest(784), FACE+11, -1755, 0, 161, 14), (crest(791), FACE+21, -1762, 0, 152, 14)])
-    solid = main+arm
-    # Colțul dintre braț și corp este racordat.
-    solid += hull([(x, y, z) for x, z in ((-1752, 98), (-1752, 122), (-1728, 98)) for y in (GASKET+1, 764)]+[(-1754, 776, 98), (-1754, 776, 106), (-1742, 776, 96)])
-    # Interiorul gol, prin care trec pinionul, lanțul și patina.
-    hollow = rings([(GASKET-4, -1809, -1755, -64, 118, 6), (740, -1809, -1755, -64, 112, 6), (795, -1804, -1755, -62, 62, 6), (801, -1801, -1757, -56, 56, 6)])
-    solid -= hollow-cylinder((FACE+8, 700, 113), (FACE+8, 810, 113), 17.5, n=40)
-    solid -= box((-1746, 700, -130), (-1600, 787, 97))                 # în spate rămâne capacul vechi
-    solid -= cylinder((-1811.5, 738, 0), (-1800, 738, 0), 20, n=40)
-    bolts = []
-    for z in (-84, 113):                                 # locașurile șuruburilor din fața înclinată
-        solid -= cylinder((FACE+9, 739, z), (FACE-3, 805, z), 13, 15, 40)
-        bolts.append(nut((FACE+10, 739, z), (FACE+10, 746, z), 13)+cylinder((FACE+10, 737.5, z), (FACE+10, 740, z), 9.5, n=28))
-    seal = rings([(GASKET-2, FACE-1, -1700, -108, 104, 10), (GASKET+1.4, FACE-1, -1700, -108, 104, 10)])
-    seal += rings([(GASKET-2, FACE-1, -1748.5, 0, 173.5, 12), (GASKET+1.4, FACE-1, -1748.5, 0, 173.5, 12)])
-    seal -= box((-1806, 700, -90), (-1600, 740, 97))+box((-1806, 700, 90), (-1757, 740, 118))
-    return {COVER: [solid], STEEL: bolts, RUBBER: [seal]}
-
-
+# ---------------------------------------------------------------- carcasa distribuției
 def timing_case(atlas):
     """801: partea de sus nu mai este un arc în fața capacului, ci o masă plană sub garnitură, lungă cât brațul în L."""
     body = solid_of(atlas, 801, CAST).trim_by_plane([0, -1, 0], -(GASKET-2))
@@ -191,7 +164,7 @@ def vacuum_lines(atlas, port):
     """1082 coboară între fulii la pompa de vacuum; 968 se leagă de el printr-un T, iar restul traseului este cel vechi."""
     first = cut_start(atlas, 1082, lambda c, m: c[:, 2] > 240)
     tee = np.array([-1819.6, 678, 152.5])
-    booster = pipe([(-1846, 733.6, 246), (-1843, 731.5, 236), (-1839, 736, 214), (-1843, 735, 185), (-1826, 734, 151), (-1820, 704, 152.5), tee-[0, 8, -1], (-1819.6, 652, 162), (-1819.6, 612, 168), (-1819.6, 575, 179), port+[0, 14, 0], port], 6.2, 16, 18, 5)
+    booster = pipe([(-1846, 733.6, 246), (-1838.5, 751, 232), (-1836, 756, 214), (-1842.5, 736, 187), (-1829, 733, 151), (-1820, 704, 152.5), tee-[0, 8, -1], (-1819.6, 652, 162), (-1819.6, 612, 168), (-1819.6, 575, 179), port+[0, 14, 0], port], 6.2, 16, 18, 5)
     old = cut_start(atlas, 968, lambda c, m: (m == 4) & (c[:, 0] > -1748))
     join = [cylinder(tee-[0, 11, 0], tee+[0, 11, 0], 7.4, n=24)+cylinder(tee, tee+[13, -9, -8], 4.6, n=20)]
     line = pipe([tee+[7, -5, -4], tee+[17, -13, -10], (-1794, 641, 147), (-1764, 616, 164), (-1744, 608.4, 168.5), (-1736, 607, 170.5)], 3, 12, 12, 5)
@@ -216,7 +189,7 @@ def thermostat():
 def radiator_hose(atlas):
     """975: pornește de la termostat, urcă pe lângă inelul ventilatorului și ajunge la colierul vechi al radiatorului."""
     keep = [p for p in atlas.parts(975) if p['material'] != RUBBER]
-    hose = pipe([(-1829, 687.5, 181), (-1846, 690, 182), (-1853, 706, 195), (-1870, 726, 215), (-1888, 712, 246), (-1889, 692, 286), (-1909, 690, 305)], 18, 24, 28, 5)
+    hose = pipe([(-1829, 687.5, 181), (-1850, 691, 184), (-1861, 704, 192), (-1863.5, 728, 208), (-1862.5, 737, 224), (-1877, 741, 239), (-1885, 740, 253), (-1892, 734, 274), (-1900, 704, 292), (-1909, 690, 305)], 16.8, 24, 28, 5)
     q = np.array([-1838., 688.6, 181.5])
     band_ = turned([(-6, 17.6), (-6, 19.4), (6, 19.4), (6, 17.6)], q, (-1, .1, 0), 48)
     screw = rbox(q+[-6, 18.5, -8], q+[6, 27, 8], 1.5)+cylinder(q+[0, 24, -13], q+[0, 24, 10], 3.2, n=16)
@@ -244,7 +217,6 @@ def update(atlas):
     names = [m['name'] for m in atlas.g['materials']]
     atlas.g['materials'].append(GREEN)
     special = {'wax': names.index('Plastic spălător îngălbenit'), 'green': len(names)}
-    put(atlas, 798, cover(), atlas.parts(798))
     keep, group = timing_case(atlas)
     put(atlas, 801, group, keep)
     group, eye = asd_pump()
@@ -271,7 +243,6 @@ def update(atlas):
         1343: 'Amortizorul vechi, mutat 5 mm spre față',
         1344: 'Arcul vechi, mutat 5 mm spre față și 6 mm spre dreapta',
         1348: 'Termostatul vechi, mutat în corpul nou de pe partea stângă',
-        798: 'Capac în L, cu brațul din față peste lanțul de distribuție; nervuri, stea și guler ca pe mașina proprietarului',
         801: 'Partea de sus este o masă plană sub garnitura capacului, cu ureche de ridicare; restul carcasei este cel vechi',
         803: 'Corp turnat pe partea stângă a chiulasei, cu ieșire lungă spre față și două racorduri',
         967: 'Pompă cu placă rotundă și corp excentric, mutată pe carcasa distribuției, în fața pompei de injecție',

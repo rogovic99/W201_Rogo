@@ -12,6 +12,10 @@ FLANGE = 709.
 VENT, OUTLET, SENSOR = np.array([-1703., 728, -392]), np.array([-1700., 606, -386]), np.array([-1700., 652, -402])
 
 
+# Locurile din triangulația celor două fotografii ale proprietarului, cât permit turnul și capota. Formele sunt construite în locul vechi, apoi mutate.
+MOVE, WASH = np.array([53., 0, -4]), np.array([52., 26, 0])
+
+
 def ease(t):
     t = np.clip(t, 0, 1)
     return t*t*(3-2*t)
@@ -92,17 +96,17 @@ def level_sensor():
     return {RUBBER: [ring], 146: [body], BLACK: [plug], CABLE: [wire]}
 
 
-VENT_PATH = smooth_path([VENT-[6, 0, 0], VENT-[26, 0, 0], (-1756, 727, -366), (-1788, 730, -312), (-1812, 742, -270), (-1858, 772, -205), (-1893, 798, -125), (-1898, 812, -50), (-1896, 812, 40),
+VENT_PATH = smooth_path([VENT+MOVE-[6, 0, 0], VENT+MOVE-[26, 0, 0], (-1720, 728, -372), (-1756, 730, -346), (-1788, 730, -312), (-1812, 742, -270), (-1858, 772, -205), (-1893, 798, -125), (-1898, 812, -50), (-1896, 812, 40),
                          (-1882, 800, 108), (-1846, 772, 166), (-1826, 744, 183), (-1813, 728, 183), (-1802, 722.3, 183)], 5, 30)
 
 
 def hoses(atlas):
     """Furtunul de aerisire trece peste inelul ventilatorului la termostat, ca în fotografiile proprietarului."""
     vent = sweep(VENT_PATH, circle(7.4, 18))
-    out = pipe([OUTLET-[8, 0, 0], OUTLET-[40, 0, 0], (-1764, 584, -372), (-1776, 540, -345), (-1808, 478, -316), (-1818, 420, -284), (-1811.5, 345, -250)], 14, 40, 22, 6)
-    spill = pipe([(NECK[0]-42, 755, NECK[2]-10.5), (NECK[0]-66, 754, NECK[2]-14), (-1719, 726, -352), (-1722, 660, -340), (-1716, 580, -322), (-1712, 500, -310)], 5.2, 16, 12, 5)
+    out = pipe([OUTLET+MOVE-[8, 0, 0], OUTLET+MOVE-[40, 0, 0], (-1712, 596, -382), (-1764, 584, -372), (-1776, 540, -345), (-1808, 478, -316), (-1818, 420, -284), (-1811.5, 345, -250)], 14, 40, 22, 6)
+    spill = pipe([np.array(q)+MOVE for q in ((NECK[0]-42, 755, NECK[2]-10.5), (NECK[0]-66, 754, NECK[2]-14), (-1719, 726, -352), (-1722, 660, -340), (-1716, 580, -322), (-1712, 500, -310))], 5.2, 16, 12, 5)
     clamps = []
-    for q, d, r in ((VENT-[13, 0, 0], [-1, 0, 0], 7.4), (OUTLET-[18, 0, 0], [-1, 0, 0], 14), ((-1807, 724.4, 183), [-.92, .39, 0], 7.4)):
+    for q, d, r in ((VENT+MOVE-[13, 0, 0], [-1, 0, 0], 7.4), (OUTLET+MOVE-[18, 0, 0], [-1, 0, 0], 14), ((-1807, 724.4, 183), [-.92, .39, 0], 7.4)):
         q, d = np.asarray(q, float), np.asarray(d, float)
         clamps.append(turned([(-4, r-.6), (-4, r+1.4), (4, r+1.4), (4, r-.6)], q, d, 32))
         clamps.append(rbox(q+[-5, r+.6, -5], q+[5, r+7, 7], 1.2)+cylinder(q+[0, r+4, -9], q+[0, r+4, 9], 2.6, n=14))
@@ -192,7 +196,7 @@ def pump(atlas):
     """1009: pompa veche, rotită cu fișa spre motor și mutată în nișa din fața rezervorului."""
     turn = np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])                    # −Z devine +X
     old = np.array([-1830., 450, -385])
-    parts = [atlas.move(p, turn, PUMP-turn@old) for p in atlas.parts(1009)]
+    parts = [atlas.move(p, turn, PUMP+WASH-turn@old) for p in atlas.parts(1009)]
     atlas.g['meshes'][atlas.g['nodes'][1009]['mesh']]['primitives'] = parts
 
 
@@ -204,8 +208,8 @@ def washer_hoses(atlas):
         c = v[f].mean(1)
         k = ~((c[:, 1] < 700) & (c[:, 0] < -1700)) if p['material'] == BLACK else ~((c[:, 0] < -1800) & (c[:, 2] > -617))
         keep.append(atlas.keep(p, k))
-    q = PUMP+[0, 48, 0]
-    return keep, {RUBBER: [pipe([q, q+[-2, 22, 0], (-1838, 522, -486), (-1842, 520, -555), (-1818, 540, -585), (-1815, 610, -586), (-1815, 660, -585), (-1815.5, 706, -584)], 3.4, 16, 12, 4)]}
+    q = PUMP+WASH+[0, 48, 0]
+    return keep, {RUBBER: [pipe([q, q+[-2, 22, 0], (-1786, 548, -486), (-1790, 546, -555), (-1782, 566, -586), (-1812, 620, -587), (-1815, 660, -585), (-1815.5, 706, -584)], 3.4, 16, 12, 4)]}
 
 
 def brake_line(atlas):
@@ -214,25 +218,26 @@ def brake_line(atlas):
     for p in atlas.parts(473):
         v, _, f, *_ = atlas.data_of(p)
         t = v[f]
-        keep.append(atlas.keep(p, ~((t[:, :, 2] < -300) & (t[:, :, 0] > -1634) & (t[:, :, 0] < -1556)).all(1)))
-    return keep, {STEEL: [pipe([(-1656, 447, -417.5), (-1638, 459.5, -424), (-1622, 471, -429), (-1586, 497, -441), (-1581, 540, -462), (-1583, 690, -469.5), (-1570, 700.5, -469.5), (-1553, 700.5, -469)], 2.5, 12, 10, 5)]}
+        keep.append(atlas.keep(p, ~((t[:, :, 2] < -300) & (t[:, :, 0] > -1634) & (t[:, :, 0] < -1506)).all(1)))
+    return keep, {STEEL: [pipe([(-1656, 447, -417.5), (-1638, 459.5, -424), (-1622, 471, -429), (-1586, 497, -441), (-1545, 522, -452), (-1526, 560, -462), (-1524, 690, -469.5), (-1514, 700.5, -469.5), (-1503, 700.5, -469)], 2.5, 12, 10, 5)]}
 
 
 def update(atlas):
-    def store(i, group, keep=None):
-        put(atlas, i, {own if m is None else m: s for m, s in group.items()}, keep)
+    def store(i, group, keep=None, by=None):
+        shift = lambda s: s if by is None else s.translate(by)
+        put(atlas, i, {own if m is None else m: [shift(q) for q in s] for m, s in group.items()}, keep)
     atlas.g['materials'].append(AGED)
     own = len(atlas.g['materials'])-1
-    store(1204, expansion())
+    store(1204, expansion(), by=MOVE)
     atlas.g['materials'].append(WAX)
     own += 1
-    store(1006, washer())
-    store(1205, pressure_cap())
-    store(1206, level_sensor())
+    store(1006, washer(), by=WASH)
+    store(1205, pressure_cap(), by=MOVE)
+    store(1206, level_sensor(), by=MOVE)
     for i, (keep, group) in ((1207, hoses(atlas)), (1010, washer_hoses(atlas)), (473, brake_line(atlas))):
         store(i, group, keep)
-    store(1007, washer_cap())
-    store(1008, washer_sensor())
+    store(1007, washer_cap(), by=WASH)
+    store(1008, washer_sensor(), by=WASH)
     pump(atlas)
     return {
         473: 'Capete noi la blocul ABS, cu racorduri; în dreapta conducta urcă prin spatele vasului de expansiune',
