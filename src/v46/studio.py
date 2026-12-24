@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–318.
+"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–326.
 
 blender -b src/v45/generated/W201_V45.blend --disable-autoexec --python-exit-code 1 -P src/v46/studio.py [-- --fara-randari]
 """
@@ -188,5 +188,15 @@ shot('315   Contactul cu blocarea volanului', (1217, 1218, 1219), (-690, 727, 27
 shot('316   Volanul și bordul', (203, 210, 209, 185, 359, 360, *range(1209, 1220)), (-600, 760, 330), (1, .25, -.25), 760, 'Volan_bord.png')
 shot('317   Carcasa coloanei', (359, 360, 1215), (-540, 790, 370), (.35, .3, 1), 320, 'Carcasa_coloanei.png', 1000)
 shot('318   Coloana prin peretele despărțitor', (925, 1078, 475, 524, *COLUMN, *GEAR), (-1090, 560, 340), (-.7, .4, -.6), 720, 'Perete.png')
+DASH = (203, 204, 205, 211, 493, *range(185, 202), 206, 207, 209, 498, *range(1149, 1152))
+CONSOLE = (*range(480, 486), 492, 494, 495, 496, 497, 979, 1043, 1044, *range(438, 447), 499, 978, 660, 661, 662)
+shot('319   Planșa de bord', DASH, (-660, 830, 0), (1, .25, -.25), 1600, 'Bord.png')
+shot('320   Planșa de bord, din spate', (*DASH, 1154, 448, 449, 451, 452, 980, 1176), (-760, 820, 0), (-1, .35, .3), 1700, 'Bord_spate.png')
+shot('321   Blocul de ceasuri', (*range(185, 202), 203, 498), (-630, 890, 344), (1, .2, 0), 560, 'Ceasuri.png')
+shot('322   Torpedoul', (203, *range(1149, 1163), 211), (-620, 790, -350), (1, .2, -.35), 700, 'Torpedou.png')
+shot('323   Rama comenzilor cu scrumiera', CONSOLE, (-540, 640, 0), (1, .5, -.35), 620, 'Consola_rama.png')
+shot('324   Consola tunelului', CONSOLE, (-300, 540, 0), (.6, .8, .7), 1100, 'Consola.png')
+shot('325   Frâna de mână', (660, 661, 662, 663, 664, 481, 482), (-20, 530, 40), (.3, .5, 1), 460, 'Frana_mana.png')
+shot('326   Bordul și consola la locul lor', (*DASH, *CONSOLE, 359, 360, *range(1209, 1217), 1217, 1218, 1219), (-560, 740, 0), (1, .55, -.7), 1700, 'Bord_consola.png')
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V46.blend'),compress=True)

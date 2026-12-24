@@ -6,7 +6,7 @@ Capătul de la volan și înclinarea vin din desenul de fabrică al lui 190 D (v
 import numpy as np
 from shop import *
 
-SEAT = np.array([-452., 825., 370.])                        # capătul canelurilor pentru volan
+SEAT = np.array([-452., 825., 344.])                        # capătul canelurilor pentru volan
 TILT = np.radians(25.)
 FRONT = np.array([-452-805*np.cos(TILT), 825-805*np.sin(TILT), 358.])
 D = (FRONT-SEAT)/np.linalg.norm(FRONT-SEAT)                  # de la volan spre casetă
@@ -43,7 +43,7 @@ def across_axis(contour, t0, t1):
 
 
 # Ramura contactului: iese spre dreapta șoferului și urcă spre fața mașinii.
-LOCK = np.array([-644., 729., 250.])                         # centrul rozetei din bord
+LOCK = np.array([-582., 787., 187.])                         # centrul rozetei din bord
 BRANCH = 200.                                                # t, unde ramura atinge mantaua
 LOCK_AXIS = np.array([1., 0, 0])
 NECK = LOCK+np.array([-65., 0., 0])                          # axul gâtului, în corpul contactului
@@ -52,7 +52,7 @@ NECK = LOCK+np.array([-65., 0., 0])                          # axul gâtului, î
 def branch_axis():
     p = NECK
     t = (p-SEAT)@D
-    q = point(t-22)
+    q = point(t-14)
     d = (q-p)/np.linalg.norm(q-p)
     return p, q, d
 
@@ -139,7 +139,9 @@ def shroud():
     body -= mouth
     funnel = Manifold.batch_hull([cylinder(point(t, 40, -3), point(t, 80, -3), 13, 26, 40) for t in (35, 49)])-mouth
     body += funnel^outer
-    body -= rbox((-800, 754, 200), (-619, 900, 500), 1, 1)       # buza bordului
+    body -= rbox((-800, 793, 200), (-566, 900, 500), 1, 1)       # marginea arcului din bord
+    p, q, _ = branch_axis()
+    body -= cylinder(p, q, 18, n=40)+Manifold.batch_hull([cylinder(p, q, 18, n=40), cylinder(p+[-60, -30, 0], q+[-60, -30, 0], 18, n=40)])      # degajarea ramurii contactului
     keep = lambda lo, hi: across_axis(shape([(-90, lo), (90, lo), (90, hi), (-90, hi)]), 0, 215)
     top, low = body^keep(.25, 90), (body+bulk)^keep(-90, -.25)
     big = lambda s: union([q for q in s.decompose() if q.volume() > 60])
@@ -151,6 +153,9 @@ def lock():
     """Contactul cu blocarea volanului (54080): corp de zamac în L, capac negru în două trepte, priză rotundă cu șapte contacte."""
     import steering
     p, q, d = branch_axis()
+    at = np.array([-644., 729., 250.])                       # construit în jurul vechii rozete, apoi mutat
+    LOCK, move = at, globals()['LOCK']-at
+    p = p-move
     x = lambda v, r, r2=None, a=0., n=48: cylinder([a, *LOCK[1:]], [v, *LOCK[1:]], r, r2, n)
     solid = [x(-748, 20.5, a=-684), x(-752, 23.5, a=-734), cylinder(p, p+d*42, 14.6, n=40), Manifold.batch_hull([cylinder(p, p+d*8, 15.5), cylinder(p+d*20, p+d*24, 13)]),
              rbox((-744, 729-12, 226), (-700, 729+12, 231), 2, 0), rbox((-738, 746, 240), (-704, 751.5, 262), 2, 1), rbox((-722, 706, 228), (-706, 710, 268), 2, 1)]
@@ -176,7 +181,7 @@ def lock():
     out[1219] = {BLACK: [base], 155: [rbox((-768, 729-5, 245), (-759, 729+5, 255), 2, 0)], FITTING: pins}
     plug = x(-790, 20, 18.5, a=-761.5)-union(cylinder([-758, 729+15*np.cos(w), 250+15*np.sin(w)], [-773, 729+15*np.cos(w), 250+15*np.sin(w)], 2.5, n=16) for w in np.radians(np.arange(7)*45+45))-rbox((-770, 723, 244), (-750, 735, 256), 2, 0)
     out[273] = {155: [plug, x(-797, 12, 9, a=-789.9)]}
-    return out
+    return {i: {m: [s.translate(move.tolist()) for s in items] for m, items in g.items()} for i, g in out.items()}
 
 
 def wheel_bolt():

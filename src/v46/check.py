@@ -92,9 +92,10 @@ def odd(atlas, p):
 # Nodurile care păstrează geometrie veche, mutată sau decupată; celelalte sunt solide închise.
 import trim
 CARDS = {i for l in (*trim.FRONT, *trim.REAR) for i in (l, trim.RIGHT[l])}
-CARVED = {974, 1101, 1170, 1173, 556, 555, 68, 73, 203, 349, 351, 352, 354, 355, 357, 778, 925, 926}
+CARVED = {974, 1101, 1170, 1173, 556, 555, 68, 73, 349, 351, 352, 354, 355, 357, 778, 925, 926}
 MOVED = {308, 300, 129, 123, 403, 411, 404, 412, 988, 512, 513, 117, 110, 312, 304, 275, 1010, 307, 299, 311, 303, 861, 866,
-         400, 468, 469, 470, 475, 524, 794, 1230, 1221, *range(1209, 1212), *range(1213, 1217)}
+         400, 468, 469, 470, 475, 524, 794, 1230, 1221, *range(1209, 1212), *range(1213, 1217),
+         80, 187, 188, 189, 191, 192, 210, 449, 452, 486, 488, 499, 771, 773, 928, 978, 1189, 1191}
 SHEETS = {1200, 1201, 1202, 1203}
 for i in sorted(changed-CARDS-CARVED-MOVED-SHEETS-{324}):
     assert sum(odd(new, p) for p in new.parts(i)) == 0, i
@@ -214,7 +215,7 @@ assert abs(mid[0][2]+mid[1][2]) < 1 and abs(mid[1][2]-steering.DRAG[2]) < 30, 'b
 assert steering.DRAG[0] < axis[0]-150, 'levierele merg spre fața mașinii'
 rim = points(new, 1209)
 rim = rim[np.linalg.norm(np.cross(rim-column.SEAT, column.D), axis=1) > 165]
-assert np.linalg.norm((rim.min(0)+rim.max(0))/2-[-394, 852, 371]) < 6, 'centrul volanului față de desenul de fabrică'
+assert np.linalg.norm((rim.min(0)+rim.max(0))/2-[-394, 852, 343]) < 6, 'centrul volanului față de desenul de fabrică'
 for i, j, least in ((170, 1164, 25), (170, 794, 8), (182, 794, 8), (182, 613, 8), (174, 68, 5), (178, 73, 5), (172, 1230, 5), (1405, 1230, 3), (385, 1078, 5), (387, 1078, 5), (385, 615, 3), (385, 468, 1), (385, 470, 1), (385, 475, 2),
                     (434, 925, 5), (434, 524, 2), (429, 203, 0), (1164, 794, 1), (1217, 1176, 3), (1209, 359, 1), (1209, 360, 1), (397, 398, 2)):
     d = gap(i, j)
@@ -235,4 +236,18 @@ for turn in np.radians((-33, -16, 16, 33)):
     turned = arm*np.cos(turn)+np.cross(k, arm)*np.sin(turn)+k*(k@arm)*(1-np.cos(turn))
     d = floor.query(np.vstack([rod, long])+(turned-arm), distance_upper_bound=60, workers=-1)[0].min()
     assert d > 3, ('bara centrală și baia de ulei, la bracare', round(np.degrees(turn)), round(float(d), 1))
-print('OK • oglindire, broaște în ochi, balamale prinse, distanțe, proporții, panouri și direcție')
+# 11. Bordul și consola: nu ating ușile, garniturile, volanul, scaunele, cutia de viteze și nici frâna de mână cotiera.
+for i, j, least in ((203, 1149, 1), (203, 1200, 8), (203, 1201, 8), (203, 110, 8), (203, 117, 8), (203, 360, 10), (203, 359, .1), (928, 517, 4), (1191, 517, 5), (1191, 527, 2), (502, 661, 5), (1209, 185, 20), (1209, 203, 20),
+                    (878, 203, 20), (884, 203, 20), (1154, 1176, 10), (495, 978, 10), (495, 481, 1), (661, 481, 20), (1044, 495, 20), (1029, 481, 10), (1038, 481, 8), (1020, 481, 8), (980, 449, 3), (980, 452, 5), (912, 203, 10), (203, 789, 10)):
+    d = gap(i, j)
+    if d < least:
+        short.append((i, j, round(float(d), 2)))
+assert not short, ('distanțe la bord și consolă', short)
+a, b = box(203)
+assert 1360 < b[2]-a[2] < 1450 and abs(a[2]+b[2]) < 1, ('lățimea bordului', a, b)
+a, b = box(185)
+assert abs(b[2]-a[2]-374) < 3 and abs((a[2]+b[2])/2-column.SEAT[2]) < 1, ('blocul de ceasuri pe axa volanului', a, b)
+a, b = box(495)
+c, d = box(978)
+assert b[1] < c[1] and abs(a[2]+b[2]) < 1, 'scrumiera stă sub radio'
+print('OK • oglindire, broaște în ochi, balamale prinse, distanțe, proporții, panouri, direcție, bord și consolă')

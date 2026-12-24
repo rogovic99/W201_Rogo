@@ -93,14 +93,14 @@ def seal(atlas, i, side):
     atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
 
 
-def warp(atlas, i, move):
+def warp(atlas, i, move, limit=.15):
     """Mută vârfurile unei fețe vechi; triunghiurile mari se împart întâi, ca trecerea să fie netedă."""
     out = []
     for p in atlas.parts(i):
         v, n, f, c, t = atlas.data_of(p)
         table = np.hstack([q for q in (v, n, c, t) if q is not None])
         for k in range(3):
-            table, f = trim.refine(table, f, lambda q: move(q[:, :3])[:, k], .15)
+            table, f = trim.refine(table, f, lambda q: move(q[:, :3])[:, k], limit)
         v, n = table[:, :3], table[:, 3:6]/np.maximum(np.linalg.norm(table[:, 3:6], axis=1), 1e-9)[:, None]
         k = 6+(0 if c is None else c.shape[1])
         # Normala urmează suprafața mutată: inversa transpusă a matricei Jacobi, prin diferențe.

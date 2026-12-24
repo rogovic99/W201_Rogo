@@ -3,6 +3,9 @@ import bonnet
 import boot
 import clear
 import column
+import behind
+import console
+import dash
 import hardware
 import materials
 import post
@@ -116,4 +119,7 @@ def direction(atlas, both, text):
             out.append(atlas.primitive(p['material'], column.follow(v), n@turn, f, c, t))
         atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
         text[i] = 'Mutat odată cu coloana: cu circa 105 mm mai spre șofer și cu 7° mai vertical, după desenul de fabrică'
+    dash.update(atlas, both, text)
+    console.update(atlas, both, text)
+    behind.update(atlas, text)
     text.update(routes.update(atlas))

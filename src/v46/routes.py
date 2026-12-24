@@ -154,8 +154,6 @@ def passages(atlas):
     """Trecerile coloanei prin bord și prin peretele despărțitor, locașurile bieletelor în lonjeroane și ale traversei în capsulă."""
     angle = np.degrees(np.arctan2(column.D[1], column.D[0]))
     along = lambda t0, t1, r, up=None: frame_box([t0, -(up or r), -r], [t1, up or r, r], angle, column.SEAT)
-    for b in (along(186, 520, 38, 34), frame_box([-792, 744, 216], [-688, 768, 340]), frame_box([-720, 690, 218], [-656, 768, 345])):         # cutiile se suprapun, deci se taie pe rând
-        clear.carve(atlas, 203, [b])
     hole = [along(520, 625, 72*np.cos(q), 72*np.sin(q)) for q in np.radians(np.arange(8, 90, 9))]      # gaură aproape rotundă, din dreptunghiuri suprapuse
     for i in (925, 926, 778):
         for b in hole:
@@ -185,7 +183,11 @@ def passages(atlas):
 
 def vacuum(atlas):
     """Conductele supapei de oprire coboară sub priza contactului."""
-    post.shifted(atlas, 1221, lambda v: v-np.c_[0*v[:, 0], 14*smooth((v[:, 0]+835)/30)*smooth((-722-v[:, 0])/16), 0*v[:, 0]])
+    move = column.LOCK-[-644, 729, 250]
+    follow = lambda v: v+np.outer(smooth((v[:, 0]+900)/120), move)-np.c_[0*v[:, 0], 14*smooth((v[:, 0]+835)/30)*smooth((-722-v[:, 0])/16), 0*v[:, 0]]
+    post.shifted(atlas, 1221, follow)
+    for i in (1220, 272):
+        post.shifted(atlas, i, lambda v: v+move)
 
 
 def clips(atlas):
@@ -210,7 +212,7 @@ def update(atlas):
     passages(atlas)
     text = {468: 'Traseu nou, printre casetă și electromotor', 469: 'Mutat înaintea casetei de direcție', 470: 'Traseu nou, printre casetă și electromotor',
             475: 'Conducta spre spate trece peste lonjeron, pe sub servofrână', 524: 'Ocolește pe sus trecerea coloanei de direcție', 1230: 'Mutată cu până la 76 mm spre cutie, pe lângă levierul pendular',
-            1221: 'Coboară sub priza contactului', 400: 'Colierul vechi de la casetă scos; restul din V45', 203: 'Treceri pentru coloană și contact', 925: 'Trecerea coloanei cu gât ambutisat', 926: 'Trecere pentru coloană', 778: 'Trecere pentru coloană'}
+            1221: 'Urmează contactul și trece pe sub priza lui', 1220: 'Mutată odată cu contactul', 272: 'Mutat odată cu contactul', 400: 'Colierul vechi de la casetă scos; restul din V45', 925: 'Trecerea coloanei cu gât ambutisat', 926: 'Trecere pentru coloană', 778: 'Trecere pentru coloană'}
     text[68] = text[73] = 'Decupaj pentru bieletă'
     for i in (349, 351, 352, 354, 355):
         text[i] = 'Decupaj pentru traversă'
