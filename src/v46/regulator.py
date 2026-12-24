@@ -269,7 +269,7 @@ def motor():
     s, turn = 3.4, 81+TURN
     axis, k = seated(PINION, True), SEAT[True][2]
     out = lambda p: plane(p, s, (757, 440), turn, False, axis)
-    z0, z1 = 752., PLATE-1.2
+    z0, z1 = 757., PLATE-1.2
     c, r = out((740, 442))[0], 41.
     c = out((742, 445))[0]
     gear = up(disc(c, r, 72), z0, z1)-up(disc(c, r-3, 72), z1-3.4, z1+1)

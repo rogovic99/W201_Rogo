@@ -4,7 +4,6 @@ Balamale 42765 și 53849; opritoare 36622 și 42763; broaște 53846 (față) și
 Scara fotografiilor vine din filetele M6/M8 și din lățimile cunoscute din V8; toate cotele sunt estimate.
 """
 import numpy as np
-import post
 from shop import *
 from materials import AGED, OLIVE
 
@@ -121,105 +120,144 @@ def end_plate(c, u0, u1):
     return c.extrude(abs(u1-u0)).transform(np.array([[0, 0, 1, min(u0, u1)], [0, 1, 0, 0], [1, 0, 0, 0]], float))
 
 
+def torx(p, d, r, depth):
+    """Locaș Torx cu șase lobi; `r` este raza la vârful lobilor, `d` privește spre capul șurubului."""
+    d = np.asarray(d, float)
+    u = np.cross(d, [0, 0, 1.]) if abs(d[2]) < .9 else np.array([1., 0, 0])
+    star = shape([(q*np.cos(t), q*np.sin(t)) for t, q in ((k*np.pi/6, r if k % 2 == 0 else r*.72) for k in range(12))], .25)
+    m = np.c_[u, np.cross(d, u), d, np.asarray(p, float)-d*depth]
+    return star.extrude(depth+1).transform(m)
+
+
+# Conturul plăcii (w, v) în milimetri, citit pe 54532_05 îndreptată. Scara, 5,1 pixeli pe milimetru în ambele direcții, vine din găurile M6.
+FACE = [(0, 60), (6, 60), (11, 56), (15, 53), (25, 54.6), (40, 58), (44, 57), (50, 45), (54, 37), (60, 37), (70, 37), (73, 34.6), (73.6, 30), (70, 25), (62, 23), (57, 22.6), (54.4, 19), (54.6, 13), (57, 9.4), (62, 8),
+        (66, 4.4), (66.4, 0), (55, -12), (45, -23.6), (38, -30), (32, -32.6), (6, -32.6), (3, -29), (0, -20), (0, 40), (5, 44), (5, 46), (1, 57)]
+SLOT = [(-2, 9.6), (22, 7.8), (28, 5.6), (31, 1.4), (30, -3), (26, -5.6), (18, -7), (-2, -9.8)]
+SCREWS = [(34.5, 28.6), (30, -16.4)]                       # M6, EPC 72/030:14 și 73/030:17
+
+
 def lock(rear=False):
-    slot_w, half = 29 if rear else 34, 14                 # ochiul din față intră oblic, deci fanta este mai adâncă
-    # Conturul din 54532_05, citit în pixeli; lățimea este strânsă cu o treime, cât încape între panou și tabla ușii din atlas.
-    q = np.array([(782, 385), (715, 505), (580, 585), (482, 584), (464, 560), (470, 506), (440, 470), (402, 486), (345, 440), (285, 325), (378, 222), (366, 150), (390, 138), (430, 182), (505, 176), (600, 262),
-                  (706, 334), (722, 308), (748, 326)], float)-[653, 285]
-    contour = np.c_[np.maximum((-.5*q[:, 0]+.86*q[:, 1])/6.9, 0), (-.86*q[:, 0]-.5*q[:, 1])/4.6]
-    face = shape(contour, 1.2)
-    opening = CrossSection.batch_hull([disc((slot_w-9, half-9), 9, 32), disc((slot_w-11, 11-half), 11, 32), CrossSection.square([.1, 2*half], True).translate([-1, 0])])
-    rim = opening.offset(2.4)-opening
-    screws_at = [(26, 32), (22, -24)]
-    plate = end_plate(face-opening-joined([disc(p, 3, 24) for p in screws_at]), -1.8, 0)
-    plate += end_plate((rim^face), -4, 0)
-    # Nervuri presate: trei deasupra fantei, două dedesubt.
-    ribs = [bar((2, 19), (21, 18.4), 1.8), bar((2.4, 25), (15, 25), 1.8), bar((3, 31), (13, 31), 1.8), bar((1.4, 17), (1.4, 33), 1.3), bar((5, -19), (13, -19), 1.8), bar((6, -25), (14, -26), 1.8), trail([(29, -30), (32, -26), (31, -19)], 1.6)]
+    """Broasca Kiekert: placă de capăt și perete dinspre habitaclu din aceeași tablă, corp negru de 25 mm, tablă galbenă în spate."""
+    face, opening = shape(FACE, 1.), shape(SLOT, 1.5)
+    rim = opening.offset(3.4, JoinType.Round, 2, 24)-opening
+    plate = end_plate(face-opening-joined([disc(p, 3, 24) for p in SCREWS]), -1.8, 0)+end_plate(rim ^ face, -2.4, 0)
+    ribs = [bar((5, 15.6), (33.4, 15), 1.7), bar((5, 24.2), (22.6, 23.6), 1.7), bar((5, 32), (21.6, 31.6), 1.7), trail([(2.2, 35), (2.4, 26), (3.8, 17.6)], 1.4), bar((9, -16.8), (20, -16.8), 2),
+            trail([(10, -23.4), (18, -23.6), (24, -26.4), (31, -27.6), (36, -26), (39, -22), (39, -18)], 1.6)]
     plate += end_plate(joined(ribs), -.4, .9)
-    plate += union([dome([-.4, p[1], p[0]], [1, 0, 0], 6.4, 1.8) for p in screws_at])
-    for p in screws_at:
-        plate -= cylinder([-4, p[1], p[0]], [1.6, p[1], p[0]], 2.4, 5.4, 28)
-    for p, r in (((11, 45), 5.4), ((36.5, 20), 2.6), ((40, -4), 4.4), ((44, 1), 3)):
-        plate += dome([-.2, p[1], p[0]], [1, 0, 0], r, 1.2)
-    side = shape([(0, -44), (0, 44), (-18, 50), (-36, 44), (-46, 26), (-46, -34), (-34, -50), (-10, -50)], 1.6)
-    window = shape([(1, -half), (1, half), (-28, half), (-28, -half)])
-    side_holes = joined([disc(p, r, 22) for p, r in (((-38, 0), 2.8), ((-36, -26), 2.8), ((-14, -38), 2.2), ((-12, 34), 4.2))])
-    wall = up(side-window-side_holes, 0, 1.8)+up((window.offset(2)-window)^side, 1.8, 4)
-    bent = hull([(-2.4, v, w) for v in (-43, 43) for w in (.2, 2.4)]+[(-.2, v, w) for v in (-43, 43) for w in (1.6, 2.4)])-box([-9, -half, -5], [3, half, 9])
-    wedge = hull([(-22, v, 0) for v in (14, 40)]+[(-4, v, 0) for v in (14, 40)]+[(-6, v, -1.2) for v in (18, 36)]+[(-18, v, -1.2) for v in (18, 36)])-box([-40, 0, 0], [5, 60, 5])
-    zinc = [plate+wall+bent+wedge, *(turned([(0, 3.4), (1, 3.2)], [u, v, 0], [0, 0, -1], 20) for u, v in ((-30, 36), (-26, -42), (-42, 14)))]
-    # Corp de plastic, cu fanta în care intră ochiul.
-    cavity = box([-28, -half+1, -1], [1, half-1, slot_w])
-    body = end_plate(face.offset(-1.2)^CrossSection.square([60, 84]).translate([1.8, -40]), -46, -1.8)-cavity-union([cylinder([-9, p[1], p[0]], [0, p[1], p[0]], 3.4, n=16) for p in screws_at])
-    black = [body]
-    claw = shape([(4, -12.6), (12, -12), (20, 0), (18, 9), (12, 5), (13, -1), (10, -7.2), (3, -7.2)], .6)
-    reach = 0 if rear else 2.4                             # ochiul din față intră înclinat, deci gheara stă mai adânc
-    steel = [end_plate(claw, -4.3-reach, -.4-reach)+cylinder([-16, -10.4, 7], [-.4-reach, -10.4, 7], 2.2, n=24)]
-    # Tabla galbenă din spate: contur lat, cutie ambutisată cu nervuri spre stradă, găuri răsfrânte și nituri.
-    back = shape([(1, -40), (12, -47), (34, -47), (41, -36), (41, 24), (34, 34), (30, 44), (8, 44), (1, 36)], 2.5)
-    cover = end_plate(back, -48, -46)
-    bulge = lambda k: Manifold.batch_hull([end_plate(shape([(21, -30), (40, -30), (40, 8), (21, 8)], 4).offset(-k), -52, -46), end_plate(shape([(25, -26), (39, -26), (39, 4), (25, 4)], 3).offset(-k), -57+k, -46)])
-    cover = cover-bulge(1.4)+(bulge(0)-bulge(1.4))
-    cover += union([hull([(-57.8, v, w) for w in (28, 37)]+[(-56, v+q, w) for w in (26, 39) for q in (-1.8, 1.8)]) for v in (-20, -11, -2)])
-    cover += union([end_plate(disc(c, 5.4)-disc(c, 3.4), -49.6, -46) for c in ((12, -20), (34, 16))])-union([cylinder([-60, v, w], [-40, v, w], 3.4, n=20) for w, v in ((12, -20), (34, 16))])
-    cover += union([end_plate(bar(a, c, 1.7), -49, -47) for a, c in (((8, -10), (17, -12)), ((8, 4), (16, 14)), ((16, 14), (26, 14)), ((18, -40), (30, -38)))])
-    yellow = [cover+union([dome([-48, v, w], [-1, 0, 0], r, 1.6) for w, v, r in ((9, 34, 5.4), (22, 36, 3.4), (30, -40, 3.4), (12, -34, 2.4))])]
-    zinc += [turned([(0, 6), (3, 6), (3, 4), (8, 4)], [-48, -38, 16], [-1, 0, 0], 24)]
-    # Pârghiile: cea curbată a mânerului interior, cea de blocare și rola albă a mânerului exterior.
-    arc = [(-49, 28), (-50.4, 40), (-55, 50), (-57, 60), (-54, 69), (-47, 76)]
-    lever = band(arc, 1.2, 12, 27)+union([band(arc[1:-1], 2, w-1.2, w+1.2) for w in (15.5, 19.5, 23.5)])
-    lever += up(disc((-46, 78), 5.4), 19.9, 22.1)+box([-49, 70, 19.9], [-44, 78, 22.1])-pin((-46, 78), 10, 30, 2.2)
-    second = up(joined([bar((-20, 44), (-24, 62), 6), disc((-24, 62), 8)])-disc((-24, 62), 3), 5, 7.2)
-    third = shape([(28, 40), (38, 40), (40, 62), (30, 66)], 3).extrude(2.2).transform(np.array([[0, 0, 1, -34], [0, 1, 0, 0], [1, 0, 0, 0]], float))
-    yellow += [lever, second]
-    zinc.append(third)
-    roller_ = turned([(0, 9), (2, 9), (4, 6.4), (9, 6.4), (11, 9), (13, 9)], [-31.6, 60, 33], [1, 0, 0], 36)-cylinder([-40, 60, 33], [-10, 60, 33], 4, n=20)
-    clip = rbox([-51, 74, 14.4], [-40, 83, 27.6], 2, 2)-pin((-46, 78), 10, 30, 2)
-    clip2 = rbox([-30, 56, 1], [-18, 68, 11], 2.4, 2)-pin((-24, 62), -5, 15, 2.4)
-    white = [roller_, clip, clip2]
-    if rear:
-        # Capacul alb al pârghiilor: coamă rotunjită cu fantă îngustă și un perete lateral evazat.
-        profile = [(-62, 34), (-63, 58), (-56, 74), (-40, 79), (-26, 77), (-15, 70), (-11, 60)]
-        roof = band(profile, .9, 4, 30)
-        flank = up(shape([*profile, (-16, 50), (-40, 40)], 1), 30, 31.8)
-        flare = hull([(-62, v, w) for v, w in ((36, 31), (60, 31), (26, 42), (52, 40))]+[(-60.4, v, w) for v, w in ((36, 31), (60, 31), (26, 42), (52, 40))])
-        white.append(roof+flank+flare-box([-38, 70, 9], [-20, 90, 16]))
-        yellow.append(up(bar((-52, 16), (-58, 44), 6), 38, 40.2)+dome([-52, 16, 40], [0, 0, 1], 5.5, 1.6))
-    return {GALV: zinc, BLACKPL: black, STEEL: steel, YELLOW: yellow, AGED: white}
+    plate += union([dome([-.4, p[1], p[0]], [1, 0, 0], 7.2, 1.6) for p in SCREWS])
+    for p in SCREWS:
+        plate -= cylinder([-4, p[1], p[0]], [1.6, p[1], p[0]], 2.5, 6.2, 28)
+    for p, r in (((15, 41.4), 4.4), ((50, 18), 2.4), ((55, -2.4), 4.2), ((62, 2.4), 3), ((67.6, 32.6), 2)):
+        plate += dome([-.2, p[1], p[0]], [1, 0, 0], r, 1.1)
+    # Peretele dinspre habitaclu: fereastra ochiului, umărul cu piulița M6 și urechea rotundă a pârghiei.
+    side = joined([shape([(0, -31), (0, 40), (-20, 42), (-30, 30), (-31, 12), (-40, 4), (-46, -8), (-46, -20), (-36, -31), (-14, -32.6)], 1.6), bar((-20, 34), (-30, 41), 7)])
+    window = shape([(1, -10), (1, 10), (-28, 10), (-28, -10)])
+    holes = joined([disc((-38, -14), 2.6, 22), disc((-38, -3), 1.3, 16)])
+    wall = up(side-window-holes, 0, 1.8)+up((window.offset(1.6)-window) ^ side, 1.8, 4)
+    bent = hull([(-2.4, v, w) for v in (12, 39) for w in (.2, 2.4)]+[(-.2, v, w) for v in (12, 39) for w in (1.6, 2.4)])+hull([(-2.4, v, w) for v in (-28, -12) for w in (.2, 2.4)]+[(-.2, v, w) for v in (-28, -12) for w in (1.6, 2.4)])
+    zinc = [plate+wall+bent, nut([-38, -14, 1.7], [-38, -14, 6.4], 10, 2.5)]
+    zinc += [turned([(0, 4.2), (1.1, 3.8)], [u, v, 0], [0, 0, -1], 24) for u, v in ((-20, 22), (-30, 41))]
+    # Corpul de plastic și cutia lui ridicată, lângă peretele dinspre habitaclu.
+    cavity = end_plate(shape([(-1, 10), (34, 10), (34, -9), (-1, -9)]), -26.6, 1)
+    core = face.offset(-1.4) ^ shape([(2, -40), (80, -40), (80, 8), (54, 8), (50, 40), (30, 53), (2, 38)])
+    body = end_plate(core, -27, -1.8)+end_plate(shape([(2.4, 8), (27, 8), (27, 37), (2.4, 37)], 1), -36, -25)+end_plate(shape([(27, 24), (33, 24), (33, 37), (27, 37)], .6), -33, -25)
+    body += end_plate(bar((8, 12), (8, 33), 1), -36.8, -35)
+    black = [body-cavity-union([cylinder([-30, p[1], p[0]], [0, p[1], p[0]], 3.6, n=16) for p in SCREWS])]
+    k, d = 6.5, -5.4                                       # mijlocul ferestrei ochiului și adâncimea ei
+    claw = shape([(5.6, 9.6), (20, 9.6), (20, 8), (k+3, 7.8), (k+2.4, -8.4), (k-2.4, -8.4), (k-3, 7.8), (5.6, 8)], .5)
+    steel = [end_plate(claw, d-3.4, d)+cylinder([-25, 8.9, 18], [d, 8.9, 18], .9, n=20)]
+    # Tabla galbenă: cutie ambutisată cu trei nervuri, găuri răsfrânte pentru șuruburi, nituri.
+    back = shape([(3, -31), (36, -31), (54, -12), (64, 1), (64, 7), (56, 11), (56, 34), (69, 38), (69, 47), (62, 53), (52, 50), (46, 37), (28, 37), (28, 7.4), (3, 7.4)], 1.6)
+    bulge = lambda k: Manifold.batch_hull([end_plate(shape([(5, -27), (25, -27), (25, 2), (5, 2)], 4).offset(-k), -28, -24), end_plate(shape([(6, -25), (23, -25), (23, 0), (6, 0)], 3).offset(-k), -34+k, -24)])
+    cover = end_plate(back, -26, -24)-bulge(1.4)+(bulge(0)-bulge(1.4))
+    cover += union([hull([(-34.8, v, w) for w in (8, 21)]+[(-33, v+q, w) for w in (7, 22) for q in (-1.6, 1.6)]) for v in (-20, -12.5, -5)])
+    cover += union([end_plate(disc(p, 5.6)-disc(p, 3.4), -27.8, -24) for p in SCREWS])-union([cylinder([-40, p[1], p[0]], [-20, p[1], p[0]], 3.4, n=20) for p in SCREWS])
+    cover += union([end_plate(trail(q, 1.5), -26.9, -25) for q in ([(43, 12), (43, 2), (37, -4)], [(50, 26), (50, 14)], [(38, -26), (47, -16)])])
+    yellow = [cover+union([dome([-26, v, w], [-1, 0, 0], r, 1.5) for w, v, r in ((58, 3, 3.6), (50, -10, 2.6), (60, 42, 4.6), (40, 8, 2.4))])]
+    yellow = [s.translate([-3, 0, 0]) for s in yellow]
+    # Butonul alb în cruce pentru mânerul exterior și rola cu gât, pe axul din placă.
+    knob = turned([(0, 7), (16, 7), (16.2, 8.4), (24.6, 8.4), (25.6, 7.8)], [-26.6, 45, 61.6], [1, 0, 0], 40)-end_plate(joined([bar((57, 45), (66.2, 45), 1.6), bar((61.6, 40.4), (61.6, 49.6), 1.6)]), -5, 2)
+    spool = turned([(0, 8), (2, 8), (4, 5.6), (7, 5.6), (9, 8), (11, 8)], [-10, 56, 4], [0, 0, 1], 36)-cylinder([-10, 56, 2], [-10, 56, 20], 3, n=20)
+    white = [knob, spool]
+    zinc.append(cylinder([-10, 56, 1.6], [-10, 56, 16.4], 2.9, n=20)+up(joined([bar((-1, 52), (-10, 56), 5)]), .2, 2))
+    end = LEVER[rear]
+    arm = trail([(-30, 41), (-44, 39), (-54, 33), end] if not rear else [(-30, 41), end], 4.6)+disc(end, 6)+bar((-30, 41), KNOB, 5)
+    lever = up(arm-joined([disc(end, 2.6), disc(KNOB, 2.6)]), 2.6, 4.8)
+    if not rear:
+        lever += up(trail([(-45, 39), (-54, 33.4), (-68, 30)], 1.3), 4.4, 6)
+    yellow.append(lever)
+    white += [rbox([q[0]-4.6, q[1]-4.6, 5], [q[0]+4.6, q[1]+4.6, 11], 1.6, 1)-pin(q, 0, 20, 2.3) for q in (end, KNOB)]
+    if not rear:                                           # pârghia curbată a mânerului exterior
+        arc = [(-27, 38), (-38, 39.6), (-48, 45), (-55, 56), (-58, 70)]
+        yellow.append(band(arc, 1.2, 49, 61)+union([band(arc[1:-1], 2, w-1, w+1) for w in (52, 55, 58)]))
+    else:
+        # Pârghia de oțel a mânerului exterior, brațul galben și capacul alb al pârghiilor.
+        steel.append(up(shape([(-28, -30), (-28, -12), (-42, -4), (-64, 18), (-70, 14), (-46, -14), (-40, -28)], 2), 54, 56.4)+union([dome([-34, v, 56.2], [0, 0, 1], r, 1.4) for v, r in ((-24, 4.4), (-13, 5))]))
+        yellow.append(end_plate(trail([(46, -6), (45, 10), (42, 24)], 5), -30, -27.6))
+        profile = [(-60, 26), (-62, 50), (-54, 68), (-40, 73), (-26, 71), (-14, 66.6)]
+        flank = up(shape([*profile, (-14, 48), (-36, 38), (-40, 28)], 1), 34, 35.8)
+        flare = hull([(-60.6, v, w) for v, w in ((28, 35), (50, 35), (24, 42), (44, 40))]+[(-59, v, w) for v, w in ((28, 35), (50, 35), (24, 42), (44, 40))])
+        white.append(band(profile, .9, 13, 34.2)+flank+flare-box([-38, 64, 18], [-20, 90, 25]))
+    # Șuruburile M6 cu cap înecat, trecute prin cantul ușii.
+    fix = [cylinder([.1, p[1], p[0]], [3.2, p[1], p[0]], 3, 5.9, 28)+cylinder([-20, p[1], p[0]], [.4, p[1], p[0]], 2.4, n=20)-torx([3.2, p[1], p[0]], [1, 0, 0], 2.8, 2.2) for p in SCREWS]
+    return {GALV: [*zinc, *fix], BLACKPL: black, STEEL: steel, YELLOW: yellow, AGED: white}
+
+
+LEVER, KNOB = {False: (-78, 28), True: (-49, 45)}, (-33, 57)        # capătul pârghiei pentru tija mânerului; urechea tijei de blocare
+
+
+EAR = [(-10, -30.5), (10, -30.5), (17, -10), (17, 10), (10, 30.5), (-10, 30.5), (-17, 10), (-17, -10)]
 
 
 def striker():
-    """Ochiul de închidere: talpă cu două urechi, limbă îndoită în U cu fereastră pătrată, capace de plastic. Limba iese spre +w din talpă."""
-    ears = shape([(-9, -29), (9, -29), (13, -13), (13, 13), (9, 29), (-9, 29), (-13, 13), (-13, -13)], 2.4)-joined([disc((0, v), 3.6, 24) for v in (-20.5, 20.5)])
-    foot = up(ears, 1.4, 4.4)
+    """Ochiul A 124 720 00 04, același la cele patru uși. Talpă cu două urechi, limbă în U care se îngustează de la 19,6 la 11 mm, dopuri de plastic la capete.
+
+    Proporțiile vin din 42892 și din fotografiile montate; scara, din capul de 16 mm al șurubului M8. Capătul îngust este spre +u, limba iese spre +w."""
+    foot = up(shape(EAR, 2.6), 0, 3)
     for v in (-20.5, 20.5):
-        foot -= cylinder([0, v, 1], [0, v, 4.6], 3.6, 6.6, 28)
-    shim = up(shape([(-11, -32), (11, -32), (15, -14), (15, 14), (11, 32), (-11, 32), (-15, 14), (-15, -14)], 2.4)-joined([bar((-1, v), (1, v), 3.8) for v in (-20.5, 20.5)])-bar((0, -2.4), (0, 2.4), 1.2), 0, 1.3)
-    side = shape([(-13, 4), (13, 4), (10, 33), (-10, 33)], 1.5)
-    window = shape([(-6, 14), (6, 13), (6, 27), (-6, 27)], 1.2)
-    tongue = lambda c, v0, v1: c.extrude(v1-v0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, v0], [0, 1, 0, 0]], float))
-    loop = tongue(side-window, -6.6, 6.6)-tongue(shape([(-20, 0), (20, 0), (20, 32.6), (-20, 30.8)]), -4.3, 4.3)
-    caps = [tongue(shape([(-14, 5), (-8, 5), (-7.6, 30), (-11, 30)], 1), -4.2, 4.2), tongue(shape([(14, 5), (8, 5), (7.6, 30), (11, 30)], 1), -4.2, 4.2)]
-    screws = [turned([(0, 3), (0.01, 3.2), (3, 6.2), (3.1, 6)], [0, v, 1.4], [0, 0, 1], 24)-union([hull([[a*k*4, v+b*k*4, h] for k in (-1, 1) for h in (3, 6)]+[[a*k*4+b*.6, v+b*k*4+a*.6, h] for k in (-1, 1) for h in (3, 6)]) for a, b in ((1, 0), (0, 1))]) for v in (-20.5, 20.5)]
-    return {GALV: [foot+loop, shim], BLACKPL: caps, YELLOW: screws}
+        foot -= cylinder([0, v, -.1], [0, v, 3.1], 4.4, 8.4, 36)
+    half = lambda u: 5.5+(20-u)*4.3/40                      # jumătate din înălțimea limbii
+    wedge = lambda d, u0=-24., u1=20.: shape([(u0, -half(u0)+d), (u1, -half(u1)+d), (u1, half(u1)-d), (u0, half(u0)-d)])
+    tongue = lambda c: c.extrude(40).transform(np.array([[1, 0, 0, 0], [0, 0, 1, -20], [0, 1, 0, 0]], float))
+    side = lambda d: tongue(shape([(-17+d, 0), (20-d, 0), (20-d, 33), (-22+d, 33)], .8))
+    window = tongue(shape([(-5, 13.5), (10, 13.5), (10, 27), (-5, 27)], 1.2))
+    bend = Manifold.batch_hull([up(wedge(d), z-.05, z) for d, z in ((0, .05), (0, 30), (.4, 31.5), (1.5, 32.6), (3, 33))])           # îndoitura cu raza de 3 mm
+    loop = (bend ^ side(0))-up(wedge(2.3), -1, 30.7)-window
+    foot -= up(wedge(2.3), -1, 4) ^ side(0)
+    narrow = up(joined([disc((19.6, 0), 3.6, 28), shape([(15.5, -3.1), (19.6, -3.1), (19.6, 3.1), (15.5, 3.1)])]), .4, 32)
+    wide = tongue(shape([(-18.6, .4), (-14.4, .4), (-19, 30.4), (-23.6, 32.6)], .6)) ^ (up(wedge(2.4), 0, 30.4)+up(wedge(.4), 0, 33)-side(0))
+    floor = up(wedge(2.5, -15, 16.5), .4, 4)
+    screws = [turned([(0, 4), (.01, 4.2), (3, 7.8), (3.5, 7.8), (3.8, 7.4)], [0, v, 0], [0, 0, 1], 36)-torx([0, v, 3.8], [0, 0, 1], 3.4, 2.6) for v in (-20.5, 20.5)]          # M8 × 25, Torx T40, argintii
+    return {GALV: [foot+loop, *screws], BLACKPL: [narrow, wide+floor]}
 
 
-def lock_cover(depth=30):
-    """33616: capac negru în formă de C în jurul gurii broaștei, cu un șurub. Contur (w, v) pe fața de capăt."""
-    outer = shape([(-1, -36), (46, -36), (46, 36), (-1, 36)], 14)
-    inner = shape([(-20, -15), (depth, -15), (depth, 15), (-20, 15)], 2.5)
-    c = outer-inner-shape([(-30, -40), (-1, -40), (-1, 40), (-30, 40)])
+def shim():
+    """Placa de sub ochi, a doua piesă din 42892."""
+    return up(shape(EAR, 2.6).offset(-.3)-joined([disc((0, v), 4.6, 24) for v in (-20.5, 20.5)]), -1.5, -.05)
+
+
+def lock_cover():
+    """33616: capac negru în formă de C în jurul gurii broaștei, cu un șurub. Contur (w, v) pe fața de capăt.
+
+    Raporturile vin din fotografie: gura este 0,3 din înălțime și 0,62 din adâncime; mărimea, din gura broaștei."""
+    outer = shape([(-1, -42), (55, -42), (55, 42), (-1, 42)], 16)
+    c = outer-shape([(-20, -13), (35.4, -13), (35.4, 13), (-20, 13)], 2.5)-shape([(-30, -50), (-1, -50), (-1, 50), (-30, 50)])
     s = union([end_plate(c.offset(-k, JoinType.Round, 2, 16), 3.6, h) for k, h in ((0, 6.6), (.5, 7.8), (1.2, 8.7), (2.2, 9.3))])
-    s = s-cylinder([0, -24, 22], [10, -24, 22], 2.4, n=20)-cylinder([5, -24, 22], [10, -24, 22], 5, n=28)
-    return s, [screw([5, -24, 22], [1, 0, 0], 4.4, 1.8, 8, 2)]
+    s = s-cylinder([0, -28, 25], [10, -28, 25], 2.4, n=20)-cylinder([5, -28, 25], [10, -28, 25], 5.6, n=28)
+    return s, [screw([5, -28, 25], [1, 0, 0], 4.8, 1.8, 6, 2)]
 
 
-PLACES = {True: (np.array([166.5, 675., 783.]), 0.), False: (np.array([1068.2, 723., 782.]), -58.4)}
-EYES = {False: (np.array([1069., 721.7, 775.5]), -58.4)}          # ochiul din față stă înclinat pe montantul B: post.tilted
+PLACES = {True: (np.array([166.5, 675., 754.4]), 0.), False: (np.array([1068.2, 723., 751.]), -58.4)}
+SEAT_EYE = np.array([13.2, .3, 4.])                        # talpa ochiului față de broască (u, v, w): limba intră de-a lungul fantei
 
 
 def set_down(s, at, turn):
     return s.rotate([0, 0, turn]).translate(at)
+
+
+def on_pillar(s, front):
+    """Pune ochiul pe fața montantului care privește spre față: limba spre broască, capătul îngust spre exterior."""
+    return set_down(s.rotate([0, -90, 0]).translate(SEAT_EYE), *PLACES[front])
 
 
 def world(p, front):
@@ -235,21 +273,19 @@ def clip_on(p, d, r=5.):
 
 
 def rods(front):
+    a, b = world((*KNOB, 8), front), world((*LEVER[not front], 8), front)
     if front:
-        a, b = world((-24, 62, 6), True), world((-46, 78, 21), True)
-        lever = [[*b[:2], b[2]-10], b, [b[0]-22, b[1]-3, 806], [50, 712, 806.5], [-440, 704, 806.5], [-492, 742, 794], [-512, 774, 774], [-518, 786, 768]]
-        knob = [[a[0], a[1], a[2]-7], a+[0, 0, 7], a+[0, 10, 6], [112, 772, 784], [110, 806, 773], [110, 833, 768], [110, 846, 744], [110, 858, 736]]
-        return ({STEEL: [pipe(knob, 2.1, 7)], BLACKPL: [rbox([a[0]-5, a[1]-5, a[2]+5], [a[0]+5, a[1]+8, a[2]+11], 2, 2)]},
-                {STEEL: [pipe(lever, 2.1, 14)], BLACKPL: [clip_on([-330, 704, 806.5], [1, 0, 0]), clip_on([-60, 704, 806.5], [1, 0, 0])]})
-    a, b = world((-24, 62, 6), False), world((-46, 78, 21), False)
+        lever = [b-[0, 0, 8], b+[0, 0, 5], [b[0]-26, b[1], 786], [30, 703, 804], [-60, 704, 806.5], [-440, 704, 806.5], [-492, 742, 794], [-512, 774, 774], [-518, 786, 768]]
+        knob = [a-[0, 0, 8], a+[0, 0, 5], a+[-2, 12, 6], [112, 772, 770], [110, 806, 765], [110, 833, 762], [110, 846, 744], [110, 858, 736]]
+        return ({STEEL: [pipe(knob, 2.1, 7)]}, {STEEL: [pipe(lever, 2.1, 14)], BLACKPL: [clip_on([-330, 704, 806.5], [1, 0, 0]), clip_on([-60, 704, 806.5], [1, 0, 0])]})
     crank = np.array([371., 716., 792.])
     knob = [[*(crank+[-9, 0, -5])], [*(crank+[-9, 0, 6])], [366, 742, 794], [370, 800, 775], [371, 833, 768], [371, 846, 744], [371, 858, 736]]
-    long = [[*(crank+[4, -13, -5])], [*(crank+[4, -13, 11])], [395, 700, 806], [900, 706, 808], [a[0]-46, a[1]-22, 806], [a[0]-4, a[1]-1, a[2]+9], a, a-[0, 0, 7]]
-    lever = [b-[0, 0, 8], b, [b[0]-34, b[1]-24, 803], [880, 722, 803], [560, 722, 806], [500, 726, 806], [486, 752, 790], [481, 774, 774], [476, 786, 768]]
+    long = [[*(crank+[4, -13, -5])], [*(crank+[4, -13, 11])], [395, 700, 806], [900, 706, 804], [1030, 750, 798], [a[0]-10, a[1]-6, a[2]+9], a+[0, 0, 5], a-[0, 0, 8]]
+    lever = [b-[0, 0, 8], b+[0, 0, 5], [1022, 760, 798], [900, 726, 800], [560, 722, 806], [500, 726, 806], [486, 752, 790], [481, 774, 774], [476, 786, 768]]
     arm = up(joined([bar(crank[:2], crank[:2]+[-9, 0], 6), bar(crank[:2], crank[:2]+[4, -13], 6)])-disc(crank[:2], 3), 790, 793)
     base = rbox([356, 700, 780], [388, 732, 786], 4, 2)+pin(crank[:2], 780, 796, 3)+dome([*crank[:2], 795.5], [0, 0, 1], 5, 1.6)
-    return ({STEEL: [pipe(knob, 2.1, 8), pipe(long, 2.1, 12)], BLACKPL: [arm, base, clip_on([620, 702.7, 806.9], [1, .01, 0]), clip_on([800, 704.8, 807.6], [1, .01, 0])]},
-            {STEEL: [pipe(lever, 2.1, 14)], BLACKPL: [clip_on([700, 722, 803], [1, 0, 0]), clip_on([850, 722, 803], [1, 0, 0])]})
+    return ({STEEL: [pipe(knob, 2.1, 8), pipe(long, 2.1, 12)], BLACKPL: [arm, base, clip_on([620, 702.7, 805.1], [1, .01, 0]), clip_on([800, 704.8, 804.4], [1, .01, 0])]},
+            {STEEL: [pipe(lever, 2.1, 14)], BLACKPL: [clip_on([700, 723.6, 803.5], [1, 0, 0]), clip_on([850, 725.4, 800.9], [1, 0, 0])]})
 
 
 def merge_groups(*items):
@@ -271,11 +307,9 @@ def door(front):
     group, fix = strap_group(-884. if front else 219., -851.5 if front else 243., STRAP_Y if front else 612., 803. if front else 805., pillar, True)
     at, turn = PLACES[front]
     body = {m: [set_down(s, at, turn) for s in g] for m, g in lock(not front).items()}
-    cap, cap_screw = lock_cover(34 if front else 30)
-    if front:                                              # teșit pe partea dinspre ochiul înclinat
-        cap -= hull([(2.2, v, -4) for v in (-33, 33)]+[(12, v, -4) for v in (-33, 33)]+[(12, v, 11.4) for v in (-33, 33)]+[(2.2, v, 1.6) for v in (-33, 33)])
+    cap, cap_screw = lock_cover()
     cover = {MATTE_BLACK: [set_down(cap, at, turn)], YELLOW: [set_down(s, at, turn) for s in cap_screw]}
-    eye = {m: [post.tilted(s) if front else set_down(s, *EYES[front]) for s in g] for m, g in striker().items()}
+    eye = {m: [on_pillar(s, front) for s in g] for m, g in striker().items()}
     knob, handle = rods(front)
     if not front:                                          # pe spate, capacul nu are poziție proprie
         body = merge_groups(body, cover)

@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–305.
+"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–308.
 
 blender -b src/v45/generated/W201_V45.blend --disable-autoexec --python-exit-code 1 -P src/v46/studio.py [-- --fara-randari]
 """
@@ -162,10 +162,11 @@ shot('291   Opritorul ușii', (115, 116), (-800, 574, 803), (-.3, .5, -1), 230, 
 shot('292   Broasca din față', (254, 255), (145, 680, 800), (.8, .25, .7), 190, 'Broasca_fata.png')
 shot('293   Broasca din față, spre ușă', (254, 256, 257), (130, 700, 800), (-.8, .25, .6), 230, 'Broasca_parghii.png')
 shot('294   Broasca din spate', (265, 266, 267), (1060, 740, 800), (.9, -.2, -.5), 260, 'Broasca_spate.png')
-shot('295   Ochiul de închidere', (258, 310), (172, 675, 795), (-.45, .4, 1), 130, 'Ochi.png', 900)
+shot('295   Ochiul de închidere', (258, 310, 308, 311), (172, 675, 758), (-1, .22, .3), 150, 'Ochi.png', 1100)
 shot('296   Montantul B cu ochiul și balamalele', (258, 310, 308, 311, 312, 307, 125, 127), (190, 620, 780), (.2, .15, 1), 560, 'Montant_B.png', 1300)
-shot('305   Montantul B văzut dinspre ușa din față', (258, 310, 308, 311, 312, 125, 126, 127, 128, 403, 404, 861, 862), (190, 570, 780), (-.75, .12, 1), 620, 'Montant_B_fata.png', 1200)
-shot('306   Montantul B văzut dinspre ușa din spate', (308, 310, 311, 312, 125, 127, 129, 861, 862), (230, 570, 780), (.8, .15, 1), 620, 'Montant_B_spate.png', 1200)
+shot('306   Montantul B văzut dinspre ușa din față', (258, 310, 308, 311, 312, 125, 126, 127, 128, 403, 404, 861, 862), (190, 570, 780), (-.75, .12, 1), 620, 'Montant_B_fata.png', 1200)
+shot('307   Montantul B văzut dinspre ușa din spate', (308, 310, 311, 312, 125, 127, 129, 861, 862), (230, 570, 780), (.8, .15, 1), 620, 'Montant_B_spate.png', 1200)
+shot('308   Ochiul din spate, pe montantul C', (268, 310, 307, 312), (1066, 722, 755), (-1, .45, .35), 260, 'Ochi_spate.png', 1100)
 shot('297   Balamaua capotei', (87, 88, 89), (-1100, 845, 645), (-.3, .25, -1), 330, 'Balama_capota.png', 900)
 shot('298   Încuietoarea capotei', (94,), (-1995, 785, 0), (.7, .6, .7), 200, 'Incuietoare_capota.png')
 shot('299   Încuietoarea capotei pe traversă', (94, 974, 1101, 1170, 1173), (-1995, 780, 0), (.8, .5, .8), 300, 'Incuietoare_capota_montaj.png')

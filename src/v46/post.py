@@ -1,16 +1,15 @@
-"""Montantul B sub linia geamului, ochiul din față înclinat, retractorul și garnitura ușii din spate.
+"""Montantul B sub linia geamului, retractorul și garnitura ușii din spate.
 
 Forma urmează planșa 63/015:38 și :41, imaginile 16, 60, 61, 63, 66 și 67 (interior) ale unui 190 E 2.5-16 Evolution I de la
-The MB Market, cu ușile deschise, și cantul ușii din spate 42972: flanșă subțire spre habitaclu, față teșită, nas spre exterior
+The MB Market, cu ușile deschise, și cantul ușii din spate 42972: flanșă subțire spre habitaclu, față pentru ochi, nas spre exterior
 între uși, prag sub ochi. Balamalele din spate stau pe nas. Nu există cote; adâncimile sunt estimate din spațiul dintre uși.
 """
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 from shop import *
 from regulator import loft_open
 
 SEAM = 800.                                                # de aici în sus rămâne montantul din V45
-TILT = 45.                                                 # ochiul din față privește între exterior și față
-EYE = np.array([176.6, 675., 784.6])
 
 
 def smooth(t):
@@ -25,10 +24,10 @@ def line(*rows):
 
 # Cote pe înălțime (Y, valoare), în mm. Literele sunt colțurile secțiunii, de la flanșa din față spre cea din spate.
 BASE_X = line((430, 14), (560, 14), (598, 12), (629, 5), (722, 3), (736, 5), (800, 3))                 # cât ține flanșa din față
-OBLIQUE_X = line((277, 189), (330, 190), (350, 189), (400, 182.5), (440, 181), (594, 181), (629, 176.4), (722, 176.4), (736, 183.6), (800, 188))
-OBLIQUE_Z = line((277, 790), (440, 788), (594, 791), (629, 781.3), (722, 781.3), (736, 782), (756, 779), (790, 741), (800, 739.3))
-NOSE_X = line((277, 193), (350, 192), (400, 186), (440, 184.6), (594, 184.6), (629, 186.4), (722, 186.4), (736, 185.4), (800, 190))
-NOSE_Z = line((277, 811), (310, 806), (594, 806), (629, 791.8), (722, 791.8), (736, 797), (756, 794), (792, 740), (800, 739.3))
+OBLIQUE_X = line((277, 189), (330, 190), (350, 189), (400, 182.5), (440, 181), (560, 181), (629, 181.2), (722, 181.2), (742, 184.4), (800, 188))
+OBLIQUE_Z = line((277, 790), (440, 788), (560, 777), (600, 757), (632, 737), (720, 737), (740, 749), (762, 753), (790, 741), (800, 739.3))
+NOSE_X = line((277, 193), (350, 192), (400, 186), (440, 184.6), (594, 183.6), (629, 181.2), (722, 181.2), (742, 185.4), (800, 190))
+NOSE_Z = line((277, 811), (310, 806), (594, 806), (634, 800), (718, 797), (744, 795), (756, 794), (792, 740), (800, 739.3))
 BACK_X = line((277, 206), (436, 206), (448, 187), (764, 187), (790, 194), (800, 194))
 SHELF_Z = line((277, 768), (548, 768.4), (572, 763), (645, 763), (662, 768), (764, 768), (780, 744.5), (800, 738.8))
 DROP_X = line((277, 236), (556, 236), (600, 234), (622, 232), (642, 206), (764, 206), (800, 210))
@@ -49,9 +48,28 @@ def rounded(q, r=3.2, n=4):
     return np.array(out)
 
 
+INWARD = 38.                                               # cu atât intră spre habitaclu flanșa din față în dreptul broaștei, față de V45
+DEEP = PchipInterpolator([480, 540, 600, 636, 730, 775, 800], [0, .25, .74, 1, 1, .2, 0])
+
+
+def deep(y):
+    return DEEP(np.clip(y, 480, 800))
+
+
+def edge(x, y, z):
+    """Mutarea marginii ornamentului: liniară pe adâncime, ca pereții lui să rămână plani."""
+    return INWARD*deep(y)*(x < 205)*np.clip((z-694)/58, 0, 1)
+
+
+def recess(x, y, z):
+    """Mutarea spre habitaclu a garniturii de pe flanșa din față."""
+    return INWARD*deep(y)*(1-smooth((x-186)/46))*smooth((x-40)/60)*smooth((z-692)/54)
+
+
 def section(y, old):
     x0, x1, z0, z1 = (np.interp(y, old[0], q) for q in old[1:])
-    s = np.array([[x0, z0], [x0, z1], [x0+BASE_X(y), z1], [OBLIQUE_X(y), OBLIQUE_Z(y)], [NOSE_X(y), NOSE_Z(y)], [BACK_X(y), NOSE_Z(y)-.6],
+    f1 = z1-INWARD*deep(y)
+    s = np.array([[x0, z0], [x0, f1], [x0+BASE_X(y), f1], [OBLIQUE_X(y), OBLIQUE_Z(y)], [NOSE_X(y), NOSE_Z(y)], [BACK_X(y), NOSE_Z(y)-.6],
                   [BACK_X(y)+.6, SHELF_Z(y)], [DROP_X(y), SHELF_Z(y)-.3], [DROP_X(y)+4, REAR_Z(y)], [LIP_X(y)-1.5, REAR_Z(y)], [LIP_X(y), LIP_Z(y)],
                   [x1, LIP_Z(y)], [x1, z0]])
     # Spre îmbinare secțiunea trece în conturul teșit al montantului vechi: colțurile lui sunt la 1,5, 6,5 și 10 mm.
@@ -115,15 +133,6 @@ def pillar(atlas, i, side):
     atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = [top, new, *rest]
 
 
-def tilted(s):
-    return s.rotate([0, -TILT, 0]).translate(EYE)
-
-
-def plate():
-    """Platforma presată de sub ochi, pe fața teșită a montantului."""
-    return tilted(rbox([-14.5, -40, -2.2], [14.5, 40, 0], 1, 2))^box([100, 600, 700], [186.3, 760, 860])   # se oprește înaintea balamalei
-
-
 def shifted(atlas, i, move):
     out = []
     for p in atlas.parts(i):
@@ -134,7 +143,7 @@ def shifted(atlas, i, move):
 
 def belt(atlas, reel, strap):
     """Retractorul trece cu 12 mm spre față, în partea adâncă a montantului; chinga din montant îl urmează."""
-    shifted(atlas, reel, lambda v: v-[12, 0, 0])
+    shifted(atlas, reel, lambda v: v-np.c_[12-16*smooth((v[:, 1]-548)/34), np.zeros((len(v), 2))])      # partea de sus rămâne în spatele flanșei retrase
 
     def follow(v):
         hidden = np.abs(v[:, 2]) > 690

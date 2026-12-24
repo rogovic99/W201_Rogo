@@ -70,10 +70,13 @@ def update(atlas):
     both(1224, None, boot.striker(), 'Ochi de tablă groasă cu fante de reglaj și buclă')
 
     text[117] = text[110] = 'Garnitura stă pe treapta tablei interioare, pe lângă balamale, și ocolește gura broaștei'
-    text[312] = text[304] = 'Garnitura trece pe sub talpa ochiului din spate'
-    text[310] = text[302] = 'Platformă înclinată sub ochiul din față, pe montantul B; placa din spate rămâne pe montantul C'
-    text[308] = text[300] = 'Partea de jos refăcută: flanșe subțiri, față teșită, nas spre exterior pentru balamale și prag sub ochi'
+    text[312] = text[304] = 'Garnitura urmează flanșa montantului C, mutată spre habitaclu în dreptul ochiului'
+    text[310] = text[302] = 'Plăcile zincate de sub ochi, cu conturul tălpii, pe fața din față a montanților B și C'
+    text[308] = text[300] = 'Partea de jos refăcută: flanșe subțiri, față plană pentru ochi, nas spre exterior pentru balamale și prag sub ochi'
     text[129] = text[123] = 'Garnitura trece pe lângă balamale, pe treapta ușii dinspre habitaclu'
+    text[307] = text[299] = 'Fața pe care stă ochiul se lărgește spre habitaclu, după fotografiile cu ușa din spate deschisă'
+    text[311] = text[303] = 'Garnitura urmează flanșa montantului B în dreptul broaștei'
+    text[861] = text[866] = 'Marginea dinspre ușa din față urmează flanșa montantului B'
     text[403] = text[411] = 'Mutat cu 12 mm spre față, în partea adâncă a montantului'
     text[404] = text[412] = 'Chinga din montant urmează retractorul'
     text[974] = 'Decupaj pentru tija încuietorii capotei'

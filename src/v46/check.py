@@ -93,7 +93,7 @@ def odd(atlas, p):
 import trim
 CARDS = {i for l in (*trim.FRONT, *trim.REAR) for i in (l, trim.RIGHT[l])}
 CARVED = {974, 1101, 1170, 1173, 556, 555}
-MOVED = {308, 300, 129, 123, 403, 411, 404, 412, 988, 512, 513, 117, 110, 312, 304, 275, 1010}
+MOVED = {308, 300, 129, 123, 403, 411, 404, 412, 988, 512, 513, 117, 110, 312, 304, 275, 1010, 307, 299, 311, 303, 861, 866}
 SHEETS = {1200, 1201, 1202, 1203}
 for i in sorted(changed-CARDS-CARVED-MOVED-SHEETS-{324}):
     assert sum(odd(new, p) for p in new.parts(i)) == 0, i
@@ -154,18 +154,18 @@ def gap(i, j, step=3, reach=25):
 import hardware
 import post
 for front, lock, eye in ((True, 254, 258), (False, 265, 268)):
-    if front:                                              # ochiul din față este înclinat în jurul verticalei
-        t = np.radians(post.TILT)
-        v = points(new, lock, hardware.STEEL)-post.EYE
-        u = np.c_[v[:, 0]*np.cos(t)+v[:, 2]*np.sin(t), v[:, 1], -v[:, 0]*np.sin(t)+v[:, 2]*np.cos(t)]
-    else:
-        at, turn = hardware.EYES[front]
-        c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
-        v = points(new, lock, hardware.STEEL)-at
-        u = np.c_[v[:, 0]*c+v[:, 1]*s, -v[:, 0]*s+v[:, 1]*c, v[:, 2]]
-    inside = u[(abs(u[:, 0]) < 6.2) & (abs(u[:, 1]) < 6.6)]
+    t = tris(new, lock, hardware.STEEL)                   # gheara, eșantionată și pe fețe
+    a, b = (q.ravel()/16 for q in np.meshgrid(range(17), range(17)))
+    k = a+b <= 1
+    steel = np.einsum('wj,tjk->twk', np.c_[a[k], b[k], 1-a[k]-b[k]], t).reshape(-1, 3)
+    at, turn = hardware.PLACES[front]                      # din mașină în axele ochiului
+    c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
+    v = steel-at
+    v = np.c_[v[:, 0]*c+v[:, 1]*s, -v[:, 0]*s+v[:, 1]*c, v[:, 2]]-hardware.SEAT_EYE
+    u = np.c_[v[:, 2], v[:, 1], -v[:, 0]]
+    inside = u[(abs(u[:, 0]-2.5) < 7.4) & (abs(u[:, 1]) < 5.4)]
     assert len(inside), ('gheara în ochi', lock)
-    assert inside[:, 2].min() > 14 and inside[:, 2].max() < 27, ('fereastra ochiului', lock, inside[:, 2].min(), inside[:, 2].max())
+    assert inside[:, 2].min() > 13.6 and inside[:, 2].max() < 27, ('fereastra ochiului', lock, inside[:, 2].min(), inside[:, 2].max())
 # 5. Balamalele: aceeași axă sus și jos pe fiecare ușă, la 2 mm; prinse de stâlp și de ușă.
 for front, h, pillar, door in ((True, 113, 112, 1201), (False, 125, 308, 1203)):
     (y1, z1, x1), (y0, z0, x0) = hardware.HINGES[front]

@@ -1,6 +1,8 @@
 """Corecturi ale formelor vechi din jurul mecanismelor: treceri decupate, garnitura mutată din gura broaștei, plăcile ochilor."""
 import numpy as np
+import hardware
 import post
+import trim
 from shop import *
 
 
@@ -79,6 +81,8 @@ def seal(atlas, i, side):
         ramp = lambda a: np.clip(a, 0, 1)**2*(3-2*np.clip(a, 0, 1))
         w = ramp((v[:, 1]-600)/36)*ramp((752-v[:, 1])/36)*ramp((v[:, 0]-60)/50)
         v = v-np.c_[25*w, 0*w, side*17*w]
+        gap = trim.skin(v[:, 0], v[:, 1], True, False)-trim.skin(v[:, 0], v[:, 1], True)
+        v = v-np.c_[np.zeros((len(v), 2)), side*gap*(v[:, 0] > 20)]
         x, y = v[:, 0], v[:, 1]
         run = x < -480
         low = np.maximum(ramp((y-322)/23), ramp((-745-x)/50))
@@ -89,14 +93,57 @@ def seal(atlas, i, side):
     atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
 
 
+def warp(atlas, i, move):
+    """Mută vârfurile unei fețe vechi; triunghiurile mari se împart întâi, ca trecerea să fie netedă."""
+    out = []
+    for p in atlas.parts(i):
+        v, n, f, c, t = atlas.data_of(p)
+        table = np.hstack([q for q in (v, n, c, t) if q is not None])
+        for k in range(3):
+            table, f = trim.refine(table, f, lambda q: move(q[:, :3])[:, k], .15)
+        v, n = table[:, :3], table[:, 3:6]/np.maximum(np.linalg.norm(table[:, 3:6], axis=1), 1e-9)[:, None]
+        k = 6+(0 if c is None else c.shape[1])
+        # Normala urmează suprafața mutată: inversa transpusă a matricei Jacobi, prin diferențe.
+        J = np.stack([(move(v+e)-move(v-e))/2 for e in np.eye(3)], axis=2)
+        m = np.einsum('nij,nj->ni', np.linalg.inv(J).transpose(0, 2, 1), n)
+        m /= np.linalg.norm(m, axis=1)[:, None]
+        w = move(v).round(3)
+        good = np.linalg.norm(np.cross(w[f[:, 1]]-w[f[:, 0]], w[f[:, 2]]-w[f[:, 0]]), axis=1) > 1e-4
+        out.append(atlas.primitive(p['material'], w, m, f[good], None if c is None else table[:, 6:k], None if t is None else table[:, k:]))
+    atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
+
+
+def rear_pocket(atlas, side):
+    """Locul broaștei din spate, la lățimea ei reală: montantul C și garnitura lui intră spre habitaclu, garnitura ușii trece lângă panou."""
+    ramp = lambda a: np.clip(a, 0, 1)**2*(3-2*np.clip(a, 0, 1))
+    c, s = np.cos(np.radians(-58.4)), np.sin(np.radians(-58.4))
+
+    def local(v):
+        x, y = v[:, 0]-1068.2, v[:, 1]-723
+        return x*c+y*s, -x*s+y*c, v[:, 2]*side
+    def pillar(v):
+        u, w, z = local(v)
+        a = ramp((125-abs(u-5))/75)*ramp((135-abs(w-4))/85)*ramp((824-z)/40)*ramp((z-690)/50)
+        b = .9*ramp((90-abs(w-2))/55)*ramp((u-6)/8)*(u < 24)*ramp((818-z)/45)       # fața pe care stă ochiul se trage puțin spre spate
+        return v-np.c_[-b*c, -b*s, side*50*a]
+    def door(v):
+        u, w, z = local(v)
+        a = ramp((w+56)/26)*ramp((125-w)/60)*(abs(u+64) < 70)*(z > 700)      # sub broască rămâne după marginea panoului, ca în 42972
+        return v+np.c_[27*c*a, 27*s*a, -side*43*a]
+    left = side > 0
+    warp(atlas, 307 if left else 299, pillar)
+    warp(atlas, 312 if left else 304, pillar)
+    warp(atlas, 129 if left else 123, door)
+
+
 def pillar_seal(atlas, i, side):
-    """Garnitura de pe stâlpul C trece pe sub talpa ochiului din spate."""
+    """Garnitura de pe stâlpul C lasă loc capătului lat al ochiului."""
     out = []
     for p in atlas.parts(i):
         v, n, f, c, t = atlas.data_of(p)
         a = np.clip((92-np.linalg.norm(v[:, :2]-[1069, 721.7], axis=1))/42, 0, 1)*(v[:, 2]*side > 700)
         w = a*a*(3-2*a)
-        v = v-np.c_[6*w, 0*w, side*17*w]
+        v = v-np.c_[0*w, 0*w, side*3*w]
         out.append(atlas.primitive(p['material'], v, n, f, c, t))
     atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
 
@@ -145,22 +192,20 @@ def triangle(atlas):
 
 
 def plates():
-    """Plăcile de pe stâlpi pe care stau ochii: talpă ambutisată, prelungită sub gura broaștei."""
-    front = post.plate()
-    rear = rbox([-24, -42, 771.6], [30, 42, 775.2], 1.7, 2).rotate([0, 0, -58.4]).translate([1069, 721.7, 0])
-    return {PAINT: [front, rear]}
+    """Plăcile de sub ochi, pe fața montantului B și pe fața montantului C."""
+    return {GALV: [hardware.on_pillar(hardware.shim(), front) for front in (True, False)]}
 
 
 # Ce se taie: nod stânga, nod dreapta (None = piesă centrală), cutii în coordonatele stângi.
-LOCK = {True: ([166.5, 675, 783], 0.), False: ([1068.2, 723, 782], -58.4)}
+LOCK = {True: ([166.5, 675, 754.4], 0.), False: ([1068.2, 723, 751], -58.4)}
 CUTS = [
     # Răsfrângerea ușii din față se oprește înaintea montantului; cutiile vecine se taie pe rând.
     (1201, 1200, [frame_box([175, 528, 770], [184, 700, 812])]),
     (1201, 1200, [frame_box([176, 700, 765], [189, 742, 803])]),
     (1201, 1200, [frame_box([178, 742, 765], [190.5, 772, 795])]),
-    (1201, 1200, [frame_box([-14, -42, -20], [9, 42, 5], 0, LOCK[True][0])]),
-    (1201, 1200, [frame_box([-895, 558, 786], [-840, 590, 820]), frame_box([-4, -16, -9], [9, 16, 31], 0, LOCK[True][0])]),
-    (1203, 1202, [frame_box([-4, -16, -9], [9, 16, 31], -58.4, LOCK[False][0])]),
+    (1201, 1200, [frame_box([-14, -42, -24], [9, 42, 34], 0, LOCK[True][0])]),
+    (1201, 1200, [frame_box([-895, 558, 786], [-840, 590, 820]), frame_box([-4, -16, -9], [9, 16, 36], 0, LOCK[True][0])]),
+    (1203, 1202, [frame_box([-4, -16, -9], [9, 16, 36], -58.4, LOCK[False][0])]),
     (974, None, [frame_box([-1990, 734, -10.5], [-1970, 770, 10.5])]),
     (1173, None, [frame_box([-2020, 734, -10], [-2001, 770, 2])]),
     (1101, None, [frame_box([-2026, 770, -45], [-1980, 785.5, 45])]),
@@ -225,7 +270,12 @@ def update(atlas):
     seal(atlas, 110, -1)
     pillar_seal(atlas, 312, 1)
     pillar_seal(atlas, 304, -1)
+    for i, trim_, side in ((311, 861, 1), (303, 866, -1)):
+        warp(atlas, i, lambda v: v-np.c_[np.zeros((len(v), 2)), side*post.recess(v[:, 0], v[:, 1], v[:, 2]*side)])
+        post.shifted(atlas, trim_, lambda v: v-np.c_[np.zeros((len(v), 2)), side*post.edge(v[:, 0], v[:, 1], v[:, 2]*side)])
     post.update(atlas)
+    rear_pocket(atlas, 1)
+    rear_pocket(atlas, -1)
     assert sum(crumbs(atlas, i) for i in (1200, 1201, 1202, 1203)) > 20
     g = plates()
     put(atlas, 310, g)

@@ -8,6 +8,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from shop import *
 import inner
+import post
 
 FRONT, REAR = (881, 882, 883, 884, 885), (893, 894, 895, 896, 897)
 RIGHT = {881: 875, 882: 876, 883: 877, 884: 878, 885: 879, 893: 887, 894: 888, 895: 889, 896: 890, 897: 891}
@@ -27,7 +28,17 @@ def smooth(t):
     return t*t*(3-2*t)
 
 
-def shift(x, y, front):
+def lock_zone(x, y, front):
+    """1 în dreptul broaștei, 0 departe de ea: acolo panoul coboară drept până la margine, iar tabla vine lângă el."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    if front:
+        return post.deep(y)*smooth((x-20)/65)
+    c, s = np.cos(np.radians(-58.4)), np.sin(np.radians(-58.4))
+    u, v = (x-1068.2)*c+(y-723)*s, -(x-1068.2)*s+(y-723)*c
+    return smooth((u+135)/65)*smooth((v+105)/65)*smooth((112-v)/42)
+
+
+def shift(x, y, front, room=True):
     s = SHIFT(np.clip(y, 290, 900))
     low = smooth((445-np.asarray(y, float))/40)
     if front:
@@ -36,12 +47,17 @@ def shift(x, y, front):
     else:
         b = np.interp(y, [354, 376, 420], [396, 342, 318])       # montantul B este mai lat jos
         w = 1-smooth((376-x)/76)*.75, (1-smooth((b-x)/26))*(.42+.58*smooth((x-330)/60))
-    return s*(w[0]*(1-low)+w[1]*low)
+    s = s*(w[0]*(1-low)+w[1]*low)
+    z = lock_zone(x, y, front) if room else 0.
+    return s*(1-z)+np.maximum(s, np.minimum(BACKLINE(np.clip(y, 300, 865))-746.4, 37.9))*z
 
 
-def skin(x, y, front):
-    """Fața dinspre habitaclu a tablei: la 8 mm în spatele panoului, mai puțin la belt."""
-    z = BACKLINE(np.clip(y, 300, 865))-shift(x, y, front)+GAP-5*smooth((np.asarray(y, float)-770)/50)
+def skin(x, y, front, room=True):
+    """Fața dinspre habitaclu a tablei: la 8 mm în spatele panoului, mai puțin la belt și în dreptul broaștei."""
+    z = BACKLINE(np.clip(y, 300, 865))-shift(x, y, front, room)+GAP-5*smooth((np.asarray(y, float)-770)/50)
+    if room:
+        w = lock_zone(x, y, front)
+        z = z*(1-w)+np.minimum(z, 750.2 if front else np.minimum(z-GAP+1.4, 747.9))*w
     if not front:                                          # treapta pe care se sprijină garnitura, lângă balamale
         w = (1-smooth((x-263)/20))*smooth((585-np.asarray(y, float))/30)
         z = z*(1-w)+np.minimum(z, 771.5)*w
@@ -93,18 +109,19 @@ def move(atlas):
                     m /= np.linalg.norm(m, axis=1)[:, None]
                     w = v.copy()
                     w[:, 2] -= side*d(x, y)
+                    w[:, 2] -= side*np.maximum(w[:, 2]*side-748.4, 0)*lock_zone(x, y, front)*(y < 772)      # cantul panoului nu trece de tablă
                     out.append(atlas.primitive(p['material'], w, m, f, c, t))
                 atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
 
 
 OUTLINE = {
     True: ([(-832, 338, 30), (-838, 560, 60), (-838, 730, 30), (-823, 800, 12), (-820, 828, 8), (150, 828, 8), (152, 775, 10), (163, 752, 8), (162, 610, 8), (148, 588, 10), (146, 540, 60), (131, 440, 60), (112, 338, 24)],),
-    False: ([(262, 338, 14), (249, 400, 20), (247.5, 552, 10), (294, 578, 14), (292, 828, 8), (1098, 828, 8), (1070, 776, 8), (1022, 766, 6), (1016, 716, 6), (985, 684, 30), (925, 636, 60), (880, 592, 60), (842, 536, 60), (806, 470, 60), (770, 338, 24)],)}
+    False: ([(262, 338, 14), (249, 400, 20), (247.5, 552, 10), (294, 578, 14), (292, 828, 8), (1098, 828, 8), (1119, 776, 8), (1117, 759, 8), (1068.6, 722.7, 60), (1017.2, 691.3, 30), (925, 636, 60), (880, 592, 60), (842, 536, 60), (806, 470, 60), (770, 338, 24)],)}
 # Marginea exterioară a cantului, lângă tabla ușii.
 EDGE = {True: [(-838, 330, 34), (-849, 560, 60), (-852, 700, 40), (-834, 800, 12), (-831, 834, 8), (172, 834, 8), (168, 700, 30), (162, 560, 60), (148, 440, 60), (124, 330, 24)],
-        False: [(262, 330, 24), (244, 440, 60), (243, 760, 40), (236, 834, 8), (1128, 834, 8), (1104, 762, 20), (1040, 716, 30), (965, 660, 60), (892, 600, 60), (850, 540, 60), (812, 440, 60), (780, 330, 24)]}
+        False: [(262, 330, 24), (244, 440, 60), (243, 760, 40), (236, 834, 8), (1128, 834, 8), (1118.6, 758, 14), (1069.4, 721.4, 60), (1018, 690, 30), (965, 660, 60), (892, 600, 60), (850, 540, 60), (812, 440, 60), (780, 330, 24)]}
 # Trecerile din cant: lama opritorului și gura broaștei.
-CUTS = {True: [([-875, 558, 784], [-826, 590, 824]), ([138, 662, 750], [182, 690, 824]), ([143, 632, 750], [182, 718, 779.5]), ([160, 628, 750], [184, 722, 798])], False: [([225, 587, 784], [322, 637, 826])]}
+CUTS = {True: [([-875, 558, 784], [-826, 590, 824]), ([138, 662, 750], [182, 690, 824]), ([139, 636, 730], [182, 716, 756]), ([160, 628, 730], [184, 724, 798])], False: [([225, 587, 784], [322, 637, 826])]}
 
 
 def sheet(front, bolts, level):
@@ -114,7 +131,7 @@ def sheet(front, bolts, level):
     s = union([inner.plate(front, ins, bolts, level, skin), skirt])
     out = [box(*c) for c in CUTS[front]]
     if not front:                                          # gura broaștei din spate stă la 50°, ca broasca
-        out.append(box([-34, -46, -40], [5, 46, 44]).rotate([0, 0, -58.4]).translate([1068.2, 723, 782]))
+        out += [box(a, b).rotate([0, 0, -58.4]).translate([1068.2, 723, 751]) for a, b in (([-30, -34, -30], [5, 36, 3]), ([-8, -15, -30], [5, 15, 37]))]
     return s-union(out)
 
 
