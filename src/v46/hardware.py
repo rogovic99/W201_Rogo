@@ -122,21 +122,24 @@ def end_plate(c, u0, u1):
 
 def lock(rear=False):
     slot_w, half = 29, 14
-    contour = [(0, -44), (8, -50), (30, -50), (42, -38), (42, 34), (30, 50), (4, 50), (0, 44)]
-    face = shape(contour, 1.6)
+    # Conturul din 54532_05, citit în pixeli; lățimea este strânsă cu o treime, cât încape între panou și tabla ușii din atlas.
+    q = np.array([(782, 385), (715, 505), (580, 585), (482, 584), (464, 560), (470, 506), (440, 470), (402, 486), (345, 440), (285, 325), (378, 222), (366, 150), (390, 138), (430, 182), (505, 176), (600, 262),
+                  (706, 334), (722, 308), (748, 326)], float)-[653, 285]
+    contour = np.c_[np.maximum((-.5*q[:, 0]+.86*q[:, 1])/6.9, 0), (-.86*q[:, 0]-.5*q[:, 1])/4.6]
+    face = shape(contour, 1.2)
     opening = CrossSection.batch_hull([disc((slot_w-9, half-9), 9, 32), disc((slot_w-11, 11-half), 11, 32), CrossSection.square([.1, 2*half], True).translate([-1, 0])])
     rim = opening.offset(2.4)-opening
-    screws_at = [(35, 24), (35, -25), (12, -34)]
+    screws_at = [(26, 32), (22, -24)]
     plate = end_plate(face-opening-joined([disc(p, 3, 24) for p in screws_at]), -1.8, 0)
     plate += end_plate((rim^face), -4, 0)
     # Nervuri presate: trei deasupra fantei, două dedesubt.
-    ribs = [bar((3, 20+6.2*k), (26-.6*k, 20+6.2*k), 1.9) for k in range(4)]+[bar((16, -20-6.4*k), (27-3*k, -20-6.4*k), 1.9) for k in range(3)]
+    ribs = [bar((2, 19), (21, 18.4), 1.8), bar((2.4, 25), (15, 25), 1.8), bar((3, 31), (13, 31), 1.8), bar((1.4, 17), (1.4, 33), 1.3), bar((5, -19), (13, -19), 1.8), bar((6, -25), (14, -26), 1.8), trail([(29, -30), (32, -26), (31, -19)], 1.6)]
     plate += end_plate(joined(ribs), -.4, .9)
     plate += union([dome([-.4, p[1], p[0]], [1, 0, 0], 6.4, 1.8) for p in screws_at])
     for p in screws_at:
         plate -= cylinder([-4, p[1], p[0]], [1.6, p[1], p[0]], 2.4, 5.4, 28)
-    for p in ((22, 43), (37, 6)):
-        plate += dome([-.2, p[1], p[0]], [1, 0, 0], 4, .9)
+    for p, r in (((11, 45), 5.4), ((36.5, 20), 2.6), ((40, -4), 4.4), ((44, 1), 3)):
+        plate += dome([-.2, p[1], p[0]], [1, 0, 0], r, 1.2)
     side = shape([(0, -44), (0, 44), (-18, 50), (-36, 44), (-46, 26), (-46, -34), (-34, -50), (-10, -50)], 1.6)
     window = shape([(1, -half), (1, half), (-28, half), (-28, -half)])
     side_holes = joined([disc(p, r, 22) for p, r in (((-38, 0), 2.8), ((-36, -26), 2.8), ((-14, -38), 2.2), ((-12, 34), 4.2))])
@@ -146,7 +149,7 @@ def lock(rear=False):
     zinc = [plate+wall+bent+wedge, *(turned([(0, 3.4), (1, 3.2)], [u, v, 0], [0, 0, -1], 20) for u, v in ((-30, 36), (-26, -42), (-42, 14)))]
     # Corp de plastic, cu fanta în care intră ochiul.
     cavity = box([-28, -half+1, -1], [1, half-1, slot_w])
-    body = rbox([-46, -45, 1.8], [-1.8, 42, 40.5], 4, 0)-cavity-union([cylinder([-9, p[1], p[0]], [0, p[1], p[0]], 3.4, n=16) for p in screws_at])
+    body = end_plate(face.offset(-1.2)^CrossSection.square([60, 84]).translate([1.8, -40]), -46, -1.8)-cavity-union([cylinder([-9, p[1], p[0]], [0, p[1], p[0]], 3.4, n=16) for p in screws_at])
     black = [body]
     claw = shape([(4, -12.6), (12, -12), (20, 0), (18, 9), (12, 5), (13, -1), (10, -7.2), (3, -7.2)], .6)
     steel = [end_plate(claw, -4.3, -.4)+cylinder([-16, -10.4, 7], [-.4, -10.4, 7], 2.2, n=24)]
@@ -205,8 +208,8 @@ def lock_cover():
     inner = shape([(-20, -15), (30, -15), (30, 15), (-20, 15)], 2.5)
     c = outer-inner-shape([(-30, -40), (-1, -40), (-1, 40), (-30, 40)])
     s = union([end_plate(c.offset(-k, JoinType.Round, 2, 16), 3.6, h) for k, h in ((0, 6.6), (.5, 7.8), (1.2, 8.7), (2.2, 9.3))])
-    s = s-cylinder([0, -26, 14], [10, -26, 14], 2.4, n=20)-cylinder([5, -26, 14], [10, -26, 14], 5, n=28)
-    return s, [screw([5, -26, 14], [1, 0, 0], 4.4, 1.8, 8, 2)]
+    s = s-cylinder([0, -24, 22], [10, -24, 22], 2.4, n=20)-cylinder([5, -24, 22], [10, -24, 22], 5, n=28)
+    return s, [screw([5, -24, 22], [1, 0, 0], 4.4, 1.8, 8, 2)]
 
 
 PLACES = {True: (np.array([166.5, 675., 783.]), 0.), False: (np.array([1068.2, 723., 782.]), -58.4)}
@@ -240,7 +243,7 @@ def rods(front):
     crank = np.array([371., 716., 792.])
     knob = [[*(crank+[-9, 0, -5])], [*(crank+[-9, 0, 6])], [366, 742, 794], [370, 800, 775], [371, 833, 768], [371, 846, 744], [371, 858, 736]]
     long = [[*(crank+[4, -13, -5])], [*(crank+[4, -13, 11])], [395, 700, 806], [900, 706, 808], [a[0]-46, a[1]-22, 806], [a[0]-4, a[1]-1, a[2]+9], a, a-[0, 0, 7]]
-    lever = [b-[0, 0, 8], b, [b[0]-34, b[1]-24, 803], [880, 722, 803], [560, 722, 803], [510, 744, 794], [482, 774, 774], [476, 786, 768]]
+    lever = [b-[0, 0, 8], b, [b[0]-34, b[1]-24, 803], [880, 722, 803], [560, 722, 806], [500, 726, 806], [486, 752, 790], [481, 774, 774], [476, 786, 768]]
     arm = up(joined([bar(crank[:2], crank[:2]+[-9, 0], 6), bar(crank[:2], crank[:2]+[4, -13], 6)])-disc(crank[:2], 3), 790, 793)
     base = rbox([356, 700, 780], [388, 732, 786], 4, 2)+pin(crank[:2], 780, 796, 3)+dome([*crank[:2], 795.5], [0, 0, 1], 5, 1.6)
     return ({STEEL: [pipe(knob, 2.1, 8), pipe(long, 2.1, 12)], BLACKPL: [arm, base, clip_on([620, 702.7, 806.9], [1, .01, 0]), clip_on([800, 704.8, 807.6], [1, .01, 0])]},

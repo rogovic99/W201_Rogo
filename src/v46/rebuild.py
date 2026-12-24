@@ -10,13 +10,13 @@ GROUPS = [
     ('Macaraua ușilor din față', (*range(753, 758), *range(747, 752)), f'EPC 72/045, {CMP} 54166 și 54140'),
     ('Macaraua ușilor din spate', (*range(765, 770), *range(759, 764)), f'EPC 73/045, {CMP} 53971'),
     ('Balamalele și opritoarele ușilor', (113, 114, 115, 116, 106, 107, 108, 109, 125, 126, 127, 128, 119, 120, 121, 122), f'EPC 72/015 și 73/015, {CMP} 53849, 42765, 36622 și 42763'),
-    ('Broaștele, tijele și ochii ușilor', (*range(254, 259), *range(248, 253), *range(265, 269), *range(260, 264)), f'EPC 72/030 și 73/030, {CMP} 53846, 53848, 33616 și 42892'),
-    ('Tabla interioară a ușilor', (1200, 1201, 1202, 1203), 'EPC 72/015 și 73/015; adâncimea și golurile sunt estimate'),
+    ('Broaștele, tijele și ochii ușilor', (*range(254, 259), *range(248, 253), *range(265, 269), *range(260, 264)), f'EPC 72/030 și 73/030, {CMP} 53846, 53848, 54532, 33616 și 42892'),
+    ('Tabla interioară a ușilor', (1200, 1201, 1202, 1203), f'EPC 72/015 și 73/015, {CMP} 42971, 38749 și 42972'),
     ('Panourile ușilor', (*range(875, 880), *range(881, 886), *range(887, 892), *range(893, 898)), 'Forma din V45, mutată pentru macara'),
     ('Garnituri și plăci ajustate', (117, 110, 312, 304, 310, 302), 'EPC 72/015 și 72/030, ajustate după broaște'),
     ('Balamalele capotei', (87, 88, 89, 90, 91, 92, 1010), f'EPC 88/120, {CMP} 42854'),
     ('Încuietoarea capotei', (94, 974, 1101, 1170, 1173), f'EPC 88/120, {CMP} 42980, 33789 și 42835'),
-    ('Balamalele portbagajului', (97, 98, 99, 100, 101, 102, 323), f'EPC 75/015, {CMP} 42840, 54023 și 42824'),
+    ('Capacul portbagajului și balamalele', (97, 98, 99, 100, 101, 102, 103, 323, 324, 512, 513, 555, 988), f'EPC 75/015, {CMP} 42840, 54023, 42824, 54186 și 25230'),
     ('Încuietoarea portbagajului', (1223, 1224, 556, 275), f'EPC 75/030, {CMP} 53933'),
 ]
 

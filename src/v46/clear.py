@@ -67,13 +67,23 @@ def carve(atlas, i, boxes, side=1):
 
 
 def seal(atlas, i, side):
-    """Garnitura ușii din față ocolește gura broaștei pe partea dinspre habitaclu."""
+    """Garnitura ușii din față ocolește gura broaștei pe partea dinspre habitaclu. Pe cantul din față trece de pe balamale pe fața
+    dinspre habitaclu a tablei interioare, lângă flanșa stâlpului A, ca în 42971."""
+    ys = [340, 380, 420, 460, 500, 540, 580, 620, 660, 700, 740, 780, 820]
+    dx = [-35, -27, -18, -9, 1, 9, 13, 16, 17, 17, 13, 5, 0]
+    zc = [775.5, 775.5, 777.5, 779.5, 781, 780.5, 779.5, 779.5, 777, 771, 758.5, 742, 742]
     out = []
     for p in atlas.parts(i):
         v, n, f, c, t = atlas.data_of(p)
         ramp = lambda a: np.clip(a, 0, 1)**2*(3-2*np.clip(a, 0, 1))
         w = ramp((v[:, 1]-600)/36)*ramp((752-v[:, 1])/36)*ramp((v[:, 0]-60)/50)
         v = v-np.c_[25*w, 0*w, side*17*w]
+        x, y = v[:, 0], v[:, 1]
+        run = x < -480
+        low = np.maximum(ramp((y-322)/23), ramp((-745-x)/50))
+        a = np.interp(y, ys, dx)*np.where(y < 345, ramp((-600-x)/180), 1)*run
+        b = np.minimum(744.5-np.interp(y, ys, zc), 0)*low*run
+        v = v+np.c_[a, 0*a, side*b]
         out.append(atlas.primitive(p['material'], v, n, f, c, t))
     atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
 
@@ -112,6 +122,27 @@ def hose(atlas):
     atlas.g['meshes'][atlas.g['nodes'][1010]['mesh']]['primitives'] = out
 
 
+def filler(atlas):
+    """Gâtul rezervorului trece prin fața brațului drept al capacului: 30 mm spre habitaclu, numai pe porțiunea din dreptul lui."""
+    out = []
+    for p in atlas.parts(988):
+        v, n, f, c, t = atlas.data_of(p)
+        ease = lambda a: np.clip(a, 0, 1)**2*(3-2*np.clip(a, 0, 1))
+        w = ease((v[:, 2]+690)/80)*ease((-515-v[:, 2])/25)*(v[:, 1] > 780)*(v[:, 0] > 1400)
+        out.append(atlas.primitive(p['material'], v-np.c_[30*w, 0*w, 0*w], n, f, c, t))
+    atlas.g['meshes'][atlas.g['nodes'][988]['mesh']]['primitives'] = out
+
+
+def triangle(atlas):
+    """Triunghiul reflectorizant și suportul lui coboară cu 21 mm, sub rama interioară a capacului."""
+    for i in (512, 513):
+        out = []
+        for p in atlas.parts(i):
+            v, n, f, c, t = atlas.data_of(p)
+            out.append(atlas.primitive(p['material'], v-[0, 21, 0], n, f, c, t))
+        atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
+
+
 def plates():
     """Plăcile de pe stâlpi pe care stau ochii: talpă ambutisată, prelungită sub gura broaștei."""
     front = rbox([146, 634, 771.8], [198, 716, 776.4], 2.2, 2)
@@ -127,7 +158,9 @@ CUTS = [
     (974, None, [frame_box([-1990, 734, -10.5], [-1970, 770, 10.5])]),
     (1173, None, [frame_box([-2020, 734, -10], [-2001, 770, 2])]),
     (1101, None, [frame_box([-2026, 770, -45], [-1980, 785.5, 45])]),
-    (556, None, [frame_box([2070, 788, -60], [2150, 900, 60])]),
+    (556, None, [frame_box([2070, 788, -60], [2150, 900, 60]), *(frame_box([2060, 832, s*450-16], [2140, 868, s*450+16]) for s in (-1, 1)),
+                 *(frame_box([2074, 815, min(s*564, s*604)], [2130, 900, max(s*564, s*604)]) for s in (-1, 1))]),
+    (555, None, [frame_box([1540, 770, s*553-22], [1625, 860, s*553+22]) for s in (-1, 1)]),
     (1170, None, [frame_box([-2020, 768, -9], [-1996, 790, 9]), frame_box([-1984, 768, -10.5], [-1964, 790, 10.5])]),
 ]
 
@@ -139,6 +172,8 @@ def update(atlas):
             carve(atlas, right, boxes, -1)
     loom(atlas)
     hose(atlas)
+    triangle(atlas)
+    filler(atlas)
     seal(atlas, 117, 1)
     seal(atlas, 110, -1)
     pillar_seal(atlas, 312, 1)

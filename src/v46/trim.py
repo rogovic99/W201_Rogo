@@ -2,11 +2,12 @@
 
 În V45 spatele panoului urma tabla exterioară la 43 mm; macaraua și motorul real cer 75–80 mm. Sub linia mânerului, panoul coboară
 acum vertical, ca în fotografiile ușilor deschise (docs/V35.md). Marginile de lângă stâlpul B rămân aproape de locul vechi.
-Tabla interioară urmează planșele EPC 72/015:5 și 73/015; adâncimea și poziția golurilor sunt estimate.
+Tabla interioară urmează fotografiile ușilor fără panou (inner.py) și planșele EPC 72/015:5 și 73/015.
 """
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from shop import *
+import inner
 
 FRONT, REAR = (881, 882, 883, 884, 885), (893, 894, 895, 896, 897)
 RIGHT = {881: 875, 882: 876, 883: 877, 884: 878, 885: 879, 893: 887, 894: 888, 895: 889, 896: 890, 897: 891}
@@ -33,7 +34,8 @@ def shift(x, y, front):
         # Sub broască panoul rămâne mai aproape de ușă, ca să nu atingă bordura montantului B.
         w = 1-smooth((x-60)/68)*(.55+.2*smooth((575-np.asarray(y, float))/50)), 1-smooth((x-25)/60)
     else:
-        w = 1-smooth((376-x)/76)*.75, 1-smooth((440-x)/68)
+        b = np.interp(y, [354, 376, 420], [396, 342, 318])       # montantul B este mai lat jos
+        w = 1-smooth((376-x)/76)*.75, (1-smooth((b-x)/26))*(.42+.58*smooth((x-330)/60))
     return s*(w[0]*(1-low)+w[1]*low)
 
 
@@ -97,40 +99,15 @@ OUTLINE = {
 # Marginea exterioară a cantului, lângă tabla ușii.
 EDGE = {True: [(-838, 330, 34), (-849, 560, 60), (-852, 700, 40), (-834, 800, 12), (-831, 834, 8), (172, 834, 8), (168, 700, 30), (162, 560, 60), (148, 440, 60), (124, 330, 24)],
         False: [(262, 330, 24), (244, 440, 60), (243, 760, 40), (236, 834, 8), (1128, 834, 8), (1104, 762, 20), (1040, 716, 30), (965, 660, 60), (892, 600, 60), (850, 540, 60), (812, 440, 60), (780, 330, 24)]}
-HOLES = {
-    True: [[(-392, 352, 22), (-430, 372, 22), (-452, 432, 24), (-330, 572, 20), (-296, 596, 20), (60, 596, 26), (76, 560, 26), (66, 400, 40), (30, 352, 30)],   # golul mare, prin care intră macaraua
-           [(-700, 420, 14), (-655, 396, 12), (-588, 560, 12), (-690, 612, 14)],
-           [(-452, 752, 10), (-452, 800, 10), (-330, 800, 10), (-330, 752, 10)], [(-300, 752, 10), (-300, 800, 10), (-178, 800, 10), (-178, 752, 10)],
-           [(-150, 700, 8), (-150, 800, 10), (-20, 800, 10), (-20, 700, 8)], [(-800, 520, 8), (-800, 600, 8), (-764, 600, 8), (-764, 520, 8)],
-           [(40, 700, 8), (40, 790, 8), (92, 790, 8), (92, 700, 8)]],
-    False: [[(352, 352, 20), (346, 420, 20), (362, 520, 20), (430, 560, 24), (590, 560, 20), (604, 540, 16), (604, 440, 20), (590, 352, 20)],
-            [(676, 380, 14), (676, 560, 16), (800, 560, 20), (752, 380, 16)], [(400, 700, 8), (400, 800, 8), (560, 800, 8), (560, 700, 8)],
-            [(700, 660, 12), (700, 800, 8), (860, 800, 8), (860, 660, 12)], [(905, 716, 8), (905, 796, 8), (965, 796, 8), (965, 716, 8)]]}
-DOTS = {True: [(-620, 700, 8), (-585, 700, 8), (-560, 720, 5), (110, 760, 7), (112, 600, 9), (100, 500, 7), (-740, 700, 10), (-740, 460, 7), (-520, 420, 8), (90, 640, 6), (-640, 360, 9), (-560, 356, 9), (-60, 640, 6)],
-        False: [(330, 640, 8), (330, 600, 8), (1040, 796, 6), (980, 690, 6), (900, 690, 8), (700, 620, 8), (780, 610, 8), (640, 700, 0), (330, 460, 6)]}
 # Trecerile din cant: lama opritorului și gura broaștei.
 CUTS = {True: [([-875, 558, 784], [-826, 590, 824]), ([138, 662, 750], [182, 690, 824]), ([143, 632, 750], [182, 718, 779.5])], False: [([225, 587, 784], [322, 637, 826])]}
 
 
-def sheet(front, bolts, pads, straps=()):
-    """Tablă de 1,2 mm cu goluri răsfrânte, nervuri și cant spre exterior."""
+def sheet(front, bolts, level):
+    """Tabla din fotografii (inner.py) și cantul spre tabla exterioară, cu trecerile pentru broască și opritor."""
     ins = poly(OUTLINE[front][0], 10)
-    holes = [poly(h, 10) for h in HOLES[front]]
-    dots = [disc(p[:2], p[2], 24) for p in DOTS[front] if p[2]]+[disc(b, 4.2, 20) for b in bolts]
-    keep = [disc(b, 15, 32) for b in bolts]+[bar(a, b, 15) for a, b in straps]   # în jurul prinderilor rămâne tablă
-    cut = joined(holes)-joined(keep)
-    plate = up(ins-cut-joined(dots), 0, 1.2)
-    lips = up((cut.offset(1.2)-cut)^ins, .2, 4.5)
-    # Nervuri ambutisate: benzi paralele cu marginile golurilor.
-    beads = []
-    for line in ([[(-770, 640), (-600, 640)], [(-800, 440), (-790, 380), (-700, 354), (-540, 354)], [(-740, 732), (-480, 732)], [(-140, 660), (40, 660)], [(-420, 700), (-180, 700)]] if front else
-                 [[(330, 690), (380, 660), (560, 640)], [(700, 640), (880, 650)], [(330, 380), (330, 560)], [(300, 780), (380, 780)]]):
-        beads.append(up(trail(line, 6)-cut.offset(3)-joined([d.offset(3) for d in dots]), 1, 4.2))
-    # Cantul: trapez între conturul tablei și marginea ușii.
     skirt = band_between(ins, poly(EDGE[front], 10), front)
-    s = union([plate, lips, *beads, *(up(disc(b, 11, 32), .8, 1.2+h)-pin(b, -1, h+3, 4.2) for b, h in pads)])
-    s = s.refine_to_length(13)
-    s = union([bend(s, lambda x, y: skin(x, y, front)), skirt])
+    s = union([inner.plate(front, ins, bolts, level, skin), skirt])
     out = [box(*c) for c in CUTS[front]]
     if not front:                                          # gura broaștei din spate stă la 50°, ca broasca
         out.append(box([-34, -46, -40], [5, 46, 44]).rotate([0, 0, -58.4]).translate([1068.2, 723, 782]))

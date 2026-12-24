@@ -8,15 +8,45 @@ import numpy as np
 from shop import *
 from materials import AGED, BLUE_ROLL, GREEN_WIRE, ORANGE
 
-HUB, TURN, LIFT = np.array([-380., 601.]), -45., 42.
+HUB, TURN, LIFT = np.array([-380., 601.]), -45.5, 32.
 SHEET_IN = 757.                                            # fața dinspre stradă a tablei interioare
 PLATE, SECTOR, ARM_A, ARM_B = 789., 796., 803.5, 807.5      # cotele Z ale planurilor
-LEAN = .19                                                 # brațele se apleacă spre habitaclu, după geam
+LEAN = .15                                                 # brațele se apleacă spre habitaclu, după geam
 
 
 def cab(points):
     """Fotografia 6 din 54166: văzută din habitaclu."""
     return plane(points, 2.06, (490, 487), TURN, True, HUB)
+
+
+# Locul în ușă, din găurile filetate ale tablei interioare (inner.py): prinderile A, O și C din 38749 în față, cele cinci șuruburi din 42972 în spate.
+# Piesele se construiesc la scara fotografiei lor și se aduc aici: centru vechi, centru nou, scară, rotire.
+SEAT = {True: (HUB, np.array([-345., 606.]), .821, 0.), False: (np.array([569.75, 491.66]), np.array([456.4, 467.4]), .9145, -4.)}
+
+
+def seated(p, front, back=False):
+    """Punct din reperul de lucru → ușă (sau invers)."""
+    a, b, k, t = SEAT[front]
+    c, s = np.cos(np.radians(t)), np.sin(np.radians(t))
+    m = np.array([[c, s], [-s, c]])*k
+    p = np.asarray(p, float)
+    return (p-b)@np.linalg.inv(m)+a if back else (p-a)@m+b
+
+
+def seat(groups, front):
+    a, b, k, t = SEAT[front]
+    c, s = np.cos(np.radians(t))*k, np.sin(np.radians(t))*k
+    m = np.array([[c, -s, 0, b[0]-c*a[0]+s*a[1]], [s, c, 0, b[1]-s*a[0]-c*a[1]], [0, 0, 1, 0]])
+    return {i: [q.transform(m) for q in items] for i, items in groups.items()}
+
+
+RAIL = np.array([[-142.2, 569.1], [.7, 542.2]])                # gaura J și fanta de reglaj din tablă: între ele stă șina de jos
+
+
+def on_rail(x):
+    """Înălțimea axei șinei, în reperul de lucru."""
+    a, b = (seated(p, True, True) for p in RAIL)
+    return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0])
 
 
 def polar(r, a, c=HUB):
@@ -25,11 +55,19 @@ def polar(r, a, c=HUB):
 
 
 def arm_points():
+    """Foarfeca: brațe egale două câte două (212 și 271 la scara fotografiei), altfel geamul s-ar înclina la coborâre.
+
+    În fotografie piesa stă rezemată, cu partea de jos culcată pe podea, deci capetele de jos apar scurtate.
+    Piciorul stă pe șina dintre gaura J și fanta din tablă; el se află sub butuc, așa că și cornierul prinde geamul mai sus decât patina.
+    """
     d = np.array([np.cos(np.radians(LIFT)), np.sin(np.radians(LIFT))])
-    x, s1 = HUB+212*d, HUB+417*d
-    fall = np.arcsin((s1[1]-x[1])/271)
-    e = np.array([-np.cos(fall), np.sin(fall)])
-    return x, s1, x+271*e, x-155*e
+    x, s1 = HUB+212*d, HUB+(212+271)*d
+    foot = x+[0, -200]
+    for _ in range(40):                                     # piciorul: pe linia șinei, la 212 de încrucișare
+        y = on_rail(foot[0])
+        foot = np.array([x[0]+np.sqrt(212**2-(x[1]-y)**2), y])
+    e = (x-foot)/212
+    return x, s1, x+271*e, foot
 
 
 CROSS, SLIDE, BRACKET, FOOT = arm_points()
@@ -186,11 +224,12 @@ def rail_profile(depth=13., half=17., t=2.):
 
 def front_rail():
     z = 767.
-    x0, x1, y = FOOT[0]-128, FOOT[0]+74, FOOT[1]
-    c = rail_profile().extrude(x1-x0).transform(np.array([[0, 0, 1, x0], [1, 0, 0, y], [0, 1, 0, z]], float))
-    holes = [(x0+15, y), (x1-15, y)]
-    zinc = [bolt([*p, z+2], [0, 0, 1], 11, 3.2, 14, 3)+pin(p, z-4, z, 4.2) for p in holes]
-    return c-union([pin(p, z-2, z+5, 3.4) for p in holes]), zinc
+    a, b = (seated(p, True, True) for p in RAIL)
+    u = (b-a)/np.linalg.norm(b-a)
+    lo, hi = a-u*15, b+u*15
+    c = rail_profile().extrude(np.linalg.norm(hi-lo)).transform(np.array([[-u[1], 0, u[0], lo[0]], [u[0], 0, u[1], lo[1]], [0, 1, 0, z]]))
+    zinc = [bolt([*p, z+2], [0, 0, 1], 11, 3.2, 14, 3)+pin(p, z-4, z, 4.2) for p in (a, b)]
+    return c-union([pin(p, z-2, z+5, 3.4) for p in (a, b)]), zinc
 
 
 def front():
@@ -203,7 +242,7 @@ def front():
     top_z = ARM_A-LEAN*(SLIDE[1]-HUB[1])
     s1, knob1 = s1.translate([0, 0, top_z-1.6]), knob1.translate([0, 0, top_z-1.6])
     s2, knob2 = slider((0, 0), 0., 0)
-    s2 = s2.scale([1, .7, 1]).translate([*FOOT, foot_z-2.4])
+    s2 = s2.scale([1, .7, 1]).rotate([0, 0, float(np.degrees(np.arctan2(*(RAIL[1]-RAIL[0])[::-1])))]).translate([*FOOT, foot_z-2.4])
     link = pin(FOOT, foot_z+2, ARM_B-LEAN*(FOOT[1]-HUB[1])+2.6, 4)+dome([*FOOT, ARM_B-LEAN*(FOOT[1]-HUB[1])+1.6], [0, 0, 1], 5.6, 1.8)
     zb = ARM_B+1-LEAN*(BRACKET[1]-HUB[1])
     x, y = BRACKET
@@ -222,13 +261,14 @@ def front():
     red_screw = [screw([*clip.mean(0), clip_z+9], [0, 0, 1], 4, 2, 4, 2)]
     body = {CAST_ALU: [carrier(), sector()], STEEL: [*steel, *post], RUBBER: rubber, YELLOW: [*brown, corner, *red_screw, *nuts], DARKGALV: zinc,
             BLACKST: [*black, *spring], BLACKPL: [*sleeve, s1, s2], ORANGE: red}
-    return body, {ALU: [rail]}, {YELLOW: screws}, *motor()
+    return seat(body, True), seat({ALU: [rail]}, True), seat({YELLOW: screws}, True), *motor()
 
 
 def motor():
     """Bosch 0 130 821 071. Fotografiile 0–3 din 54140; pinionul privește spre geam."""
     s, turn = 3.4, 81+TURN
-    out = lambda p: plane(p, s, (757, 440), turn, False, PINION)
+    axis, k = seated(PINION, True), SEAT[True][2]
+    out = lambda p: plane(p, s, (757, 440), turn, False, axis)
     z0, z1 = 752., PLATE-1.2
     c, r = out((740, 442))[0], 41.
     c = out((742, 445))[0]
@@ -260,15 +300,14 @@ def motor():
     steel = [pin(p, z0+4, z1+1.4, 5.5)-pin(p, z0, z1+3, 2.9) for p in ears]
     # Pinionul trece prin gaura mare a turnăturii până în planul sectorului.
     top = SECTOR+4
-    gearwheel = pin(PINION, SECTOR-3, top, 11.6, 40)+teeth(PINION, 11.6, 0, 360, 2*np.pi*11.6/10, 4.6, SECTOR-3, top, False)
-    pinion = [gearwheel, pin(PINION, z1-4, SECTOR-2, 13, 40), dome([*PINION, top], [0, 0, 1], 9, 1.6)]
+    gearwheel = pin(axis, SECTOR-3, top, 11.6*k, 40)+teeth(axis, 11.6*k, 0, 360, 2*np.pi*11.6*k/10, 4.6*k, SECTOR-3, top, False)
+    pinion = [gearwheel, pin(axis, z1-4, SECTOR-2, 13*k, 40), dome([*axis, top], [0, 0, 1], 9*k, 1.6)]
     plug = out([(378, 322), (470, 298), (482, 316), (386, 356)])
     white = [up(shape(plug, 1.5), zm-8, zm+9), up(shape(out([(388, 262), (430, 254), (442, 300), (392, 316)]), 2), zm-6, zm+7)]
     head = out((388, 285))[0]
     # Cablul urcă de la mufă pe marginea din față a ușii, spre stâlp.
     route = [[*head, zm], [*(head+np.array([-22, 14])), zm+2], [-520, 470, 782], [-585, 540, 778], [-640, 610, 772], [-735, 645, 772], [-812, 648, 782]]
     cable = pipe(route, 4.6, 30)
-    clips = [pipe([[-585-1, 540-1.1, 778], [-585+1, 540+1.1, 778]], 6, 5, 14, 1)] if False else []
     wires = [pipe([route[0], route[0]+np.array([6*k, -10, 4]), [*out((400, 300))[0], zm+k*3]], 1.4, 5, 8, 2) for k in (-1, 1)]
     return ({BLACKPL: [house], GALV: [can+hood+nose+rim, *screws], STEEL: steel, PINION_STEEL: pinion, AGED: white}, {CABLE: [cable, wires[0]], GREEN_WIRE: [wires[1]]})
 
@@ -285,7 +324,7 @@ REAR_IN = 757.
 def bow(y):
     """Șina este curbată ca geamul: departe de habitaclu la mijloc, aproape la belt."""
     t = (np.asarray(y, float)-LOW)/(HIGH-LOW)
-    return 786+(-24)*t+4*22*t*(1-t)*.55
+    return 786+(-14)*t+4*22*t*(1-t)*.55
 
 
 def back(points):
@@ -329,7 +368,7 @@ def rear():
     # Tamburul: turnătură cu nervuri radiale spre habitaclu, capac octogonal spre stradă.
     drum = back((732, 420))[0]
     # din fotografia 7: carcasa cu raza de 36 mm, urechi, axul la mijloc
-    zd0, zd1 = z-16, z+14
+    zd0, zd1 = z+4, z+34
     ears = [drum+polar(38+q, a, 0)[0] for a, q in ((52, 6), (118, 3), (172, 6), (232, 3), (290, 6), (352, 4))]
     shell = joined([disc(drum, 35, 64), *(bar(drum, e, 9, 6.5) for e in ears)])
     web = joined([disc(drum, 8, 8), *(trail([drum, e], 2, 8) for e in ears), disc(drum, 35, 64)-disc(drum, 32.4, 64)])
@@ -353,14 +392,14 @@ def rear():
     side = w if w[1] > 0 else -w
     plug = m0+u*7+side*29
     mould = [up(CrossSection([rounded(13, 17, 2.5, 4)]).rotate(np.degrees(np.arctan2(u[1], u[0]))).translate(plug.tolist()), zm-7, zm+7), guide]
-    route = [[*plug, zm], [*(plug+side*15), zm], [plug[0]-28, plug[1]+34, zm+2], [338, 522, 790], [300, 550, 795], [262, 560, 795], [217, 562, 790]]
+    route = [[*plug, zm], [*(plug+side*15), zm], [plug[0]-22, plug[1]+34, zm+2], *([*seated(q, False, True), z_] for *q, z_ in ((256, 530, 795), (238, 556, 795), (217, 562, 790)))]
     cable = pipe(route, 4.4, 24)
     mounts, brown, caps = [], [], []
     for p, a in ((back((676, 453))[0], 0), (back((788, 342))[0], 20), (back((797, 456))[0], 0)):
         o = np.array([*p, REAR_IN])
         caps.append(nut(o+[0, 0, 3], o+[0, 0, 9.5], 19)-cylinder(o+[0, 0, -1], o+[0, 0, 12], 3, n=16))
         brown.append(cylinder(o+[0, 0, .4], o+[0, 0, 3.2], 8, n=36)-union([box([-.4, 3.6, -1], [.4, 9, 1]).rotate([0, 0, 15*k]).translate(o) for k in range(24)]))
-        mounts.append(cylinder(o+[0, 0, -9], o+[0, 0, max(zd0-REAR_IN, 8)+4], 3, n=20))
+        mounts.append(cylinder(o+[0, 0, -2], o+[0, 0, max(zd0-REAR_IN, 8)+4], 3, n=20))
     # Cablul: tambur → rola de sus → șină → rola de jos → tambur.
     q, rr = np.array, 17.4
     zc = lambda y: float(bow(y))+4
@@ -378,9 +417,9 @@ def rear():
     white = up(slab, zs, zs+8)-up(slab.offset(-3), zs+6.4, zs+9)-box([AXIS+13, ys0-13, zs-1], [AXIS+14.4, ys0+13, zs+9])
     white += up(CrossSection([rounded(16, 40, 2, 3)]).translate([AXIS, ys0]), zs-4, zs+1)
     button = dome([AXIS, ys0, zs+6.4], [0, 0, 1], 6.4, 1.8)
-    lug = [box([AXIS-13, ys0+20, zs+1], [AXIS+13, ys0+22, zs+6.2]), bend(box([AXIS-13, ys0+21, zs+4.2], [AXIS+13, 938, zs+6.2]).refine(12), lambda x, y: -(zs+4.2-737)*np.clip((y-ys0-24)/(912-ys0-24), 0, 1)**1)]
+    lug = [box([AXIS-13, ys0+20, zs+1], [AXIS+13, ys0+22, zs+6.2]), bend(box([AXIS-13, ys0+21, zs+4.2], [AXIS+13, 992, zs+6.2]).refine(12), lambda x, y: -(zs+4.2-735)*np.clip((y-ys0-24)/(980-ys0-24), 0, 1)**1.6)]
     drive = {CAST_ALU: [case], SHEET: [cover, can+seam], DARKGALV: [*heads, *mounts], BLACKPL: [neck, *caps], AGED: mould}
-    return rail_body, {AGED: [white], DARKGALV: [button, *lug]}, drive, {GREEN_WIRE: [cable]}
+    return tuple(seat(g, False) for g in (rail_body, {AGED: [white], DARKGALV: [button, *lug]}, drive, {GREEN_WIRE: [cable]}))
 
 
 def loft_open(rings):
@@ -416,12 +455,15 @@ def loft_open(rings):
 
 
 def front_mounts():
-    return [m for m in MOUNTS]+[(FOOT[0]-113, FOOT[1]), (FOOT[0]+59, FOOT[1])], [((FOOT[0]-113, FOOT[1]), 8.6), ((FOOT[0]+59, FOOT[1]), 8.6)]
+    """(găuri de șurub, locuri plane: punct, rază, cotă față de tablă). Șina stă pe două adâncituri."""
+    rail = [*RAIL]
+    three = [seated(m, True) for m in MOUNTS]
+    return [*three, *rail], [*((p, 15., 0.) for p in three), *((p, 11., 8.6) for p in rail)]
 
 
 def rear_mounts():
-    bolts = [back(p)[0] for p in ((676, 453), (788, 342), (797, 456))]+[back((810, 583))[0], back((140, 545))[0]]
-    return bolts, [], [(bolts[0], bolts[0]+[70, 40]), (bolts[1], bolts[1]+[0, -40]), (bolts[2], bolts[2]+[60, 0])]
+    bolts = [seated(back(p)[0], False) for p in ((676, 453), (788, 342), (797, 456))]+[seated(back(p)[0], False) for p in ((810, 583), (140, 545))]
+    return bolts, [*((p, 13., None) for p in bolts[:3]), *((p, 9., 0.) for p in bolts[3:])]
 
 
 def rear_buffers():
@@ -430,4 +472,4 @@ def rear_buffers():
     for y in (LOW+44, HIGH-128):
         z = float(bow(y))
         out += [rbox([AXIS-26, y-7, z-1], [AXIS-13, y+7, z+9], 2.5, 2), turned([(0, 5), (4, 5), (6, 3)], [AXIS-19.5, y, z+8.6], [0, 0, 1], 24)]
-    return {RUBBER: out}
+    return seat({RUBBER: out}, False)

@@ -92,12 +92,12 @@ def odd(atlas, p):
 # Nodurile care păstrează geometrie veche, mutată sau decupată; celelalte sunt solide închise.
 import trim
 CARDS = {i for l in (*trim.FRONT, *trim.REAR) for i in (l, trim.RIGHT[l])}
-CARVED = {974, 1101, 1170, 1173, 556}
-MOVED = {117, 110, 312, 304, 275, 1010}
+CARVED = {974, 1101, 1170, 1173, 556, 555}
+MOVED = {988, 512, 513, 117, 110, 312, 304, 275, 1010}
 SHEETS = {1200, 1201, 1202, 1203}
-for i in sorted(changed-CARDS-CARVED-MOVED-SHEETS):
+for i in sorted(changed-CARDS-CARVED-MOVED-SHEETS-{324}):
     assert sum(odd(new, p) for p in new.parts(i)) == 0, i
-for i in SHEETS:
+for i in SHEETS | {324}:
     assert odd(new, new.parts(i)[-1]) == 0, ('tabla interioară', i)
 
 
@@ -167,11 +167,14 @@ for front, h, pillar, door in ((True, 113, 112, 1201), (False, 125, 308, 1203)):
     assert gap(h, pillar) < 3 and gap(h, door) < 6, ('balamaua prinsă', h)
 # 6. Macaraua: patinele la șină, pinionul în sector, motorul pe carcasă; nimic din ea nu atinge geamul coborât din poziția desenată.
 assert gap(753, 754) < 3 and gap(753, 756) < 1 and gap(765, 766) < 2 and gap(765, 768) < 6
+short = []
 for i, j, least in ((753, 881, .3), (755, 881, .3), (756, 881, 5), (765, 893, .9), (768, 893, 2), (769, 893, 1), (766, 893, 1), (753, 256, 2), (753, 257, 2), (765, 267, 1), (254, 881, 1), (265, 893, 1), (254, 311, 3),
-                    (881, 308, 1), (881, 311, .3), (893, 312, .3), (893, 308, .3), (88, 93, 1), (88, 203, 1), (94, 95, .5), (98, 963, .4), (1223, 556, .5), (1223, 275, 3), (1224, 275, .5),
-                    (125, 1201, 0), (258, 1203, 3), (113, 77, .5), (115, 1201, 0)):
+                    (881, 308, 1), (881, 311, .3), (893, 312, .3), (893, 308, .3), (88, 93, 1), (88, 203, 1), (94, 95, .5), (98, 963, .4), (98, 981, 2), (100, 988, 3), (97, 963, 2), (103, 744, 1), (324, 512, .5), (324, 513, .2), (324, 556, .2), (99, 556, 1), (1223, 556, .5), (1223, 275, 3), (1224, 275, .5),
+                    (125, 1201, 0), (258, 1203, 3), (113, 77, .5), (115, 1201, 0), (117, 113, 3), (117, 114, 3)):
     d = gap(i, j)
-    assert d >= least, ('distanță', i, j, round(float(d), 2))
+    if d < least:
+        short.append((i, j, round(float(d), 2)))
+assert not short, ('distanțe', short)
 # 7. Proporții citite din fotografii și din planșe.
 a, b = box(98, material=5) if any(p['material'] == 5 for p in new.parts(98)) else box(98)
 assert (b-a)[2] > 2.2*(b-a)[1], 'arcul portbagajului stă transversal'

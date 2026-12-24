@@ -65,7 +65,7 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V45 · Compartimentul motor](docs/V45.md) așază motorul înclinat cu 15° spre dreapta, cu chiulasa, distribuția și fuliile după manualul de reparații, și reface servofrâna, pompa, unitatea ABS, cutia de siguranțe, releul de bujii, pereții despărțitori, turnurile amortizoarelor față, lonjeroanele, bateria, capacul motorului, fața motorului, pompa și rezervorul hidraulicii ASD, vasul de expansiune, rezervorul spălătorului, conductele de injecție, mecanismul accelerației, galeria de admisie, supapa EGR, filtrul de motorină, filtrul de ulei, cablajele, alternatorul, pompa de servodirecție, suporții motorului, conducta de încălzire, radiatorul, traversa din față, chederul și admisia filtrului de aer, după piese demontate și fotografii, inclusiv ale mașinii proprietarului.
 
-[V46 · Mecanismele ușilor, capotei și portbagajului](docs/V46.md) reface macaralele geamurilor, balamalele, opritoarele, broaștele, tijele, tabla interioară a ușilor, balamalele și încuietorile capotei și portbagajului, după piese demontate și planșele EPC.
+[V46 · Mecanismele ușilor, capotei și portbagajului](docs/V46.md) reface macaralele geamurilor, balamalele, opritoarele, broaștele, tijele, tabla interioară a ușilor și a capacului portbagajului, balamalele și încuietorile, după piese demontate și planșele EPC.
 
 ## Colaborare
 

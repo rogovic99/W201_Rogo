@@ -56,16 +56,24 @@ def update(atlas):
     arm, hook = boot.arm()
     both(97, 100, arm, 'Braț cu gât de lebădă din țeavă, jgheab cu fante sub capac, placa arcului, bolț și urechi pe caroserie')
     both(98, 101, boot.spring(hook), 'Arc transversal cu spire strânse și cârlige lungi')
-    both(99, 102, boot.buffer(), 'Tampon cutat cu tijă de prindere')
+    both(99, 102, boot.buffer(), 'Dop conic de cauciuc cu locaș pătrat, pe peretele din spate al capacului')
+    skin = boot.lid_surface(atlas)
+    new = atlas.primitive(PAINT, *merge(*[mesh(s, 34) for s in boot.frame(skin)]))
+    atlas.g['meshes'][atlas.g['nodes'][324]['mesh']]['primitives'] = [*atlas.parts(324), new]
+    text[324] = 'Tabla exterioară din V45 și rama interioară: canale, nervură, două diagonale cu fante și peretele din spate'
+    both(103, None, boot.seal(skin), 'Garnitură pe marginea jgheabului, coborâtă la prag în spate')
+    text[988] = 'Gâtul de umplere ocolește brațul drept al capacului'
+    text[512] = text[513] = 'Coborât sub rama interioară a capacului'
+    text[555] = 'Trecere pentru brațele capacului'
     both(323, None, boot.ends(), 'Întărituri între jgheaburi și tabla capacului')
     both(1223, None, boot.lock(), 'Cilindru cromat, corp de plastic, tălpi nervurate cu bucșe, gheară și arcuri')
     both(1224, None, boot.striker(), 'Ochi de tablă groasă cu fante de reglaj și buclă')
 
-    text[117] = text[110] = 'Garnitura ocolește gura broaștei'
+    text[117] = text[110] = 'Garnitura stă pe treapta tablei interioare, pe lângă balamale, și ocolește gura broaștei'
     text[312] = text[304] = 'Garnitura trece pe sub talpa ochiului din spate'
     text[310] = text[302] = 'Plăci ambutisate sub ochii de închidere, pe conturul gurilor broaștelor'
     text[974] = 'Decupaj pentru tija încuietorii capotei'
-    text[556] = 'Decupajul pentru încuietoare coborât la nivelul clichetului'
+    text[556] = 'Decupaj pentru încuietoare, două găuri pentru tampoane și colțuri tăiate pentru garnitură'
     text[275] = 'Ocolește ochiul de închidere al portbagajului'
     text[1010] = 'Furtunul subțire ocolește balamaua dreaptă a capotei'
     text[1173] = text[1101] = text[1170] = 'Decupaj pentru încuietoarea capotei'

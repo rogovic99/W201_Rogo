@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–303.
+"""Actualizează scena Blender V45 cu piesele V46 și adaugă scenele de control 284–305.
 
 blender -b src/v45/generated/W201_V45.blend --disable-autoexec --python-exit-code 1 -P src/v46/studio.py [-- --fara-randari]
 """
@@ -167,9 +167,11 @@ shot('296   Montantul B cu ochiul și balamalele', (258, 310, 308, 311, 312, 307
 shot('297   Balamaua capotei', (87, 88, 89), (-1100, 845, 645), (-.3, .25, -1), 330, 'Balama_capota.png', 900)
 shot('298   Încuietoarea capotei', (94,), (-1995, 785, 0), (.7, .6, .7), 200, 'Incuietoare_capota.png')
 shot('299   Încuietoarea capotei pe traversă', (94, 974, 1101, 1170, 1173), (-1995, 780, 0), (.8, .5, .8), 300, 'Incuietoare_capota_montaj.png')
-shot('300   Balamaua portbagajului', (97, 98, 99), (1770, 890, 500), (-.3, .3, 1), 620, 'Balama_portbagaj.png', 900)
-shot('301   Arcul portbagajului', (97, 98), (1610, 915, 440), (1, .5, .3), 330, 'Arc_portbagaj.png', 900)
+shot('300   Balamaua portbagajului', (97, 98, 99), (1640, 880, 500), (-.3, .3, 1), 620, 'Balama_portbagaj.png', 900)
+shot('301   Arcul portbagajului', (97, 98), (1460, 900, 450), (1, .5, .3), 330, 'Arc_portbagaj.png', 900)
 shot('302   Încuietoarea portbagajului', (1223,), (2125, 818, 0), (1, .1, .15), 130, 'Incuietoare_portbagaj.png', 900)
 shot('303   Încuietoarea portbagajului, montată', (1223, 1224, 556), (2100, 800, 0), (-.8, .5, .6), 280, 'Incuietoare_portbagaj_montaj.png', 900)
+shot('304   Capacul portbagajului, văzut de jos', (324, 874, 99, 102, 323), (1850, 900, 0), (.18, -1, 0), 1420, 'Capac_portbagaj.png', 900)
+shot('305   Capacul portbagajului cu balamalele', (324, 97, 98, 99, 100, 101, 102, 103, 323), (1780, 900, 0), (-.55, -.6, .6), 1500, 'Capac_balamale.png', 1000)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V46.blend'),compress=True)
