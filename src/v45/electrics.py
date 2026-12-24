@@ -4,6 +4,7 @@ Surse: 53925 (cutie 190 E 1989, 201 540 03 82), 25357, 25247 (releu 190 D, 000 5
 """
 from bay import *
 from hydraulics import loom
+import brakes
 
 CLEAR = dict(name='Plastic albăstrui transparent (capac siguranțe)', doubleSided=True, alphaMode='BLEND',
              pbrMetallicRoughness=dict(baseColorFactor=[.16, .42, .55, .2], metallicFactor=0, roughnessFactor=.12))
@@ -20,7 +21,8 @@ def base():
     shallow = around(-1130, XR-4, ZI+3, ZO-3, 786, RIM, 8)
     rim = around(XF, XR, ZI, ZO, RIM-3, RIM+2, 11)
     cavity = around(XF+7, XR-7, ZI+6, ZO-6, 789, 810, 7)+around(XF+13, -1124, ZI+9, ZO-9, 731, 800, 6)
-    solid = deep+shallow+rim-cavity
+    tunnel = lambda r: cylinder((XF-20, brakes.Y, brakes.Z), (-1086, brakes.Y, brakes.Z), r, n=96)   # locașul servofrânei
+    solid = (deep+shallow-tunnel(129))+rim-(cavity-tunnel(131.5))
     # Nervura oblică de pe laterale și urechile din spate.
     for z in (ZI-1, ZO-1.5):
         solid += prism([(-1124, 730), (-1116, 730), (-1012, 787), (-1012, 792), (-1022, 792)], z, z+2.5)-box((-1111, 700, z-1), (-1000, 785.5, z+4))
@@ -143,7 +145,7 @@ def update(atlas):
     put(atlas, 542, base())
     put(atlas, 543, fuses())
     put(atlas, 544, lid(len(atlas.g['materials'])-1))
-    put(atlas, 545, terminals())
+    put(atlas, 545, {m: [q.translate([0, 0, 4]) for q in v] for m, v in terminals().items()})
     put(atlas, 546, relays())
     put(atlas, 983, glow())
     put(atlas, 984, cap())

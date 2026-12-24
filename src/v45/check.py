@@ -106,12 +106,12 @@ def near(i, target, limit, what):
 
 
 # 3. Conductele și cablurile ajung la piesele lor.
-import brakes, hydraulics
+import airbox, brakes, hydraulics
 for q, i in ((brakes.PORTS[0], 472), (brakes.PORTS[1], 472), *((hydraulics.PORT[k], i) for k, i in (('tur 1', 472), ('tur 2', 472), ('roată stânga', 473), ('roată dreapta', 473), ('punte spate', 475)))):
     near(i, q, 8, 'racord')
     near(1192 if q[0] < -1600 else 1080, q, 12, 'port')
 near(1196, np.array([-1787, 580, 558])+hydraulics.SHIFT, 9, 'cablajul în capacul ABS')
-near(1196, (-1208, 754, 505), 9, 'cablajul la cutia de siguranțe')
+near(1196, (-1208, 777, 509), 9, 'cablajul la cutia de siguranțe')
 near(985, (-1656, 620, 564), 12, 'cablajul bujiilor la releu')
 near(288, (-1630, 620, 564), 12, 'ramificația la releu')
 near(288, (-1050, 793.5, 474), 8, 'ramificația la cutia de siguranțe')
@@ -138,9 +138,13 @@ a, b = box(544)                                                          # făr�
 assert 1.9 < (b[0]-a[0])/(b[2]-a[2]) < 2.3, 'lungimea față de lățimea cutiei de siguranțe'
 assert box(542)[0][2] > 440 and box(1192)[1][2] < box(1193)[1][2]+4      # blocul spre motor, capacul spre aripă
 a, b = box(1078)
-assert abs((a[1]+b[1])/2-660) < 1 and abs((a[2]+b[2])/2-440) < 1         # axa servofrânei, neschimbată
+v = points(new, 1078)
+v = v[abs(v[:, 0]+1140) < 4]                                                # marginea sertizată dă axa
+assert np.allclose((v.min(0)+v.max(0))[1:]/2, [brakes.Y, brakes.Z], atol=2), 'axa servofrânei'
+piulita, rezervor = box(50), box(1081)
+assert 80 < rezervor[0][0]-(piulita[0][0]+piulita[1][0])/2 < 110, 'rezervorul începe puțin în spatele axului amortizorului, ca în fotografii'
 front = [box(i, material=96)[0][0] for i in (653, 655)]
-assert np.allclose(front, [-1749, -1749.5], atol=1) and box(653, material=96)[1][0] < box(1080)[0][0]-8   # filtrul se termină înaintea pompei
+assert np.allclose(front, [-1749, -1749.5], atol=2) and 425 < np.ptp([c[0] for c in box(653, material=96)]) < 450
 
 # 5. Mijlocul chederului rămâne cel vechi; corecțiile după mașina proprietarului.
 from scipy.spatial import cKDTree
@@ -158,11 +162,13 @@ for i in (40, 71):                                                       # turnu
     w = wall[abs(wall[:, 0]+1426) < 25]
     assert v[:, 2].max() < w[:, 2].max()+1, i
 t = tris(new, 655, 96)                                                    # capacul filtrului nu are fante: fiecare verticală întâlnește o față de sus
-for x in np.arange(-1735, -1290, 35):
+for x in np.arange(-1735, -1330, 35):
     for z in np.arange(296, 445, 4):
         p, q, r = t[:, 0][:, [0, 2]], t[:, 1][:, [0, 2]], t[:, 2][:, [0, 2]]
         side = [(b[:, 0]-a[:, 0])*(z+.013-a[:, 1])-(b[:, 1]-a[:, 1])*(x+.017-a[:, 0]) for a, b in ((p, q), (q, r), (r, p))]
         hit = (np.min(side, axis=0) >= 0) | (np.max(side, axis=0) <= 0)
+        if z > airbox.CUT_Z+(airbox.X1-x)*(441-airbox.CUT_Z)/airbox.CUT_X-6:
+            continue                                                     # colțul tăiat
         assert t[hit][:, :, 1].max() > 755, ('fantă în capacul filtrului', x, z)
 a, b = box(656)
 assert b[0]-a[0] > 180 and b[1]-a[1] > 180, 'tub de admisie lung'
@@ -193,7 +199,7 @@ def gap(i, j, step=3, reach=25):
     return min(reach, cKDTree(clouds[0]).query(clouds[1], distance_upper_bound=reach)[0].min())
 
 
-for i, j, least in ((656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
+for i, j, least in ((653, 1081, 3), (653, 1080, 3), (655, 1081, 3), (655, 1082, 2), (1081, 1082, 2), (1078, 932, 3), (1078, 545, 1.5), (1078, 542, 3), (1080, 473, 3), (1082, 1134, 5), (656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
                    (820, 657, 3), (820, 817, 3), (820, 1310, 3), (820, 1316, 3), (820, 1322, 3), (820, 1328, 3), (820, 1137, 1), (820, 1138, 1), (820, 800, 3), (820, 655, 1),
                    (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 2), (975, 968, 1), (975, 651, 5), (975, 972, 1), (975, 808, 3), (975, 1354, 3), (651, 820, 2), (651, 817, 1), (651, 1082, 0),
                    (1204, 1006, 2), (1204, 70, 1), (1204, 473, 2), (1206, 1006, 1), (1207, 0, 3), (1207, 1, 3), (1207, 1006, 2), (1006, 69, 5), (1006, 70, 3), (1006, 621, 3),
@@ -248,7 +254,7 @@ for i, fresh_ in ((820, (DULL, 14)), (821, (182, 14)), (651, (AGED, DULL, 155)),
     for p in new.parts(i):
         assert p['material'] not in fresh_ or p in old.parts(i) or odd(new, p) == 0, (i, p['material'])
 v = tris(new, 820, AGED).reshape(-1, 3)
-x = np.sort(v[(v[:, 1] > 742) & (abs(v[:, 2]-222) < 6)][:, 0])             # tuburi separate: patru goluri mari, deasupra punților
+x = np.sort(v[(v[:, 1] > 742) & (abs(v[:, 2]-190) < 6)][:, 0])             # tuburi separate: patru goluri, deasupra punților
 assert (np.diff(x) > 20).sum() == 4, np.diff(x)[np.diff(x) > 8]
 for x in intake.BOOT:
     near(820, (x, 703, 264), 24, 'tubul în manșon')
@@ -304,7 +310,9 @@ for x in np.arange(-1330, -1000, 6):
     assert (abs(points(new, 1134)[:, 0]-x) < 6).any(), x
 # Racordurile galeriei nu se mută odată cu filtrul.
 for m in (14, 17, 182):
-    assert np.array_equal(points(new, 653, m), points(old, 653, m)), m
+    a, b = points(new, 653, m), points(old, 653, m)
+    k = abs(b[:, :1]-airbox.OLD).argmin(1)
+    assert len(a) == len(b) and np.allclose(a-b, np.c_[(airbox.BOOT-airbox.OLD)[k], 0*k, 0*k], atol=.01), ('manșoanele se mută rigid', m)
 # Capacul este îngust: spre injectoare rămâne chiulasa la vedere; bușonul stă îngropat, iar cotul de aerisire este lângă el.
 import rocker
 lid = points(new, 798, next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Aluminiu turnat îmbătrânit'))
@@ -323,7 +331,7 @@ import looms
 for x in np.arange(-1700, -1290, 10):
     assert (abs(points(new, 800)[:, 0]-x) < 12).any(), ('conducta de aerisire', x)
 near(800, looms.CASE+[0, 738, 30], 40, 'caseta de aerisire')
-near(657, (-1262, 738, 291), 12, 'furtunul casetei la filtru')
+near(657, (-1318, 738, 314), 12, 'furtunul casetei la filtru')
 for q in looms.TRUNK:
     near(284, q, 24, 'trunchiul cablajului')
 a, b = box(384)

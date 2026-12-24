@@ -7,10 +7,10 @@ Cotele sunt estimate; flanșele galeriei și manșoanele 653 rămân cele vechi 
 from bay import *
 
 HEAD = [-1682, -1585, -1488, -1391, -1294]             # axele porturilor din chiulasă
-BOOT = [-1708, -1609, -1514, -1405, -1305]             # axele manșoanelor de la filtru
+from airbox import BOOT                                # axele manșoanelor de la filtru
 TOP = [762, 762, 762, 749, 742]                        # tuburile 4 și 5 stau mai jos, sub tija accelerației 1137
 ARCH = [20, 20, 14, 10, 1]                              # cât urcă mijlocul tubului peste umeri, din fotografiile proprietarului
-BULGE = [-12, -20, 14, 6, 4]                             # curba în S, văzută de sus în 25388, imaginea 02
+BULGE = [-12, -20, 14, 13, 4]                             # curba în S, văzută de sus în 25388, imaginea 02
 YELLOW_HOSE, BROWN = 155, 212
 
 
@@ -30,7 +30,7 @@ def ovals(path, wide, high, n=28):
 def runner(k):
     x, e, y, b = HEAD[k], BOOT[k], TOP[k], BULGE[k]
     h = ARCH[k]
-    p = smooth_path([(x, 672, 129), (x, 677, 148), (x+b*.7, y-h*.2, 180), (x+b, y+h, 214), (e+b*.4, y+h*.5, 242), (e, y-17, 264), (e, 703, 264)], 5, 24)
+    p = smooth_path([(x, 672, 129), (x, 677, 148), (x+b*.7, y-h*.2, 180), (x+b, y+h, 214), (e+b*.4+(22 if k == 3 else 0), y+h*.5, 242), (e, y-17, 264), (e, 703, 264)], 5, 24)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     s /= s[-1]
     wide = np.interp(s, [0, .12, .35, .7, .9, 1], [21, 22, 24.5, 24.5, 23, 22.5])
@@ -50,8 +50,8 @@ def manifold(atlas):
             cast.append(rbox((x-2, y-3, 252), (x+2, y+3.5, 272), 1.2))
     for k, y, z in ((0, 706, 164), (1, 706, 164), (3, 733, 196)):        # grinzile dinspre chiulasă, din 25388
         cast.append(rbox((HEAD[k]+8, y-9, z-5), (HEAD[k+1]-8, y+9, z+5), 2.5))
-    cast.append(Manifold.batch_hull([box((-1396, 722, 232), (-1304, 736, 236)), box((-1392, 716, 262), (-1318, 728, 268))]))
-    cast.append(cylinder((-1355, 728, 250), (-1355, 741, 250), 7, n=20))  # ochiul de pe placa dintre tuburile 4 și 5
+    cast.append(Manifold.batch_hull([box((-1436, 722, 232), (-1350, 736, 236)), box((-1434, 716, 262), (-1362, 728, 268))]))
+    cast.append(cylinder((-1397, 728, 250), (-1397, 741, 250), 7, n=20))  # ochiul de pe placa dintre tuburile 4 și 5
     for x, y, z in ((-1701, 789, 190), (-1487, 789, 190), (-1387, 779, 203)):   # bosajele suportului conductelor și al accelerației
         cast.append(cylinder((x, 762 if y > 780 else 750, z), (x, y, z), 13, 11, 32))
     bolts = []

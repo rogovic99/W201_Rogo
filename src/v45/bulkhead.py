@@ -28,7 +28,7 @@ def wall():
     side = np.c_[-d[:, 1], np.zeros(len(d)), d[:, 0]]
     rings = []
     for q, n in zip(p, side):
-        low, high = (779, 820) if q[0] > -1030 else (788, q[1]-10)
+        low, high = (779, 820) if q[0] > -1030 else (np.interp(q[0], [-1232, -1212, -1088, -1068], [788, 800, 800, 788]), q[1]-10)   # trece peste servofrână
         mid = (low+high)/2
         prof = [(-.8, low), (-.8, mid-14), (-4.6, mid-7), (-4.6, mid+7), (-.8, mid+14), (-.8, high), (.8, high), (.8, mid+13.4), (-3, mid+6.6), (-3, mid-6.6), (.8, mid-13.4), (.8, low)]
         rings.append(np.array([[q[0]+n[0]*a, y, q[2]+n[2]*a] for a, y in prof]))
@@ -67,7 +67,7 @@ def shorten(atlas, i, materials=None, rear=None):
             c = v[:, 0] > rear
             assert c.any() and not ((v[:, 0] > rear-20) & (v[:, 0] <= rear)).any()
             m = v[c, 0].mean()
-            v[c, 0] += FRONT+(m-FRONT)*SCALE-m
+            v[c, 0] += -1345-m
         parts.append(atlas.place(p, v))
     atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = parts
 
@@ -86,16 +86,10 @@ def update(atlas):
     put(atlas, 932, wall(), keep)
     keep = [q for p in atlas.parts(933) for q in ([p] if p['material'] != SEAL else [atlas.keep(p, k) for k in [atlas.data_of(p)[0][atlas.data_of(p)[2]].mean(1)[:, 2] < 0] if k.any()])]
     put(atlas, 933, seal(), keep)
-    shorten(atlas, 653, {96})
-    shorten(atlas, 654)
-    shorten(atlas, 655)
     shorten(atlas, 658, rear=-1300)
     put(atlas, 656, snout())
     return {
         932: 'Partea din stânga urmează linia chederului din fotografii, cu nervură de rigidizare; partea din dreapta este neschimbată',
         933: 'Chederul din stânga ocolește servofrâna și cutia de siguranțe; restul este neschimbat',
-        653: 'Carcasa scurtată la 500 mm, ca să se termine înaintea pompei de frână; racordurile galeriei sunt neschimbate',
-        654: 'Element filtrant scurtat odată cu carcasa', 655: 'Capac scurtat odată cu carcasa, cu clemele la locul lor',
-        658: 'Suportul din spate mutat sub carcasa scurtată',
         656: 'Gură scurtă deschisă spre față, ca la 190 D 1992, în locul tubului lung',
     }

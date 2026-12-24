@@ -37,7 +37,7 @@ GROUPS = [
     ('Racordul pompei de apă', (802,), 'EPC 83/180, estimat'),
     ('Rezervorul servodirecției', (384, 1356, 814), OWN),
     ('Vasul de expansiune', (1204, 1205, 1206, 1207), f'{CMP} 42986 și 53871, {OWN}'),
-    ('Pompa de vacuum și traseele ei', (967, 968, 1082), f'{CMP} 25361, {OWN}'),
+    ('Pompa de vacuum și traseele ei', (967, 968, 969, 1082), f'{CMP} 25361, {OWN}'),
     ('Termostatul și furtunul radiatorului', (803, 975, 1348), f'{CMP} 25363, {OWN}'),
     ('Ventilatorul, carcasa lui și joja', (806, 823, 972), f'{CMP} 25391 (602 200 04 23), {OWN}'),
     ('Hidraulica ASD', (1411, 1412), f'{CMP} 28496 (A 116 236 00 08) și 32521 (A 000 989 91 03), {OWN}'),

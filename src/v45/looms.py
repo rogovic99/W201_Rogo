@@ -45,7 +45,7 @@ def trunk(atlas):
     """284: capătul vechi din compartimentul bateriei, apoi peretele despărțitor, diagonala și golul dintre galerie și filtru."""
     keep = cut_start(atlas, 284, lambda c, m: c[:, 0] > -1112)
     main, p = ribbed(TRUNK, 9)
-    front, q = ribbed([TRUNK[-1], (-1340, 785, 268), (-1552, 786, 267), (-1562, 738, 262)], 7)
+    front, q = ribbed([TRUNK[-1], (-1340, 785, 268), (-1564, 786, 267), (-1579, 738, 262)], 7)
     slim = pipe([(-1147, 825, -180), (-1190, 819, -160), (-1218, 790, -134), (-1236, 746, -124), (-1290, 742, -124), (-1760, 742, -123), (-1797, 743, -117), (-1806, 741, -113)], 4, 26, 12, 6)
     plug = rbox((-1420, 779, 260), (-1376, 793, 276), 1.5, axis=0)+rbox((-1376, 781, 262), (-1360, 791, 274), 1.2, axis=0)
     for x in (-1412, -1404, -1396):
@@ -104,9 +104,9 @@ def breather():
     marks += turned([(777, 15), (779, 15), (779, 12.5), (777, 12.5)], CASE, (0, 1, 0), 48)
     lug = flat(CrossSection.batch_hull([CrossSection.circle(9, 28).translate([-1268, 247]), CrossSection.circle(8, 28).translate([-1244, 234])]), 764, 769)
     screw = cylinder((-1268, 768, 247), (-1268, 770.5, 247), 7.5, n=24)+nut((-1268, 770, 247), (-1268, 776, 247), 11)
-    outlet = [CASE+[0, 738, 30], CASE+[0, 738, 70], (-1236, 738, 291), (-1270, 738, 291)]
+    outlet = [CASE+[0, 738, 30], CASE+[0, 738, 84], (-1244, 738, 314), (-1322, 738, 314)]
     link = pipe(outlet, 9, 16, 20, 4)
-    rings = [turned([(-4, 8.6), (-4, 10.4), (4, 10.4), (4, 8.6)], q, d_, 28) for q, d_ in ((CASE+[0, 738, 44], (0, 0, 1)), ((-1254, 738, 291), (-1, 0, 0)))]
+    rings = [turned([(-4, 8.6), (-4, 10.4), (4, 10.4), (4, 8.6)], q, d_, 28) for q, d_ in ((CASE+[0, 738, 44], (0, 0, 1)), ((-1296, 738, 314), (-1, 0, 0)))]
     return {RUBBER: [hose, cap], ZINC: [clamp, screw], SATIN: [long, union([body, marks, lug])]}, {RUBBER: [link], GALV: rings}
 
 

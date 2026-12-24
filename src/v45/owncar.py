@@ -3,6 +3,7 @@
 Bateria stă transversal, iar peretele din dreapta merge în diagonală de la peretele frontal pe lângă turn, care rămâne în
 compartimentul bateriei. Tubul de admisie este lung și gofrat. Capacul motorului are nervuri, stea și prag. Cote estimate.
 """
+import airbox
 from bay import *
 from towers import shelf, step
 
@@ -196,9 +197,8 @@ def terminal(atlas):
 # ---------------------------------------------------------------- capacul filtrului de aer
 def filter_lid():
     """Buză dreaptă spre motor, un rând de pene triunghiulare, apoi o față netedă înclinată spre aripă."""
-    x0, x1, z0, z1 = -1747., -1251., 290., 446.
-    plan = CrossSection([[(x0, z0), (x1, z0), (x1, z1-46), (x1-34, z1), (x0, z1)]]).offset(-9).offset(9)
-    plan = plan if plan.area() > 1 else CrossSection([[(x0, z0), (x0, z1), (x1-34, z1), (x1, z1-46), (x1, z0)]]).offset(-9).offset(9)
+    x0, x1, z0, z1 = airbox.X0, airbox.X1, 290., 446.
+    plan = airbox.plan(z0=z0, z1=z1)
     flat = lambda s, a, b: s.extrude(b-a).transform(np.array([[1, 0, 0, 0], [0, 0, 1, a], [0, 1, 0, 0]], float))
     body = flat(plan, 737, 800)
     along = lambda pts: hull([(x, y, z) for x in (x0-9, x1+9) for z, y in pts])
@@ -206,7 +206,7 @@ def filter_lid():
     top += along([(366, 700), (366, 783), (371, 787), (398, 784), (418, 773), (456, 760), (456, 700)])
     body = body ^ top
     rim = flat(plan.offset(2.5), 737, 745)
-    wedges = [hull([(x-8, 772, 311), (x+8, 772, 311), (x-8, 781.5, 311), (x+8, 781.5, 311), (x, 772, 362), (x, 775.6, 362)]) for x in np.linspace(x0+34, x1-26, 10)]
+    wedges = [hull([(x-8, 772, 311), (x+8, 772, 311), (x-8, 781.5, 311), (x+8, 781.5, 311), (x, 772, 362), (x, 775.6, 362)]) for x in np.linspace(x0+34, x1-30, 9)]
     front = [hull([(x0+1, 748, z-5), (x0+1, 748, z+5), (x0+1, 770, z), (x0-1.6, 748, z-5), (x0-1.6, 748, z+5)]) for z in (330, 372, 414)]
     solid = body+rim+union(wedges)+union(front)
     return {PLASTIC: [solid-flat(plan.offset(-3.5), 730, 755)]}
@@ -214,7 +214,7 @@ def filter_lid():
 
 # ---------------------------------------------------------------- eticheta servofrânei
 def label(atlas):
-    from brakes import Y, Z, at
+    from brakes import S, Y, Z, at
     prof = [(-1096.4, 111.3), (-1104.5, 98.2), (-1107.6, 87)]
     patch, base = [], []
     for t in np.linspace(70, 112, 15):
@@ -232,12 +232,12 @@ def label(atlas):
         angle -= w*4.9
     keep = [p for p in atlas.parts(1078) if p['material'] != LABEL]
     atlas.g['materials'].append(YELLOW)
-    put(atlas, 1078, {len(atlas.g['materials'])-1: [loft(patch)], 23: [union(text)]}, keep)
+    put(atlas, 1078, {len(atlas.g['materials'])-1: [loft(patch).translate([S, 0, 0])], 23: [union(text).translate([S, 0, 0])]}, keep)
 
 
 def update(atlas):
     put(atlas, 656, intake())
-    clips = [{**p, 'material': MACHINED if p['material'] == GALV_OLD else p['material']} for p in atlas.parts(655) if p['material'] != PLASTIC]
+    clips = [{**p, 'material': MACHINED if p['material'] == GALV_OLD else p['material']} for p in airbox.clips(atlas)]
     put(atlas, 655, filter_lid(), clips)
     terminal(atlas)
     holes = cables(atlas)

@@ -154,9 +154,9 @@ mounted = ABS
 render('252   Unitatea ABS, față', (-1.757, -.54, .65), (-2, .1, .65), .3, 'ABS_fata.png', 1100)
 render('253   Unitatea ABS, dinspre motor', (-1.757, -.54, .65), (0, 2, .6), .3, 'ABS_bloc.png', 1100)
 mounted = BRAKES
-render('254   Servofrâna și pompa', (-1.11, -.44, .67), (-1.4, -1.9, 1), .42, 'Servofrana.png', 1100)
+render('254   Servofrâna și pompa', (-1.23, -.43, .67), (-1.4, -1.9, 1), .42, 'Servofrana.png', 1100)
 mounted = select(1080)
-render('255   Pompa centrală', (-1.175, -.44, .665), (.1, -2, .4), .2, 'Pompa_centrala.png', 1000)
+render('255   Pompa centrală', (-1.29, -.43, .68), (.1, -2, .4), .22, 'Pompa_centrala.png', 1000)
 mounted = FUSES
 render('256   Cutia de siguranțe', (-1.105, -.526, .775), (-1.6, -1.5, .9), .36, 'Cutie_sigurante.png', 1000)
 mounted = select(983, 984)
@@ -171,7 +171,7 @@ mounted = select(69, 70, 71, 34, 37, 38, 39, 40)
 render('261   Turnul amortizorului dreapta', (-1.5, .52, .64), (-2.3, 1.0, 1.5), .5, 'Turn_dreapta.png', 1100)
 mounted = select(163, 164, 165, 166, 427, 932, 933, 69, 70, 71, 39, 40)
 render('262   Bateria și peretele din dreapta', (-1.25, .36, .7), (-1.6, -.9, 2.1), .75, 'Baterie.png', 1100)
-mounted = select(798, 799, 653, 655, 656)+[find(i) for i in (800, 801, 803, 820)]
+mounted = select(798, 799, 653, 655, 656, 1078, 1080, 1081, 1082)+[find(i) for i in (800, 801, 803, 820)]
 render('263   Capacul motorului și filtrul de aer', (-1.5, -.2, .72), (-1.4, -1.2, 1.9), .8, 'Capac_motor.png', 1100)
 mounted = select(820, 653, 655, 798)+[find(797)]
 render('264   Galeria de admisie', (-1.5, -.2, .73), (-1.1, -.5, 1.7), .62, 'Galerie_admisie.png', 1100)
