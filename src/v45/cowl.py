@@ -61,5 +61,5 @@ def update(atlas):
     put(atlas, 925, {PAINT: [union(ledge())]}, atlas.parts(925))
     return {
         925: 'Buză de tablă sub cheder, în fața măștii torpedoului; restul este neschimbat',
-        933: 'Un singur cheder, de la turnul din dreapta peste mijlocul peretelui până la turnul din stânga; cablajul coboară la un conector albastru',
+        933: 'Un singur cheder, de la turnul din dreapta peste mijlocul peretelui până la turnul din stânga; cablajul coboară la două conectoare albastre',
     }

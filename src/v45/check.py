@@ -70,7 +70,7 @@ assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in 
 # 2. Douăsprezece materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
 assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic', 'Plastic turcoaz jojă',
-    'Tablă de aluminiu oxidată', 'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit', 'Vopsea 355 prăfuită', 'Vopsea neagră mată', 'Conductă de frână acoperită', 'Izolație roșie ștearsă', 'Izolație bej', 'Țeavă neagră cu urme de rugină']
+    'Tablă de aluminiu oxidată', 'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit', 'Vopsea 355 prăfuită', 'Vopsea neagră mată', 'Conductă de frână acoperită', 'Izolație roșie ștearsă', 'Izolație bej', 'Țeavă neagră cu urme de rugină', 'Vopsea 355 murdară', 'Plastic albastru închis']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -161,7 +161,8 @@ for m in (210, 185):
     assert len(x) == len(y) and np.array_equal(x[np.lexsort(x.T)], y[np.lexsort(y.T)]), m
 a, b = box(163)
 assert (b-a)[2] > 1.4*(b-a)[0], 'bateria stă transversal'
-wall = points(new, 932, DUSTY)
+GRIME = next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Vopsea 355 murdară')
+wall = points(new, 932, GRIME)
 wall = wall[wall[:, 2] < 0]
 for i in (40, 71):                                                       # turnul rămâne în compartimentul bateriei
     v = points(new, i)

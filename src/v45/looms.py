@@ -96,17 +96,17 @@ def clips():
 def breather():
     """800 și 657: cotul din capac, conducta lungă de lângă injectoare și caseta rotundă din spatele galeriei."""
     o = VENT
-    cap = turned([(-2, 20), (3, 20), (5, 17), (5, 13.5), (25, 13.5), (28, 11.5)], o, (0, 1, 0), 40)
-    path = smooth_path([(-1647, 819, -44), (-1633, 822, -10), (-1592, 825, 48), (-1545, 818, 84), (-1536, 801, 108), (-1543, 768, 126), (-1545, 748, 126)], 2.2, 20)
+    cap = turned([(-2, 18.5), (3, 18.5), (4.5, 16), (4.5, 12.5), (7, 11.5), (24, 9.5), (26.5, 9.5), (27.5, 8), (27.5, .5), (-2, .5)], o, (0, 1, 0), 48)
+    path = smooth_path([o+[0, 18, 0], o+[7, 21, 14], (-1644, 823, 8), (-1639, 818, 44), (-1639, 806, 72), (-1640, 784, 91), (-1640, 762, 114), (-1640, 747, 126)], 2, 16)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    r = np.where(s < 24, 11.2, np.where(s < 58, 9.9+1.1*np.sin(2*np.pi*(s-24)/6), 9.2))
+    r = np.where(s < 16, 8.8, np.where(s < 50, 8.1+.8*np.sin(2*np.pi*(s-16)/8), 7.4))
     hose = tube(path, r)
     k = np.searchsorted(s, s[-1]-24)
     d = path[k+1]-path[k]
     d /= np.linalg.norm(d)
     side = np.cross(d, [1, 0, 0])
     side /= np.linalg.norm(side)
-    clamp = turned([(-5, 9), (-5, 10.3), (5, 10.3), (5, 9)], path[k], d, 40)
+    clamp = turned([(-5, 7.2), (-5, 8.6), (5, 8.6), (5, 7.2)], path[k], d, 40)
     clamp += cylinder(path[k]+[-13, 0, 0]-side*7, path[k]+[-13, 0, 0]+side*7, 3, n=16)
     main = smooth_path([(-1713, 703, 137), (-1706, 734, 129), (-1690, 745, 126), (-1310, 745, 126), (-1270, 743, 141), (-1240, 742, 172), (-1222, 742, 190)], 3, 22)
     t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(main, axis=0), axis=1))]

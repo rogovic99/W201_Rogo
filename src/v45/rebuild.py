@@ -23,7 +23,7 @@ GROUPS = [
     ('Cablurile senzorilor față', (*range(1055, 1062), *range(1065, 1072)), BAY),
     ('Filtrul de aer', (653, 654, 655, 656, 658), f'{BAY}, {OWN}'),
     ('Bateria și compartimentul ei', (163, 164, 165, 166, 427), OWN),
-    ('Capacul motorului și carcasa distribuției', (798, 799, 801, 286, 986, 1343, 1344), OWN),
+    ('Capacul motorului și carcasa distribuției', (798, 799, 801, 286, 986, 1273, 1343, 1344), OWN),
     ('Galeriile, supapa EGR și filtrul de motorină', (820, 821, 651, 797), f'{CMP} 25388 și 26816, {OWN}'),
     ('Conductele de injecție și returul', (817, 1310, 1316, 1322, 1328, 818, 816), OWN),
     ('Timoneria accelerației', (1134, 1135, 1136, 1137, 1138), f'{CMP} 25179 și 25380, consultate, {OWN}'),

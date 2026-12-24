@@ -5,7 +5,7 @@ Cotele sunt estimate din proporțiile fotografiilor și din locul liber dintre p
 from bay import *
 from manifold3d import JoinType
 
-AGED = dict(name='Plastic vas expansiune îmbătrânit', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.35, .205, .115, 1], metallicFactor=0, roughnessFactor=.45))
+AGED = dict(name='Plastic vas expansiune îmbătrânit', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.31, .225, .125, 1], metallicFactor=0, roughnessFactor=.45))
 WAX = dict(name='Plastic spălător îngălbenit', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.62, .59, .36, 1], metallicFactor=0, roughnessFactor=.45))
 NECK = np.array([-1595., 0, -357])                         # gâtul stă în colțul din spate, spre motor (50/165, poziția 47)
 FLANGE = 709.

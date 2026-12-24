@@ -52,11 +52,25 @@ def seal_height(x, z):
     return np.where(z < -532, y+np.interp(z, [-640, -532], [-1.5, 0]), y)
 
 
+def relief(t, d):
+    """Cât iese panoul spre motor, la distanța t pe linie și d mm sub cheder: nervură ondulată, treaptă, nervură dreaptă."""
+    room = lambda a, b, w: step(a-w, a, t)*step(b+w, b, t)
+    wave = np.interp(t, [325, 499], [35, 14])+3.6*np.sin(2*np.pi*t/43)
+    ridge = 3.4*np.clip(1-((d-wave)/7)**2, 0, 1)**1.5*room(332, 492, 10)
+    edge = np.interp(t, [295, 343, 397, 439, 469, 517], [62, 55, 54, 50, 45, 37])
+    raised_ = 3.5*step(edge+4, edge-4, d)*room(290, 500, 22)
+    inside = np.clip(max(212-t, t-262, 0)/7, 0, 1)
+    straight = 3.6*np.clip(1-((d-72)/8)**2-inside**2, 0, 1)**.7
+    return ridge+raised_+straight
+
+
 def wall(hole):
-    """Panou vertical cu nervură ondulată, urcat peste umărul turnului."""
+    """Panou vertical cu relieful din fotografie, urcat peste umărul turnului."""
     p, side, s = track()
+    q = np.arange(0, s[-1], 3.6)
+    p, side = np.c_[np.interp(q, s, p[:, 0]), np.interp(q, s, p[:, 1])], np.c_[np.interp(q, s, side[:, 0]), np.interp(q, s, side[:, 1])]
     rings = []
-    for (x, z), n, t in zip(p, side, s):
+    for (x, z), n, t in zip(p, side, q):
         if z < -588:
             break
         high = float(seal_height(x, z))-9 if x < -1108 else np.interp(x, [-1000, -1070, -1090, -1108], [801, 832, 838, 841])
@@ -64,15 +78,15 @@ def wall(hole):
         if x < -1498:
             low = max(low-(low-shelf(x, abs(z)))*step(-1498, -1514, x), shelf(x, abs(z)))
         low = min(low, high-24)
-        room = step(60, 120, high-low)
-        mid = (high-46*room+6*np.sin(2*np.pi*t/62)*room) if room else (low+high)/2
-        a, w = 4.2*room+.01, 6*room+1
-        prof = [(-.8, low), (-.8, mid-2*w), (-.8-a, mid-w*.6), (-.8-a, mid+w*.6), (-.8, mid+2*w), (-.8, high),
-                (.8, high), (.8, mid+2*w), (.8-a, mid+w*.6), (.8-a, mid-w*.6), (.8, mid-2*w), (.8, low)]
-        rings.append(np.array([[x+n[0]*k, y, z+n[1]*k] for k, y in prof]))
+        k = min(1, (high-low)/120)
+        depth = np.r_[np.arange(0, 100, 3.)*k, np.linspace(100*k, high-low, 4)]
+        fade = step(.75, 1, k)
+        out = [relief(t, d-17)*fade for d in depth]
+        prof = [(-.8-a, high-d) for a, d in zip(out, depth)]+[(.8-a, high-d) for a, d in zip(out[::-1], depth[::-1])]
+        rings.append(np.array([[x+n[0]*a, y, z+n[1]*a] for a, y in prof]))
     sheet = loft(rings)
-    for q, d, r in hole:
-        sheet -= cylinder(q-d*20, q+d*20, r, n=32)
+    for q_, d, r in hole:
+        sheet -= cylinder(q_-d*20, q_+d*20, r, n=32)
     return sheet
 
 
@@ -104,19 +118,51 @@ def seal():
     return {SEAL: [loft(bulb), loft(clip_)]}
 
 
+def on_wall(t, d, out):
+    """Punct pe fața dinspre motor: t pe linie, d mm sub cheder, `out` mm în fața tablei."""
+    p, side, s = track()
+    x, z, a, b = (np.interp(t, s, c) for c in (*p.T, *side.T))
+    return np.array([x-a*out, float(seal_height(x, z))-26-d, z-b*out])
+
+
 def loom():
-    """Capătul cablajului din cheder coboară pe fața dinspre motor a peretelui, până la conectorul albastru."""
-    out = []
+    """Cablajul iese din cheder, trece printr-o bridă și coboară la două conectoare albastre, din care pleacă un mănunchi în jos."""
+    wires, black = [], []
     for k in (-1, 0, 1):
-        points = [(-1086, 820, -206), (-1089, 820, -220), (-1108, 818, -232), (-1132, 813, -243), (-1185, 792, -262), (-1260, 764, -302), (-1322, 746, -338)]
-        q = np.array(points, float)+[0, 7.4*k, 0]
-        out.append(pipe(list(q)+[[-1337-7*k, 734, -345], [-1337-7*k, 712, -345]], 3.7, 16, 10, 6))
-    n = np.array([-.501, 0, .866])
-    m = np.c_[[.866, 0, .5], [0, 1, 0], n, np.array([-1337, 0, -361.])+n*2]
-    place = lambda s: s.transform(m)
-    black = [place(rbox((-24, 672, 0), (24, 706, 20), 3)), place(rbox((-14, 704, 5), (14, 720, 19), 3))]
-    blue = place(rbox((-20, 684, 17), (20, 701, 27), 2))
-    return out, black, blue
+        start = np.array([(-1086, 820, -206), (-1089, 820, -220), (-1108, 818, -232), (-1132, 813, -243), (-1166, 806, -256)], float)+[0, 7.4*k, 0]
+        path = list(start)+[on_wall(t, d+7.4*k*u, o+abs(k)*w) for t, d, o, u, w in ((262, 30, 13, -1, 0), (315, 34, 13, -1, 0), (352, 44, 15, -1, 0), (383, 56, 15, -.9, 0))]
+        path += [on_wall(404-9*k, 66, 14), on_wall(410-9*k, 84, 13)]
+        wires.append(pipe(path, 3.7, 16, 10, 6))
+    p0, p1 = on_wall(418, 96, 0), on_wall(430, 96, 0)
+    u = (p1-p0)*[1, 0, 1]
+    u /= np.linalg.norm(u)                                              # spre fața mașinii
+    n = np.cross([0, 1, 0], u)
+    n *= np.sign((on_wall(418, 96, 5)-p0)@n)
+    if np.linalg.det(np.c_[u, [0, 1, 0], n]) < 0:
+        u = -u
+    lean = np.radians(8)
+    m = np.c_[u*np.cos(lean)+np.array([0, 1, 0])*np.sin(lean), -u*np.sin(lean)+np.array([0, 1, 0])*np.cos(lean), n, on_wall(418, 96, 3)]
+    place = lambda q: q.transform(m)
+    base = rbox((-20, -19, 0), (20, 19, 7), 2, 2)+rbox((-17, 14, 4), (17, 22, 17), 2)
+    blue = []
+    for y in (-8.2, 8.2):                                               # două mufe suprapuse, cu gheară la capăt
+        blue.append(place(rbox((-18, y-7, 6), (18, y+7, 21), 1.6, 2)+box((-18, y-2, 20.5), (18, y+2, 22.5))))
+        base += box((-22, y-4, 8), (-17.5, y+4, 17))+box((17.5, y-4, 8), (22, y+4, 17))
+    black.append(place(base))
+    for t, d, w, h in ((372, 72, 13, 12), (362, 112, 14, 14)):          # două mufe negre mai mici, spre bord
+        q = on_wall(t, d, 9)
+        m2 = np.c_[u, [0, 1, 0], n, q]
+        black.append((rbox((-w, -h, -8), (w, h, 8), 2, 2)+box((-w+3, -h+3, 7), (w-3, h-3, 11))).transform(m2))
+    side = np.sign((on_wall(430, 96, 0)-on_wall(418, 96, 0))@u)
+    for k in range(5):                                                  # firele de sub conectoare se strâng într-un mănunchi
+        x = (-13+6.5*k)*side
+        wires.append(pipe([on_wall(418+x, 112, 14), on_wall(418+x*.9, 124, 15), on_wall(402+x*.3, 146, 14+k % 2*3), on_wall(394+2.2*(k-2), 166, 13+k % 2*4), on_wall(378+2.2*(k-2), 196, 12+k % 2*4)], 2, 14, 8, 4))
+    a, b = on_wall(398, 156, 15), on_wall(395.5, 163, 15)
+    black.append(turned([(-4, .5), (-4, 8.5), (4, 8.5), (4, .5)], a, b-a, 24))
+    tube = pipe([on_wall(338, 40, 20), on_wall(350, 52, 27), on_wall(362, 74, 30), on_wall(366, 100, 28), on_wall(360, 128, 22)], 3.4, 18, 14, 4)
+    strap = [on_wall(313, 14, o) for o in (0, 22)]+[on_wall(317, 56, o) for o in (0, 22)]
+    c = hull([q+u*w for q in strap for w in (-7, 7)])-hull([q+u*w for q in ([on_wall(313, 16, o) for o in (1.5, 20.5)]+[on_wall(317, 54, o) for o in (1.5, 20.5)]) for w in (-9, 9)])
+    return wires, black, blue, tube, c
 
 
 # ---------------------------------------------------------------- bateria transversală
@@ -268,8 +314,8 @@ def update(atlas):
     cut = [(q, d, r+4) for q, d, r in (trunk, *holes)]
     rubber = [grommet(q, d, r+4, max(r-1, 3)) for q, d, r in (trunk, *holes)]
     put(atlas, 932, {PAINT: [mesh(wall(cut), 34), floor()], RUBBER: rubber}, left932)
-    wires, black, blue = loom()
-    put(atlas, 933, {**seal(), 210: wires, BLACK: black, LABEL: [blue]}, left933)
+    wires, black, blue, tube, strap = loom()
+    put(atlas, 933, {**seal(), 210: wires, BLACK: black, 201: blue, CREAM: [tube], GALV: [strap]}, left933)
     put(atlas, 163, battery())
     parts = [turned_part(atlas, p) for p in atlas.parts(166)]
     atlas.g['meshes'][atlas.g['nodes'][166]['mesh']]['primitives'] = parts
@@ -282,7 +328,7 @@ def update(atlas):
         427: 'Traseul vechi, cu capătul din dreapta legat la o clemă pe pasajul roții și cu ramura din stânga oprită la mufa mică din fața turnului',
         655: 'Capac cu un rând de pene triunghiulare spre motor și față netedă spre aripă; clemele sunt cele din V45',
         656: 'Tub lung gofrat, de la carcasa filtrului în jos printre filtrul de ulei și unitatea ABS',
-        932: 'Perete diagonal în dreapta, cu nervură ondulată, care lasă turnul în compartimentul bateriei; în stânga, linia din V45',
-        933: 'Chederul din dreapta urmează peretele diagonal și ocolește turnul prin față, iar cablajul coboară la un conector albastru; în stânga ocolește servofrâna',
+        932: 'Perete diagonal în dreapta, cu nervură ondulată, treaptă și nervură dreaptă, care lasă turnul în compartimentul bateriei; în stânga, linia din V45',
+        933: 'Chederul din dreapta urmează peretele diagonal și ocolește turnul prin față, iar cablajul trece printr-o bridă și coboară la două conectoare albastre; în stânga ocolește servofrâna',
         1078: 'Servofrână cu două carcase ambutisate, margine sertizată, email negru și etichetă galbenă',
     }
