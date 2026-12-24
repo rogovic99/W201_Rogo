@@ -92,10 +92,10 @@ def odd(atlas, p):
 # Nodurile care păstrează geometrie veche, mutată sau decupată; celelalte sunt solide închise.
 import trim
 CARDS = {i for l in (*trim.FRONT, *trim.REAR) for i in (l, trim.RIGHT[l])}
-CARVED = {974, 1101, 1170, 1173, 556, 555, 68, 73, 349, 351, 352, 354, 355, 357, 778, 925, 926}
+CARVED = {974, 1101, 1170, 1173, 556, 555, 68, 73, 349, 351, 352, 354, 355, 357, 65, 70, 930, 956, 960, 961, 968, 1081}
 MOVED = {308, 300, 129, 123, 403, 411, 404, 412, 988, 512, 513, 117, 110, 312, 304, 275, 1010, 307, 299, 311, 303, 861, 866,
          400, 468, 469, 470, 475, 524, 794, 1230, 1221, *range(1209, 1212), *range(1213, 1217),
-         80, 187, 188, 189, 191, 192, 210, 449, 452, 486, 488, 499, 771, 773, 928, 978, 1189, 1191}
+         80, 187, 188, 189, 191, 192, 210, 449, 452, 499, 771, 773, 978, 1189, 1191}
 SHEETS = {1200, 1201, 1202, 1203}
 for i in sorted(changed-CARDS-CARVED-MOVED-SHEETS-{324}):
     assert sum(odd(new, p) for p in new.parts(i)) == 0, i
@@ -250,4 +250,17 @@ assert abs(b[2]-a[2]-374) < 3 and abs((a[2]+b[2])/2-column.SEAT[2]) < 1, ('blocu
 a, b = box(495)
 c, d = box(978)
 assert b[1] < c[1] and abs(a[2]+b[2]) < 1, 'scrumiera stă sub radio'
-print('OK • oglindire, broaște în ochi, balamale prinse, distanțe, proporții, panouri, direcție, bord și consolă')
+# 12. Peretele despărțitor, picioarele și pedalele.
+for i, j, least in ((920, 917, 4), (917, 922, 20), (920, 923, 10), (917, 774, 20), (920, 774, 20), (922, 774, 3), (490, 926, 3), (453, 1191, 1), (454, 1191, 1), (453, 517, 10), (454, 527, 4), (927, 1230, 8), (926, 434, 10), (1046, 1230, 10),
+                    (1198, 1078, 20), (1198, 65, 5), (475, 926, 2), (1118, 1230, 1)):
+    d = gap(i, j)
+    if d < least:
+        short.append((i, j, round(float(d), 2)))
+assert not short, ('distanțe la perete și pedale', short)
+a, b = box(925)
+assert abs(a[2]+b[2]) < 2, 'panoul despărțitor pe toată lățimea'
+pads = [box(i)[0][1] for i in (917, 920)]
+assert abs(pads[0]-pads[1]) < 25, ('frâna și ambreiajul la aceeași înălțime', pads)
+a, b = box(1198)
+assert a[2] > 540 and b[0] < -970, 'unitatea ABS pe perete, în spatele turnului din stânga'
+print('OK • oglindire, broaște în ochi, balamale prinse, distanțe, proporții, panouri, direcție, bord, consolă, perete și pedale')

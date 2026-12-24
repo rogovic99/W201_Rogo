@@ -1,4 +1,5 @@
 """Mecanismele ușilor, capotei și portbagajului. Întoarce {nod: descriere} pentru tot ce s-a schimbat."""
+import absunit
 import bonnet
 import boot
 import clear
@@ -7,6 +8,9 @@ import behind
 import console
 import dash
 import hardware
+import footpedals
+import footwell
+import firewall
 import materials
 import post
 import regulator
@@ -123,3 +127,7 @@ def direction(atlas, both, text):
     console.update(atlas, both, text)
     behind.update(atlas, text)
     text.update(routes.update(atlas))
+    roof = footwell.update(atlas, text)
+    firewall.update(atlas, text, roof)
+    footpedals.update(atlas, text)
+    absunit.update(atlas, text)

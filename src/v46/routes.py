@@ -59,6 +59,8 @@ def respan(atlas, i, material, old, new, r, within=9, corner=22):
             if drop.any():
                 a, b = v[np.unique(f[drop])], v[np.unique(f[~drop])]
                 rim.append(b[cKDTree(a).query(b)[0] < .02])          # vârfurile comune: inelele unde se lipește tubul
+                if drop.all():
+                    continue
                 used, k = np.unique(f[~drop], return_inverse=True)
                 p = atlas.primitive(material, v[used], n[used], k.reshape(-1, 3), None if c is None else c[used], None if t is None else t[used])
         out.append(p)

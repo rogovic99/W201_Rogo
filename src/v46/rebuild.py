@@ -25,7 +25,7 @@ GROUPS = [
     ('Coloana de direcție', (*range(429, 437), 359, 360), f'EPC 46/075, {CMP} 38767, 42852, 53957, 53958, 38794 și 38765'),
     ('Contactul cu blocarea volanului', (272, 273, *range(1217, 1222)), f'EPC 46/105, {CMP} 54080'),
     ('Volanul, mutat pe coloana nouă', tuple(range(1209, 1217)), 'Desenul de fabrică 190 D și EPC 46/075'),
-    ('Treceri și trasee în jurul direcției', (68, 73, 349, 351, 352, 354, 355, 357, 794, 468, 469, 470, 475, 524, 778, 925, 926, 1230), 'Forma din V45, ajustată după direcție'),
+    ('Treceri și trasee în jurul direcției', (68, 73, 349, 351, 352, 354, 355, 357, 794, 468, 469, 470, 1230), 'Forma din V45, ajustată după direcție'),
     ('Planșa de bord', (203, 204, 205, 211, 493), f'EPC 68/180 și 68/210, {CMP} 54686, 190 E Evolution I (The MB Market)'),
     ('Torpedoul', tuple(range(1149, 1163)), f'EPC 68/210, {CMP} 54686, 190 E Evolution I (The MB Market)'),
     ('Blocul de ceasuri', (*range(185, 202), 271), f'EPC 54/585, {CMP} 53769, 190 E Evolution I (The MB Market)'),
@@ -34,7 +34,11 @@ GROUPS = [
     ('Consola tunelului', (481, 482, 483, 484, 485), f'EPC 68/300, {CMP} 42664 și 53840, 190 E Evolution I (The MB Market)'),
     ('Schimbătorul și comutatoarele consolei', (494, 497, 979, 1043, 1044), '190 E Evolution I (The MB Market); forma din V45'),
     ('Frâna de mână', (660, 661, 662, 663, 664), f'EPC 42/130, {CMP} 42664, 190 E Evolution I (The MB Market)'),
-    ('Tunelul și mocheta sub consolă', (1191, 928, 773, 771, 486, 487, 488, 489, 491), 'Forma din V45, strânsă după consola nouă'),
+    ('Tunelul, mochetele și covorașele din față', (1191, 773, 771, 774, 776, 486, 487, 488, 489, 453, 454, 490), f'EPC 68/055, 68/085, 68/300 și 83/165, {CMP} 43022, 43023, 42646, 42647, 53854 și 53856'),
+    ('Peretele despărțitor și podeaua picioarelor', (925, 926, 927, 928, 956, 957, 960, 961, 778, 779, 780, 781, 930, 931, 1046, 1050, 1118, 1233, 1234, 65, 70), f'EPC 62/045, 62/105, 68/480 și 68/055, {CMP} 54063 și 54064'),
+    ('Pedalele, cablul de accelerație și traseele prin perete', (*range(916, 924), 524, 475, 968, 1081), f'EPC 29/015, 29/030 și 30/015, {CMP} 30668, 42698, 33710, 42693 și 42942'),
+    ('Unitatea ABS și suportul ei', (1198,), f'EPC 54/075, {CMP} 36544 și 42736'),
+    ('Piulița clemei din spate a consolei', (491,), 'Forma din V45, strânsă după consola nouă'),
     ('Legături în spatele bordului', (80, 81, 210, 270, 448, 449, 451, 452, 500, 502, 521, 1181, 1182, 1189), 'Forma din V45, adusă la bordul nou'),
 ]
 

@@ -198,5 +198,12 @@ shot('323   Rama comenzilor cu scrumiera', CONSOLE, (-540, 640, 0), (1, .5, -.35
 shot('324   Consola tunelului', CONSOLE, (-300, 540, 0), (.6, .8, .7), 1100, 'Consola.png')
 shot('325   Frâna de mână', (660, 661, 662, 663, 664, 481, 482), (-20, 530, 40), (.3, .5, 1), 460, 'Frana_mana.png')
 shot('326   Bordul și consola la locul lor', (*DASH, *CONSOLE, 359, 360, *range(1209, 1217), 1217, 1218, 1219), (-560, 740, 0), (1, .55, -.7), 1700, 'Bord_consola.png')
+WALL = (925, 926, 927, 928, 956, 957, 960, 961, 1191)
+FOOT = (*WALL, 771, 773, 774, 776, 778, 780, 486, 488, 453, 454, 490, *range(916, 924))
+shot('327   Peretele despărțitor, dinspre motor', (*WALL, 929, 930, 931, 968, 524, 475, 1046, 1050, 1078, 1079, 1081, 1198, 1221), (-1040, 480, 0), (-.8, .4, .35), 1700, 'Perete_motor.png')
+shot('328   Podeaua picioarelor șoferului', FOOT, (-960, 380, 400), (1, .55, .1), 900, 'Picioare_sofer.png')
+shot('329   Podeaua picioarelor pasagerului', FOOT, (-960, 380, -400), (1, .55, -.1), 900, 'Picioare_pasager.png')
+shot('330   Pedalierul', (*range(916, 924), 524), (-990, 520, 380), (.8, .25, .6), 620, 'Pedalier.png')
+shot('331   Unitatea ABS în suportul ei', (1198,), (-1040, 690, 650), (-.75, .6, .35), 330, 'Unitate_ABS.png')
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V46.blend'),compress=True)
