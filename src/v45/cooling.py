@@ -17,7 +17,7 @@ def across(c, x0, x1):
 
 
 def crest(z):
-    return 744+58*(1-(np.asarray(z, float)/262)**2)
+    return 744+54*(1-(np.asarray(z, float)/262)**2)
 
 
 def shroud(vent):
@@ -32,9 +32,13 @@ def shroud(vent):
     z = np.linspace(-226, 226, 45)
     y = crest(z)
     inner = CrossSection.circle(RIM+.6, 160).translate([0, Y0])
-    front = poly([*zip(z, y), (226, 730), (-226, 730)])-inner
-    body += across(front, -1915.5, -1913)
-    body += across(poly([(-226, 731), (226, 731), (226, 735), (-226, 735)])-inner, -1928, -1913)
+    # Fața de sus coboară înclinat de la creastă la placa de pe radiator; furtunul de aerisire trece prin fața ei.
+    slope = loft([np.array([[-1915.5, h, s], [-1928, 734, s], [-1925, 734, s], [-1912.8, h-2, s]]) for s, h in zip(z, y)])
+    body += slope
+    body += across(poly([(-226, 726), (226, 726), (226, 735.5), (-226, 735.5)]), -1928, -1925)
+    for s in np.arange(-209, 210, 22):                               # nervuri mici pe muchia din spate a punții
+        h = float(min(crest(s-1), crest(s+1)))
+        body += box((-1900, h-1, s-1), (-1885, h+2.6, s+1))
     top = poly([*zip(z, y), *zip(z[::-1], y[::-1]-2.8)])
     body += across(top, -1915.5, -1884)
     body += across(poly([*zip(z, y+3), *zip(z[::-1], y[::-1]-2.8)]), -1887, -1884)
@@ -42,19 +46,21 @@ def shroud(vent):
         h = crest(s)
         low = max(Y0+np.sqrt(max((RIM+1)**2-s**2, 0)), h-20)
         if h-low > 1:
-            body += box((-1914, low, s-1), (-1884, h-1, s+1))
+            body += box((-1912, low, s-1), (-1884, h-1, s+1))
     for a in np.radians([200, 225, 315, 340, 165, 15]):  # nervuri radiale pe placă
         d, w = np.array([0, np.sin(a), np.cos(a)]), np.array([0, np.cos(a), -np.sin(a)])
         o = np.array([0, Y0, 0])
         body += hull([o+[x, 0, 0]+d*r+w*t for x, r in ((-1926, RIM+1), (-1902, RIM+1), (-1926, RIM+38)) for t in (-1.1, 1.1)])
     clips = []
-    for s in (-78, 70):                                              # clemele furtunului de aerisire
-        k = np.argmin(abs(vent[:, 2]-s))
-        d = vent[k+1]-vent[k-1]
+    for s in (-14, 36):                                              # clemele furtunului de aerisire
+        k = np.argmin(abs(vent[:, 2]-s)+100*(vent[:, 0] > -1900))
         q, h = vent[k], float(crest(s))
-        clips.append(turned([(-6, 8.8), (-6, 10.6), (6, 10.6), (6, 8.8)], q, d, 32))
-        clips.append(box((-1912, h-.5, s-9), (-1886, h+2, s+9)))
-        clips.append(box((q[0]-3, h+1, s-6), (q[0]+3, q[1]-9.2, s+6)) if q[1]-9.2 > h+1 else box((q[0]-13, h, s-6), (q[0]-10, h+9, s+6)))
+        clips.append(turned([(-6, 8.8), (-6, 10.6), (6, 10.6), (6, 8.8)], q, vent[k+1]-vent[k-1], 32))
+        clips.append(box((q[0]+9.6, h-1, s-5), (-1906, h+3, s+5)))
+    h = float(crest(-14))                                            # șina cu fantă și piesa pătrată care alunecă pe ea
+    for x in (-1909, -1902.5):
+        clips.append(box((x-1, h-3, -52), (x+1, h+3.4, 26)))
+    clips.append(rbox((-1913, h+.5, -22), (-1899, h+13, -6), 1.5)-box((-1909, h+4, -30), (-1903, h+9, 0)))
     return {SATIN: [body], PLASTIC: [union(clips)]}
 
 

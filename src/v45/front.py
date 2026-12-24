@@ -78,9 +78,12 @@ def ray(a):
 def asd_pump():
     """Cilindru prelucrat cu capac turnat: șaisprezece nervuri radiale, șase șuruburi, racord de presiune și racord de aspirație."""
     flange = turned([(0, 55), (4, 55), (5, 54), (7, 54)], CAM, AX, 80)
-    flange += hull([CAM+AX*h+ray(18)*d+np.array([0, a, 0]) for h in (0, 7) for d, a in ((30, -24), (30, 24), (66, -8), (66, 8))])
+    ears = [CAM+ray(18)*66, CAM+ray(198)*69]                          # flanșa se subțiază tangent spre cele două urechi
+    round_ = lambda c, q: [c+AX*h+ray(a)*q for h in (0, 6.4) for a in range(0, 360, 6)]
+    flange += union([hull(round_(CAM, 54)+round_(e, 8)) for e in ears])
+    bolts = [nut(e+AX*6, e+AX*12, 11) for e in ears]
     body = turned([(6, 50), (32, 50), (33, 49), (33, 46.5), (35.5, 46.5)], CAM, AX, 96)
-    lid = turned([(35, 50.5), (36, 51), (43, 51), (44, 50), (44, 46.5), (43, 46), (44.5, 14.5), (52, 14.5), (53, 13.5), (53, .5)], CAM, AX, 96)
+    lid = turned([(35, 50.5), (36, 51.6), (43, 51.6), (45, 50), (45, 44.5), (43, 43.5), (44.5, 14.5), (52, 14.5), (53, 13.5), (53, .5)], CAM, AX, 96)
     for k in range(16):
         d = ray(11+k*22.5)
         w = np.cross(AX, d)
@@ -88,31 +91,34 @@ def asd_pump():
     screws = []
     for k in range(6):
         q = CAM+ray(33+k*60)*41
-        lid += cylinder(q+AX*38, q+AX*45, 7.5, n=28)
-        lid -= cylinder(q+AX*42, q+AX*60, 5.6, n=24)
+        lid += cylinder(q+AX*38, q+AX*47, 8.2, n=28)
+        lid -= cylinder(q+AX*41, q+AX*60, 6.3, n=24)+hull([q+AX*h-ray(33+k*60)*d+np.cross(AX, ray(33+k*60))*w for h in (42.5, 60) for d in (0, 12) for w in (-6.3, 6.3)])
         screws.append(cylinder(q+AX*41, q+AX*47.5, 4.6, n=24)-cylinder(q+AX*44, q+AX*49, 2.4, n=6))
     port = CAM+AX*42
     out = ray(4)
-    lid += cylinder(port+out*14, port+out*50, 7, 9.5, 28)+cylinder(port+out*50, port+out*63, 11, n=32)
+    lid += cylinder(port+out*14, port+out*44, 7.5, 10.5, 32)
+    w = np.cross(AX, out)                                            # capătul racordului este un bloc dreptunghiular
+    lid += hull([port+out*d+AX*a*k+w*b*k for d, k in ((38, .9), (42, 1), (60, 1), (62, .9)) for a, b in ((-9, -12), (-9, 12), (10, -12), (10, 12), (12, -8), (12, 8))])
     # Țeava din stânga trece pe sub pompă la furtunul de aspirație; cea din dreapta coboară la racordul furtunului gros.
-    intake = pipe([port+out*62, port+out*82, port+out*94+[6, -4, 0], (-1838, 728, 95), (-1838, 690, 86), (-1838, 672, 62), (-1838, 671, -30), SUCTION], 5.5, 13, 16, 4)
+    intake = pipe([port+out*62, port+out*82, port+out*94+[6, -4, 0], (-1838, 728, 95), (-1838, 690, 86), (-1838, 672, 62), (-1838, 671, -30), SUCTION], 6.6, 15, 20, 4)
     fittings = [nut(port+out*62, port+out*74, 17)+cylinder(port+out*73, port+out*79, 6.4, 5, 24)]
     side = ray(142)
     base = CAM+AX*19
-    body += cylinder(base+side*42, base+side*57, 10, n=32)
-    fittings.append(nut(base+side*57, base+side*65, 19)+cylinder(base+side*65, base+side*77, 8.5, n=32)+nut(base+side*77, base+side*86, 19))
-    eye = base+side*71
+    body += cylinder(base+side*42, base+side*56, 15, 12.5, 40)
+    head = nut(base+side*68.5, base+side*78, 19)+cylinder(base+side*67.5, base+side*68.7, 11, n=32)
+    banjo = turned([(56, 10), (57.5, 11.6), (62, 12.6), (66, 11.6), (67.5, 10), (67.5, .5), (56, .5)], base, side, 40)
+    eye = base+side*62
     down = np.array([-.25, -.45, -.86])
     down /= np.linalg.norm(down)
-    fittings.append(cylinder(eye, eye+down*22, 6, n=24))
+    fittings.append(union([head, banjo, cylinder(eye, eye+down*22, 7.4, 6.6, 28), cylinder(eye+down*21, eye+down*25, 7.6, n=28)]))
     q = np.array([-1856., 722, -112])
-    fittings.append(pipe([eye+down*14, eye+down*34, q+[0, 4, 22], q+[0, 0, 6], q-[0, 0, 4]], 4.6, 10, 14, 4))
+    fittings.append(pipe([eye+down*14, eye+down*34, q+[0, 4, 22], q+[0, 0, 6], q-[0, 0, 4]], 5.2, 10, 14, 4))
     ferrule = union([nut(q, q-[0, 0, 12], 18), turned([(12, 8.6), (24, 8.6), (25, 11.2), (27, 12), (62, 12), (64, 10.4)], q, (0, 0, -1), 40)])
     hose = pipe([q-[0, 0, 58], q-[0, 0, 74], (-1857, 722.5, -200), *ASD_LINE], 12.3, 34, 26, 5)
     grey = turned([(0, 12.6), (0, 14.6), (54, 14.6), (54, 12.6)], (-1541, 672.4, -367), (1, 0, 0), 32)     # manșonul textil de la capăt
     end = np.array(ASD_LINE[-1], float)
     fittings.append(union([turned([(-14, 12.6), (-14, 13.8), (2, 13.8), (2, 12.6)], end, (1, 0, 0), 32), nut(end+[2, 0, 0], end+[12, 0, 0], 17), pipe([end+[4, 0, 0], end+[20, 0, 0], (-1450, 655, -364), (-1458, 560, -336), (-1481, 485, -323)], 5, 14, 14, 5)]))
-    return {CAST: [flange, lid], MACHINED: [body], STEEL: screws+[intake], GALV: fittings, 200: [ferrule], RUBBER: [hose], 213: [grey]}, SUCTION
+    return {CAST: [flange, lid], MACHINED: [body], STEEL: screws+bolts, GALV: fittings+[intake], 200: [ferrule], RUBBER: [hose], 213: [grey]}, SUCTION
 
 
 def asd_reservoir(eye):

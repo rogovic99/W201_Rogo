@@ -16,6 +16,7 @@ FADED = dict(name='Izolație roșie ștearsă', pbrMetallicRoughness=dict(baseCo
 TAN = dict(name='Izolație bej', pbrMetallicRoughness=dict(baseColorFactor=[.42, .34, .24, 1], metallicFactor=0, roughnessFactor=.55))
 RUSTY = dict(name='Țeavă neagră cu urme de rugină', pbrMetallicRoughness=dict(baseColorFactor=[.075, .045, .034, 1], metallicFactor=.2, roughnessFactor=.62))
 NAVY = dict(name='Plastic albastru închis', pbrMetallicRoughness=dict(baseColorFactor=[.035, .045, .24, 1], metallicFactor=0, roughnessFactor=.45))
+LATHE = dict(name='Aluminiu strunjit mat', pbrMetallicRoughness=dict(baseColorFactor=[.5, .465, .41, 1], metallicFactor=.6, roughnessFactor=.5))
 GRIME = dict(name='Vopsea 355 murdară', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[.04, .047, .056, 1], metallicFactor=.25, roughnessFactor=.55))
 BODY = (64, 65, 66, 69, 70, 72, 73, 929, 1098, 1101, 1167, 1170, 1171)      # numai ce se vede cu capota ridicată
 ONLY = (72, 73, 926, 927, 928, 929, 931, 1098, 1167)                                  # noduri cu forma din V44
@@ -25,13 +26,13 @@ LINES = (817, 1310, 1316, 1322, 1328)
 
 def update(atlas):
     names = len(atlas.g['materials'])
-    atlas.g['materials'] += [ALUMINIUM, DULL, TANK, DUSTY, SOOT, PIPE, FADED, TAN, RUSTY, GRIME, NAVY]
+    atlas.g['materials'] += [ALUMINIUM, DULL, TANK, DUSTY, SOOT, PIPE, FADED, TAN, RUSTY, GRIME, NAVY, LATHE]
     alu, dull, tank = names, names+1, names+2
     dusty, soot = names+3, names+4
     rules = [((798, 801, 820, 651, 824, 803, 1411, 0, 802, 827, 383, 1116, 1117), {COVER: alu, CAST: alu, ALU: alu}),
              ((1, 797, 820, 651, 384, 818, 1134, 1135, 1136, *LINES), {GALV: dull, ZINC: dull}),
              ((1081,), {CREAM_TANK: tank, WHITE: names+7}), ((40, 50), {GALV: dull}), ((655,), {GALV: dull}), (BODY, {PAINT: dusty}), ((472, 473, 475), {STEEL: names+5}), ((1061, 1082), {RED: names+6, WHITE: names+7}),
-             ((669,), {ENAMEL: names+8}), ((71, 932), {PAINT: names+9}), ((933,), {201: names+10, CREAM_TANK: names+7}), ((983,), {WHITE: alu}), ((1192,), {CAST: alu, ALU: alu}), ((925, 926, 927, 928, 931), {PAINT: soot})]
+             ((669,), {ENAMEL: names+8}), ((71, 932), {PAINT: names+9}), ((1411,), {GALV: dull, 182: names+11}), ((933,), {201: names+10, CREAM_TANK: names+7}), ((983,), {WHITE: alu}), ((1192,), {CAST: alu, ALU: alu}), ((925, 926, 927, 928, 931), {PAINT: soot})]
     for ids, swap in rules:
         for i in ids:
             mesh = atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]

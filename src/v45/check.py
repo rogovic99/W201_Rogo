@@ -70,7 +70,7 @@ assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in 
 # 2. Douăsprezece materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
 assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic', 'Plastic turcoaz jojă',
-    'Tablă de aluminiu oxidată', 'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit', 'Vopsea 355 prăfuită', 'Vopsea neagră mată', 'Conductă de frână acoperită', 'Izolație roșie ștearsă', 'Izolație bej', 'Țeavă neagră cu urme de rugină', 'Vopsea 355 murdară', 'Plastic albastru închis']
+    'Tablă de aluminiu oxidată', 'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit', 'Vopsea 355 prăfuită', 'Vopsea neagră mată', 'Conductă de frână acoperită', 'Izolație roșie ștearsă', 'Izolație bej', 'Țeavă neagră cu urme de rugină', 'Vopsea 355 murdară', 'Plastic albastru închis', 'Aluminiu strunjit mat']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -90,7 +90,10 @@ def odd(atlas, p):
 STRUTS = {34, 36, 37, 38, 44, 46, 47, 48, *range(1387, 1390), *range(1396, 1399), *range(1055, 1061), *range(1065, 1072)}
 DUSTY = next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Vopsea 355 prăfuită')
 KEPT = {95, 971, 972, 1170, 64, 69, 72, 73, 925, 926, 927, 928, 929, 931, 1098, 1101, 1167, 1171, 1, 5, 400, 802, 1353, 284, 669, 930, 287, 825, 814, 1356, 797, 806, 817, 1310, 1316, 1322, 1328, 818, 1138, 801, 816, 968, 1082, 286, 986, 1343, 1344, 1348, 1009, 1010, 657, 800, 820, 821, 651, 975, 164, 165, 166, 427, 798, 473, 475, 985, 288, 1196, 932, 933, 653, 654, 655, 658, 65, 70} | STRUTS
-for i in sorted(changed-KEPT):
+LAMPS = {621, 627, 629, 637, 643, 645}                                   # farurile păstrează geometria veche; numai adaosul este nou
+for i in LAMPS:
+    assert new.parts(i)[:-1] and len(new.parts(i)) == len(old.parts(i))+1 and odd(new, new.parts(i)[-1]) == 0, i
+for i in sorted(changed-KEPT-LAMPS):
     for p in new.parts(i):
         assert odd(new, p) == 0, (i, p['material'], odd(new, p))
 
@@ -284,7 +287,7 @@ low = max((new.data_of(p)[0] for p in new.parts(801) if p['material'] == AGED), 
 assert low[low[:, 2] < front.ARM, 1].max() < 723, 'carcasa se termină sub garnitură'
 cam = points(new, 1298)
 c = (cam.min(0)+cam.max(0))/2
-a, b = box(1411, material=182)
+a, b = box(1411, material=next(k for k, m in enumerate(new.g['materials']) if m['name'] == 'Aluminiu strunjit mat'))
 assert np.hypot(738-c[1], c[2]) < 6, c
 pin = points(new, 1297)
 c = (pin.min(0)+pin.max(0))/2

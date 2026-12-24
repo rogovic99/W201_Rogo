@@ -84,6 +84,25 @@ def wing(side):
     return out if side > 0 else [m.mirror([0, 0, 1]) for m in out]
 
 
+def lamp_back(atlas, side):
+    """Spatele farului, planșa 82/180: arcul de sârmă 50 al capacului 26, nervurile de sub el și cele două reglaje negre."""
+    turn = lambda m: m if side > 0 else m.mirror([0, 0, 1])
+    y = 741.
+    wire = pipe([(-1953, 729, 353), (-1953, y, 353.5), (-1942, y, 355.5), (-1937, y, 370), (-1933, y, 380), (-1925, y, 382.5), (-1922.5, y, 392), (-1928, y, 398), (-1925, y, 411), (-1919.5, y, 424)], 1.1, 4, 10, 2)
+    ribs = hull([(x, h, z) for x, h in ((-1955, 727), (-1955, 738), (-1938, 739.5), (-1926, 727)) for z in (369, 371.4)])
+    ribs += hull([(x, h, z) for x, h in ((-1944, 727), (-1942, 737), (-1926, 739.5), (-1916, 727)) for z in (410, 412.4)])
+    ribs += hull([(x, h, z) for x, z in ((-1955, 350), (-1953, 350), (-1955, 371), (-1953, 371)) for h in (727, 736)])
+    ribs += hull([(x, h, z) for x, z in ((-1941, 371), (-1928, 371), (-1936, 411), (-1922, 411)) for h in (727, 731.5)])
+    square = rbox((-1948, 727, 383), (-1937, 738, 393), 1.5)-box((-1945.6, 729, 385.4), (-1939.4, 745, 390.6))
+    knobs, feet = [], []
+    for x, z in ((-1923, 433), (-1910.5, 474)):
+        feet.append(box((x-4, 726, z-5), (x+4, 737, z+5)))
+        knobs.append(rbox((x-6.5, 736, z-8), (x+6.5, 749, z+8), 1.6)-box((x-7, 747.6, z-1), (x+7, 750, z+1)))
+    for i, groups in ((637, {89: [union([ribs, square, *feet])]}), (643, {17: [wire]}), (645, {BLACK: knobs})):
+        i = i if side > 0 else i-16
+        put(atlas, i, {m: [turn(q) for q in g] for m, g in groups.items()}, atlas.parts(i))
+
+
 def ease(t):
     t = np.clip(t, 0, 1)
     return t*t*(3-2*t)
@@ -183,7 +202,7 @@ def cable(atlas):
     put(atlas, 95, {old[0]['material']: [new]}, out)
 
 
-CABLE_PATH = [(-1994, 787, 225), (-1994, 786.5, 262), (-1983, 788.5, 290), (-1960, 779, 324), (-1942, 756, 364), (-1927, 746, 420), (-1909, 750, 480), (-1888, 751, 540), (-1864, 744, 590), (-1830, 740, 616), (-1790, 739, 621.5), (-1745, 743, 622)]
+CABLE_PATH = [(-1994, 787, 225), (-1994, 786.5, 262), (-1983, 788.5, 290), (-1960, 779, 324), (-1936, 757, 364), (-1911, 751, 420), (-1895, 753, 480), (-1882, 752, 540), (-1864, 744, 590), (-1830, 740, 616), (-1790, 739, 621.5), (-1745, 743, 622)]
 
 
 def update(atlas):
@@ -196,7 +215,12 @@ def update(atlas):
     put(atlas, 972, {SATIN: clamps()}, atlas.parts(972))
     cable(atlas)
     frame(atlas)
+    for side in (-1, 1):
+        lamp_back(atlas, side)
     return {
+        **{i: 'Nervurile și suporții de pe spatele carcasei, lângă panou; restul este neschimbat' for i in (621, 637)},
+        **{i: 'Arcul de sârmă al capacului, ca în planșa 82/180; restul este neschimbat' for i in (627, 643)},
+        **{i: 'Două reglaje negre lângă marginea panoului; restul este neschimbat' for i in (629, 645)},
         95: 'Cablul trece pe traversă și pe sub marginea panoului de peste far',
         1101: 'Panou lat peste faruri, cu prag, bușon galben, gaură pătrată și locaș rotund cu tampon',
         1171: 'Au rămas stâlpii; arcul din spatele farurilor nu există pe mașină',

@@ -42,6 +42,7 @@ GROUPS = [
     ('Ventilatorul, carcasa lui și joja', (806, 823, 972), f'{CMP} 25391 (602 200 04 23), {OWN}'),
     ('Hidraulica ASD', (1411, 1412), f'{CMP} 28496 (A 116 236 00 08) și 32521 (A 000 989 91 03), {OWN}'),
     ('Radiatorul și traversa din față', (95, 971, 974, 1101, 1170, 1171), f'EPC 50/015 și 62/060, {OWN}'),
+    ('Spatele farurilor', (621, 627, 629, 637, 643, 645), f'EPC 82/180, {OWN}'),
     ('Marginea peretelui central', (925,), f'EPC 68/055, {OWN}'),
     ('Finisajul compartimentului', finish.ONLY, f'Forma neschimbată, culoarea după {OWN}'),
     ('Rezervorul spălătorului', (1006, 1007, 1008, 1009, 1010), f'{CMP} 53873, {OWN}'),
