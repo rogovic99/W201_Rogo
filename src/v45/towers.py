@@ -151,7 +151,8 @@ def ring():
     """Întăritura de pe turn, cu urechea crestată spre balama."""
     disc = CrossSection.circle(TOP_R-6, 64)
     ear = CrossSection.batch_hull([CrossSection.circle(20, 24).translate([-14, 48]), CrossSection.circle(9, 24).translate([30, 78])])
-    s = disc+ear.offset(6).offset(-6)-CrossSection.circle(44, 48)
+    lug = CrossSection.batch_hull([CrossSection.circle(24, 24).translate([14, -40]), CrossSection.circle(6.5, 20).translate([26, -68])])   # urechea mică dinspre motor
+    s = disc+(disc+ear+lug).offset(5).offset(-5)-CrossSection.circle(44, 48)-CrossSection.circle(2.6, 14).translate([26.5, -69])
     s -= CrossSection.batch_hull([CrossSection.circle(3.4, 14).translate(q) for q in ([12, 66], [24, 73])])
     rim = (disc-CrossSection.circle(TOP_R-8.5, 64)).extrude(2)
     turn = lambda m, y: m.transform(np.array([[1, 0, 0, CX], [0, 0, 1, y], [0, 1, 0, CZ]], float))
@@ -183,18 +184,19 @@ def mount():
 
 
 def stop(yaw):
-    """40 / 50: placă opritoare dreptunghiulară, cu buza ridicată, și piulița tijei."""
+    """40 / 50: placă opritoare în formă de jgheab, circa 80 × 47 mm față de inelul de cauciuc de 84 mm, și piulița tijei."""
     y = LEDGE+36
-    def layer(dx, dz, h):
-        q = rounded(dx, dz, 13, 6)
-        return np.c_[q[:, 0], np.full(len(q), h), q[:, 1]]
-    outer = [layer(86, 40, 0), layer(94, 48, 1.2), layer(106, 60, 9), layer(108, 62, 9.6)]
-    inner = [layer(82, 36, 2), layer(91, 45, 3), layer(103, 57, 10.4), layer(108.1, 62.1, 11.4)]
-    dish = hull(np.vstack(outer+[layer(108, 62, 11.4)]))-hull(np.vstack(inner))
+    rows = []
+    for x in np.r_[-40., -39.2, -37.4, -34, np.linspace(-28, 28, 9), 34, 37.4, 39.2, 40]:
+        w = 23.6-.9*np.cos(x/28*np.pi/2)**2*(abs(x) < 28)-6*(1-np.sqrt(max(0, 1-max(0, abs(x)-34)**2/36.01)))
+        z = np.r_[-1., -.93, -.8, -.62, -.42, 0, .42, .62, .8, .93, 1]*w
+        h = 12*np.clip((abs(z)-6)/17.6, 0, 1)**1.8-2.4*(x/40)**2          # marginile lungi ridicate, capetele puțin lăsate
+        rows.append(np.vstack([np.c_[np.full(11, x), h+3, z], np.c_[np.full(11, x), h, z][::-1]]))
+    dish = loft(rows)
     c, s = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
     dish = dish.transform(np.array([[c, 0, s, CX], [0, 1, 0, y], [-s, 0, c, CZ]]))-cylinder((CX, y-2, CZ), (CX, y+6, CZ), 7, n=24)
     top = np.array([CX, y+2, CZ])
-    return {GALV: [dish], ZINC: [cylinder(top, top+[0, 2, 0], 13, n=32)+nut(top+[0, 1.8, 0], top+[0, 13, 0], 22, 6.9)]}
+    return {GALV: [dish], ZINC: [cylinder(top, top+[0, 2, 0], 13, n=32)+nut(top+[0, 1.8, 0], top+[0, 13, 0], 22, 6.15)]}
 
 
 def mirrored(group):
@@ -229,6 +231,17 @@ def lean(p, side):
     t = np.maximum(q[:, 1]-PIVOT, 0)/(LEDGE+17-PIVOT)
     q[:, 0] += BACK*t
     q[:, 2] -= side*(OLD_Z-CZ)*t
+    return q
+
+
+def plumb(p, side):
+    """Capătul filetat al tijei iese drept prin piuliță; înclinarea amortizorului o preia articulația din cauciuc."""
+    q = p.copy()
+    top = p[:, 1] > LEDGE+43.4                                         # numai capătul subțire, peste umărul tijei
+    end = p[p[:, 1] > p[:, 1].max()-2]                                  # fața de sus a tijei; șaiba veche este descentrată
+    c = end.min(0)/2+end.max(0)/2
+    q[top, 0] += CX-c[0]-.133*(p[top, 1]-c[1])
+    q[top, 2] += side*CZ-c[2]+side*.1225*(p[top, 1]-c[1])
     return q
 
 
@@ -286,6 +299,8 @@ def brake_line(atlas):
             xs = np.sort(v[top, 0])
             groups = np.split(xs, np.where(np.diff(xs) > 1.5)[0]+1)
             rings = [g.mean() for g in groups]
+            if not min(rings) < -1580 < -1336 < max(rings):
+                continue                                                  # conductele noi din mănunchi
             a, b = max(r for r in rings if r < -1580), min(r for r in rings if r > -1336)
             centre = lambda r: v[top & (abs(v[:, 0]-r) < 1.6)].mean(0)
             m = v[f][:, :, 0]
@@ -347,6 +362,7 @@ def update(atlas):
         base = 44 if side > 0 else 34
         for k in (base, base+2, base+3, base+4, *((1396, 1397, 1398) if side > 0 else (1387, 1388, 1389))):
             moved(atlas, k, lean, side)
+        moved(atlas, 1396 if side > 0 else 1387, plumb, side)
         a, b = mount(), stop(16 if side > 0 else -14)
         put(atlas, base+5, a if side > 0 else mirrored(a))
         put(atlas, base+6, b if side > 0 else mirrored(b))
@@ -355,11 +371,21 @@ def update(atlas):
         for k in range(first, first+(6 if side > 0 else 7)):
             moved(atlas, k, lean if k == first+1 else twist, side)
     # Ramificația din stânga ajunge la cablajul ABS deasupra pasajului.
-    v = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(1059)])
-    a = np.array([v[:, 0].min()+8, 668, v[:, 2].min()+6])
-    w = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(1196)])
-    w = w[abs(w[:, 0]+1530) < 30]
-    put(atlas, 1061, {4: [pipe([a, a+[-6, 14, -6], [a[0]-6, 715, a[2]-8], [-1524, 748, w[:, 2].mean()-2], [-1530, w[:, 1].mean(), w[:, 2].mean()]], 3, 14, 10, 5)]})
+    # Mufa de lângă turn și cele trei fire subțiri care urcă peste umăr, pe sub ureche, la cablajul ABS de lângă aripă.
+    e = np.array([.62, .45, .30])
+    e /= np.linalg.norm(e)
+    q = np.array([-1533., 723, 472])
+    frame = np.c_[e, np.cross([0, 0, 1], e)/np.linalg.norm(np.cross([0, 0, 1], e)), np.cross(e, np.cross([0, 0, 1], e))/np.linalg.norm(np.cross([0, 0, 1], e)), q]
+    plug = [rbox((-14, -7, -5), (6, 7, 5), 2, 0), rbox((6, -5.5, -4), (13, 5.5, 4), 2, 0), box((-8, 6, -2), (3, 9, 2)), cylinder((13, 0, 0), (20, 0, 0), 4, n=16)]
+    wires = {}
+    for m, s in ((WHITE, -1), (BLACK, 0), (RED, 1)):
+        side = np.array([s*2.6, 0, -s*1.2])
+        line = [q+e*16+side*.4, q+e*27+side*.6, np.array([-1502, 743, 490])+side, np.array([-1487, 744, 512])+side, np.array([-1481, 743, 545])+side, np.array([-1478, 742, 580])+side, np.array([-1480, 740, 604])+side, [-1488+3*s, 738, 621]]
+        wires.setdefault(m, []).append(pipe(line, 1.25, 14, 8, 4))
+    a = np.array([-1514., 668, 482])
+    tail = pipe([a, a+[-3, 20, 2], a+[-8, 38, 5], a+[-16, 47, 0], q-e*24, q-e*13], 3, 9, 10, 4)
+    wires[BLACK] += [tail]+[m.transform(frame) for m in plug]
+    put(atlas, 1061, wires)
     brake_line(atlas)
     text = {93: 'Telescopul vechi, cu capătul de jos pe un știft în spatele turnului, ca pe mașina proprietarului'}
     for side, (f, r, t, base, first, name) in ((1, (64, 65, 66, 44, 1055, 'stânga')), (-1, (69, 70, 71, 34, 1065, 'dreapta'))):

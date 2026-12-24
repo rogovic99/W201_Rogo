@@ -7,9 +7,9 @@ from bay import *
 
 X0, X1, C = -1808., -1698., -1753.      # fața dinspre far, fața dinspre parbriz, mijlocul
 SHIFT = np.array([-4., 108., 62.])        # piesa este construită jos, lângă lonjeron, apoi mutată la locul din fotografii
-LOCAL = {                                # gurile racordurilor
-    'tur 1': np.array([X1, 590., 421]), 'tur 2': np.array([X1, 590., 398]), 'roată stânga': np.array([X1, 500., 412]),
-    'roată dreapta': np.array([X0, 588., 412]), 'punte spate': np.array([X0, 500., 404]),
+LOCAL = {                                # gurile racordurilor; „l”, „r” și „h” sunt turnate pe bloc, cele de jos sunt presupuse
+    'roată stânga': np.array([X1, 590., 401]), 'roată dreapta': np.array([X1, 590., 421]), 'punte spate': np.array([X0, 588., 412]),
+    'tur 1': np.array([X0, 500., 404]), 'tur 2': np.array([X1, 500., 412]),
 }
 
 PORT = {k: q+SHIFT for k, q in LOCAL.items()}
@@ -27,13 +27,21 @@ def block():
     bosses = [cylinder(q-[np.sign(q[0]-C)*24, 0, 0], q, 11, 10, 32) for q in LOCAL.values()]
     side = [cylinder((C+s*30, 487, 452), (C+s*52, 487, 452), 13, n=36) for s in (1, -1)]
     dome = cylinder((C, 611, 413), (C, 615, 413), 17, 16, 40)+cylinder((C, 615, 413), (C, 619, 413), 16, 9, 40)
-    body = union([base, head, *sleeves, core, *bosses, *side])
+    # Umărul din spate, cu racordurile „l” și „r”, și butucul gros din față, cu racordul „h”.
+    head += rbox((X1-30, 578, 391), (X1-7, 604, 433), 5, 1)+cylinder((X0+1, 588, 412), (X0+34, 588, 412), 15.5, 17, 48)
+    head -= cylinder((X0-1, 588, 412), (X0+4, 588, 412), 11.5, n=40)
+    turned_text = lambda t, x, y, z, h: letters(t, np.array([[0, -1, 0, x], [0, 0, 1, y], [-1, 0, 0, z]], float), h, .7, .17)
+    cast_text = [turned_text('l', X1-10, 604, 403, 9), turned_text('r', X1-10, 604, 426, 9), turned_text('h', X0+22, 604.6, 415, 11),
+                 turned_text('12', X1-27, 612, 404, 4)]
+    body = union([base, head, *sleeves, core, *bosses, *side, *cast_text])
     body -= union([cylinder((C+s*24, 498, 390), (C+s*24, 498, 394), 14.5, n=40) for s in (1, -1)])
     body -= union([cylinder((C+s*47, 487, 452), (C+s*54, 487, 452), 5, n=6) for s in (1, -1)])
     plugs = [cylinder((C+s*24, 498, 390.8), (C+s*24, 498, 396), 13, n=40) for s in (1, -1)]
     spout = cylinder((C, 486, 393), (C, 478, 372), 9, 7.5, 28)-cylinder((C, 482, 382), (C, 477, 369), 4.5, n=20)
     plate_ = box((C-22, 572, 388.6), (C+26, 596, 391))
-    marks = [box((C+a, y, 388.2), (C+b, y+h, 389)) for a, b, y, h in ((-8, 18, 589, 4), (-15, 21, 582, 3.2), (-13, 19, 577, 2.4))]
+    label = lambda t, x, y, h: letters(t, np.array([[-1, 0, 0, x], [0, 1, 0, y], [0, 0, -1, 388.6]], float), h, .35, .16)
+    marks = [label('BOSCH', C+11, 589.6, 4.2), label('0 265 200 043', C+18.5, 583.6, 3.2), label('MERCEDES-BENZ', C+16, 579, 2.5)]
+    marks += [cylinder((C+x, 585, 388.7), (C+x, 585, 387.4), 1.7, 1.2, 16) for x in (-19.5, 23.5)]
     studs = [cylinder((C+s*46, 487, 458), (C+s*46, 487, 496), 4, n=14) for s in (1, -1)]
     can = cylinder((C, 530, 458), (C, 530, 564), 32, n=64)+cylinder((C, 530, 564), (C, 530, 567), 32, 30, 64)
     can += cylinder((C, 530, 566), (C, 530, 570), 12, 11, 36)
@@ -118,13 +126,15 @@ def loom(points, r=7.4, radius=24, start=0):
 
 
 def harness(atlas):
-    """Cablajul coboară pe lângă aripă și intră în capac pe la capătul dinspre aripă."""
-    old = cut_start(atlas, 1196, lambda c, m: (c[:, 0] > -1600) & (c[:, 0] < -1290) & (m == 7))
+    """Cablajul merge pe lângă aripă, de la cutia de siguranțe la capac, și intră în capac pe la capătul dinspre aripă."""
     s = np.array([C-34, 580., 566])+SHIFT
-    front = [(-1596, 759, 471), (-1626, 751, 478), (-1650, 744, 496), (-1684, 736, 556), (-1692, 722, 600), (-1698, 712, 630), (-1722, 708, 641), (-1766, 704, 642), s+[0, 10, 11], s, s-[0, 0, 8]]
-    rear = [(-1294, 784, 483), (-1272, 770, 491), (-1240, 764, 508), (-1208, 777, 509)]
-    ties = [cylinder((-1626-.9, 751+.3, 477.6), (-1626+2, 751-.6, 478.9), 8.9, n=20)]
-    put(atlas, 1196, {7: loom(front, start=2)+loom(rear), BLACK: ties}, old)
+    route = [(-1196, 765, 570), (-1204, 765, 585), (-1240, 758, 586), (-1335, 743, 585), (-1362, 741, 597), (-1392, 746, 613), (-1474, 738, 620), (-1517, 736, 630), (-1560, 732, 634), (-1598, 720, 608),
+             (-1636, 716, 594), (-1668, 710, 602), (-1694, 706, 636), (-1720, 706, 646), (-1766, 704, 642), s+[0, 10, 11], s, s-[0, 0, 8]]
+    ties = []
+    for q, e in (((-1474, 738, 620), (-1, 0, .13)), ((-1549, 733, 633.5), (-1, -.08, .06)), ((-1636, 716, 594), (-1, -.2, .0))):   # colierele din fotografii
+        q, e = np.array(q, float), np.array(e)/np.linalg.norm(e)
+        ties.append(cylinder(q-e*2, q+e*2, 9.6, n=20)+box(q+[-2, 7, -3], q+[2, 13, 3]))
+    put(atlas, 1196, {7: loom(route), BLACK: ties})
 
 
 def update(atlas):
@@ -139,6 +149,6 @@ def update(atlas):
         1193: 'Capac negru gol cu gât îngust, teșitură spre față cu inscripția ABS și decupaj arcuit pentru cablaj',
         1194: 'Două relee pe soclul cu contacte, sub capac',
         1195: 'Suport din tablă cu trei tampoane și două brațe la prezoanele blocului',
-        1196: 'Capăt nou la decupajul capacului ABS și capăt nou la cutia de siguranțe; mijlocul traseului este neschimbat',
+        1196: 'Traseu nou pe lângă aripă, de la cutia de siguranțe la decupajul capacului ABS, cu coliere',
         1197: 'Bandă scurtă de masă de la motorul pompei la aripă',
     }

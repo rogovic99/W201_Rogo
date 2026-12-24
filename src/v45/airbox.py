@@ -10,7 +10,7 @@ from scipy.sparse.csgraph import connected_components
 OLD = np.array([-1708., -1609, -1514, -1405, -1305])
 BOOT = np.array([-1708., -1621, -1537, -1441, -1353])     # axele manșoanelor
 X0, X1, CUT_X, CUT_Z = -1747., -1312., 80., 342.          # capetele și colțul tăiat
-CLIPS = {-1649.: -1700., -1482.: -1500., -1280.: -1338.}
+CLIPS = (-1664., -1491., -1346.)
 CASE = 96
 
 
@@ -48,20 +48,24 @@ def housing():
     return {CASE: [solid-inner]}
 
 
-def clips(atlas):
-    """Clemele de sârmă dinspre motor, mutate rigid; cele de pe partea aripii nu se văd în fotografii."""
-    out = []
-    for p in atlas.parts(655):
-        if p['material'] in (STEEL, CASE):
-            continue
-        for mask, a, b in split(atlas, p):
-            c = (a+b)/2
-            near = min(CLIPS, key=lambda x: abs(x-c[0]))
-            if abs(near-c[0]) > 19 or b[2] > 352:
-                continue
-            q = atlas.keep(p, mask)
-            out.append(atlas.place(q, atlas.data_of(q)[0]+[CLIPS[near]-near, 0, 0]))
-    return out
+def clips():
+    """Clemele de sârmă dinspre motor: arcul care pleacă de sub buză, ochiurile și mânerul trapezoidal care trage de pintenul capacului."""
+    wire, block = [], []
+    r = 1.25
+    for x in CLIPS:
+        block.append(hull([(x+s*a, y, z) for s in (1, -1) for a, y, z in ((14, 781, 288.6), (14, 787, 289.4), (14, 786, 316), (13, 781, 319))]))
+        arm = lambda s: [(x+s*16, 741, 284.6), (x+s*18, 760, 281), (x+s*19, 783, 282), (x+s*19, 795, 294), (x+s*18, 795, 312), (x+s*16, 786.5, 329)]
+        wire.append(pipe(arm(-1)[::-1]+[(x-14, 737, 285.4), (x+14, 737, 285.4)]+arm(1), r, 7, 10, 3))
+        for s in (1, -1):
+            eye = [np.array([x+s*16+s*.9*np.sin(t), 783.4+3.2*np.sin(t), 331.5-3.2*np.cos(t)]) for t in np.linspace(0, 2*np.pi, 22)]
+            wire.append(sweep(np.array(eye), circle(r, 10)))
+        handle = [(x-6, 784.5, 321), (x-10, 784.5, 323), (x-14.6, 783.4, 331), (x-14, 785, 340), (x-13, 787, 352), (x-7, 788, 361), (x+7, 788, 361), (x+13, 787, 352), (x+14, 785, 340), (x+14.6, 783.4, 331), (x+10, 784.5, 323), (x+6, 784.5, 321)]
+        wire.append(pipe(handle, r, 4, 10, 3))
+        wire.append(cylinder((x-6.5, 784.5, 320.6), (x+6.5, 784.5, 320.6), r, n=10))
+    return {CASE: block, WIRE: wire}
+
+
+WIRE = 17
 
 
 def element(atlas):

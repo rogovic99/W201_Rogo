@@ -12,7 +12,7 @@ BAY = '190 D 1992 (Anglia Car Auctions) și 190 D 2.5 Turbo 1987 cu volan pe st�
 OWN = 'fotografiile compartimentului motor trimise de proprietar'
 GROUPS = [
     ('Servofrâna și pompa centrală', (1078, 1079, 1080, 1081), f'EPC 42/060, {CMP} 51651, 41579 și 45715, {BAY}, {OWN}'),
-    ('Conductele rigide de frână', (472, 473, 475), f'{CMP} 51651 și 33273, {BAY}'),
+    ('Conductele rigide de frână', (472, 473, 475), f'EPC 42/090, {CMP} 51651 și 33273, {OWN}'),
     ('Unitatea hidraulică ABS', (1192, 1193, 1194, 1195, 1196, 1197), f'{CMP} 33273 (Bosch 0 265 200 043), {BAY}'),
     ('Cutia de siguranțe', (542, 543, 544, 545, 546), f'EPC 54/330, {CMP} 53925 și 25357'),
     ('Releul de bujii și cablurile lui', (983, 984, 985, 288), f'{CMP} 25247, {BAY}'),

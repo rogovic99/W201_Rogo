@@ -85,6 +85,7 @@ def terminals():
         body -= box((XF-9, 748, z-5), (XF-1, 775, z+5))
         studs.append(cylinder((XF-2, 756, z), (XF-9, 756, z), 2.4, n=14))
         nuts.append(nut((XF-1.5, 756, z), (XF-5, 756, z), 8))
+    body -= cylinder((XF-20, brakes.Y, brakes.Z-3), (XF+20, brakes.Y, brakes.Z-3), 119, n=96)      # ocolește servofrâna
     return {BLACK: [body], STEEL: studs, ZINC: nuts}
 
 
@@ -101,8 +102,22 @@ def relays():
     return {RELAY: boxes, BLACK: trays, 2: [rail]}
 
 
-# Releul de bujii: pe pasajul roții, în fața turnului.
+# Releul de bujii: culcat pe pasajul roții, în fața turnului, cu capacul spre aripă, ca în fotografiile proprietarului.
+# Piesa se construiește în picioare, în jurul lui GX, GZ, apoi se așază cu `lay`. Colțurile capacului sunt triangulate.
 GX, GZ = -1653., 566.
+EX = np.array([.821, 0, -.571])/np.hypot(.821, .571)                        # muchia lungă a capacului, spre spate
+OUTWARD = np.array([-EX[2], 0, EX[0]])                                       # spre aripă
+EY = OUTWARD*np.cos(np.radians(15))+np.array([0, np.sin(np.radians(15)), 0])   # corpul coboară cu 15° spre motor
+EZ = np.cross(EX, EY)
+SEAT = np.array([-1580., 716, 546])                                          # mijlocul muchiei de sus a capacului
+
+
+def lay(m):
+    return m.translate([-GX, -700, 25-GZ]).transform(np.c_[EX, EY, EZ, SEAT])
+
+
+def spot(x, y, z):
+    return SEAT+EX*x+EY*(y-700)+EZ*(z+25)
 
 
 def glow():
@@ -116,8 +131,17 @@ def glow():
             body += hull([(GX+s*28, y, GZ+12), (GX+s*28, y+2, GZ+12), (GX+s*28, y, GZ+20), (GX+s*28, y+2, GZ+20), (GX+s*50, y, GZ+20), (GX+s*50, y+2, GZ+20)])
         q = np.array([GX+s*42, 647, GZ+18])
         bolts.append(cylinder(q-[0, 0, 1.2], q, 7, n=24)+nut(q-[0, 0, 6], q-[0, 0, 1], 10)+cylinder(q, q+[0, 0, 12], 3, n=12))
-    bracket = box((GX-50, 604, GZ+22), (GX+50, 657, GZ+24))              # sprijin pe umărul pasajului
-    return {BLACK: [body], ZINC: bolts, GALV: [bracket]}
+    bracket = lay(box((GX-50, 632, GZ+22), (GX+50, 657, GZ+24)))
+    foot = spot(0, 634, 23)                                               # piciorul până la tabla pasajului, estimat
+    q = [foot+EX*x+OUTWARD*z+[0, y, 0] for x in (-22, 22) for z in (0, 2) for y in (0, 576.5-foot[1])]
+    bracket += hull(np.array(q))
+    # Banda care ține releul, cu zăvorul la muchia dinspre aripă.
+    ring = CrossSection.batch_hull([CrossSection.circle(.5, 8).translate(q) for q in ((700, -25), (700, 20), (664, 20), (640, 20), (618, 15), (618, -16), (664, -25))])
+    strap = (ring.offset(1.5)-ring.offset(.2)).extrude(8).transform(np.array([[0, 0, 1, GX+2], [1, 0, 0, 0], [0, 1, 0, GZ]], float))
+    strap += rbox((GX-1, 701, GZ-19), (GX+13, 711, GZ-3), 2)+box((GX+3, 701, GZ-3), (GX+9, 703, GZ+9))
+    face = lambda x, y: np.array([[1, 0, 0, GX+x], [0, -1, 0, y], [0, 0, -1, GZ-18.6]], float)
+    text = [letters('BERU', face(-22, 648), 8, .7, .2), letters('12036', face(-22, 637), 5, .7, .2)]
+    return {BLACK: [lay(body+strap)], ZINC: [lay(m) for m in bolts], GALV: [bracket], WHITE: [lay(m) for m in text]}
 
 
 def cap():
@@ -125,19 +149,22 @@ def cap():
     top -= around(GX-41, GX+41, GZ-21, GZ+17, 650, 674, 4)
     tab = box((GX-49, 690, GZ-6), (GX-43, 697, GZ+12))+box((GX+32, 659, GZ-24.5), (GX+43, 672, GZ-21))
     text = [box((GX-30+6.2*k, 699.6, GZ-5), (GX-26+6.2*k, 700.4, GZ+1)) for k in range(10)]
-    return {BLACK: [top+tab]+text}
+    return {BLACK: [lay(m) for m in [top+tab]+text]}
 
 
 def wires(atlas):
     old = cut_start(atlas, 985, lambda c, m: (c[:, 0] < -1512) & (m == 7))
-    run = [(-1509, 613.5, 230), (-1522, 606, 238), (-1552, 592, 268), (-1600, 588, 330), (-1634, 587, 400), (-1650, 588, 470), (-1656, 596, 538), (-1656, 606, 558), (-1656, 622, 564)]
-    boot = rbox((-1672, 608, 552), (-1640, 621, 577), 3)
+    mouth = spot(-50, 688, -8)
+    run = [(-1509, 613.5, 230), (-1522, 606, 238), (-1552, 592, 268), (-1600, 588, 330), (-1634, 587, 400), (-1654, 590, 470), (-1668, 612, 530), spot(-84, 660, -8), spot(-76, 686, -8), mouth, mouth+EX*8]
+    boot = lay(rbox((GX-54, 681, GZ-14), (GX-43, 695, GZ+8), 3, 0))
     put(atlas, 985, {7: loom(run, 5, 22), 6: [boot]}, old)
     old = cut_start(atlas, 288, lambda c, m: (c[:, 2] < 312) & (m == 7))
     a = [(-1155, 794.5, 308), (-1154, 804, 322), (-1148, 816, 342), (-1112, 819, 364), (-1066, 819, 386), (-1064, 818, 418), (-1056, 806, 446), (-1050, 793.5, 462), (-1050, 793.5, 474)]
-    b = [(-1211, 776, 494), (-1232, 775.5, 494), (-1254, 784, 493), (-1286, 802, 484), (-1310, 799, 480), (-1364, 794.5, 470), (-1450, 786.5, 465), (-1566, 780, 468), (-1588, 784, 488), (-1600, 776, 530), (-1602, 735, 526), (-1604, 640, 514), (-1610, 606, 514), (-1628, 601, 536), (-1630, 603, 560), (-1630, 621, 564)]
+    # Pe lângă aripă, sub cablajul ABS, apoi o buclă în gura releului.
+    q = spot(-50, 688, 4)
+    b = [(-1196, 742, 570), (-1204, 742, 586), (-1240, 740, 587), (-1335, 726, 585), (-1362, 724, 598), (-1400, 720, 604), (-1474, 717, 607), (-1517, 714, 612), (-1560, 711, 610), (-1604, 702, 588), (-1640, 697, 584), spot(-74, 690, 8), q, q+EX*8]
     grommet = cylinder((-1065, 818.5, 396), (-1065, 818.5, 404), 11, 10, 28)
-    put(atlas, 288, {7: loom(a, 5.4, 18, 2)+loom(b, 4.6, 18), RUBBER: [grommet], 6: [rbox((-1638, 609, 556), (-1622, 620, 575), 2)]}, old)
+    put(atlas, 288, {7: loom(a, 5.4, 18, 2)+loom(b, 4.6, 18), RUBBER: [grommet]}, old)
 
 
 def update(atlas):
@@ -145,7 +172,7 @@ def update(atlas):
     put(atlas, 542, base())
     put(atlas, 543, fuses())
     put(atlas, 544, lid(len(atlas.g['materials'])-1))
-    put(atlas, 545, {m: [q.translate([0, 0, 4]) for q in v] for m, v in terminals().items()})
+    put(atlas, 545, {m: [q.translate([0, 0, 3]) for q in v] for m, v in terminals().items()})
     put(atlas, 546, relays())
     put(atlas, 983, glow())
     put(atlas, 984, cap())
@@ -156,8 +183,8 @@ def update(atlas):
         544: 'Capac albăstrui transparent cu pantă spre spate, tabel imprimat și doi etrieri din sârmă',
         545: 'Bloc de borne 30 · 30 · 15 · 15 în fața cutiei',
         546: 'Relee în jumătatea din spate a cutiei și șină separată cu trei relee',
-        983: 'Corp în trepte cu două urechi crestate, mutat pe pasajul roții, în fața turnului',
-        984: 'Capac dreptunghiular cu marcaj în relief și clemă laterală',
+        983: 'Corp în trepte cu două urechi crestate, culcat pe pasajul roții, în fața turnului, cu bandă de prindere și suport',
+        984: 'Capac dreptunghiular cu marcaj în relief și clemă laterală, întors spre aripă',
         985: 'Traseu nou pe sub filtru până la releul mutat; capătul dinspre bujii este neschimbat',
-        288: 'Ramificație prin peretele despărțitor la cutia de siguranțe și de aici la releul mutat',
+        288: 'Ramificație prin peretele despărțitor la cutia de siguranțe și de aici, pe lângă aripă, la releul mutat',
     }

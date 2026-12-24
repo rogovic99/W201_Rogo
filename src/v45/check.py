@@ -70,7 +70,7 @@ assert len(rows45) == len(changed) and {r[5] for r in rows45} == {g[0] for g in 
 # 2. Douăsprezece materiale noi și indici pe 32 de biți numai unde sunt necesari.
 fresh = new.g['materials'][len(old.g['materials']):]
 assert new.g['materials'][:len(old.g['materials'])] == old.g['materials'] and [m['name'] for m in fresh] == ['Plastic albăstrui transparent (capac siguranțe)', 'Etichetă galbenă', 'Plastic vas expansiune îmbătrânit', 'Plastic spălător îngălbenit', 'Etichetă verde ulei hidraulic', 'Plastic turcoaz jojă',
-    'Tablă de aluminiu oxidată', 'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit', 'Vopsea 355 prăfuită', 'Vopsea neagră mată']
+    'Tablă de aluminiu oxidată', 'Aluminiu turnat îmbătrânit', 'Oțel zincat mat', 'Plastic translucid îmbrunit', 'Vopsea 355 prăfuită', 'Vopsea neagră mată', 'Conductă de frână acoperită', 'Izolație roșie ștearsă', 'Izolație bej']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -100,20 +100,27 @@ def box(*ids, material=None):
     return v.min(0), v.max(0)
 
 
+def index(name):
+    return next(k for k, m in enumerate(new.g['materials']) if m['name'] == name)
+
+
 def near(i, target, limit, what):
     d = np.linalg.norm(points(new, i)-np.asarray(target, float), axis=1).min()
     assert d < limit, (what, i, d)
 
 
 # 3. Conductele și cablurile ajung la piesele lor.
-import airbox, brakes, hydraulics
+import airbox, brakes, electrics, hydraulics
 for q, i in ((brakes.PORTS[0], 472), (brakes.PORTS[1], 472), *((hydraulics.PORT[k], i) for k, i in (('tur 1', 472), ('tur 2', 472), ('roată stânga', 473), ('roată dreapta', 473), ('punte spate', 475)))):
     near(i, q, 8, 'racord')
     near(1192 if q[0] < -1600 else 1080, q, 12, 'port')
 near(1196, np.array([-1787, 580, 558])+hydraulics.SHIFT, 9, 'cablajul în capacul ABS')
-near(1196, (-1208, 777, 509), 9, 'cablajul la cutia de siguranțe')
-near(985, (-1656, 620, 564), 12, 'cablajul bujiilor la releu')
-near(288, (-1630, 620, 564), 12, 'ramificația la releu')
+near(1196, (-1196, 765, 570), 9, 'cablajul la cutia de siguranțe')
+near(985, electrics.spot(-50, 688, -8), 9, 'cablajul bujiilor la releu')
+near(288, electrics.spot(-50, 688, 4), 9, 'ramificația la releu')
+near(288, (-1196, 742, 570), 9, 'ramificația la cutia de siguranțe, spre aripă')
+for q in (electrics.spot(-45, 700, -25), electrics.spot(45, 700, -25)):
+    near(984, q, 9, 'colțurile capacului releului, triangulate')
 near(288, (-1050, 793.5, 474), 8, 'ramificația la cutia de siguranțe')
 
 
@@ -127,12 +134,12 @@ def joined(i, low, high, step=12):
 
 
 joined(473, (-1684, 500, 400), (-1310, 720, 500))
-joined(475, (-1800, 220, 330), (-1050, 460, 420))
+joined(475, (-1820, 220, 320), (-1050, 720, 480))
 joined(985, (-1650, 570, 150), (-1512, 625, 575), 6)
 joined(1196, (-1700, 680, 440), (-1212, 800, 660), 6)
 
 # 4. Proporțiile citite din fotografii.
-a, b = np.minimum(box(1192, material=0)[0], box(1193)[0]), np.maximum(box(1192)[1], box(1193)[1])
+a, b = np.minimum(box(1192, material=index('Aluminiu turnat îmbătrânit'))[0], box(1193)[0]), np.maximum(box(1192)[1], box(1193)[1])
 assert 1.05 < (b[2]-a[2])/(b[1]-a[1]) < 1.3, 'lungimea față de înălțimea unității ABS (1,17 în 33273)'
 a, b = box(544)                                                          # fără urechi
 assert 1.9 < (b[0]-a[0])/(b[2]-a[2]) < 2.3, 'lungimea față de lățimea cutiei de siguranțe'
@@ -142,7 +149,7 @@ v = points(new, 1078)
 v = v[abs(v[:, 0]+1140) < 4]                                                # marginea sertizată dă axa
 assert np.allclose((v.min(0)+v.max(0))[1:]/2, [brakes.Y, brakes.Z], atol=2), 'axa servofrânei'
 piulita, rezervor = box(50), box(1081)
-assert 80 < rezervor[0][0]-(piulita[0][0]+piulita[1][0])/2 < 110, 'rezervorul începe puțin în spatele axului amortizorului, ca în fotografii'
+assert 65 < rezervor[0][0]-(piulita[0][0]+piulita[1][0])/2 < 95, 'rezervorul începe puțin în spatele axului amortizorului, ca în fotografii'
 front = [box(i, material=96)[0][0] for i in (653, 655)]
 assert np.allclose(front, [-1749, -1749.5], atol=2) and 425 < np.ptp([c[0] for c in box(653, material=96)]) < 450
 
@@ -199,7 +206,7 @@ def gap(i, j, step=3, reach=25):
     return min(reach, cKDTree(clouds[0]).query(clouds[1], distance_upper_bound=reach)[0].min())
 
 
-for i, j, least in ((653, 1081, 3), (653, 1080, 3), (655, 1081, 3), (655, 1082, 2), (1081, 1082, 2), (1078, 932, 3), (1078, 545, 1.5), (1078, 542, 3), (1080, 473, 3), (1082, 1134, 5), (656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
+for i, j, least in ((983, 473, 2), (472, 653, 2), (473, 653, 1.5), (475, 653, 2), (472, 656, 1), (475, 656, 1), (472, 66, 1.5), (475, 66, 1.5), (475, 1060, 1), (472, 475, .3), (1061, 473, 1), (1061, 66, .3), (985, 472, 1), (985, 475, 1), (984, 1196, 3), (1196, 288, 1), (1196, 427, 1.5), (1196, 66, 1), (1196, 93, 2), (288, 93, 2), (427, 984, 3), (985, 1195, 3), (985, 473, 2), (653, 1081, 3), (653, 1080, 3), (655, 1081, 3), (655, 1082, 2), (1081, 1082, 2), (1078, 932, 3), (1078, 545, 1.5), (1078, 542, 3), (1080, 473, 3), (1082, 1134, 5), (656, 824, 5), (656, 637, 5), (656, 1193, 3), (656, 473, 3), (163, 932, 3), (163, 284, 1), (932, 669, 3), (933, 669, 3), (933, 284, 1), (799, 798, 0),
                    (820, 657, 3), (820, 817, 3), (820, 1310, 3), (820, 1316, 3), (820, 1322, 3), (820, 1328, 3), (820, 1137, 1), (820, 1138, 1), (820, 800, 3), (820, 655, 1),
                    (821, 669, 1.5), (821, 798, 1), (821, 284, 1), (975, 1082, 2), (975, 968, 1), (975, 651, 5), (975, 972, 1), (975, 808, 3), (975, 1354, 3), (651, 820, 2), (651, 817, 1), (651, 1082, 0),
                    (1204, 1006, 2), (1204, 70, 1), (1204, 473, 2), (1206, 1006, 1), (1207, 0, 3), (1207, 1, 3), (1207, 1006, 2), (1006, 69, 5), (1006, 70, 3), (1006, 621, 3),
@@ -238,7 +245,7 @@ for i in (65, 70):                                                       # în s
 for i, s in ((34, -1), (44, 1)):                                         # fuzeta nu se mută
     f = lambda t: t[t[:, 1] < 430]
     assert np.allclose(np.sort(f(points(new, i)), axis=0), np.sort(f(points(old, i)), axis=0), atol=.01), i
-v = points(new, 473, 3)
+v = points(new, 473, index('Conductă de frână acoperită'))
 v = v[(v[:, 1] > 690) & (abs(v[:, 0]-CX) < 70)]
 assert np.hypot(v[:, 0]-CX, abs(v[:, 2])-CZ).min() > TOP_R+1, 'conducta trece pe lângă turn'
 joined(473, (-1600, 690, 430), (-1330, 710, 480))
@@ -266,7 +273,7 @@ a, b = box(1204)
 assert 1.15 < (b[2]-a[2])/(b[1]-a[1])/1.45 < 1.35, (b-a)
 a, b = box(1006)
 assert 1.9 < (b[1]-a[1])/(b[2]-a[2]) < 2.2 and 2.0 < (b[1]-a[1])/(b[0]-a[0]) < 2.4, (b-a)
-v = points(new, 473, 3)
+v = points(new, 473, index('Conductă de frână acoperită'))
 for y in range(465, 695, 6):
     assert (np.hypot(v[:, 0]+1583, v[:, 2]+452) < 70)[abs(v[:, 1]-y) < 45].any(), y
 # 9. Fața motorului: brațul în L acoperă lanțul, pompa ASD stă pe axa arborelui cu came, pompa de vacuum pe pinionul pompei de injecție.
@@ -386,7 +393,7 @@ for z in np.arange(-560, 541, 10):
 for z, q in ((-200, 0), (0, 0), (300, 0)):
     w = seal_[abs(seal_[:, 2]-z) < 9]
     assert w[:, 0].max() < -1125 and 875 < w[:, 1].max() < 884, z
-dome = points(new, 1192, 0)
+dome = points(new, 1192, AGED)
 dome = dome[dome[:, 1] > dome[:, 1].max()-1].mean(0)
 assert abs(dome[1]-732) < 12 and abs(dome[2]-514) < 45 and abs(dome[0]+1718) < 45, ('domul ABS față de triangulație', dome)
 for i, j in ((69, 64),):                                                  # pasajele rămân simetrice

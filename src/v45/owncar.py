@@ -180,6 +180,29 @@ def cables(atlas):
     return [(q, np.array([.53, -.06, .845])/np.linalg.norm([.53, -.06, .845]), r)]
 
 
+def front_branch(atlas):
+    """427, partea din stânga față: ramura veche trecea peste releul de bujii; se oprește acum la mufa mică de lângă aripă."""
+    out = []
+    for p in atlas.parts(427):
+        v, _, f, *_ = atlas.data_of(p)
+        c = v[f].mean(1)
+        m = ~((c[:, 0] > -1662) & (c[:, 0] < -1450) & (c[:, 2] > 300) & (c[:, 2] < 598.5))
+        if m.any():
+            out.append(atlas.keep(p, m))
+    return out
+
+
+def small_plug():
+    """Mufa pătrată din fața turnului, pe un suport cu șurub; locul triangulat este (-1641, 722, 625)."""
+    turn = lambda m: m.rotate([0, 35, 0]).translate([-1629, 0, 629])
+    body = rbox((-17, 706, -15), (17, 720, 15), 3)+rbox((-12, 719, -10), (12, 723, 10), 2)
+    body -= rbox((-9, 722, -7), (9, 725, 7), 1.5)
+    tab = box((-13, 703.5, -13), (13, 706, 13))+box((-13, 651, 11), (13, 706, 13))+box((-13, 651, 11), (13, 653, 26))
+    bolt = cylinder((0, 652.5, 20), (0, 654, 20), 5.5, n=20)+nut((0, 654, 20), (0, 658, 20), 8)
+    wire = pipe([(-1648, 730, 597), (-1650, 729, 604), (-1650, 722, 613), (-1643, 714, 619), (-1636, 713, 624)], 4.6, 8, 12, 3)
+    return {BLACK: [turn(body), wire], GALV: [turn(tab)], ZINC: [turn(bolt)]}
+
+
 def terminal(atlas):
     """427: capătul rămas liber intră într-o clemă neagră prinsă de pasajul roții."""
     v = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(427)])
@@ -191,7 +214,8 @@ def terminal(atlas):
         body -= cylinder((x, 706, -570), (x, 706, -560), 5, n=20)
     screws = [cylinder((x, 706, -572), (x, 706, -567.5), 4, n=18) for x in (-1270, -1252, -1234)]
     route = [back, end, [-1240, end[1]-12, -575], [-1246, 735, -580], [-1246, 718, -580]]
-    put(atlas, 427, {BLACK: [body, pipe(route, 5, 8, 14, 5)], ZINC: screws}, atlas.parts(427))
+    extra = small_plug()
+    put(atlas, 427, {BLACK: [body, pipe(route, 5, 8, 14, 5)]+extra[BLACK], ZINC: screws+extra[ZINC], GALV: extra[GALV]}, front_branch(atlas))
 
 
 # ---------------------------------------------------------------- capacul filtrului de aer
@@ -214,31 +238,27 @@ def filter_lid():
 
 # ---------------------------------------------------------------- eticheta servofrânei
 def label(atlas):
-    from brakes import S, Y, Z, at
-    prof = [(-1096.4, 111.3), (-1104.5, 98.2), (-1107.6, 87)]
-    patch, base = [], []
-    for t in np.linspace(70, 112, 15):
-        patch.append(np.array([at(x-.7, r+.5, t) for x, r in prof]+[at(x+1.5, r-1.5, t) for x, r in prof[::-1]]))
-    a, b = np.array([-1104.5, 98.2]), np.array([-1096.4, 111.3])
-    text, angle = [], 107.
-    for ch, w in zip('GIRLING', (.76, .3, .7, .62, .3, .74, .7)):
-        t = np.radians(angle-2)
-        rad, tan = np.array([0, np.sin(t), np.cos(t)]), np.array([0, np.cos(t), -np.sin(t)])
-        up = np.array([b[0]-a[0], 0, 0])+rad*(b[1]-a[1])
-        up /= np.linalg.norm(up)
-        n = np.cross(-tan, up)
-        o = np.array([a[0]-.9, Y, Z])+rad*(a[1]+3.2)
-        text.append(letters(ch, np.c_[-tan, up, n, o], 7.5, .5, .17))
-        angle -= w*4.9
+    """Plăcuță dreaptă pe fața servofrânei, deasupra rezervorului. Rândul scris de mână nu se citește; este redat prin liniuțe."""
+    from brakes import S
+    x = -1110.6
+    at_ = lambda z, y: np.array([[0, 0, -1, x], [0, 1, 0, y], [1, 0, 0, z]], float)
+    turn = np.array([[1, 0, 0, 0], [0, np.cos(.05), -np.sin(.05), 0], [0, np.sin(.05), np.cos(.05), 0]])
+    c = np.array([0, 758.5, 413.])
+    place = lambda m: m.translate((-c).tolist()).transform(turn).translate((c+[S, 0, 0]).tolist())
+    patch = rbox((x, 750, 386), (x+5, 767, 440), 2.5, 0)
+    ring = (CrossSection.circle(3.9, 32)-CrossSection.circle(3.3, 32)).extrude(.5).transform(at_(410.5, 758.8))
+    star = [hull([(x-d, 758.8+r*np.sin(t)+w*np.cos(t), 410.5+r*np.cos(t)-w*np.sin(t)) for d in (-.1, .5) for r, w in ((0, .7), (0, -.7), (3.5, 0))]) for t in np.radians([90, 210, 330])]
+    text = [letters('Girling', at_(389, 759.6), 5, .5, .17), letters('003', at_(421, 761), 3, .5, .15), letters('430', at_(416.5, 753.8), 3.2, .5, .13), ring]
+    dashes = [box((x-.4, 753.6+.5*(k % 2), 389+3.1*k), (x+.1, 754.3+.5*(k % 2), 391.2+3.1*k)) for k in range(6)]
     keep = [p for p in atlas.parts(1078) if p['material'] != LABEL]
     atlas.g['materials'].append(YELLOW)
-    put(atlas, 1078, {len(atlas.g['materials'])-1: [loft(patch).translate([S, 0, 0])], 23: [union(text).translate([S, 0, 0])]}, keep)
+    put(atlas, 1078, {len(atlas.g['materials'])-1: [place(patch)], 23: [place(union(text+star+dashes))]}, keep)
 
 
 def update(atlas):
     put(atlas, 656, intake())
-    clips = [{**p, 'material': MACHINED if p['material'] == GALV_OLD else p['material']} for p in airbox.clips(atlas)]
-    put(atlas, 655, filter_lid(), clips)
+    lid, wire = filter_lid(), airbox.clips()
+    put(atlas, 655, {PLASTIC: lid[PLASTIC]+wire[airbox.CASE], airbox.WIRE: wire[airbox.WIRE]})
     terminal(atlas)
     holes = cables(atlas)
     trunk = crossing(atlas, 284, (-1125, 782, -250))
@@ -259,7 +279,7 @@ def update(atlas):
         164: 'Colier la borna dinspre motor și traseu nou prin perete; de la motor în jos cablul este cel vechi',
         165: 'Colier la borna dinspre aripă și cablu scurt până la podeaua compartimentului',
         166: 'Cadrul vechi, rotit odată cu bateria',
-        427: 'Traseul vechi, cu capătul legat la o clemă pe pasajul roții, în spatele turnului',
+        427: 'Traseul vechi, cu capătul din dreapta legat la o clemă pe pasajul roții și cu ramura din stânga oprită la mufa mică din fața turnului',
         655: 'Capac cu un rând de pene triunghiulare spre motor și față netedă spre aripă; clemele sunt cele din V45',
         656: 'Tub lung gofrat, de la carcasa filtrului în jos printre filtrul de ulei și unitatea ABS',
         932: 'Perete diagonal în dreapta, cu nervură ondulată, care lasă turnul în compartimentul bateriei; în stânga, linia din V45',

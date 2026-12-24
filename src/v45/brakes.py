@@ -4,6 +4,7 @@ Surse: 51651 (pompa 190 D 1991, OM602.911), 41579 și 45715 (servofrâne ATE), E
 Poziția vine din cele două fotografii ale proprietarului, măsurată față de piulița amortizorului stâng. Peretele despărțitor
 al modelului este mai în spate, așa că un dom de tablă, estimat și ascuns sub panouri, leagă servofrâna de el.
 """
+import pipes
 from bay import *
 
 Y, Z = 668., 430.                       # axa servofrânei
@@ -20,7 +21,7 @@ def at(x, r, a):
 
 def booster():
     profile = [(-979, 60), (-985, 62), (-990, 90), (-995, 104), (-1001, 113), (-1012, 121), (-1024, 122), (-1025, 124.5), (-1038, 124.5), (-1040, 121),
-               (-1058, 119.5), (-1062, 121.5), (-1066, 121), (-1070, 119), (-1085, 117), (-1096, 111), (-1104, 98), (-1108, 84), (-1110, 60), (-1112, 46), (-1112.5, 1)]
+               (-1058, 119.5), (-1062, 121.5), (-1066, 121), (-1070, 119), (-1090, 118), (-1100, 115.5), (-1106, 111), (-1108.4, 105), (-1110.4, 84), (-1111.6, 60), (-1112, 46), (-1112.5, 1)]
     shell = turned([(-x, r) for x, r in profile], (0, Y, Z), (-1, 0, 0), 96)
     # Sertizările de pe marginea carcasei.
     dents = [cylinder(at(-1031.5, 121.8, a), at(-1031.5, 130, a), 3.2, 4.6, 10) for a in np.arange(5, 365, 15)]
@@ -32,16 +33,7 @@ def booster():
     # Racordul lateral care primește conducta de la ramificația 969.
     q = np.array([-1174.-S, 677, 312])
     black += [cylinder(q+[0, 0, 8], q-[0, 0, 5], 9, 7.5, 24)]
-    a = np.radians(118)
-    u, w = np.array([0, np.cos(a), -np.sin(a)]), np.array([1., 0, 0])
-    normal = np.cross(u, w)
-    label = []
-    for lo, hi, m, e in ((-19, 19, LABEL, .7), (-15, 15, WHITE, 1.)):
-        if m == LABEL:
-            arc = [at(-1078, 118.6, t) for t in np.linspace(104, 132, 9)]
-            patch = loft([np.array([[-1072, *q[1:]], [-1084, *(np.array([Y, Z])+(q[1:]-[Y, Z])*.992)], [-1084, *(np.array([Y, Z])+(q[1:]-[Y, Z])*.94)], [-1072, *(np.array([Y, Z])+(q[1:]-[Y, Z])*.94)]]) for q in arc])
-            label.append(patch)
-    return {ENAMEL: [shell], ZINC: studs+[fitting], BLACK: black, LABEL: label}
+    return {ENAMEL: [shell], ZINC: studs+[fitting], BLACK: black}
 
 
 def gasket():
@@ -90,6 +82,7 @@ def tank():
     low = Manifold.batch_hull([slab(-9, TANK, TANK+1), slab(-3, TANK+12, TANK+13), slab(-.5, 750, 752)])
     high = Manifold.batch_hull([slab(-.5, 752, 753), slab(-2, 759, 761), slab(-4, 773, 774, x0=-1272.)])
     seam = slab(2, 750, 753.5)
+    ahead = lambda items: [m.translate([-14, 0, 0]) for m in items]      # corpul stă puțin în fața gâturilor
     neck = [cylinder((x+S, Y+25, Z), (x+S, TANK+4, Z), 11, n=28) for x in (-1147, -1190)]
     cap = np.array([-1291., 762, 425])
     knurl = CrossSection([[(np.cos(t)*(23+.9*(k % 2)), np.sin(t)*(23+.9*(k % 2))) for k, t in enumerate(np.linspace(0, 2*np.pi, 73)[:-1])]])
@@ -99,17 +92,33 @@ def tank():
     plug = rbox((-1266, 768, 446), (-1252, 779, 470), 2, axis=2)
     cable = pipe([(-1259, 773.5, 466), (-1259, 774, 475), (-1253, 783, 479), (-1243, 793, 479), (-1236, 795, 479)], 2.6, 8, 10, 3)
     levels = [box((-1318, y, 448), (-1302, y+1.6, 452.5)) for y in (742, 724)]
-    return {155: [low+high+seam+union(neck)+union(levels)], BLACK: [lid, plug], RUBBER: [*plugs, cable]}
+    # Furtunul împletit al ambreiajului (29/030, poziția 26), cu manșonul 29 în perete. Drumul de sub cutia de siguranțe este presupus.
+    route = smooth_path([(-1277, 757, 452), (-1272, 755, 466), (-1262, 749, 482), (-1249, 735, 502), (-1240, 700, 528), (-1232, 640, 548), (-1200, 618, 552), (-1040, 622, 552), (-1000, 632, 552), (-966, 634, 552)], 3, 26)
+    hose, braid = sweep(route, circle(4.6, 16)), []
+    d = np.gradient(route, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    u = np.cross(d, [1., .2, 0])
+    u /= np.linalg.norm(u, axis=1)[:, None]
+    w, far = np.cross(d, u), np.r_[0, np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]
+    n = int(np.searchsorted(far, 125))                                   # împletitura se modelează numai pe partea vizibilă
+    for k in range(10):
+        t = 2*np.pi*(k//2)/5+(1 if k % 2 else -1)*far[:n]/6
+        braid.append(sweep(route[:n]+4.6*(np.cos(t)[:, None]*u[:n]+np.sin(t)[:, None]*w[:n]), circle(.55, 5)))
+    spout = cylinder((-1279, 757, 444), (-1276.4, 756.7, 455), 5.4, 5, 24)
+    boot = turned([(0, 11), (3, 11), (3, 8.5), (7, 8.5), (12, 5.6), (12, .5)], (-974, 633.4, 552), (-1, 0, 0), 28)
+    return {155: ahead([low+high+seam+union(levels)])+neck+[spout], BLACK: ahead([lid, plug]), RUBBER: ahead([*plugs, cable])+[boot], WHITE: [hose, *braid]}
 
 
 def switch():
     """Contactul cu conector din capătul pompei; firul coboară pe pasajul roții. Capătul firului este presupus."""
     q = np.array([-1346., Y+4, 424])
-    boss = Manifold.batch_hull([cylinder(q+[4, 0, 0], q-[5, 0, 0], 12, n=28), cylinder(q+[-6, 16, 0], q+[-6, 20, 0], 9, n=28)])
-    a = q+[-6, 20, 0]
-    metal = nut(a, a+[0, 9, 0], 17)+cylinder(a+[0, 9, 0], a+[0, 15, 0], 6.5, n=24)
-    plug = turned([(14, 8), (16, 9), (32, 9), (34, 7), (42, 6)], a, (0, 1, 0), 28)
-    wire = pipe([a+[0, 40, 0], a+[1, 52, 3], a+[2, 57, 14], a+[4, 40, 26], a+[8, 10, 32], a+[10, -40, 34], a+[8, -110, 38], a+[4, -160, 48]], 2.6, 10, 10, 4)
+    e = np.array([-.3, .954, 0])
+    boss = Manifold.batch_hull([cylinder(q+[4, 0, 0], q-[5, 0, 0], 12, n=28), cylinder(q+[-6, 0, 0]+e*8, q+[-6, 0, 0]+e*12, 9, n=28)])
+    a = q+[-6, 0, 0]+e*12
+    metal = nut(a, a+e*9, 17)+cylinder(a+e*9, a+e*15, 6.5, n=24)
+    plug = turned([(14, 6.5), (16, 7.5), (30, 7.5), (32, 6), (40, 5)], a, e, 28)
+    c = a+e*38
+    wire = pipe([c, c+e*9, c+[-2, 15, 14], c+[3, 10, 44], c+[12, -14, 60], [-1348, 690, 485], [-1346, 632, 480], [-1348, 542, 474]], 2.6, 9, 10, 4)
     return {CAST: [boss], ZINC: [metal], BLACK: [plug], RUBBER: [wire]}
 
 
@@ -126,7 +135,7 @@ def yellow_hose(atlas):
             color = p['material'] if n.startswith('Poliamid') else None
             HOSE[0] = color or HOSE[0]
     a = FIT-[18., 0, 0]
-    path = smooth_path([a, a-[16, 0, 0], (-1287, 702, 362), (-1321, 742, 377), (-1346, 775, 404), (-1366, 792, 422), (-1392, 796, 430), (-1430, 795, 433), (-1480, 789, 431), (-1560, 790, 434), (-1640, 789.5, 433), (-1702, 788.5, 431.5)], 4, 45)
+    path = smooth_path([a, a-[16, 0, 0], (-1287, 702, 362), (-1316, 744, 368), (-1336, 783, 390), (-1360, 798, 411), (-1392, 796, 430), (-1430, 795, 433), (-1480, 789, 431), (-1560, 790, 434), (-1640, 789.5, 433), (-1702, 788.5, 431.5)], 4, 45)
     d = np.gradient(path, axis=0)
     d /= np.linalg.norm(d, axis=1)[:, None]
     k = int(np.argmin(abs(path[:, 0]+1440)))
@@ -137,9 +146,13 @@ def yellow_hose(atlas):
     valve += cylinder(o, o+side*20, 4.5, n=20)
     sleeve = cylinder(o+side*15, o+side*23, 6, 5, 20)
     rings = [turned([(-3.5, 6.2), (-3.5, 7.4), (3.5, 7.4), (3.5, 6.2)], path[j], d[j], 28) for j in (int(np.argmin(abs(path[:, 0]+1700))), 6)]
+    # Furtunul scurt al supapei continuă cu un tub roșu subțire, peste umărul turnului, până la mănunchiul de lângă aripă.
+    q = o+side*21
+    grey = [q-side*4, q+side*3, q+side*14+[-6, -3, 0], (-1476, 776, 480), (-1487, 762, 487)]
+    red = [(-1484, 766, 485.4), (-1487, 762, 487), (-1496, 749, 494), (-1499, 744, 512), (-1493, 743, 546), (-1487, 742, 582), (-1490, 740, 606), (-1500, 738, 622)]
     tee = np.array([-1143., 618, 303])
     branch = pipe([tee, tee+[1, 14, 0], (-1155, 646, 297.5), (-1171, 666, 298.5), (-1174, 676, 308), (-1174, 677, 318)], 4, 14, 14, 3)
-    put(atlas, 1082, {HOSE[0]: [sweep(path, circle(6, 18))], RUBBER: [valve, sleeve], GALV: rings, BLACK: [branch]}, keep)
+    put(atlas, 1082, {HOSE[0]: [sweep(path, circle(6, 18))], RUBBER: [valve, sleeve, pipe(grey, 3.6, 14, 14, 4)], RED: [pipe(red, 1.7, 16, 10, 4)], GALV: rings, BLACK: [branch]}, keep)
 
 
 HOSE = [None]
@@ -164,37 +177,6 @@ def dome():
     return outer-inner-cylinder((-970, Y, Z), (-1100, Y, Z), 29, n=48)
 
 
-def lines(atlas, block):
-    """472: două conducte de la pompă la bloc. 473 și 475: capete noi spre bloc, restul traseului rămâne."""
-    steel, nuts = [], []
-
-    def run(points, start=None, end=None):
-        steel.append(pipe(points, 2.5, 14, 10, 6))
-        for q, d in (start, end):
-            if q is not None:
-                nuts.append(union_nut(q, d))
-    a, b = PORTS
-    run([a, a+AIM[0]*16, (-1350, 690, 474), (-1356, 645, 470), (-1363, 614, 446), (-1388, 611, 425), (-1590, 611, 425), (-1640, 616, 462), (-1662, 640, 478), (-1666, block['tur 1'][1]-14, 479), block['tur 1']+[16, 0, 0], block['tur 1']], (a, AIM[0]), (block['tur 1'], [1, 0, 0]))
-    run([b, b+AIM[1]*14, (-1292, 655, 474), (-1326, 628, 466), (-1346, 606, 440), (-1374, 602, 418), (-1590, 602, 418), (-1650, 606, 454), (-1674, 640, 456), (-1678, block['tur 2'][1]-14, 456), block['tur 2']+[16, 0, 0], block['tur 2']], (b, AIM[1]), (block['tur 2'], [1, 0, 0]))
-    put(atlas, 472, {STEEL: steel, FITTING: nuts})
-
-    def trimmed(i, keep):
-        return cut_start(atlas, i, keep)
-    left, right, rear = [], [], []
-    parts473 = trimmed(473, lambda c, m: ~((c[:, 1] > 430) & (c[:, 0] < -1662)))
-    steel, nuts = left, []
-    steel.append(pipe([(-1656, 548.5, 435), (-1668, 556, 440), (-1674, 590, 462), block['roată stânga']+[18, 0, 0], block['roată stânga']], 2.5, 9, 10, 5))
-    nuts.append(union_nut(block['roată stânga'], [1, 0, 0]))
-    q = block['roată dreapta']
-    steel.append(pipe([(-1746.5, 424, 416), (-1743, 437, 428), (-1756, 446, 433), (-1812, 448, 436), (-1828, 462, 440), (-1827, 540, 482), (-1827, 640, 484), (-1828, q[1]-6, q[2]+2), q-[17, 0, 0], q], 2.5, 9, 10, 5))
-    nuts.append(union_nut(q, [-1, 0, 0]))
-    put(atlas, 473, {STEEL: steel, FITTING: nuts}, parts473)
-    parts475 = trimmed(475, lambda c, m: c[:, 0] > -1650)
-    q = block['punte spate']
-    put(atlas, 475, {STEEL: [pipe([(-1646, 422, 393), (-1672, 437, 402), (-1700, 446, 404), (-1810, 446, 404), (-1829, 458, 404), (-1829, q[1]-6, q[2]), q-[14, 0, 0], q], 2.5, 9, 10, 5)],
-                     FITTING: [union_nut(q, [-1, 0, 0])]}, parts475)
-
-
 def shifted(group):
     return {m: [q.translate([S, 0, 0]) for q in v] for m, v in group.items()}
 
@@ -208,15 +190,15 @@ def update(atlas, block):
     put(atlas, 925, {15: [dome()]}, atlas.parts(925))
     yellow_hose(atlas)
     lower(atlas)
-    lines(atlas, block)
+    pipes.lines(atlas, block, PORTS, AIM)
     return {
         1078: 'Servofrână cu două carcase ambutisate, margine sertizată, email negru, etichetă, racord cu piuliță în față și racord lateral',
         1079: 'Garnitură în romb, cu deschidere centrală și două găuri de prezon, pe domul din perete',
         1080: 'Pompă din aluminiu turnat: flanșă cu două urechi, două guri de rezervor, port înclinat la capăt, port lateral și contact cu conector',
-        1081: 'Rezervor translucid trapezoidal, îngust în față, cu capac striat, două capișoane și conector',
+        1081: 'Rezervor translucid trapezoidal, îngust în față, cu capac striat, două capișoane, conector și furtunul împletit al ambreiajului',
         1082: 'Furtunul galben pleacă de la racordul servofrânei peste colțul filtrului, cu supapă în linie; capătul din față este cel vechi',
         969: 'Ramificația trece pe sub servofrână, la 28 mm mai spre motor',
-        472: 'Două conducte de la pompă la blocul ABS, pe sub filtrul de aer; cele trei conducte fără capăt au fost scoase',
-        473: 'Capete noi la blocul ABS, cu racorduri; restul traseelor spre roțile din față este neschimbat',
-        475: 'Capăt nou la blocul ABS, cu racord; restul traseului spre puntea spate este neschimbat',
+        472: 'Conductele 41 și 44, de la pompă la racordurile de jos ale blocului ABS; una intră în mănunchi, cealaltă trece pe sub filtrul de aer',
+        473: 'Conductele 47 și 50 pleacă din racordurile „l” și „r”, cu bucle, în mănunchiul prins de două blocuri de cauciuc; capetele spre roți sunt cele vechi',
+        475: 'Conducta 53 pleacă din racordul „h”, ocolește blocul și intră în mănunchi; traseul de sub podea este neschimbat',
     }
