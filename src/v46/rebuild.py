@@ -14,6 +14,7 @@ GROUPS = [
     ('Tabla interioară a ușilor', (1200, 1201, 1202, 1203), f'EPC 72/015 și 73/015, {CMP} 42971, 38749 și 42972'),
     ('Panourile ușilor', (*range(875, 880), *range(881, 886), *range(887, 892), *range(893, 898)), 'Forma din V45, mutată pentru macara'),
     ('Garnituri și plăci ajustate', (117, 110, 312, 304, 310, 302), 'EPC 72/015 și 72/030, ajustate după broaște'),
+    ('Montantul B, centura și garnitura ușii din spate', (308, 300, 129, 123, 403, 411, 404, 412), f'EPC 63/015, 190 E Evolution I (The MB Market) și {CMP} 42972'),
     ('Balamalele capotei', (87, 88, 89, 90, 91, 92, 1010), f'EPC 88/120, {CMP} 42854'),
     ('Încuietoarea capotei', (94, 974, 1101, 1170, 1173), f'EPC 88/120, {CMP} 42980, 33789 și 42835'),
     ('Capacul portbagajului și balamalele', (97, 98, 99, 100, 101, 102, 103, 323, 324, 512, 513, 555, 988), f'EPC 75/015, {CMP} 42840, 54023, 42824, 54186 și 25230'),

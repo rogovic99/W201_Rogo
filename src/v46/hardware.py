@@ -4,6 +4,7 @@ Balamale 42765 și 53849; opritoare 36622 și 42763; broaște 53846 (față) și
 Scara fotografiilor vine din filetele M6/M8 și din lățimile cunoscute din V8; toate cotele sunt estimate.
 """
 import numpy as np
+import post
 from shop import *
 from materials import AGED, OLIVE
 
@@ -121,7 +122,7 @@ def end_plate(c, u0, u1):
 
 
 def lock(rear=False):
-    slot_w, half = 29, 14
+    slot_w, half = 29 if rear else 34, 14                 # ochiul din față intră oblic, deci fanta este mai adâncă
     # Conturul din 54532_05, citit în pixeli; lățimea este strânsă cu o treime, cât încape între panou și tabla ușii din atlas.
     q = np.array([(782, 385), (715, 505), (580, 585), (482, 584), (464, 560), (470, 506), (440, 470), (402, 486), (345, 440), (285, 325), (378, 222), (366, 150), (390, 138), (430, 182), (505, 176), (600, 262),
                   (706, 334), (722, 308), (748, 326)], float)-[653, 285]
@@ -152,7 +153,8 @@ def lock(rear=False):
     body = end_plate(face.offset(-1.2)^CrossSection.square([60, 84]).translate([1.8, -40]), -46, -1.8)-cavity-union([cylinder([-9, p[1], p[0]], [0, p[1], p[0]], 3.4, n=16) for p in screws_at])
     black = [body]
     claw = shape([(4, -12.6), (12, -12), (20, 0), (18, 9), (12, 5), (13, -1), (10, -7.2), (3, -7.2)], .6)
-    steel = [end_plate(claw, -4.3, -.4)+cylinder([-16, -10.4, 7], [-.4, -10.4, 7], 2.2, n=24)]
+    reach = 0 if rear else 2.4                             # ochiul din față intră înclinat, deci gheara stă mai adânc
+    steel = [end_plate(claw, -4.3-reach, -.4-reach)+cylinder([-16, -10.4, 7], [-.4-reach, -10.4, 7], 2.2, n=24)]
     # Tabla galbenă din spate: contur lat, cutie ambutisată cu nervuri spre stradă, găuri răsfrânte și nituri.
     back = shape([(1, -40), (12, -47), (34, -47), (41, -36), (41, 24), (34, 34), (30, 44), (8, 44), (1, 36)], 2.5)
     cover = end_plate(back, -48, -46)
@@ -202,10 +204,10 @@ def striker():
     return {GALV: [foot+loop, shim], BLACKPL: caps, YELLOW: screws}
 
 
-def lock_cover():
+def lock_cover(depth=30):
     """33616: capac negru în formă de C în jurul gurii broaștei, cu un șurub. Contur (w, v) pe fața de capăt."""
     outer = shape([(-1, -36), (46, -36), (46, 36), (-1, 36)], 14)
-    inner = shape([(-20, -15), (30, -15), (30, 15), (-20, 15)], 2.5)
+    inner = shape([(-20, -15), (depth, -15), (depth, 15), (-20, 15)], 2.5)
     c = outer-inner-shape([(-30, -40), (-1, -40), (-1, 40), (-30, 40)])
     s = union([end_plate(c.offset(-k, JoinType.Round, 2, 16), 3.6, h) for k, h in ((0, 6.6), (.5, 7.8), (1.2, 8.7), (2.2, 9.3))])
     s = s-cylinder([0, -24, 22], [10, -24, 22], 2.4, n=20)-cylinder([5, -24, 22], [10, -24, 22], 5, n=28)
@@ -213,7 +215,7 @@ def lock_cover():
 
 
 PLACES = {True: (np.array([166.5, 675., 783.]), 0.), False: (np.array([1068.2, 723., 782.]), -58.4)}
-EYES = {True: (np.array([168., 675., 776.6]), 0.), False: (np.array([1069., 721.7, 775.5]), -58.4)}
+EYES = {False: (np.array([1069., 721.7, 775.5]), -58.4)}          # ochiul din față stă înclinat pe montantul B: post.tilted
 
 
 def set_down(s, at, turn):
@@ -269,9 +271,11 @@ def door(front):
     group, fix = strap_group(-884. if front else 219., -851.5 if front else 243., STRAP_Y if front else 612., 803. if front else 805., pillar, True)
     at, turn = PLACES[front]
     body = {m: [set_down(s, at, turn) for s in g] for m, g in lock(not front).items()}
-    cap, cap_screw = lock_cover()
+    cap, cap_screw = lock_cover(34 if front else 30)
+    if front:                                              # teșit pe partea dinspre ochiul înclinat
+        cap -= hull([(2.2, v, -4) for v in (-33, 33)]+[(12, v, -4) for v in (-33, 33)]+[(12, v, 11.4) for v in (-33, 33)]+[(2.2, v, 1.6) for v in (-33, 33)])
     cover = {MATTE_BLACK: [set_down(cap, at, turn)], YELLOW: [set_down(s, at, turn) for s in cap_screw]}
-    eye = {m: [set_down(s, *EYES[front]) for s in g] for m, g in striker().items()}
+    eye = {m: [post.tilted(s) if front else set_down(s, *EYES[front]) for s in g] for m, g in striker().items()}
     knob, handle = rods(front)
     if not front:                                          # pe spate, capacul nu are poziție proprie
         body = merge_groups(body, cover)

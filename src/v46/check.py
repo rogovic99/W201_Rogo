@@ -93,7 +93,7 @@ def odd(atlas, p):
 import trim
 CARDS = {i for l in (*trim.FRONT, *trim.REAR) for i in (l, trim.RIGHT[l])}
 CARVED = {974, 1101, 1170, 1173, 556, 555}
-MOVED = {988, 512, 513, 117, 110, 312, 304, 275, 1010}
+MOVED = {308, 300, 129, 123, 403, 411, 404, 412, 988, 512, 513, 117, 110, 312, 304, 275, 1010}
 SHEETS = {1200, 1201, 1202, 1203}
 for i in sorted(changed-CARDS-CARVED-MOVED-SHEETS-{324}):
     assert sum(odd(new, p) for p in new.parts(i)) == 0, i
@@ -152,11 +152,17 @@ def gap(i, j, step=3, reach=25):
 
 # 4. Broasca prinde ochiul: gheara stă în fereastra lui, iar corpul nu îl atinge în rest.
 import hardware
+import post
 for front, lock, eye in ((True, 254, 258), (False, 265, 268)):
-    at, turn = hardware.EYES[front]
-    c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
-    v = points(new, lock, hardware.STEEL)-at
-    u = np.c_[v[:, 0]*c+v[:, 1]*s, -v[:, 0]*s+v[:, 1]*c, v[:, 2]]
+    if front:                                              # ochiul din față este înclinat în jurul verticalei
+        t = np.radians(post.TILT)
+        v = points(new, lock, hardware.STEEL)-post.EYE
+        u = np.c_[v[:, 0]*np.cos(t)+v[:, 2]*np.sin(t), v[:, 1], -v[:, 0]*np.sin(t)+v[:, 2]*np.cos(t)]
+    else:
+        at, turn = hardware.EYES[front]
+        c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
+        v = points(new, lock, hardware.STEEL)-at
+        u = np.c_[v[:, 0]*c+v[:, 1]*s, -v[:, 0]*s+v[:, 1]*c, v[:, 2]]
     inside = u[(abs(u[:, 0]) < 6.2) & (abs(u[:, 1]) < 6.6)]
     assert len(inside), ('gheara în ochi', lock)
     assert inside[:, 2].min() > 14 and inside[:, 2].max() < 27, ('fereastra ochiului', lock, inside[:, 2].min(), inside[:, 2].max())
@@ -170,7 +176,7 @@ assert gap(753, 754) < 3 and gap(753, 756) < 1 and gap(765, 766) < 2 and gap(765
 short = []
 for i, j, least in ((753, 881, .3), (755, 881, .3), (756, 881, 5), (765, 893, .9), (768, 893, 2), (769, 893, 1), (766, 893, 1), (753, 256, 2), (753, 257, 2), (765, 267, 1), (254, 881, 1), (265, 893, 1), (254, 311, 3),
                     (881, 308, 1), (881, 311, .3), (893, 312, .3), (893, 308, .3), (88, 93, 1), (88, 203, 1), (94, 95, .5), (98, 963, .4), (98, 981, 2), (100, 988, 3), (97, 963, 2), (103, 744, 1), (324, 512, .5), (324, 513, .2), (324, 556, .2), (99, 556, 1), (1223, 556, .5), (1223, 275, 3), (1224, 275, .5),
-                    (125, 1201, 0), (258, 1203, 3), (113, 77, .5), (115, 1201, 0), (117, 113, 3), (117, 114, 3)):
+                    (125, 1201, 0), (258, 1203, 3), (113, 77, .5), (115, 1201, 0), (117, 113, 3), (117, 114, 3), (129, 125, .5), (129, 126, 1), (129, 127, .5), (129, 312, 0), (403, 308, .2), (404, 308, .5), (258, 1201, .5), (254, 308, 1), (255, 308, 1)):
     d = gap(i, j)
     if d < least:
         short.append((i, j, round(float(d), 2)))

@@ -1,5 +1,6 @@
 """Corecturi ale formelor vechi din jurul mecanismelor: treceri decupate, garnitura mutată din gura broaștei, plăcile ochilor."""
 import numpy as np
+import post
 from shop import *
 
 
@@ -145,7 +146,7 @@ def triangle(atlas):
 
 def plates():
     """Plăcile de pe stâlpi pe care stau ochii: talpă ambutisată, prelungită sub gura broaștei."""
-    front = rbox([146, 634, 771.8], [198, 716, 776.4], 2.2, 2)
+    front = post.plate()
     rear = rbox([-24, -42, 771.6], [30, 42, 775.2], 1.7, 2).rotate([0, 0, -58.4]).translate([1069, 721.7, 0])
     return {PAINT: [front, rear]}
 
@@ -153,6 +154,11 @@ def plates():
 # Ce se taie: nod stânga, nod dreapta (None = piesă centrală), cutii în coordonatele stângi.
 LOCK = {True: ([166.5, 675, 783], 0.), False: ([1068.2, 723, 782], -58.4)}
 CUTS = [
+    # Răsfrângerea ușii din față se oprește înaintea montantului; cutiile vecine se taie pe rând.
+    (1201, 1200, [frame_box([175, 528, 770], [184, 700, 812])]),
+    (1201, 1200, [frame_box([176, 700, 765], [189, 742, 803])]),
+    (1201, 1200, [frame_box([178, 742, 765], [190.5, 772, 795])]),
+    (1201, 1200, [frame_box([-14, -42, -20], [9, 42, 5], 0, LOCK[True][0])]),
     (1201, 1200, [frame_box([-895, 558, 786], [-840, 590, 820]), frame_box([-4, -16, -9], [9, 16, 31], 0, LOCK[True][0])]),
     (1203, 1202, [frame_box([-4, -16, -9], [9, 16, 31], -58.4, LOCK[False][0])]),
     (974, None, [frame_box([-1990, 734, -10.5], [-1970, 770, 10.5])]),
@@ -163,6 +169,47 @@ CUTS = [
     (555, None, [frame_box([1540, 770, s*553-22], [1625, 860, s*553+22]) for s in (-1, 1)]),
     (1170, None, [frame_box([-2020, 768, -9], [-1996, 790, 9]), frame_box([-1984, 768, -10.5], [-1964, 790, 10.5])]),
 ]
+
+
+def crumbs(atlas, i):
+    """Scoate cioburile rămase din tăierile vechi: bucăți sub 40 mm, cu cel mult 10 fețe, departe de restul ușii."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    parts = [(p, *atlas.data_of(p)) for p in atlas.parts(i)]
+    out, removed = [], 0
+    label = []
+    for p, v, n, f, c, t in parts:
+        same = np.unique(v.round(1), axis=0, return_inverse=True)[1].ravel()
+        e = np.vstack([same[f[:, [0, 1]]], same[f[:, [1, 2]]]])
+        label.append(connected_components(coo_matrix((np.ones(len(e)), e.T), (same.max()+1,)*2), directed=False)[1][same])
+    small = []
+    for (p, v, n, f, c, t), g in zip(parts, label):
+        count = np.bincount(g[f[:, 0]], minlength=g.max()+1)
+        size = np.array([np.ptp(v[g == h], axis=0).max() if count[h] and count[h] <= 10 else 1e9 for h in range(g.max()+1)])
+        small.append(np.nonzero(size < 40)[0])
+    def spots(v, f):                                       # vârfuri și puncte pe fețe, la cel mult 4 mm
+        q = v[f]
+        k = np.clip(np.ceil(np.linalg.norm(q-np.roll(q, 1, 1), axis=2).max(1)/4), 1, 40).astype(int)
+        rows = []
+        for m in np.unique(k):
+            a, b = np.meshgrid(np.arange(m+1), np.arange(m+1), indexing='ij')
+            w = np.c_[a[a+b <= m], b[a+b <= m], m-(a+b)[a+b <= m]]/m
+            rows.append(np.einsum('wj,tjk->twk', w, q[k == m]).reshape(-1, 3))
+        return np.vstack(rows)
+    rest = cKDTree(np.vstack([spots(v, f[~np.isin(g[f[:, 0]], s)]) for (p, v, n, f, c, t), g, s in zip(parts, label, small) if (~np.isin(g[f[:, 0]], s)).any()]))
+    for (p, v, n, f, c, t), g, s in zip(parts, label, small):
+        drop = [h for h in s if rest.query(v[g == h])[0].min() > 4]
+        if not drop:
+            out.append(p)
+            continue
+        keep = ~np.isin(g[f[:, 0]], drop)
+        removed += (~keep).sum()
+        if keep.any():
+            used, k = np.unique(f[keep], return_inverse=True)
+            out.append(atlas.primitive(p['material'], v[used], n[used], k.reshape(-1, 3), None if c is None else c[used], None if t is None else t[used]))
+    atlas.g['meshes'][atlas.g['nodes'][i]['mesh']]['primitives'] = out
+    return removed
 
 
 def update(atlas):
@@ -178,6 +225,8 @@ def update(atlas):
     seal(atlas, 110, -1)
     pillar_seal(atlas, 312, 1)
     pillar_seal(atlas, 304, -1)
+    post.update(atlas)
+    assert sum(crumbs(atlas, i) for i in (1200, 1201, 1202, 1203)) > 20
     g = plates()
     put(atlas, 310, g)
     put(atlas, 302, flipped(g))

@@ -448,7 +448,10 @@ def loft_open(rings):
         for whole in (0, 1):
             h = np.vstack([body, caps])
             h = h[:, ::-1] if whole else h
-            s = Manifold(Mesh(np.asarray(v, 'f4'), h.astype('u4')))
+            try:
+                s = Manifold(Mesh(np.asarray(v, 'f4'), h.astype('u4')))
+            except Exception:                              # capetele au orientarea inversă
+                continue
             if s.status().name == 'NoError' and s.volume() > 0:
                 return s
     raise AssertionError('profilul nu se închide')

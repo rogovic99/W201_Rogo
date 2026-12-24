@@ -71,7 +71,11 @@ def update(atlas):
 
     text[117] = text[110] = 'Garnitura stă pe treapta tablei interioare, pe lângă balamale, și ocolește gura broaștei'
     text[312] = text[304] = 'Garnitura trece pe sub talpa ochiului din spate'
-    text[310] = text[302] = 'Plăci ambutisate sub ochii de închidere, pe conturul gurilor broaștelor'
+    text[310] = text[302] = 'Platformă înclinată sub ochiul din față, pe montantul B; placa din spate rămâne pe montantul C'
+    text[308] = text[300] = 'Partea de jos refăcută: flanșe subțiri, față teșită, nas spre exterior pentru balamale și prag sub ochi'
+    text[129] = text[123] = 'Garnitura trece pe lângă balamale, pe treapta ușii dinspre habitaclu'
+    text[403] = text[411] = 'Mutat cu 12 mm spre față, în partea adâncă a montantului'
+    text[404] = text[412] = 'Chinga din montant urmează retractorul'
     text[974] = 'Decupaj pentru tija încuietorii capotei'
     text[556] = 'Decupaj pentru încuietoare, două găuri pentru tampoane și colțuri tăiate pentru garnitură'
     text[275] = 'Ocolește ochiul de închidere al portbagajului'
