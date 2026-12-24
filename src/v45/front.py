@@ -12,7 +12,9 @@ GREEN = dict(name='Etichetă verde ulei hidraulic', doubleSided=True, pbrMetalli
 GASKET, FACE = 724., -1813.
 ARM = 106.                                   # capătul brațului capacului; fotografiile dau z 85–105
 CAM = np.array([-1812., 738., 0.])                       # capătul arborelui cu came
-BOTTLE = np.array([-1846., 0., -350.])
+BOTTLE = np.array([-1852., 44., -360.])                 # triangulat; numerele de mai jos sunt cotele buteliei în locul vechi, cu 44 mm mai jos
+ASD_LINE = [(-1858, 722, -232), (-1832, 703, -270), (-1807, 692, -297), (-1782, 685, -320), (-1757, 678, -343), (-1729, 676, -360), (-1701, 684, -364), (-1677, 692, -361), (-1643, 690, -361),
+            (-1602, 680, -364), (-1563, 674, -365), (-1520, 671, -368), (-1483, 675, -368)]      # din cele două fotografii, eroare între raze sub 2 mm
 SUCTION = np.array([-1838., 671., -66.])                  # capătul țevii de aspirație, sub pompă
 LIFT = np.array([0., 28., -21.])                          # termostatul stă mai sus și mai spre motor decât în prima variantă; triangulat
 OUT_T = np.array([-1845., 690., 181.])+LIFT                   # ieșirea termostatului
@@ -106,22 +108,27 @@ def asd_pump():
     q = np.array([-1856., 722, -112])
     fittings.append(pipe([eye+down*14, eye+down*34, q+[0, 4, 22], q+[0, 0, 6], q-[0, 0, 4]], 4.6, 10, 14, 4))
     ferrule = union([nut(q, q-[0, 0, 12], 18), turned([(12, 8.6), (24, 8.6), (25, 11.2), (27, 12), (62, 12), (64, 10.4)], q, (0, 0, -1), 40)])
-    hose = pipe([q-[0, 0, 58], q-[0, 0, 74], (-1850, 735, -222), (-1800, 712, -272), (-1740, 708, -294), (-1640, 706, -297), (-1570, 702, -304), (-1510, 640, -318), (-1484, 540, -322), (-1481, 485, -323)], 10, 34, 22, 6)
-    return {CAST: [flange, lid], MACHINED: [body], STEEL: screws+[intake], GALV: fittings, 200: [ferrule], RUBBER: [hose]}, SUCTION
+    hose = pipe([q-[0, 0, 58], q-[0, 0, 74], (-1857, 722.5, -200), *ASD_LINE], 12.3, 34, 26, 5)
+    grey = turned([(0, 12.6), (0, 14.6), (54, 14.6), (54, 12.6)], (-1541, 672.4, -367), (1, 0, 0), 32)     # manșonul textil de la capăt
+    end = np.array(ASD_LINE[-1], float)
+    fittings.append(union([turned([(-14, 12.6), (-14, 13.8), (2, 13.8), (2, 12.6)], end, (1, 0, 0), 32), nut(end+[2, 0, 0], end+[12, 0, 0], 17), pipe([end+[4, 0, 0], end+[20, 0, 0], (-1450, 655, -364), (-1458, 560, -336), (-1481, 485, -323)], 5, 14, 14, 5)]))
+    return {CAST: [flange, lid], MACHINED: [body], STEEL: screws+[intake], GALV: fittings, 200: [ferrule], RUBBER: [hose], 213: [grey]}, SUCTION
 
 
 def asd_reservoir(eye):
     """Butelie ovală de plastic, cu trei caneluri, inel verde cu numărul uleiului, capac canelat și trei racorduri."""
     c, up = BOTTLE, (0, 1, 0)
-    bottle = turned([(542, 12), (543, 26), (556, 36), (580, 42.5), (606, 44), (612, 45.5), (618, 44), (624, 45.5), (630, 44), (636, 45.5), (642, 44),
-                     (676, 44), (692, 42), (701, 38), (706, 32), (706, 24)], c, up, 72)
+    wide = lambda m: m.translate((-c).tolist()).scale([1.06, 1, 1.06]).translate(c.tolist())
+    bottle = wide(turned([(542, 12), (543, 26), (556, 36), (580, 42.5), (606, 44), (612, 45.5), (618, 44), (624, 45.5), (630, 44), (636, 45.5), (642, 44),
+                     (676, 44), (688, 42.6), (697, 40), (703, 36), (706, 32), (706, 24)], c, up, 72))
     foot = c+[0, 543, 0]
     bottle += cylinder(foot+[0, 3, 0], foot-[0, 14, 0], 6.5, n=24)
     ring = turned([(705.6, 24), (705.6, 32.4), (701.4, 38.4), (702.4, 38.9), (706.9, 32.6), (706.9, 24)], c, up, 72)
+    ring = wide(ring)
     # Numărul uleiului, așezat pe umărul buteliei spre motor.
     text = []
     for k, ch in enumerate('0009899103'):
-        a = np.radians(66-(k+(k > 2)*.5+(k > 5)*.5+(k > 7)*.5)*11.2)
+        a = np.radians(40-(k+(k > 2)*.5+(k > 5)*.5+(k > 7)*.5)*11.2)
         rad, tan = np.array([np.sin(a), 0, np.cos(a)]), np.array([np.cos(a), 0, -np.sin(a)])
         slope = np.array([0, 4.7, 0])-rad*6.3
         slope /= np.linalg.norm(slope)
@@ -137,15 +144,20 @@ def asd_reservoir(eye):
         cap += cylinder(q+[0, 701, 0], q+[0, 716, 0], 2, n=12)
     cap += turned([(717, 15), (721, 13.5), (727, 15.5), (735, 16.5), (737, 15), (737, .5)], c+[6, 0, 4], up, 48)
     hoses, sleeves = [], []
-    for z, end in ((-12, [(-1893, 712, -362), (-1896, 660, -350), (-1897, 590, -336)]), (4, [(-1892, 712, -340), (-1896, 660, -330), (-1896, 590, -318)])):
-        a = c+[-17, 722, z]
+    out = np.array([-.94, 0, -.34])                                          # racordurile privesc spre far; furtunurile se întorc pe sub ele
+    for side, end in ((-1, [(-1927, 754, -366), (-1929, 730, -349), (-1924, 680, -341), (-1899, 590, -338)]), (1, [(-1920, 742, -342), (-1919, 716, -326), (-1913, 666, -318), (-1896, 590, -318)])):
+        a = c+[0, 722, 0]+out*17+np.array([-out[2], 0, out[0]])*-7.5*side
         cap += hull([a+[8, -5, -4], a+[8, -5, 4], a+[8, 4, -4], a+[8, 4, 4], a+[-6, 4, -4], a+[-6, 4, 4], a+[-6, -4, 0]])
-        cap += cylinder(a, a+[-20, 0, 0], 3.6, n=16)
-        sleeves.append(cylinder(a+[-9, 0, 0], a+[-25, 0, 0], 5.6, n=20))
-        hoses.append(pipe([a+[-14, 0, 0], a+[-34, 0, 0], *end], 3.4, 10, 12, 5))
-    suction = pipe([foot+[0, -5, -2], foot-[0, 24, 0], (-1846, 512, -330), (-1850, 520, -290), (-1851, 600, -215), (-1845, 668, -130), eye-[0, 0, 24], eye+[0, 0, 12]], 7.5, 22, 18, 5)
+        cap += cylinder(a, a+out*20, 3.6, n=16)
+        s = cylinder(a+out*9, a+out*29, 6.2, 5.4, 24)
+        for k in range(12):                                              # striurile mânerului de cauciuc
+            r = np.cross(out, [0, 1, 0])*np.cos(k*np.pi/6)+np.array([0, 1, 0])*np.sin(k*np.pi/6)
+            s += cylinder(a+out*10+r*6, a+out*28+r*5.4, .7, n=8)
+        sleeves.append(s)
+        hoses.append(pipe([a+out*14, a+out*36, *end], 3.4, 8, 12, 5))
+    suction = pipe([foot+[0, -5, -2], foot-[0, 26, 0], (-1858, 540, -335), (-1850, 520, -290), (-1851, 600, -215), (-1845, 668, -130), eye-[0, 0, 24], eye+[0, 0, 12]], 7.5, 22, 18, 5)
     clamps = [turned([(-4, 7), (-4, 9), (4, 9), (4, 7)], foot-[0, 9, 0], (0, 1, 0), 28)]
-    return {'wax': [bottle], 'green': [ring], BLACK: [cap, *sleeves, union(text)], RUBBER: hoses+[suction], GALV: clamps}
+    return {'wax': [bottle], 'green': [ring], BLACK: [cap, *sleeves, wide(union(text))], RUBBER: hoses+[suction], GALV: clamps}
 
 
 # ---------------------------------------------------------------- pompa de vacuum
@@ -183,8 +195,8 @@ def vacuum_lines(atlas, port):
     tee = np.array([-1819.6, 666, 161])
     booster = pipe([(-1837, 741, 206), (-1834, 726, 198), (-1828, 700, 190), (-1822, 680, 172), tee+[0, 1, 1], (-1819.6, 652, 162), (-1819.6, 612, 168), (-1819.6, 575, 179), port+[0, 14, 0], port], 5.3, 16, 18, 5)
     old = cut_start(atlas, 968, lambda c, m: (m == 4) & (c[:, 0] > -1748))
-    join = [cylinder(tee-[0, 9, 0], tee+[0, 7, 1], 7.4, n=24)+cylinder(tee, tee+[13, -9, -8], 4.6, n=20)]
-    line = pipe([tee+[7, -5, -4], tee+[14, -11, -8], (-1794, 641, 147), (-1764, 616, 164), (-1744, 608.4, 168.5), (-1736, 607, 170.5)], 3, 12, 12, 5)
+    join = [cylinder(tee-[0, 9, 0], tee+[0, 7, 1], 7.4, n=24)+cylinder(tee, tee+[15, 3, -4], 4.6, n=20)]
+    line = pipe([tee+[8, 1.6, -2], tee+[22, 4.4, -7], (-1787, 650, 149), (-1764, 616, 164), (-1744, 608.4, 168.5), (-1736, 607, 170.5)], 3, 12, 12, 5)
     return (first, {RUBBER: [booster]}), (old, {BLACK: [line, *join]})
 
 
@@ -195,9 +207,9 @@ def thermostat():
     body = lift(rings([(653, -1796, -1746, 146, 196, 10), (657, -1798, -1744, 143, 198, 11), (700, -1798, -1744, 143, 198, 11), (707, -1795, -1747, 146, 195, 13), (710.5, -1788, -1754, 153, 188, 12)]))
     body += rings([(680, -1758, -1743, 115, 160, 3), (724, -1758, -1743, 115, 160, 3)])
     tube = lift(turned([(0, 17), (24, 16.5), (34, 16.2), (40, 16.2), (42, 17.6), (45, 17.6), (47, 16), (54, 15.5), (54, 12.5), (20, 12.5), (20, .5)], (-1792, 687.5, 181), AX, 40))
-    nozzle = np.array([-1812., 727., 128.])                                # racordul furtunului 1207, sub ureche
-    boss = cylinder((-1788, 727, 130), (-1801, 727, 128), 8.5, n=28)
-    pipe_ = cylinder((-1800, 727, 128), nozzle, 6, n=20)
+    nozzle = np.array([-1812., 727., 130.])                                # racordul furtunului 1207, sub ureche
+    boss = cylinder((-1788, 727, 130), (-1801, 727, 130), 8.5, n=28)
+    pipe_ = cylinder((-1800, 727, 130), nozzle, 6, n=20)
     plug = lift(cylinder((-1788, 709, 158), (-1792, 716, 156), 6, n=24)-box((-1800, 714.6, 155.2), (-1780, 720, 156.8)))   # șurubul crestat de pe umăr
     sensor = lift(nut((-1758, 711, 176), (-1758, 720, 176), 13)+cylinder((-1758, 720, 176), (-1758, 727, 176), 4.5, n=20))
     return {ALU: [body+boss, tube], GALV: [pipe_], ZINC: [plug], STEEL: [sensor]}, nozzle

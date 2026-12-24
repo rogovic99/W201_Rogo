@@ -173,7 +173,7 @@ def fuel_filter(atlas):
         ends.append(cylinder((-1748, 768.5, z), (-1741, 768.5, z), 4.4, n=24))
     line = lambda z, last: [(-1746.5, 768.5, z), (-1743, 767.5, z+.2), (-1741.5, 757, z+1), (-1741.5, 742, z+2)]+last
     hoses.append(pipe(line(234, [(-1741.5, 726, 237.5)]), 5.6, 7, 18, 4))
-    hoses.append(pipe(line(260, [(-1742, 700, 262), (-1744, 664, 262)]), 5.6, 7, 18, 4))
+    hoses.append(pipe(line(260, [(-1746, 702, 261), (-1749, 664, 261)]), 5.6, 7, 18, 4))
     feed = pipe([(-1741.5, 740, 236), (-1741.4, 720, 238), (-1741, 646, 238), (-1743, 635.4, 238), (-1758, 634.6, 238)], 2.4, 5, 12, 5)
     clamps.append(turned([(-3, 5.4), (-3, 6.6), (3, 6.6), (3, 5.4)], (-1741.5, 731, 237), (0, 1, -.12), 28))
     # Suportul: ureche îndoită în spate, placă lată cu două șuruburi, apoi braț îngust care coboară la inelul de cauciuc.

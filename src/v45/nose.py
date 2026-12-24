@@ -44,29 +44,78 @@ def clipped(atlas, p, planes):
     return w[:, :3], m, g
 
 
+EDGE = 286.                                                # dincolo de |z| = EDGE traversa continuă cu panoul lat de peste faruri
+
+
+def trimmed(atlas, p):
+    """Primitiva tăiată la |z| <= EDGE, plus ce are sub y 735 (stâlpii)."""
+    return clipped(atlas, p, [(np.array([0, 0, 1.]), EDGE), (np.array([0, 0, -1.]), EDGE)])
+
+
+def wing(side):
+    """Panoul de peste far: prag lângă radiator, bușon galben, gaură pătrată, locaș rotund cu tampon și margini îndoite."""
+    rear = ([284, 330, 344, 356, 366, 380, 435, 500, 560, 620, 684], [-1990, -1990, -1987, -1974, -1960, -1954, -1935, -1914, -1893, -1874, -1857])
+    front = ([284, 298, 345, 375, 412, 491, 578, 639, 684], [-2020, -2011, -2011, -2010, -2004, -1992, -1974, -1962, -1951])
+    crown = ([284, 292, 318, 345, 400, 520, 684], [782.6, 781, 762, 756, 754, 752, 748])
+    c, rings = np.array([-1974., 411.]), []
+    for z in np.r_[np.arange(284, 372, 2.), np.arange(372, 446, 1.5), np.arange(446, 684.1, 6)]:
+        x0, x1, y = (np.interp(z, *k) for k in (front, rear, crown))
+        t = np.linspace(0, 1, 40)
+        x = x0+(x1-x0)*t
+        h = y-np.interp(t, [0, .25, 1], [np.interp(z, [284, 330, 684], [2, 3.5, 3]), 1.6, 0])
+        r = np.hypot(x-c[0], z-c[1])
+        h -= 11*(1-ease((r-15)/11))
+        lip = [(x0-.2, h[0]-3), (x0, h[0]-1)], [(x1, h[-1]-1.5), (x1+.2, h[-1]-8)]
+        top = np.array([*lip[0], *zip(x, h), *lip[1]])
+        d = np.gradient(top, axis=0)
+        n = np.c_[-d[:, 1], d[:, 0]]/np.linalg.norm(d, axis=1)[:, None]
+        sec = np.vstack([top, (top-n*1.3)[::-1]])
+        rings.append(np.c_[sec, np.full(len(sec), z)])
+    sheet = loft(rings)
+    sheet -= cylinder((-1999, 700, 326), (-1999, 800, 326), 8, n=32)+box((-2007, 700, 341), (-1997, 800, 351))
+    sheet += rbox((-2006, 726, 328), (-1994, 754, 340), 1)                      # legătura cu stâlpul farului
+    y = np.interp(326, *crown)-3
+    grommet = turned([(-7, 5), (-7, 9), (-1.5, 9), (-1.5, 13), (.5, 13), (2.5, 11.5), (2.5, 9.5), (-3, 6.5), (-3, 5)], (-1999, y, 326), (0, 1, 0), 40)
+    screw = turned([(-3, 3), (0, 3), (0, 6.5), (1.8, 6), (2.4, 4), (2.4, .5)], (-1974, 750.6, 447), (0, 1, 0), 28)
+    y = 740.4
+    pad = turned([(0, 13.5), (2.5, 13.5), (3.5, 12), (3.5, 9), (2, 8.4), (2, 6), (6, 5.4), (6.6, 4), (6.6, .5)], (c[0], y, c[1]), (0, 1, 0), 40)
+    pad -= union([box((c[0]-20, y+1.6, c[1]-1), (c[0]+20, y+12, c[1]+1)).rotate([0, 0, 0])])
+    out = [sheet, grommet+screw, pad]
+    return out if side > 0 else [m.mirror([0, 0, 1]) for m in out]
+
+
+def ease(t):
+    t = np.clip(t, 0, 1)
+    return t*t*(3-2*t)
+
+
+def frame(atlas):
+    """1101 și 1171: rămân mijlocul și stâlpii; arcul din spatele farurilor nu există pe mașină, în locul lui este panoul lat."""
+    panel, *rest = atlas.parts(1101)
+    v, n, f = trimmed(atlas, panel)
+    wings = [wing(s) for s in (-1, 1)]
+    put(atlas, 1101, {15: [w[0] for w in wings], 211: [w[1] for w in wings], BLACK: [w[2] for w in wings]}, [atlas.primitive(15, v, n, f), *rest])
+    p = atlas.parts(1171)[0]
+    v, _, f, *_ = atlas.data_of(p)
+    c = v[f].mean(1)
+    atlas.g['meshes'][atlas.g['nodes'][1171]['mesh']]['primitives'] = [atlas.keep(p, (c[:, 1] < 742.5) & ((abs(c[:, 2]) < 350) | (abs(c[:, 2]) > 645)))]
+
+
 def crossmember(atlas):
     """Traversa se oprește înaintea radiatorului, cu buză îndoită în jos; rămâne o limbă sub încuietoare."""
     parts = [p for p in atlas.parts(1170)]
-    # Zona scoasă: x > REAR și |z| sub diagonala (REAR, 292) – (-1930, 342), fără limba de 72 mm de sub încuietoare.
     pieces = []
     paint = [p for p in parts if p['material'] == 15]
-    slope = (-1930-REAR)/50.
-    right = (np.array([1., 0, -slope]), REAR-292*slope)                            # x - slope·z <= REAR - 292·slope: dincolo de diagonală
-    left = (np.array([1., 0, slope]), REAR-292*slope)
-    neg = lambda q: (-q[0], -q[1])
     front = (np.array([1., 0, 0]), REAR)
+    ends = [(np.array([0, 0, 1.]), EDGE), (np.array([0, 0, -1.]), EDGE)]
     for p in paint:
-        pieces += [clipped(atlas, p, [front]), clipped(atlas, p, [neg(front), right]), clipped(atlas, p, [neg(front), left])]
-        pieces.append(clipped(atlas, p, [neg(front), (np.array([0, 0, 1.]), 36), (np.array([0, 0, -1.]), 36), (np.array([0, -1., 0]), -770)]))
+        pieces.append(clipped(atlas, p, [front, *ends]))
+        pieces.append(clipped(atlas, p, [(-front[0], -REAR), (np.array([0, 0, 1.]), 36), (np.array([0, 0, -1.]), 36), (np.array([0, -1., 0]), -770)]))
     pieces = [q for q in pieces if len(q[2])]
     v = np.concatenate([q[0] for q in pieces])
     n = np.concatenate([q[1] for q in pieces])
     f = np.concatenate([q[2]+k for q, k in zip(pieces, np.cumsum([0]+[len(q[0]) for q in pieces]))])
-    lip = []
-    for s in (-1, 1):
-        line = [(REAR, 36*s), (REAR, 292*s), (-1930, 342*s)]
-        for (x0, z0), (x1, z1) in zip(line, line[1:]):
-            lip.append(hull([(x+d, y, z) for x, z in ((x0, z0), (x1, z1)) for d in (-.6, .6) for y in (757, 775.5)]))
+    lip = [hull([(REAR+d, y, z*s) for z in (36, EDGE) for d in (-.6, .6) for y in (757, 775.5)]) for s in (-1, 1)]
     plate = [box((-2027, 781.2, -212), (-1999, 782, -143))]
     lines = [box((-2024+4*k, 781.9, -207), (-2023.2+4*k, 782.2, -207+w)) for k, w in enumerate((58, 40, 52, 34, 58, 46))]
     return [atlas.primitive(15, v, n, f)]+[p for p in parts if p['material'] not in (15, 161)], {15: [union(lip)], BLACK: [union(plate)], LABEL_GREY: [union(lines)]}
@@ -120,16 +169,21 @@ def clamps():
 
 
 def cable(atlas):
-    """Cablul 95 trece pe traversă, nu deasupra radiatorului."""
-    out = []
-    for p in atlas.parts(95):
-        v = atlas.data_of(p)[0].copy()
-        t = 1-np.clip((v[:, 2]-240)/80, 0, 1)
-        t = t*t*(3-2*t)*np.clip((-1900-v[:, 0])/40, 0, 1)
-        v[:, 0] -= 17*t
-        v[:, 1] += 5*t
-        out.append(atlas.place(p, v))
-    atlas.g['meshes'][atlas.g['nodes'][95]['mesh']]['primitives'] = out
+    """Cablul 95 trece pe traversă, coboară lângă capătul radiatorului și merge pe sub marginea panoului, deasupra farului, la aripă."""
+    old, out = atlas.parts(95), []
+    for p in old:
+        v, _, f, *_ = atlas.data_of(p)
+        c = v[f]
+        gone = (c[:, :, 2].max(1) > 236) & (c[:, :, 0].min(1) < -1762)
+        q = atlas.keep(p, ~gone)
+        v = atlas.data_of(q)[0].copy()
+        v[:, 1] += 5*ease((40-abs(v[:, 2]-200))/60)*(v[:, 0] < -1900)*0
+        out.append(q)
+    new = pipe(CABLE_PATH, 3, 24, 12, 4)
+    put(atlas, 95, {old[0]['material']: [new]}, out)
+
+
+CABLE_PATH = [(-1994, 787, 225), (-1994, 786.5, 262), (-1983, 788.5, 290), (-1960, 779, 324), (-1942, 756, 364), (-1927, 746, 420), (-1909, 750, 480), (-1888, 751, 540), (-1864, 744, 590), (-1830, 740, 616), (-1790, 739, 621.5), (-1745, 743, 622)]
 
 
 def update(atlas):
@@ -141,8 +195,11 @@ def update(atlas):
     put(atlas, 974, strip())
     put(atlas, 972, {SATIN: clamps()}, atlas.parts(972))
     cable(atlas)
+    frame(atlas)
     return {
-        95: 'Capătul din față al cablului trece pe traversă',
+        95: 'Cablul trece pe traversă și pe sub marginea panoului de peste far',
+        1101: 'Panou lat peste faruri, cu prag, bușon galben, gaură pătrată și locaș rotund cu tampon',
+        1171: 'Au rămas stâlpii; arcul din spatele farurilor nu există pe mașină',
         971: 'Placă de aluminiu deasupra, cu găuri și cleme la capete; miezul și bazinele sunt cele vechi',
         974: 'Cordon de cauciuc pe muchia din față a radiatorului, cu două cleme',
         1170: 'Se oprește înaintea radiatorului, cu buză îndoită; plăcuța a trecut pe partea dreaptă și nu are text',

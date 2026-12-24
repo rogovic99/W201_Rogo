@@ -115,3 +115,17 @@ def cut_start(atlas, i, keep):
         if mask.any():
             out.append(p if mask.all() else atlas.keep(p, mask))
     return out
+
+
+def tie(c1, r1, c2, r2, d, tail=1):
+    """Colier de plastic în jurul a două furtunuri paralele, cu cap și coadă scurtă."""
+    c1, c2, d = (np.asarray(q, float) for q in (c1, c2, d))
+    d = d/np.linalg.norm(d)
+    pair = lambda k, w: Manifold.batch_hull([cylinder(c-d*w, c+d*w, r+k, n=40) for c, r in ((c1, r1), (c2, r2))])
+    w = (c2-c1)/np.linalg.norm(c2-c1)
+    w -= d*(w@d)
+    side = np.cross(d, w)*tail
+    side /= np.linalg.norm(side)
+    q = c2+side*(r2+2.4)
+    head = Manifold.batch_hull([cylinder(q+w*k-d*3.6, q+w*k+d*3.6, 2.6, n=12) for k in (-3.5, 3.5)])
+    return pair(1.3, 2.3)-pair(.15, 4)+head+Manifold.batch_hull([cylinder(q+w*k+side*1-d*2, q+w*k+side*1+d*2, .8, n=8) for k in (3, 17)])
