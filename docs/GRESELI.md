@@ -1,0 +1,68 @@
+# Greșeli cunoscute
+
+Lista adună ce este scris în documentele V33–V49 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
+
+Stări: **deschis** · **reparat în Vn** · **reparat parțial** (scrie ce a rămas) · **infirmat** (o fotografie sau proprietarul arată că nu era greșeală).
+
+După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două infirmate. Lucrul la ele a scos la iveală încă nouă: patru sunt reparate, cinci sunt deschise.
+
+## Greșite ca loc
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 1 | 68, 73 | Lonjeroanele din față stau cu 40–90 mm prea în exterior, iar fața de jos este cu circa 100 mm prea jos | V48 | **reparat în V49**; cotele rămân estimate |
+| 2 | 385–394, 168, 169 | Caseta de direcție stă prea în exterior, odată cu levierul ei | V48 | **reparat parțial în V49**: mutată cu 70 mm; ochii stau încă cu 22–36 mm mai în exterior decât în fotografie, din cauza electromotorului |
+| 3 | 170–183, 1405, 1406 | Bara centrală și amortizorul de direcție sunt prea lungi, fiindcă pârghiile stau cu 70–80 mm prea în exterior | V48 | **reparat parțial în V49**: bara centrală este mai scurtă cu 140 mm; ultimii 22–36 mm depind de punctul 2 |
+| 4 | 1164–1166 | Urechile traversei și ale suporturilor din spate sunt lungite până la lonjeroanele greșite | V48 | **reparat în V49** |
+| 5 | 156 | Banda suportului barei stabilizatoare coboară pieziș; pe mașină este aproape verticală | V48 | **reparat în V49** |
+| 6 | 155 | Mijlocul barei stabilizatoare stă cu circa 40 mm prea în față, ca să ocolească baia de ulei | V48 | **reparat parțial în V49**: mutat cu 15 mm; rămân circa 25 mm, cât cere baia de ulei a dieselului |
+| 7 | 836–850 | Mânerele ușilor și locașurile lor stau cu 13–19 mm prea sus | V42 | **infirmat**: într-o fotografie laterală mânerele stau la ±8 mm de model, deci nu le-am mutat |
+
+## Formă sau mărime greșită
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 8 | 1116 | Suportul motorului are forma veche și trece la circa 1 mm de electromotor | V48 | **reparat parțial în V49**: 10 mm până la electromotor; forma rămâne estimată, fiindcă nu există fotografie cu piesa dieselului |
+| 9 | 651, 384 | Filtrul de motorină și rezervorul servodirecției sunt prea mici | V45 | **reparat în V49** |
+| 10 | 383, 1354 | Fulia pompei de servodirecție nu este destul de adâncă, iar gâtul pompei este prea scurt | V45 | **reparat în V49** |
+| 11 | 1134–1139 | Mecanismul accelerației este prea mic, iar placa lui stă pe tubul 4 | V45 | **reparat în V49** |
+| 12 | supapa EGR | Burduful este prea scurt, iar tubul prea lung | V45 | **reparat în V49** |
+| 13 | capacul de sub bord | Are circa 240 mm în adâncime; cel fotografiat este mult mai adânc | V40 | **reparat în V49**; adâncimea este estimată |
+| 14 | 486–488 | Căptușelile consolei erau cu circa 95 mm prea scurte în spate | V43 | **reparat în V49** |
+| 15 | 453, 454 | Conductele de aer de sub covor au circa 12 mm înălțime în loc de 20 | V43 | **reparat în V49** |
+| 16 | 153 | Fusta barei din spate este prea puțin înclinată, cu circa 40 mm la mijloc. Locașul roții, care o limita, s-a mutat în V48 | V42 | **reparat în V49**, cu 37 mm la mijloc |
+| 17 | 299, 307 | Montantul C nu are adâncitura cu prag de sub ochiul broaștei | V46 | **reparat în V49**; adâncimea canalului este estimată |
+
+## Lipsesc sau sunt în plus
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 18 | fără nod | Ornamentul negru al broaștei lipsește din inventar | V35 | **reparat în V49**, în nodurile broaștelor 248, 254, 260 și 265 |
+| 19 | fără nod | Lipsește bucata de baghetă cromată dintre ușa din spate și pasaj | V42 | **reparat în V49**, în nodurile 139, 140, 143 și 144 |
+| 20 | 1198 | Unitatea ABS nu are mufa și cablajul | V46 | **reparat în V49**; forma mufei și traseul sunt estimate |
+| 21 | 1072–1076 | Senzorul ABS din spate nu a fost refăcut | V48 | **reparat în V49** |
+| 22 | 12, 714 | Antena și steaua de deasupra grilei ar fi lipsit de pe mașina proprietarului | V42 | **infirmat** de proprietar: antena este pe spate, ca în model, iar steaua este ruptă și trebuie să rămână |
+| 23 | 822 | Scutul termic al galeriei nu se vede pe mașina proprietarului | V45 | **reparat în V49**: scos din model |
+
+## Găsite în timpul lucrului la V49
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 24 | 1230 | Țeava din față avea o ruptură în cotul de lângă podea, deja vizibilă în V48 | randare V49 | **reparat în V49** |
+| 25 | 486, 488 | Spuma de pe dosul căptușelilor ieșea prin mochetă în câteva locuri | randare V49 | **reparat în V49** |
+| 26 | 542 | Două plăcuțe pluteau în aer lângă tava cutiei de siguranțe | randare V49 | **reparat în V49** |
+| 27 | 299, 304, 307, 312 | Montantul C și garnitura lui intrau în colțul de jos al ușii din spate închise | control V49 | **reparat în V49** |
+| 28 | 293 | Suportul din față al diferențialului are fixare numai pe dreapta; fotografia de dedesubt arată una pe fiecare parte | V49 | deschis |
+| 29 | 654 | O piesă a filtrului de aer iese prin fața carcasei | V49 | deschis |
+| 30 | 875, 881, 887, 893 | Panourile ușilor nu ajung până la cant deasupra și sub ornamentul broaștei; în fotografii acoperă acolo tabla și garnitura | V49 | deschis |
+| 31 | 487, 489 | Șuruburile de sus ale consolei plutesc deasupra ei | randare V49, la fel în V48 | deschis |
+| 32 | 78 cu 299, 79 cu 307 | Între aripa din spate și montantul C rămâne o fantă, vizibilă cu ușa scoasă | randare V49, la fel în V48 | deschis |
+
+## Nesigure
+
+Nu sunt neapărat greșite, dar nu au o măsurătoare sau o a doua sursă.
+
+- Aproape toate cotele sunt estimate din fotografii. Puntea față are ±20 mm.
+- Lungimea de 510 mm a cutiei are o singură sursă.
+- Lățimea tunelului, raportul punții și grosimea de 22 mm a barei stabilizatoare nu sunt confirmate.
+- Traseele ascunse ale conductelor și cablurilor sunt presupuse.
