@@ -35,6 +35,7 @@ TEXT = {
     395: 'Capătul urmează pompa', 400: 'Capătul urmează rezervorul mărit', 651: 'Filtru la mărimea de catalog Mann WK 817/3 x, cu capul turnat la aceeași scară',
     821: 'Burduful supapei EGR are unsprezece cute, iar tubul drept este scurt', 1328: 'Ocolește mecanismul mărit al accelerației, cu până la 15 mm',
     1134: 'Cablu, reglaj și dop cu circa 25% mai mari', 1135: 'Placă mutată în spatele urechii de pe tubul 4, cu cadru, microîntrerupător și mufă', 1136: 'Pârghie și arc cu circa 25% mai mari',
+    289: 'Două cleme cu talpa lungită până la chiulasă, după scoaterea scutului termic',
     542: 'Fără cele două plăcuțe care pluteau lângă tavă',
     568: 'Carcasa din V48, cu bosajul și locașul senzorului ABS pe dreapta nasului',
     1072: 'Senzor pe partea dreaptă a nasului diferențialului, ca în fotografiile de dedesubt', 1073: 'Inel la locul nou al senzorului', 1074: 'Șurub de prindere și colțar cu manșon pe podea',

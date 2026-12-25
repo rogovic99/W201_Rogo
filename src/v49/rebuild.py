@@ -3,6 +3,7 @@ import csv
 import numpy as np
 from base import Atlas, BASE, OUT
 import mechanisms
+import scoase
 from compact import compact
 
 EVO = '190 E 2.5-16 Evolution I (The MB Market)'
@@ -23,6 +24,7 @@ GROUPS = [
     ('Suportul motorului', (1116,), 'EPC 24/015; brațul este estimat'),
     ('Senzorul ABS din spate', (568, *range(1072, 1077)), f'EPC 54/675, {EVO}'),
     ('Mufa unității ABS', (1196,), 'EPC 54/075; forma mufei și traseul sunt estimate'),
+    ('Clemele cablajului', (289,), 'Forma din V45; talpa ajunge la chiulasă, fiindcă scutul 822 a fost scos'),
     ('Cutia de siguranțe, tava', (542,), 'Curățare: două plăcuțe de 13 mm care pluteau lângă tavă; nu au sursă'),
     ('Baghetele cromate', (139, 140, 143, 144), f'{OWNER[0].upper()+OWNER[1:]}, {D92}'),
     ('Montantul C', (299, 307, 304, 312), f'{D92}, {EVO}'),
@@ -64,6 +66,7 @@ def build():
         header, *rows = csv.reader(source, delimiter=';')
     before = [list(r) for r in rows]
     changed = mechanisms.update(atlas)
+    rows = scoase.remove(atlas, rows)
     info = {i: g for g in GROUPS for i in g[1]}
     assert set(info) == set(changed), set(info) ^ set(changed)
 

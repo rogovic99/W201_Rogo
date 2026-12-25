@@ -41,6 +41,8 @@ for i in ids:
     o = nodes[i]
     assert len(o.data.polygons) == int(rows[i][11]), (i, len(o.data.polygons), rows[i][11])
     assert all(o.data.materials) and o.data.has_custom_normals, i
+from scoase import IDS as GONE
+assert not [n for n in bpy.data.objects.keys() for i in GONE if n.startswith(names[i][:40])], 'piesă scoasă, rămasă în scenă'
 print('OK •', len(ids), 'obiecte cu fețele din inventar')
 
 
@@ -83,7 +85,7 @@ def contacts(tris):
 NEW = {(68, 385): 'caseta stă pe lonjeron', (68, 1166): 'suportul este prins de lonjeron', (73, 1166): 'suportul este prins de lonjeron', (68, 1168): 'placa este sudată pe lonjeron', (73, 1168): 'placa este sudată pe lonjeron',
        (110, 248): 'garnitura este prinsă sub capac', (117, 254): 'garnitura este prinsă sub capac', (123, 260): 'garnitura este prinsă sub capac', (129, 265): 'garnitura este prinsă sub capac',
        (164, 287): 'cele două papuci stau pe aceeași bornă a electromotorului', (164, 616): 'papucul cablului stă pe bornă',
-       (169, 385): 'tabla este lipită de casetă', (169, 793): 'șurubul tablei intră în bloc', (384, 400): 'furtunul stă pe racordul rezervorului',
+       (169, 385): 'tabla este lipită de casetă', (169, 793): 'șurubul tablei intră în bloc', (289, 797): 'clema stă pe chiulasă', (384, 400): 'furtunul stă pe racordul rezervorului',
        (1074, 1113): 'șurubul colțarului intră în podea', (1074, 1075): 'manșonul strânge cablul', (1164, 1167): 'umărul traversei atinge domul arcului'}
 old = {frozenset(p) for p in contacts(before)}
 bad = {p: h for p, h in contacts(after).items() if frozenset(p) not in old and frozenset(p) not in {frozenset(q) for q in NEW}}

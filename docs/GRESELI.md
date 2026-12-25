@@ -2,9 +2,9 @@
 
 Lista adună ce este scris în documentele V33–V49 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
 
-Stări: **deschis** · **reparat în Vn** · **reparat parțial** (scrie ce a rămas) · **infirmat** (o fotografie arată că nu era greșeală) · **cere decizia proprietarului**.
+Stări: **deschis** · **reparat în Vn** · **reparat parțial** (scrie ce a rămas) · **infirmat** (o fotografie sau proprietarul arată că nu era greșeală).
 
-După V49, din primele 23 de puncte: 16 reparate, 4 reparate parțial, unul infirmat și două care așteaptă decizia proprietarului. Lucrul la ele a scos la iveală încă nouă: patru sunt reparate, cinci sunt deschise.
+După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două infirmate. Lucrul la ele a scos la iveală încă nouă: patru sunt reparate, cinci sunt deschise.
 
 ## Greșite ca loc
 
@@ -41,8 +41,8 @@ După V49, din primele 23 de puncte: 16 reparate, 4 reparate parțial, unul infi
 | 19 | fără nod | Lipsește bucata de baghetă cromată dintre ușa din spate și pasaj | V42 | **reparat în V49**, în nodurile 139, 140, 143 și 144 |
 | 20 | 1198 | Unitatea ABS nu are mufa și cablajul | V46 | **reparat în V49**; forma mufei și traseul sunt estimate |
 | 21 | 1072–1076 | Senzorul ABS din spate nu a fost refăcut | V48 | **reparat în V49** |
-| 22 | 12 și steaua | Antena și steaua de pe capotă lipsesc de pe mașina proprietarului, dar sunt în model | V42 | cere decizia proprietarului |
-| 23 | 822 | Scutul termic nu se vede pe mașina proprietarului | V45 | cere decizia proprietarului |
+| 22 | 12, 714 | Antena și steaua de deasupra grilei ar fi lipsit de pe mașina proprietarului | V42 | **infirmat** de proprietar: antena este pe spate, ca în model, iar steaua este ruptă și trebuie să rămână |
+| 23 | 822 | Scutul termic al galeriei nu se vede pe mașina proprietarului | V45 | **reparat în V49**: scos din model |
 
 ## Găsite în timpul lucrului la V49
 

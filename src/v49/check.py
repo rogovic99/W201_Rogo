@@ -8,6 +8,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 import rebuild  # pune căile versiunilor anterioare
+from scoase import IDS as GONE
 from base import Atlas, BASE, OUT
 
 new, old = Atlas(OUT/'W201_V49.html'), Atlas(BASE/'W201_V48.html')
@@ -17,7 +18,7 @@ with (BASE/'Geometrie_V48.csv').open(encoding='utf-8-sig', newline='') as f:
     before = {int(r[0]): r for r in list(csv.reader(f, delimiter=';'))[1:]}
 rows = {int(r[0]): r for r in rows}
 changed = {i for g in rebuild.GROUPS for i in g[1]}
-assert len(rows) == 1256 and set(rows) == set(before)
+assert len(rows) == 1255 and set(rows) == set(before)-set(GONE)
 assert {i for i, r in rows.items() if r[-1] == 'V49'} == changed
 
 
@@ -30,6 +31,26 @@ def tris(atlas, i, material=None):
     return np.concatenate([(lambda d: d[0][d[2]])(atlas.data_of(p)) for p in atlas.parts(i)
                            if material is None or p['material'] == material])
 
+
+def same(i):
+    """Nodul are aceleași date ca în V48; numai numărul plasei scade după piesa scoasă."""
+    a, b = ({k: v for k, v in x.g['nodes'][i].items() if k != 'mesh'} for x in (new, old))
+    return a == b
+
+
+# Piesele scoase lipsesc din scenă, din listă și din fișe; restul își păstrează locul și numele.
+assert {i for i, n in enumerate(new.g['nodes']) if 'mesh' in n} == set(rows)
+kids = {n['name']: n['children'] for n in new.g['nodes'] if 'children' in n}
+assert not set(GONE) & {c for k in kids.values() for c in k}
+for part in new.data['registry']:
+    cards = new.data['geo9'][part['name']]
+    ids = kids.get(part['name'])
+    if ids and len(ids) == len(part['subs']):
+        assert [s['name'] for s in part['subs']] == [rows[i][3] for i in ids] and len(cards) == len(ids), part['name']
+        for i, card in zip(ids, cards):
+            assert not card or len(card) < 4 or not card[3] or card[3] == rows[i][5], i
+assert len(kids['Motor OM602.911']) == 147 == len(next(p for p in new.data['registry'] if p['name'] == 'Motor OM602.911')['subs'])
+print('OK • scoase din model:', *GONE)
 
 # 1. Toate nodurile: indici valizi, valori finite, inventar corect; nodurile neatinse sunt identice.
 total = 0
@@ -51,7 +72,7 @@ for i, node in enumerate(new.g['nodes']):
             count += len(f)
         assert np.allclose(np.ptp(points(new, i), axis=0)[[0, 2, 1]], [float(x) for x in rows[i][8:11]], atol=.02), i
     else:
-        assert node == old.g['nodes'][i], i
+        assert same(i), i
         assert len(new.parts(i)) == len(old.parts(i)), i
         for p, q in zip(new.parts(i), old.parts(i)):
             assert p['material'] == q['material'] and p['attributes'].keys() == q['attributes'].keys(), i
@@ -64,7 +85,7 @@ for i, node in enumerate(new.g['nodes']):
     assert count == int(rows[i][11]), i
     total += count
 for i in changed:
-    assert new.g['nodes'][i] == old.g['nodes'][i] and rows[i][:5] == before[i][:5], i
+    assert same(i) and rows[i][:5] == before[i][:5], i
 print('OK •', len(rows), 'poziții •', total, 'triunghiuri •', len(rows)-len(changed), 'noduri identice cu V48')
 
 rows49 = [row for group in new.data['geo9'].values() for row in group if row and len(row) > 5 and row[4] == 49]
@@ -150,7 +171,7 @@ source = ast.parse((BASE.parent/'check.py').read_text(encoding='utf8'))
 LISTS = {n.targets[0].id: ast.literal_eval(n.value) for n in source.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') in ('TOUCH', 'CLEAR')}
 TOUCH = [p for p in LISTS['TOUCH'] if set(p) & changed]
 TOUCH += [(385, 168), (168, 68), (1164, 73), (173, 73), (172, 173), (170, 171), (170, 182), (182, 183), (180, 178), (176, 174), (393, 398), (392, 397), (394, 436), (435, 925), (156, 68), (383, 1354), (383, 395), (384, 400), (1072, 568), (1072, 1073), (1072, 1075), (1074, 1075),
-          (1074, 1113), (1196, 1198), (1196, 542), (1135, 820), (1136, 1135), (299, 263), (307, 268), (254, 881), (265, 893), (486, 771), (488, 771)]
+          (1074, 1113), (1196, 1198), (1196, 542), (289, 797), (1135, 820), (1136, 1135), (299, 263), (307, 268), (254, 881), (265, 893), (486, 771), (488, 771)]
 # Conducta de frână 475 trece pe sub capătul lonjeronului, la 3,5 mm, ca în fotografia 04_2.
 CLEAR = [t for t in LISTS['CLEAR'] if set(t[:2]) & changed and t[:2] != (475, 957)]
 CLEAR += [(475, 957, 3), (385, 613, 3), (385, 794, 3), (172, 1230, 3), (1116, 613, 9), (651, 968, 1), (651, 384, 3), (1328, 1135, 1), (1328, 1136, 1), (155, 1164, 3), (170, 1164, 3), (153, 1114, 2), (153, 1141, 2), (210, 434, 3), (210, 922, 2), (210, 917, 3), (210, 925, 3),

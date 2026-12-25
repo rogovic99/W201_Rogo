@@ -102,6 +102,12 @@ def parts():
 
 def patch(atlas):
     bellows(atlas)
+    # două cleme ale cablajului se sprijineau pe scutul termic 822, scos acum; talpa lor ajunge până la chiulasă
+    p = atlas.parts(289)[0]
+    v = atlas.data_of(p)[0]
+    foot = (np.minimum(abs(v[:, 0]+1550), abs(v[:, 0]+1290)) < 8) & (v[:, 1] > 690) & (v[:, 1] < 706) & (v[:, 2] > -187) & (v[:, 2] < -184)
+    assert foot.sum() >= 16, foot.sum()
+    atlas.parts(289)[0] = dict(p, attributes=dict(p['attributes'], POSITION=atlas.append((v+np.c_[0*v[:, :2], 6.*foot])/1000)))
     # conducta de presiune 5 trece pe lângă bucșa mărită, nu prin ea
     swap(atlas, 1328, lambda v: v+np.c_[15*ease(712, 752, v[:, 1])*(v[:, 0] > -1330), 0*v[:, 1:]])
     # două plăcuțe de 13 mm pluteau în aer lângă tava cutiei de siguranțe

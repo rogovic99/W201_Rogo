@@ -86,6 +86,15 @@ for i in ids:
     obj.data = mesh
 print('Piese actualizate:', len(ids))
 
+# Piesele scoase ies din toate scenele fișierului.
+sys.path.insert(0, str(out.parent))
+from base import Atlas, BASE
+from scoase import IDS as GONE
+v48 = Atlas(BASE/'W201_V48.html')
+for i in GONE:
+    bpy.data.objects.remove(object_for(i, v48.g['nodes'][i]['name']), do_unlink=True)
+del v48
+
 
 only = [a for a in sys.argv if a.endswith('.png')]          # opțional, doar anumite randări
 
@@ -155,7 +164,7 @@ RAILS = (68, 73, 957, 1100, 1164, 1165, 1166, 155, 156, 157, 685, 673)
 shot('374   Lonjeroanele, direcția și traversa, de dedesubt', (*RAILS, *STEER, 793, 794, 613, 1230), (-1380, 250, 0), (.02, -1, 0), 1500, 'Lonjeroane.png', 1000)
 shot('375   Caseta, pârghiile și barele', STEER, (-1250, 350, 0), (-.8, .5, .45), 1000, 'Directie.png', 900)
 shot('376   Pompa de servodirecție, rezervorul și filtrul de motorină', (383, 384, 395, 400, 651, 1354, 1355, 1356, 968), (-1770, 660, 270), (-.75, .4, .6), 420, 'Pompa.png', 1100)
-shot('377   Mecanismul accelerației și supapa EGR', (820, 821, 1134, 1135, 1136, 1137, 1328), (-1350, 760, 0), (.1, .5, 1), 420, 'Acceleratie.png', 1000)
+shot('377   Mecanismul accelerației și supapa EGR', (797, 820, 821, 1134, 1135, 1136, 1137, 1328), (-1350, 760, 0), (.1, .5, 1), 420, 'Acceleratie.png', 1000)
 shot('378   Senzorul ABS din spate', (*range(568, 576), *range(1072, 1077), 1113, 292), (1130, 380, -60), (-.5, -.35, -1), 620, 'Senzor_spate.png', 1000)
 shot('379   Unitatea ABS cu mufa ei', (1196, 1197, 1198, 542), (-1150, 760, 560), (.4, .5, -1), 520, 'Mufa_ABS.png', 1000)
 shot('380   Montantul C și ochiul broaștei', (299, 304, 263, 302, 78), (1040, 700, -790), (-1, .55, -.55), 520, 'Montant.png', 1100)
@@ -164,5 +173,6 @@ shot('382   Ornamentul broaștei, ușa din spate', (265, 893, 129, 1203), (1040,
 shot('383   Capacul de sub bord', (210, 916, 917, 920, 922, 434), (-830, 580, 380), (.55, -.6, .1), 720, 'Capac.png', 1000)
 shot('384   Căptușelile consolei și canalele de aer', (453, 454, 486, 487, 488, 489, 481, 407, 415), (-480, 360, 60), (.3, .55, 1), 1200, 'Captuseli.png', 900)
 shot('385   Bara din spate', (153, 1114, 1113, 1141), (2050, 390, 0), (.75, -.35, .8), 1500, 'Bara_spate.png', 800)
+shot('386   Galeria de evacuare, fără scutul termic', (797, 798, 820, 821, 1230, 986, 284, 289), (-1500, 720, -60), (.25, .8, -1), 900, 'Galerie.png', 1000)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V49.blend'),compress=True)

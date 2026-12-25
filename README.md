@@ -71,7 +71,7 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V48 · Piesele ascunse](docs/V48.md) reface puntea spate cu brațe, cadru și diferențial, evacuarea, scuturile termice, podeaua văzută de jos, lonjeroanele din spate, locașul roții de rezervă, conductele, frâna de mână până la saboți, rezervorul, volanta cu două mase, ambreiajul, cutia de viteze cu schimbătorul, spatele motorului, electromotorul și puntea față cu fuzete, brațe și traversă, și așază toate roțile la ET 49, după o mașină fotografiată de dedesubt, piese demontate și planșele EPC.
 
-[V49 · Greșelile din listă, reparate](docs/V49.md) mută lonjeroanele din față și direcția la locul lor, reface senzorul și mufa ABS, filtrul de motorină, pompa de servodirecție, mecanismul accelerației, montantul C, ornamentele broaștelor, bagheta cromată și piesele de sub bord și de pe tunel. Lista ține evidența a ce este reparat și ce rămâne: [GRESELI.md](docs/GRESELI.md).
+[V49 · Greșelile din listă, reparate](docs/V49.md) mută lonjeroanele din față și direcția la locul lor, reface senzorul și mufa ABS, filtrul de motorină, pompa de servodirecție, mecanismul accelerației, montantul C, ornamentele broaștelor, bagheta cromată și piesele de sub bord și de pe tunel. Scutul termic al galeriei de evacuare a fost scos la cererea proprietarului. Lista ține evidența a ce este reparat și ce rămâne: [GRESELI.md](docs/GRESELI.md).
 
 ## Colaborare
 
