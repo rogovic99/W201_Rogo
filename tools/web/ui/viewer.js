@@ -13,6 +13,7 @@ export const renders = (W.gallery || []).length;
 export const subgroup = Object.fromEntries(catalog.map(c => [c.id, c]));
 const RO = vehicle.epc_group_ro || {};
 export const systemName = g => RO[g] || RO[g.slice(0, 2)] || g.slice(3);
+export const FOV = { min: 20, max: 100, start: 32 }; // grade pe verticală; `start` e valoarea din codul compilat
 export const LIGHTS = ['Stinse', 'Poziții', 'Fază scurtă', 'Frână', 'Marșarier', 'Avarii'];
 
 let w, ui, cam, controls;
@@ -34,7 +35,7 @@ function read() {
     hidden: [...ui.hidden], groupsOff: Object.keys(ui.groups).filter(g => !ui.groups[g]),
     xray: ui.xray, hood: ui.hoodOpen, explode: Math.round(ui.explode * 100),
     section: s.on, axis: s.axis, cut: s.t, flip: s.flip, cutAt: s.on && Math.round(s.s * 1000),
-    light: w.lights.mode, studio: w.studio.on, quality: w.gfx.quality, photo: w.gfx.pt.on, samples: w.gfx.pt.max,
+    fov: Math.round(cam.fov), light: w.lights.mode, studio: w.studio.on, quality: w.gfx.quality, photo: w.gfx.pt.on, samples: w.gfx.pt.max,
     paint: $('paint').value,
   };
 }
@@ -86,6 +87,8 @@ const hood = v => { w.setHood(!!v); emit(); };
 const off = [0, 0];
 let tween = 0;
 const shift = (x, y) => { off[0] = x; off[1] = y; cam.updateProjectionMatrix(); ui.moved(); };
+/** Schimbă câmpul vizual; camera rămâne pe loc. */
+const widen = v => { cam.fov = v; cam.updateProjectionMatrix(); ui.moved(); };
 const snap = () => ({ t: controls.target.clone(), p: cam.position.clone(), o: [...off] });
 
 function free(sheet) {
@@ -263,7 +266,7 @@ export const toggleHidden = i => own(() => { ui.hidden.delete(i) || ui.hidden.ad
 export const showHidden = () => own(() => { ui.hidden.clear(); for (const g in ui.groups) ui.groups[g] = true; ui.refresh(); });
 export const toggleGroup = g => own(() => { ui.groups[g] = ui.groups[g] === false; ui.refresh(); });
 export const leaveSystem = () => own(() => { w.select(-1); ui.leaveSystem(); });
-export const reset = () => own(() => { const from = snap(); $('reset').click(); glide(from); });
+export const reset = () => own(() => { const from = snap(); widen(FOV.start); $('reset').click(); glide(from); });
 /** Pe telefon, ridică imaginea deasupra listei deschise; `part` e partea de ecran acoperită. */
 export function lift(part) {
   if (w.sel >= 0 || ui.system) return;
@@ -328,6 +331,7 @@ export const set = {
   hood: v => { auto.hood = false; hood(v); },
   xray: v => own(() => { auto.xray = false; ui.xray = v; }),
   explode: v => own(() => { ui.explode = v / 100; }),
+  fov: v => own(() => widen(v)),
   light: n => own(() => w.lights.set(n)),
   studio: v => own(() => w.studio.set(v)),
   paint: v => own(() => ui.paint(v ?? ui.defaultPaint)),

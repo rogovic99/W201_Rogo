@@ -9,7 +9,7 @@ import {
   SquareSplitHorizontal, X,
 } from 'lucide-react';
 import {
-  ANGLES, LIGHTS, PLACES, angle, canPhoto, catalog, detail, details, openEPC, openRenders, parts, renders, reset, saveGLB,
+  ANGLES, FOV, LIGHTS, PLACES, angle, canPhoto, catalog, detail, details, openEPC, openRenders, parts, renders, reset, saveGLB,
   savePNG, set, useViewer, vehicle,
 } from './viewer.js';
 
@@ -33,9 +33,9 @@ const Row = ({ label, note, ...rest }) => (
   </label>
 );
 
-function Range({ label, value, text, onChange }) {
+function Range({ label, value, text, onChange, min = 0, max = 100 }) {
   return (
-    <Slider.Root className="range" value={value} min={0} max={100} onValueChange={onChange}>
+    <Slider.Root className="range" value={value} min={min} max={max} onValueChange={onChange}>
       <div className="range-top"><span>{label}</span><output>{text}</output></div>
       <Slider.Control className="range-hit">
         <Slider.Track className="track"><Slider.Indicator className="fill" /><Slider.Thumb className="knob" aria-label={label} /></Slider.Track>
@@ -54,6 +54,7 @@ function Views({ s, close }) {
   const p = parts()[s.sel], name = s.isolated && (s.isolated === 'sub' ? p.subs[s.sub].name : p.name);
   const run = f => () => { close(); f(); };
   return <>
+    <Range label="Câmp vizual (FOV)" value={s.fov} text={s.fov + '°'} min={FOV.min} max={FOV.max} onChange={set.fov} />
     <h3>{name ? `Unghi: ${name}` : 'Unghi'}</h3>
     <div className="grid">{ANGLES.map(([t, d]) => <button key={t} onClick={run(() => angle(d))}>{t}</button>)}</div>
     <h3>Zone</h3>
