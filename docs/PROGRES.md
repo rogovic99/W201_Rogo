@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## Viewer • câmp vizual reglabil • 25 decembrie 2026
+
+Claude • claude/project-thread-o9ura3 • bază V49, fără modificări de geometrie sau ID-uri. La cererea proprietarului, meniul Vederi are un glisor „Câmp vizual (FOV)”, între 20° și 100°, pe verticală. Valoarea inițială rămâne 32°. Camera stă pe loc când se schimbă câmpul. O etichetă arată valoarea aleasă și o anulează, iar Resetează revine la 32°. Zona de umbră crește odată cu câmpul vizual, printr-o înlocuire nouă în tools/ui.py. Cod în tools/web/ui (viewer.js, Toolbar.jsx, StateChips.jsx).
+
+Au trecut tests/ui.py pe V16–V49, tests/publish.py și tests/current.py. Am verificat pagina V49 în Chromium la 1200 × 750 și 390 × 844: glisorul din tastatură și prin clic, eticheta și vederea Interior la 32° și 75°, iar la 1200 × 750 și Resetează și exteriorul la 90°. Fără test pe iPhone și fără probă în modul Fotorealist.
+
 ## Documentație • AGENTS.md și README.md aduse la V49 • 25 decembrie 2026
 
 Claude • claude/project-thread-s325ku • de la c9d2ed5 (main după integrarea V49). Niciun ID modificat; modelul și codul au rămas neschimbate. Versiunea, cifrele și căile din cele două fișiere sunt acum cele ale V49, iar regulile de lucru sunt aceleași. README.md spune și că fișierele generate de la V17 încoace nu sunt în Git. CLAUDE.md trimite acum la docs/Surse.csv pentru ID-uri, în locul inventarului V16.
