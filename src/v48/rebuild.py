@@ -1,0 +1,113 @@
+"""Reconstrucție locală din V47. Export comun pentru atlas, inventar și Blender."""
+import csv
+import numpy as np
+from base import Atlas, BASE, OUT
+import mechanisms
+from compact import compact
+
+CMP = 'classicmercedesparts.co.uk'
+EVO, DIESEL = '190 E 2.5-16 Evolution I (The MB Market)', '190 D 2.5 (The MB Market)'
+GROUPS = [
+    ('Brațele punții spate', (*range(216, 231), *range(232, 247), 1364, 1365, 1366, 1378, 1379, 1380, 1395, 1404), f'EPC 35/075, {EVO}, {CMP} 54006'),
+    ('Arcurile și amortizoarele din spate', (*range(52, 57), *range(58, 63), *range(1390, 1394), *range(1399, 1403)), f'EPC 32/105, {EVO}, {CMP} 54201'),
+    ('Frânele din spate', (*range(601, 606), *range(607, 612), *range(1367, 1373), *range(1381, 1387)), f'EPC 42/045, {EVO}; forma este cea din V47'),
+    ('Jantele din spate', (730, 731, 735, 736), 'EPC 40/015; 6J×15 H2 ET 49, wheel-size.com și classicmercedesparts.co.uk 15414'),
+    ('Cadrul auxiliar și puntea', (*range(292, 297), 568, 570, 571, 573, 579, 942, 943, 945, 946, 947, 949, 950, 952, 953, 954), f'EPC 35/045 și 35/015, {EVO}, {CMP} 54207 și 54202'),
+    ('Bara stabilizatoare din spate', (159, 160, 161), f'EPC 32/165, {EVO}, {CMP} 54210'),
+    ('Evacuarea', (1230, 1232, 1146, 1147, 1236, 1141, 1142, 1143, 1144), f'EPC 49/285 și 49/300, {EVO}, {CMP} 42843'),
+    ('Scuturile termice', (1047, 1048, 1049, 1050), f'EPC 49/300, {EVO}, {CMP} 54116, 54115 și 54227'),
+    ('Podeaua văzută de jos', (956, 957, 958, 959, 960, 961, 1191, 771, 772, 773, 777), f'EPC 61/015, {EVO}'),
+    ('Spatele caroseriei, dedesubt', (1103, 1105, 1107, 1111, 1112, 1113, 1114, 1013, 1014, 1015, 507, 508, 509), f'EPC 61/045, {EVO}'),
+    ('Conductele de sub podea', (*range(457, 466), 475, 476, 477, 478), f'EPC 47/045 și 42/090, {EVO}'),
+    ('Frâna de mână, sub podea', (663, 665, 666, 667), f'EPC 42/130, {EVO}, {CMP} 42834 și 42884'),
+    ('Rezervorul', (988, 991, 992, 995, 996, 997, 999, 1000, 1001, 1002), f'EPC 47/015, {CMP} 54014, 53987 și 54000'),
+    ('Ambreiajul și volanta', (8, 9, 10), f'EPC 25/015, {CMP} 42725 și 42754'),
+    ('Electromotorul', (613, 614, 615, 616, 617, 515, 516, 287), f'EPC 54/030, {CMP} 42928, 38898 și 43032'),
+    ('Tabla dintre motor și cutie', (828,), 'Fără fotografie sau planșă; conturul vine din flanșa clopotului'),
+]
+
+
+def narrow(atlas):
+    """Indici pe 16 biți la primitivele cu mai puțin de 65536 de vârfuri. Valorile rămân aceleași."""
+    g, done = atlas.g, {}
+    for p in (q for m in g['meshes'] for q in m['primitives']):
+        k = p['indices']
+        if g['accessors'][k]['componentType'] != 5125 or g['accessors'][p['attributes']['POSITION']]['count'] >= 65536:
+            continue
+        if k not in done:
+            values = atlas.read(k)
+            assert values.max() < 65535                           # 65535 are rol special în WebGL
+            atlas.buf.extend(b'\0'*(-len(atlas.buf) % 4))
+            raw = values.astype('<u2').tobytes()
+            g['bufferViews'].append(dict(buffer=0, byteOffset=len(atlas.buf), byteLength=len(raw), target=34963))
+            atlas.buf.extend(raw)
+            g['accessors'].append(dict(bufferView=len(g['bufferViews'])-1, count=len(values), type='SCALAR', componentType=5123))
+            done[k] = len(g['accessors'])-1
+        p['indices'] = done[k]
+
+
+def build():
+    atlas = Atlas(BASE/'W201_V47.html')
+    OUT.mkdir(exist_ok=True)
+    with (BASE/'Geometrie_V47.csv').open(encoding='utf-8-sig', newline='') as source:
+        header, *rows = csv.reader(source, delimiter=';')
+    before = [list(r) for r in rows]
+    changed = mechanisms.update(atlas)
+    info = {i: g for g in GROUPS for i in g[1]}
+    assert set(info) == set(changed), set(info) ^ set(changed)
+
+    by_id = {int(r[0]): r for r in rows}
+    members = {}
+    for i in sorted(by_id):
+        members.setdefault(by_id[i][2], []).append(i)
+    registry = {r['name']: r for r in atlas.data['registry']}
+    arrays = {}
+    for i, text in changed.items():
+        title, _, source = info[i]
+        parts = atlas.parts(i)
+        meshes = [atlas.data_of(p) for p in parts]
+        points = np.vstack([v[np.unique(f)] for v, n, f, c, t in meshes])
+        size = np.ptp(points, axis=0)[[0, 2, 1]].round(2).tolist()
+        count = sum(len(m[2]) for m in meshes)
+        row, name = by_id[i], by_id[i][2]
+        row[5:12] = [text, source, 'Cote estimate din fotografii', *size, count]
+        row[-1] = 'V48'
+        entry = [*size, text, 48, title]
+        atlas.data['geo9'][name][members[name].index(i)] = entry
+        for k, (p, (v, n, f, color, uv)) in enumerate(zip(parts, meshes)):
+            for label, a in (('v', v.astype('f4')), ('n', n.astype('f4')), ('f', f.astype('i4')), ('c', color), ('t', uv)):
+                if a is not None:
+                    arrays[f'{i}_{k}_{label}'] = a
+            arrays[f'{i}_{k}_m'] = np.array(atlas.g['materials'][p['material']]['name'])
+            if uv is not None:
+                slot = atlas.g['materials'][p['material']]['pbrMetallicRoughness']
+                assert 'baseColorTexture' in slot
+        arrays[f'{i}_name'] = np.array(atlas.g['nodes'][i]['name'])
+    for name in {by_id[i][2] for i in changed}:
+        registry[name]['faces'] = sum(int(by_id[i][11]) for i in members[name])
+    for m in atlas.g['materials']:
+        slot = m['pbrMetallicRoughness']
+        arrays['finish_'+m['name']] = np.array([slot.get('metallicFactor', 1), slot.get('roughnessFactor', 1)])
+        arrays['material_'+m['name']] = np.array(m['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1, 1]))
+    np.savez_compressed(OUT/'piese.npz', **arrays)
+    order = {i: k for k, i in enumerate(changed)}
+    with (OUT/'Geometrie_V48.csv').open('w', encoding='utf-8-sig', newline='') as target:
+        csv.writer(target, delimiter=';').writerows([header]+sorted(rows, key=lambda r: order.get(int(r[0]), 10**6)))
+
+    def swap(text, old, new):
+        assert text.count(old) == 1, (old, text.count(old))
+        return text.replace(old, new)
+    atlas.pre = swap(swap(atlas.pre, 'ATLAS 3D 47', 'ATLAS 3D 48'), 'W201 Atlas V47', 'W201 Atlas V48')
+    post = swap(atlas.post, "entry[4]===47?", "entry[4]===48?'PIESE ASCUNSE REVIZUITE ÎN V48':entry[4]===47?")
+    post = swap(post, "v[4]===47?v[5]:", "v[4]===48?v[5]:v[4]===47?'V47 · '+v[5]:")
+    post = swap(post, f'LUMINI V47 · {sum(r[-1] == "V47" for r in before)} COMPONENTE', f'DEDESUBT V48 · {len(changed)} COMPONENTE')
+    assert post.count('3[0-9]|4[0-6])/') == 2
+    atlas.post = post.replace('3[0-9]|4[0-6])/', '3[0-9]|4[0-7])/')
+    narrow(atlas)
+    freed = compact(atlas)
+    atlas.save(OUT/'W201_V48.html')
+    print('V48', len(changed), 'piese,', sum(int(r[11]) for r in rows), 'triunghiuri,', len(rows), 'poziții •', round(freed/2**20, 1), 'MB nefolosiți scoși')
+
+
+if __name__ == '__main__':
+    build()

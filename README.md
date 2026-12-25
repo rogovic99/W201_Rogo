@@ -69,6 +69,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V47 · Farurile, semnalizatoarele, masca, stopurile, lămpile de număr și claxoanele](docs/V47.md) reface lămpile cu tot cu interior, masca și baghetele ei, locașul semnalizatoarelor din aripi și claxoanele, după piese demontate, două mașini fotografiate și planșele EPC.
 
+[V48 · Piesele ascunse](docs/V48.md) reface puntea spate cu brațe, cadru și diferențial, evacuarea, scuturile termice, podeaua văzută de jos, lonjeroanele din spate, locașul roții de rezervă, conductele, frâna de mână, rezervorul, ambreiajul și electromotorul, și așază roțile din spate la ET 49, după o mașină fotografiată de dedesubt, piese demontate și planșele EPC.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
