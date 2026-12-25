@@ -2,7 +2,7 @@
 
 ## Documentație • AGENTS.md și README.md aduse la V49 • 25 decembrie 2026
 
-Claude • claude/project-thread-s325ku • de la c9d2ed5 (main după integrarea V49). Niciun ID modificat; modelul și codul au rămas neschimbate. Versiunea, cifrele și căile din cele două fișiere sunt acum cele ale V49, iar regulile de lucru sunt aceleași. README.md spune și că fișierele generate de la V17 încoace nu sunt în Git.
+Claude • claude/project-thread-s325ku • de la c9d2ed5 (main după integrarea V49). Niciun ID modificat; modelul și codul au rămas neschimbate. Versiunea, cifrele și căile din cele două fișiere sunt acum cele ale V49, iar regulile de lucru sunt aceleași. README.md spune și că fișierele generate de la V17 încoace nu sunt în Git. CLAUDE.md trimite acum la docs/Surse.csv pentru ID-uri, în locul inventarului V16.
 
 Am reconstruit V17–V49 cu tools/publish.py. Au trecut src/v49/check.py (1.255 poziții, 7.443.354 triunghiuri) și tests/current.py. Registrul atlasului are 188 de ansambluri, iar docs/Surse.csv are aceleași 1.255 de ID-uri ca inventarul. Linkurile locale din cele două fișiere duc la fișiere din depozit. Nu am rulat comenzile Blender și USDZ.
 
