@@ -70,10 +70,10 @@ rows47 = [row for group in new.data['geo9'].values() for row in group if row and
 assert len(rows47) == len(changed) and {r[5] for r in rows47} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Materialele: nouă noi, la sfârșitul listei; indici pe 32 de biți numai unde sunt necesari.
+# 2. Materialele: cele noi stau la sfârșitul listei; indici pe 32 de biți numai unde sunt necesari.
 import materials
 old_count = len(old.g['materials'])
-assert new.g['materials'][:old_count] == old.g['materials'] and len(new.g['materials']) == old_count+9 and materials.GREY == old_count
+assert new.g['materials'][:old_count] == old.g['materials'] and len(new.g['materials']) == old_count+len(materials.NEW) and materials.GREY == old_count
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():
         wide = new.g['accessors'][p['indices']]['componentType'] == 5125
@@ -91,9 +91,9 @@ def odd(atlas, p):
 
 
 # Suprafețe deschise prin natura lor (reflectoare, prisme) sau geometrie veche păstrată; restul sunt solide închise.
-OPEN = {635, 638, 639, 646, 1094, 744}
-OPEN |= {i-16 for i in (635, 638, 639, 646)} | {1087, 745}
-KEPT = {1084, 1091, 76, 77, 709, 275, 874, 427, 656, 1171, 716}
+OPEN = {635, 638, 639, 646, 1091, 1094, 744}
+OPEN |= {i-16 for i in (635, 638, 639, 646)} | {1084, 1087, 745}
+KEPT = {76, 77, 78, 79, 324, 709, 275, 874, 427, 1171, 716}
 for i in sorted(changed):
     n = sum(odd(new, p) for p in new.parts(i))
     if i not in OPEN | KEPT:
@@ -139,9 +139,14 @@ def side(atlas, i):
     return a, a[a[:, 2] > 0], a[a[:, 2] < 0]*[1, 1, -1]
 
 
-for l, r in [*((i, i-16) for i in (*range(635, 647), 647, 648, 649)), *((i, i-7) for i in range(1092, 1097)), (744, 745), (711, 712)]:
+WORDS = {635, 638, 637, 643, 644, 648, 1091, 1094}                      # au inscripții sau cifre, care rămân citibile pe ambele părți
+for l, r in [*((i, i-16) for i in (*range(635, 647), 647, 648, 649)), *((i, i-7) for i in range(1091, 1097)), (744, 745), (711, 712)]:
     a, b = points(new, l), points(new, r)*[1, 1, -1]
-    assert len(a) == len(b) and cKDTree(a).query(b)[0].max() < .01, (l, r)
+    far = np.r_[cKDTree(a).query(b)[0], cKDTree(b).query(a)[0]]
+    if l in WORDS:
+        assert np.allclose(a.min(0), b.min(0), atol=.01) and np.allclose(a.max(0), b.max(0), atol=.01) and far.max() < 12, (l, r, far.max())
+    else:
+        assert len(a) == len(b) and far.max() < .01, (l, r)
     assert a[:, 2].min() > 0, l
 for i in (426, 277):
     _, a, b = side(new, i)
@@ -195,9 +200,17 @@ for s in (1, -1):                                                        # decup
 v = side(new, 426)[1]
 assert abs(np.ptp(v[abs(v[:, 0]+2053) < 1.5][:, 1])-98) < 1, 'diametrul claxonului'
 
+# Capota: rama interioară rămâne sub tabla exterioară, iar normalele se potrivesc pe cusătura cu panoul din spate.
+import bootlid
+frame = new.data_of(new.parts(324)[1])[0]
+frame = np.unique(frame[frame[:, 0] > 2095].round(2), axis=0)
+skin = np.vstack([t[(t[:, :, 0].max(1) > 2040) & (t[:, :, 1].min(1) > 780)] for t in (new.data_of(new.parts(324)[0]), *(new.data_of(p) for p in new.parts(874) if p['material'] == 15)) for t in [t[0][t[2]]]])
+under = bootlid.depth(frame, skin)
+assert np.nanmin(under) > bootlid.GAP-.15, ('rama iese prin tablă', np.nanmin(under))
+
 # 7. Distanțe față de vecini.
 short = []
-for i, j, least in ((643, 656, 1), (637, 975, .5), (643, 975, 1), (645, 1171, .5), (643, 427, .5), (648, 1171, 3), (648, 64, 2), (637, 1101, .1), (641, 656, 3), (427, 64, 1), (427, 1171, 2), (427, 656, 3), (656, 1192, 2), (656, 1193, 2),
+for i, j, least in ((643, 656, 3), (656, 384, 3), (656, 400, 3), (427, 70, .5), (427, 1010, .3), (636, 646, .1), (636, 647, .1), (637, 975, .5), (643, 975, 1), (645, 1171, .5), (643, 427, .5), (648, 1171, 3), (648, 64, 2), (637, 1101, .1), (641, 656, 3), (427, 64, 1), (427, 1171, 2), (427, 656, 3), (656, 1192, 2), (656, 1193, 2),
                     (621, 1101, .1), (629, 1171, .5), (627, 427, .5), (632, 69, 2), (632, 1171, 3), (627, 1010, 1.5), (621, 1010, 2), (1094, 551, 5), (1087, 553, 5), (277, 551, 5), (277, 553, 5), (275, 1094, 1), (275, 1087, 1), (275, 1093, 1),
                     (275, 1086, 1), (275, 556, .5), (744, 103, .5), (745, 103, .5), (426, 1120, 3), (426, 150, 3), (710, 971, 10), (1093, 79, .2), (1086, 78, .2)):
     d = gap(i, j)

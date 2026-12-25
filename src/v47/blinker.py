@@ -89,7 +89,7 @@ def slab(c, d0, d1, step=5., ribs=False):
     return solid^up(c, 640, 830)
 
 
-DRUM = np.array([-1932., 652.])                             # centrul cupei reflectorului, văzut din lateral
+DRUM = np.array([-1956., 653.])                             # centrul cupei reflectorului, văzut din lateral
 
 
 def within(poly_, p):
@@ -132,25 +132,37 @@ def parts():
     lip = slab(contour(-3.3)-contour(1), 12, 15, 5)
     tray = slab(contour(3), 13, 15, 8)+slab(contour(3)-contour(5), 12, 24, 8)
     q, g = at(DRUM[0], DRUM[1], 14.)
-    ax = np.array([.62, 0, -.785])                          # spre spate și spre interior, pe lângă carcasa farului
+    ax = np.array([.2, 0, -.98])                          # fața cupei privește spre mijlocul mașinii și puțin spre spate
     ax /= np.linalg.norm(ax)
-    drum = turned([(0, 42), (6, 42), (24, 39), (29, 36.5), (31, 33.5), (31, .5)], q, ax, 56)
-    hollow = turned([(-20, 40), (6, 40), (22, 37.4), (27, 35), (29, 32), (29, .5)], q, ax, 56)
-    centre = q+ax*18
-    back = np.array([1., 0, 0])
-    neck = cylinder(centre, centre+back*58, 16.5, 15.5, 40)
-    tray = tray-turned([(-30, 40.5), (30, 40.5)], q, ax, 56)+(drum-hollow)+(neck-cylinder(centre-back*5, centre+back*62, 14, n=36)-hollow)
+    top = 19.                                               # cât iese cupa în spatele tăvii; farul vecin nu lasă mai mult
+    drum = turned([(-20, 50), (3, 49.5), (12, 48), (17, 46.6), (top, 44.4), (top, .5)], q, ax, 56)
+    hollow = turned([(-30, 48), (3, 47.6), (11, 46.2), (15.5, 44.8), (top-2, 43), (top-2, .5)], q, ax, 56)
+    back = np.array([1., 0, .05])                          # tubul becului iese de sub marginea cupei, pe lângă tavă
+    back /= np.linalg.norm(back)
+    centre = q-ax*4+back*4
+    neck = cylinder(centre+back*30, centre+back*64, 15.6, 16.6, 40)
+    behind = slab(contour(4), 13, 52, 8)                    # nimic nu iese în fața tăvii
+    tray = tray-turned([(-30, 48.6), (30, 48.6)], q, ax, 56)+((drum-hollow)^behind)+(neck-cylinder(centre-back*5, centre+back*68, 14, n=36)-hollow)
     # cupa se continuă drept spre far, cu fața la nivelul capacului; lângă rost stau două plăcuțe drepte (33678, imaginea 6)
     w = np.cross([0, 1., 0], ax)
     w /= np.linalg.norm(w)
     spot_ = lambda i, y, k: q+w*i+ax*k+[0, y-q[1], 0]
     block = lambda i, y0, y1, k0, k1, cut: hull([spot_(a, y, k) for a in i for y, k in ((y0, k0[0]), (y1, k0[1]), (y0+cut, k1), (y1-cut, k1))])
-    inside = block((-4, 80), 616, 686, (-30, -20), 29, 4)^box((-2060, 540, 696.6), (-1800, 800, 800))
-    tray = tray-inside+(block((0, 70), 614, 688, (-7, 6), 31, 4)-inside-hollow)
-    tray += block((16, 70), 696, 726, (10, 15), 24, .5)+block((26, 70), 584, 607, (-10, -7), 16, .5)
+    inside = block((-4, 80), 613, 692, (-34, -28), top-2, 4)^box((-2060, 540, 696.6), (-1800, 800, 800))
+    shut = hollow^box((-2060, 540, 696.6), (-1800, 800, 800))     # peretele dinspre far rămâne întreg și în dreptul cupei
+    tray = tray-(inside^slab(contour(5), 0, 52, 8))+((block((0, 70), 611, 694, (-34, -28), top, 4)-inside-shut)^behind)
+    tray += (block((-7, 60), 575, 602, (-32, -30), 8, .5))^behind
+    tray += slab(contour(3)-contour(8.5), 13, 15, 8)-shut   # rama plată din jurul cupei
+    pad = contour(5)^CrossSection([[(-2020, 704), (-1912, 704), (-1917, 731), (-2020, 731)]])
+    tray += slab(pad, 13, 21, 6)                           # plăcuța de sus, paralelă cu tava
+    glue = slab(contour(.8)-contour(2.9), 12.2, 15, 6)       # cordonul bej dintre dispersor și tavă
     away = box((-2060, 540, 600), (-1800, 800, 694.5))     # nu trece de farul vecin
     tray -= away
-    end = centre+back*54
+    # peretele dinspre far închide tava până la dispersor, cu cordonul bej lângă el
+    wall = lambda d0, d1: slab(contour(1.2), d0, d1, 5)^box((-2060, 540, 694.5), (-1800, 800, 696.2))
+    tray += wall(5.4, 15)
+    glue += wall(2.8, 5.4)
+    end = centre+back*60
     holder = cylinder(end, end+back*9, 18.5, n=40)
     for t in np.radians((20, 110, 200, 290)):
         r = np.array([0, np.sin(t), np.cos(t)])
@@ -170,14 +182,25 @@ def parts():
     wheel = turned([(8, 17), (8.8, 18), (13.2, 18), (14, 17), (14, 5)], a1, inward, 48)-union([cylinder(a1+inward*7+[11*np.cos(t), 11*np.sin(t), 0], a1+inward*15+[11*np.cos(t), 11*np.sin(t), 0], 2.4, n=12) for t in np.radians((30, 150, 270))])
     wheel += union([cylinder(a1+inward*8.6+[18*np.cos(t), 18*np.sin(t), 0], a1+inward*13.4+[18*np.cos(t), 18*np.sin(t), 0], .7, n=6) for t in np.linspace(0, 2*np.pi, 40, endpoint=False)])
     button = turned([(15, 9), (17, 13.5), (29, 14.5), (31, 13), (31, 4)], a1, inward, 48)
-    face = q+ax*31.4+np.array([-.785, 0, -.62])*15
+    face = q+ax*(top+.4)-w*16
     e = np.cross(ax, w)
-    label = hull([face+w*i+e*j+ax*k for i in (-12, 12) for j in (-16, 16) for k in (-.6, .1)])
-    m = lambda i, j: frame(face+w*i+e*j+ax*.1, w, e)
-    ink = letters('BOSCH', m(-9, 11.5), 4, .15, .22)+letters('L', m(2, -2), 9.5, .15, .28)+letters('1 305 232 034', m(-11.5, 8), 2.2, .15, .15)
-    return {646: {ORANGE: [rim, dark], PRISM: [light], TINT: [lens_]},
-            647: {RUBBER: [groove+lip]},
-            648: {MIRROR: [tray], WHITE: [arm], CREAM: [holder, wheel], 155: [button], 21: [union(pins), stud], 91: [bulb[0]], 92: [bulb[1]], LABELY: [label], INK: [ink]}}
+    # eticheta galbenă de 33 × 41 mm, cu textul din fotografia 7; din spate, w este spre dreapta
+    label = hull([face+w*i+e*j+ax*k for i in (-16.5, 16.5) for j in (-20.5, 20.5) for k in (-.6, .1)])
+    turn = HAND[0]
+    ink, pale = [], []
+    for text, u, v, size, width, where in (('BOSCH', 0, 16, 3.4, .24, ink), ('1 305 232 034' if turn > 0 else '', 0, 12.6, 2.4, .12, pale), ('L' if turn > 0 else 'R', 5.5, -1.5, 10.5, .26, pale),
+                                           ('081', -11, .5, 2.4, .12, pale), ('752', -11, -3, 2.4, .12, pale), ('W 201', 6.5, -6, 2.4, .12, pale), ('P25-1', 6.5, -10, 2.4, .12, pale),
+                                           ('000 820 5521' if turn > 0 else '000 820 5621', 0, -15, 2.4, .12, pale), ('Made in Germany', 0, -18.6, 2.2, .16, ink)):
+        if text:
+            size_ = size*min(1, 30/(size*.86*len(text)))
+            where.append(words(text, size, width, .86*size_/size).transform(np.c_[w*turn, e, ax, face+w*u*turn+e*v+ax*.05]))
+    ink, pale = union(ink), union(pale)
+    # colțul de sus dinspre far face loc garniturii 636
+    corner = bent(body([(-4, outline(3.1, 12)), (34, outline(3.1, 12))]), 4)^box((-2060, 727, 685), (-1900, 760, 705))
+    tray, glue = tray-corner, glue-corner
+    return {646: {ORANGE: [rim-corner, dark], PRISM: [light], TINT: [lens_-corner]},
+            647: {RUBBER: [groove+lip-corner]},
+            648: {MIRROR: [tray], WHITE: [arm], CREAM: [holder, wheel, glue], 155: [button], 21: [union(pins), stud], 91: [bulb[0]], 92: [bulb[1]], LABELY: [label], INK: [ink], AMBERDARK: [pale]}}
 
 
 LABELY = 226

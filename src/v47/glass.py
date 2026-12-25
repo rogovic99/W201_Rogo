@@ -13,6 +13,42 @@ INNER = 346.5, 363.5                                       # muchia dinspre gril
 WALL = 640.                                                # dincolo de z = WALL peretele din spate rămâne paralel cu sticla
 
 
+# 1 pentru piesa din stânga; -1 cât se construiește cea care va fi oglindită, ca inscripțiile ei să rămână citibile
+HAND = [1]
+straight = letters
+GLYPHS = {'F': [[(.56, 1), (0, 1), (0, 0)], [(0, .53), (.46, .53)]], 'T': [[(0, 1), (.6, 1)], [(.3, 1), (.3, 0)]],
+          'P': [[(0, 0), (0, 1), (.42, 1), (.57, .87), (.57, .6), (.42, .48), (0, .48)]],
+          'W': [[(0, 1), (.15, 0), (.32, .7), (.49, 0), (.64, 1)]],
+          'e': [[(.02, .36), (.52, .36), (.52, .5), (.4, .66), (.14, .66), (0, .5), (0, .16), (.14, 0), (.4, 0), (.5, .1)]],
+          'a': [[(.5, .66), (.5, 0)], [(.5, .5), (.38, .66), (.12, .66), (0, .5), (0, .16), (.12, 0), (.38, 0), (.5, .16)]],
+          '<': [[(1.7, .2), (0, .2)], [(.45, .5), (0, .2), (.45, -.1)]], '+': [[(0, .5), (1, .5)], [(.5, 0), (.5, 1)]],
+          'd': [[(.5, 1), (.5, 0)], [(.5, .5), (.38, .66), (.12, .66), (0, .5), (0, .16), (.12, 0), (.38, 0), (.5, .16)]],
+          'y': [[(0, .66), (.27, 0)], [(.54, .66), (.18, -.26), (0, -.26)]],
+          'm': [[(0, 0), (0, .66)], [(0, .5), (.12, .66), (.24, .66), (.33, .52), (.33, 0)], [(.33, .5), (.45, .66), (.57, .66), (.66, .52), (.66, 0)]]}
+
+
+def letters(text, matrix, size, depth=.8, width=.13):
+    """Literele din bay.py; pe piesa oglindită textul este întors în jurul mijlocului său."""
+    m = np.array(matrix, float)
+    if HAND[0] < 0:
+        span = sum(dict(i=.3, l=.4, r=.58, n=.7, g=.7).get(c, .82) for c in text)-.22
+        m[:, 3] += m[:, 0]*span*size
+        m[:, 0] *= -1
+    return straight(text, m, size, depth, width)
+
+
+def words(text, size, width=.13, step=.86):
+    """Text drept, centrat, în planul (u, v), cu relief pe w."""
+    out, x = [], 0
+    for c in text:
+        if c in GLYPHS:
+            out += [band([((x+a)*size, b*size) for a, b in line], width*size/2, 0, .3) for line in GLYPHS[c]]
+        elif c != ' ':
+            out.append(straight(c, [[1, 0, 0, x*size], [0, 1, 0, 0], [0, 0, 1, 0]], size, .3, width))
+        x += dict([('<', 2.), ('I', .4)]).get(c, step)
+    return union(out).translate([-(x-step+.6)*size/2, 0, 0])
+
+
 def slope(z, y):
     """Abaterea sticlei pe X față de punctul (z, 650)."""
     return .2622*(np.asarray(y, float)-650)

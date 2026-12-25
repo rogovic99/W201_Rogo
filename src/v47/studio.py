@@ -169,5 +169,7 @@ shot('344   Fișa și cablajul stopului', (*STOP, 275, 277, 1109, 79), (2070, 67
 shot('345   Lampa de număr', (744,), (2136, 768, 200), (.4, 1, .55), 125, 'Lampa_numar.png', 900)
 shot('346   Lampa de număr, montată', (744, 745, 874, 103), (2150, 750, 150), (.75, -.9, 0), 480, 'Lampa_numar_montata.png', 900)
 shot('347   Claxonul', (426,), (-2038, 450, 385), (1, .3, .2), 190, 'Claxon.png', 1000)
+shot('348   Spatele, cu capota și stopurile', (324, 322, 874, 78, 79, 556, 744, 745, 1109, 1223, *range(1084, 1090), *range(1091, 1097), 550, 551, 552, 553), (2100, 760, 0), (1, .25, 0), 1720, 'Spate.png', 700)
+shot('349   Tubul de admisie, lângă far', (*HEAD, 646, 647, 648, 649, 709, 710, 1171, 1101, 427, 384, 400, 651, 653, 654, 655, 656, 658, 971, 975, 1192, 1193, 1194, 1195, 77, 64), (-1800, 660, 380), (-.55, 1, .35), 900, 'Admisie.png', 1000)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V47.blend'),compress=True)

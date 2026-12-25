@@ -17,7 +17,9 @@ GROUPS = [
     ('Fișele și cablajul stopurilor', (277, 275), f'EPC 82/225, {CMP} 53876; traseu estimat'),
     ('Lămpile de număr', (744, 745, 874), f'EPC 82/225, {CMP} 54169 și 25353'),
     ('Claxoanele', (426,), f'{CMP} 54100'),
-    ('Vecinii farurilor', (427, 656, 1171), 'Forma din V46, ajustată după adâncimea farului; legătura claxoanelor estimată'),
+    ('Vecinii farurilor', (427, 1171), 'Forma din V46, ajustată după adâncimea farului; legătura claxoanelor estimată'),
+    ('Tubul de admisie', (656,), 'Fotografiile compartimentului motor trimise de proprietar; traseul din spatele farului este estimat'),
+    ('Colțurile din spate ale capotei portbagajului', (324, 78, 79), f'Forma din V46, corectată la margine; {ANGLIA}'),
 ]
 
 
