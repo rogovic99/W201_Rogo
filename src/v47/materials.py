@@ -27,8 +27,9 @@ NEW = [material('Plastic gri verzui (carcasă Bosch)', (.205, .213, .182), 0, .5
        material('Gri transparent (muchii de prismă)', (.2, .215, .225), .05, .2),
        material('Strat incolor transparent', (.8, .83, .85), 0, .06, .16),
        material('Aluminizare mată (interior stop)', (.36, .355, .34), .6, .42),
-       material('Izolație maro (fire far)', (.2, .075, .026), 0, .42)]
-GREY, FLUTE, AMBERLAC, CLEAR, INK, GROOVE, TINT, RED, REFLEX, REDDARK, REDSKIN, REDMARK, AMBER, AMBERDARK, AMBERSKIN, AMBERMARK, PEARL, PEARLDARK, CLEARSKIN, DULL, BROWN = range(251, 251+len(NEW))
+       material('Izolație maro (fire far)', (.2, .075, .026), 0, .42),
+       material('Text ocru (etichetă semnalizator)', (.38, .25, .012), 0, .45)]
+GREY, FLUTE, AMBERLAC, CLEAR, INK, GROOVE, TINT, RED, REFLEX, REDDARK, REDSKIN, REDMARK, AMBER, AMBERDARK, AMBERSKIN, AMBERMARK, PEARL, PEARLDARK, CLEARSKIN, DULL, BROWN, OCHRE = range(251, 251+len(NEW))
 
 
 def add(atlas):

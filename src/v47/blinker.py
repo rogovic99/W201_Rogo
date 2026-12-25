@@ -148,11 +148,11 @@ def parts():
     w /= np.linalg.norm(w)
     spot_ = lambda i, y, k: q+w*i+ax*k+[0, y-q[1], 0]
     block = lambda i, y0, y1, k0, k1, cut: hull([spot_(a, y, k) for a in i for y, k in ((y0, k0[0]), (y1, k0[1]), (y0+cut, k1), (y1-cut, k1))])
-    inside = block((-4, 80), 613, 692, (-34, -28), top-2, 4)^box((-2060, 540, 696.6), (-1800, 800, 800))
+    inside = block((0, 112), q[1]-47, q[1]+47, (-34, -28), top-2, 4.6)^box((-2060, 540, 696.6), (-1800, 800, 800))
     shut = hollow^box((-2060, 540, 696.6), (-1800, 800, 800))     # peretele dinspre far rămâne întreg și în dreptul cupei
-    tray = tray-(inside^slab(contour(5), 0, 52, 8))+((block((0, 70), 611, 694, (-34, -28), top, 4)-inside-shut)^behind)
+    tray = tray-(inside^slab(contour(5), 0, 52, 8))+((block((0, 108), q[1]-49, q[1]+49, (-34, -28), top, 4.6)-inside-shut)^slab(contour(1), 13, 52, 8))
     tray += (block((-7, 60), 575, 602, (-32, -30), 8, .5))^behind
-    tray += slab(contour(3)-contour(8.5), 13, 15, 8)-shut   # rama plată din jurul cupei
+    tray += slab(contour(3), 13, 15, 8)-inside-hollow   # rama plată din jurul cupei
     pad = contour(5)^CrossSection([[(-2020, 704), (-1912, 704), (-1917, 731), (-2020, 731)]])
     tray += slab(pad, 13, 21, 6)                           # plăcuța de sus, paralelă cu tava
     glue = slab(contour(.8)-contour(2.9), 12.2, 15, 6)       # cordonul bej dintre dispersor și tavă
@@ -162,6 +162,7 @@ def parts():
     wall = lambda d0, d1: slab(contour(1.2), d0, d1, 5)^box((-2060, 540, 694.5), (-1800, 800, 696.2))
     tray += wall(5.4, 15)
     glue += wall(2.8, 5.4)
+    tray += slab(contour(1.2), 12.6, 15.2, 5)^box((-2060, q[1]-49, 694.5), (-1800, q[1]+49, 705))  # treapta dintre fața cupei și perete
     end = centre+back*60
     holder = cylinder(end, end+back*9, 18.5, n=40)
     for t in np.radians((20, 110, 200, 290)):
@@ -185,7 +186,7 @@ def parts():
     face = q+ax*(top+.4)-w*16
     e = np.cross(ax, w)
     # eticheta galbenă de 33 × 41 mm, cu textul din fotografia 7; din spate, w este spre dreapta
-    label = hull([face+w*i+e*j+ax*k for i in (-16.5, 16.5) for j in (-20.5, 20.5) for k in (-.6, .1)])
+    label = hull([face+w*(i+2.5*np.cos(t))+e*(j+2.5*np.sin(t))+ax*k for i in (-14, 14) for j in (-18, 18) for k in (-.6, .1) for t in np.linspace(0, 2*np.pi, 24, endpoint=False)])
     turn = HAND[0]
     ink, pale = [], []
     for text, u, v, size, width, where in (('BOSCH', 0, 16, 3.4, .24, ink), ('1 305 232 034' if turn > 0 else '', 0, 12.6, 2.4, .12, pale), ('L' if turn > 0 else 'R', 5.5, -1.5, 10.5, .26, pale),
@@ -200,7 +201,7 @@ def parts():
     tray, glue = tray-corner, glue-corner
     return {646: {ORANGE: [rim-corner, dark], PRISM: [light], TINT: [lens_-corner]},
             647: {RUBBER: [groove+lip-corner]},
-            648: {MIRROR: [tray], WHITE: [arm], CREAM: [holder, wheel, glue], 155: [button], 21: [union(pins), stud], 91: [bulb[0]], 92: [bulb[1]], LABELY: [label], INK: [ink], AMBERDARK: [pale]}}
+            648: {MIRROR: [tray], WHITE: [arm], CREAM: [holder, wheel, glue], 155: [button], 21: [union(pins), stud], 91: [bulb[0]], 92: [bulb[1]], LABELY: [label], INK: [ink], OCHRE: [pale]}}
 
 
 LABELY = 226
