@@ -1,51 +1,18 @@
-"""Volanta, discul, placa de presiune și electromotorul, plus locașul electromotorului din clopotul cutiei. EPC 25/015 și 54/030.
+"""Volanta cu masă dublă, discul, placa de presiune și electromotorul. EPC 25/015, 26/517 și 54/030.
 
-Clopotul 717.412 fotografiat din față (classicmercedesparts.co.uk 43032) are locașul electromotorului pe stânga mașinii, aproape la nivelul
-arborelui cotit. În V8 electromotorul stătea cu 97 mm mai jos și la 210 mm de arbore, deci pinionul nu ajungea la coroană. Acum pinionul
-și coroana sunt la distanța de angrenare, iar solenoidul stă deasupra, ca pe 42928. Cotele sunt estimate din fotografii.
-"""
+Volanta urmează secțiunea P03-0129-15 din manualul 602 (03-410): din 09/88 motorul 602.91 cu cutie manuală are volantă cu masă dublă.
+Scara secțiunii vine din coroană, 144 de dinți la modulul 25,4/12; flanșa arborelui iese atunci de 93 mm, cât simeringul din spate.
+Pinionul și coroana stau la distanța de angrenare, iar electromotorul la mijlocul urechilor din flanșa blocului. Reperele sunt în flansa.py."""
 from kit import *
 from conducte import BLACKPL
+from flansa import *
 
-SHAFT = A(0, 398.6, 0)                                      # axa cutiei de viteze la gura clopotului
-TILT = np.radians(2.8)                                     # cutia coboară spre spate, ca arborele primar 528
-MOUTH = A(-1202, 398.6, 0)
-TURN = np.array([[np.cos(TILT), np.sin(TILT), 0], [-np.sin(TILT), np.cos(TILT), 0], [0, 0, 1]])
-C = A(0, 396., 175.6)                                      # axa electromotorului
-S = A(0, 451., 204.6)                                      # axa solenoidului
-EAR = ((-7, 62), (7, -62))                               # urechile, Z și Y față de axă
-TEETH = 134
-
-
-def lean(q):
-    """Trece un corp sau un punct din reperul cutiei în cel al mașinii."""
-    if isinstance(q, Manifold):
-        return q.transform(np.c_[TURN, MOUTH-TURN@MOUTH])
-    if isinstance(q, tuple) and len(q) == 3 and np.ndim(q[0]) == 2:
-        return ((q[0]-MOUTH)@TURN.T+MOUTH, q[1]@TURN.T, q[2])
-    return TURN@(np.asarray(q, float)-MOUTH)+MOUTH
-
-
-def across(cs, x0, x1, c=(0, 0, 0)):
-    """Contur (Z, Y) extrudat de-a lungul axei X."""
-    return cs.extrude(x1-x0).transform([[0, 0, 1, x0], [0, 1, 0, c[1]], [1, 0, 0, c[2]]])
-
-
-def rod(x0, x1, r, c=C, r1=None, n=48):
-    return cylinder([x0, c[1], c[2]], [x1, c[1], c[2]], r, r if r1 is None else r1, n)
-
-
-def round_(profile, c, n=96):
-    if profile[0][1] == 0 or profile[-1][1] == 0:
-        return turned(profile, [0, c[1], c[2]], [1, 0, 0], n)
-    t = np.linspace(0, 2*np.pi, n, endpoint=False)         # inel: profilul se închide pe el însuși
-    rings = [np.array([(x, c[1]+r*np.cos(q), c[2]+r*np.sin(q)) for x, r in profile]) for q in t]
-    s = loft(rings, closed=True)
-    return s if s.volume() > 0 else loft(rings[::-1], closed=True)
-
-
-def polar(r, q):
-    return r*np.sin(q), r*np.cos(q)                         # Z, Y
+S = C+A(0, 58.1, 22.3)                                     # axa solenoidului, din 42928
+EAR = tuple((float(STUD[k][2]-C[2]), float(STUD[k][1]-C[1])) for k in ('H4', 'H5'))
+TEETH = 144
+MODULE = 25.4/12
+TIP = (TEETH+2)*MODULE/2                                   # 154,5 mm
+F = CRANK_FACE
 
 
 def spur(tip, root, teeth):
@@ -59,87 +26,123 @@ def spur(tip, root, teeth):
 
 
 def flywheel():
-    s = round_([(-1202, 17), (-1202, 58), (-1196, 62), (-1196, 92), (-1200, 96), (-1200, 141), (-1188, 141), (-1188, 150), (-1157, 150), (-1157, 141), (-1161, 139),
-                (-1161, 121), (-1170, 119), (-1170, 70), (-1178, 66), (-1178, 60), (-1184, 56), (-1184, 17)], SHAFT, 144)
+    at = lambda q: [(F+x, r) for x, r in q]
+    primary = round_(at([(0, 24), (0, 102.5), (5, 103), (5, 136), (11.7, 137.4), (25, 137.4), (25, 143.6), (37.5, 143.6), (37.5, 137.5), (34.5, 135.5), (16, 133.7), (14.3, 131),
+                         (14.3, 113), (12, 111), (12, 99), (7.7, 97), (7.7, 49), (12, 46.2), (41.3, 46.2), (41.3, 28), (31.4, 27), (31.4, 24)]), n=144)
+    for k in range(3):                                      # ferestrele rotunde din masa primară
+        z, y = polar(69, 2*np.pi*k/3)
+        primary -= rod(F-5, F+12, 7.5, SHAFT+[0, y, z], n=28)
+    secondary = round_(at([(43.6, 47.6), (43.6, 122.3), (62.6, 122.3), (62.6, 140), (69.9, 141.5), (69.9, 146.6), (53.4, 146.6), (47, 137), (43, 134), (34.7, 134), (34.7, 104),
+                           (31.5, 100), (31.5, 74), (19.5, 65), (19.5, 58.2), (41.3, 58.2), (41.3, 47.6)]), n=144)
     heads = []
-    for k in range(8):
-        z, y = polar(37, 2*np.pi*k/8+.2)
-        s -= rod(-1210, -1180, 5.6, SHAFT+[0, y, z], n=20)
-        heads.append(bolt([-1184, SHAFT[1]+y, z], [1, 0, 0], 16, 6, 0, 0, 0))
+    for k in range(8):                                      # M10×1×57, opt bucăți
+        z, y = polar(36, 2*np.pi*k/8+.2)
+        primary -= rod(F-5, F+50, 5.4, SHAFT+[0, y, z], n=20)
+        c = SHAFT+[0, y, z]
+        heads.append(rod(F-1, F+43, 5, c, n=20)+rod(F+41.3, F+46, 8.6, c, n=28)+across(spur(6.6, 5.8, 12), F+45.5, F+54.7, c)-rod(F+48, F+60, 3.4, c, n=16))
     for k in range(6):
-        z, y = polar(123, 2*np.pi*k/6+.26)
-        s -= rod(-1175, -1150, 4, SHAFT+[0, y, z], n=16)
-    ring = across(spur(158.4, 153.4, TEETH)-disc((0, 0), 141, 96), -1199.6, -1189, SHAFT)
-    return {8: {3: [s], RUST: [round_([(-1171, 72), (-1169.6, 74), (-1169.6, 116), (-1171, 118)], SHAFT)], 10: [ring], STEEL: heads}}
+        z, y = polar(131, 2*np.pi*k/6+.26)
+        secondary -= rod(F+52, F+75, 4, SHAFT+[0, y, z], n=16)
+    for k in range(9):                                      # niturile masei secundare
+        z, y = polar(69.7, 2*np.pi*k/9+.2)
+        heads.append(rod(F+41, F+44.6, 4.2, SHAFT+[0, y, z], n=16))
+    for k in range(12):                                     # bolțurile distanțiere ale masei primare
+        z, y = polar(119.5, 2*np.pi*k/12+.1)
+        heads.append(rod(F+2.5, F+14.5, 4.4, SHAFT+[0, y, z], n=16))
+    plates = [round_(at([(x, 60), (x, 128), (x+2.4, 128), (x+2.4, 60)])) for x in (16.4, 28)]+[round_(at([(21.2, 74), (21.2, 131), (25.6, 131), (25.6, 74)]))]
+    springs = []
+    for k in range(6):                                      # arcurile amortizorului de torsiune
+        q = 2*np.pi*k/6
+        z, y = polar(88, q)
+        t, m = A(0, -np.sin(q), np.cos(q)), A(F+23.4, AXIS+y, z)
+        window = cylinder(m-t*22, m+t*22, 8.6, n=20)
+        plates = [p-window for p in plates]
+        springs.append(coil(m-t*21, m+t*21, 6.3, 1.6, 6, 10, 8))
+    bearing = [round_(at([(20.5, 46.4), (20.5, 50), (40.5, 50), (40.5, 46.4)])), round_(at([(20.5, 54.4), (20.5, 58), (40.5, 58), (40.5, 54.4)])),
+               round_(at([(19.8, 8.15), (19.8, 11), (31, 11), (31, 8.15)]), n=48), round_(at([(19.8, 14.6), (19.8, 23.9), (31, 23.9), (31, 14.6)]), n=64)]
+    for r, n, x, b in ((52.2, 24, 25.5, 3.4), (52.2, 24, 35.5, 3.4), (12.8, 9, 25.4, 2.9)):
+        for k in range(n):
+            z, y = polar(r, 2*np.pi*k/n)
+            bearing.append(Manifold.sphere(b, 12).translate([F+x, AXIS+y, z]))
+    ring = across(spur(TIP, TIP-2.25*MODULE, TEETH)-disc((0, 0), 137.5, 144), F+11.7, F+24.2, SHAFT)
+    return {8: {3: [primary, *plates], 28: [secondary], 10: [ring, *springs], STEEL: heads, 17: bearing}}
 
 
 def friction():
+    a, b = F+43.8, F+52.2                                   # fețele garniturilor
     lining = []
-    for x in (-1169.4, -1164.4):
-        s = round_([(x, 75), (x, 114), (x+3.4, 114), (x+3.4, 75)], SHAFT)
+    for x in (a, b-3.4):
+        s = round_([(x, 75), (x, 114), (x+3.4, 114), (x+3.4, 75)])
         for k in range(20):
             z, y = polar(1, 2*np.pi*k/20)
-            face = x if x < -1168 else x+3.4
+            face = x if x == a else x+3.4
             s -= Manifold.batch_hull([rod(face-.7, face+.7, .9, SHAFT+[0, y*r, z*r], n=8) for r in (70, 118)])
         lining.append(s)
-    wave = round_([(-1166, 60), (-1166, 112), (-1164.4, 112), (-1164.4, 60)], SHAFT)
-    hub = round_([(-1168, 40), (-1168, 66), (-1166, 66), (-1166, 40)], SHAFT)+round_([(-1162, 36), (-1162, 66), (-1160, 66), (-1160, 36)], SHAFT)
-    core = across(disc((0, 0), 19, 40)-spur(15.2, 13, 10), -1172, -1150, SHAFT)+round_([(-1166, 18), (-1166, 60), (-1162, 60), (-1162, 18)], SHAFT)
+    m = F+63.2                                              # butucul stă în spatele capetelor de șurub ale volantei, deci discul este bombat
+    wave = round_([(a+3.4, 73), (a+3.4, 112), (a+5, 112), (a+5, 73.6), (m-1.2, 67), (m-1.2, 56), (m-2.8, 56), (m-2.8, 66)])
+    hub = round_([(m-4, 40), (m-4, 66), (m-2.6, 66), (m-2.6, 40)])+round_([(m+2, 36), (m+2, 66), (m+3.6, 66), (m+3.6, 36)])
+    core = across(disc((0, 0), 19, 48)-spur(15, 13.8, 26), m-8, m+14, SHAFT)+round_([(m-1.8, 18), (m-1.8, 60), (m+1.8, 60), (m+1.8, 18)])
     springs = []
     for k in range(6):
         q = 2*np.pi*k/6
         z, y = polar(50, q)
-        t = A(0, -np.sin(q), np.cos(q))
-        m = A(-1164, SHAFT[1]+y, z)
-        window = Manifold.batch_hull([cylinder(m-t*13, m+t*13, 7.2, n=16)])
-        hub, core = hub-window, core-window
-        springs.append(coil(m-t*12, m+t*12, 5.6, 1.6, 5, 10, 8))
-    rivets = [rod(-1169, -1159, 3, SHAFT+[0, *polar(62.5, 2*np.pi*k/9)[::-1]], n=12) for k in range(9)]
+        t, c = A(0, -np.sin(q), np.cos(q)), A(m, AXIS+y, z)
+        window = cylinder(c-t*13, c+t*13, 7.2, n=16)
+        hub, core, wave = hub-window, core-window, wave-window
+        springs.append(coil(c-t*12, c+t*12, 5.6, 1.6, 5, 10, 8))
+    rivets = [rod(m-5.2, m+4.8, 3, SHAFT+[0, *polar(62.5, 2*np.pi*k/9)[::-1]], n=12) for k in range(9)]
     return {9: {71: lining, 3: [wave, hub, core], 10: springs, 17: rivets}}
 
 
 def pressure():
-    cover = round_([(-1156, 121), (-1156, 117), (-1139, 113.5), (-1132, 107), (-1130, 98), (-1130.6, 76), (-1129, 66), (-1131, 55), (-1133.4, 55), (-1131.6, 66), (-1133.2, 76),
-                    (-1132.6, 97), (-1134.6, 105), (-1141, 111), (-1158.4, 115), (-1158.4, 121)], SHAFT, 144)
+    g = F+62.6+1161                                         # talpa stă pe umărul masei secundare; profilul este cel din 42725
+    w = lambda r: float(np.interp(r, [0, 76, 98, 113, 130, 140], [0, 76, 102, 121, 138, 140]))
+    turn_ = lambda q: round_([(x+g, w(r)) for x, r in q], n=144)
+    cover = turn_([(-1156, 121), (-1156, 117), (-1139, 113.5), (-1132, 107), (-1130, 98), (-1130.6, 76), (-1129, 66), (-1131, 55), (-1133.4, 55), (-1131.6, 66), (-1133.2, 76),
+                   (-1132.6, 97), (-1134.6, 105), (-1141, 111), (-1158.4, 115), (-1158.4, 121)])
     pads, rivets, bolts = [], [], []
-    wedge = lambda q, w, r: area(np.array([(0, 0), *[polar(r, q+t*w) for t in (-1, -.5, 0, .5, 1)]]))
+    wedge = lambda q, u, r: area(np.array([(0, 0), *[polar(r, q+t*u) for t in (-1, -.5, 0, .5, 1)]]))
+    low, high_ = disc((0, 0), 138, 144)-disc((0, 0), w(114), 120), disc((0, 0), 134, 144)-disc((0, 0), w(114), 120)
     for k in range(6):
         q = 2*np.pi*k/6+.26
-        ring = disc((0, 0), 130, 120)-disc((0, 0), 114, 96)
-        pad = across(ring ^ wedge(q, .27, 160), -1161, -1158.6, SHAFT)
+        pad = across(low ^ wedge(q, .27, 170), g-1161, g-1158.6, SHAFT)
         ramps = []
-        for g in (-1, 1):
-            a, b = across(ring ^ wedge(q+g*.262, .012, 160), -1161, -1158.6, SHAFT), across((disc((0, 0), 126, 120)-disc((0, 0), 114, 96)) ^ wedge(q+g*.32, .012, 160), -1158.4, -1156, SHAFT)
+        for d in (-1, 1):
+            a, b = across(low ^ wedge(q+d*.262, .012, 170), g-1161, g-1158.6, SHAFT), across(high_ ^ wedge(q+d*.32, .012, 170), g-1158.4, g-1156, SHAFT)
             ramps.append(Manifold.batch_hull([a, b]))
-        high = across((disc((0, 0), 126, 120)-disc((0, 0), 114, 96)) ^ wedge(q+np.pi/6, .21, 160), -1158.4, -1156, SHAFT)
+        high = across(high_ ^ wedge(q+np.pi/6, .21, 170), g-1158.4, g-1156, SHAFT)
         for d in (-.15, .15):
-            z, y = polar(123, q+d)
-            pad -= rod(-1170, -1150, 4, SHAFT+[0, y, z], n=20)
-        z, y = polar(123, q)
-        bolts.append(bolt([-1158.6, SHAFT[1]+y, z], [1, 0, 0], 13, 5.5, 0, 0, 7.6))
+            z, y = polar(131, q+d)
+            pad -= rod(g-1170, g-1150, 4, SHAFT+[0, y, z], n=20)
+        z, y = polar(131, q)
+        bolts.append(bolt([g-1158.6, AXIS+y, z], [1, 0, 0], 13, 5.5, 0, 0, 6.6))
         pads += [pad, high, *ramps]
-        z, y = polar(118, q+np.pi/6)
-        cover -= rbox([-1152, SHAFT[1]+y-7, z-7], [-1143, SHAFT[1]+y+7, z+7], 3, 0)
+        z, y = polar(125, q+np.pi/6)
+        cover -= rbox([g-1152, AXIS+y-7, z-7], [g-1143, AXIS+y+7, z+7], 3, 0)
     for k in range(9):
         z, y = polar(84, 2*np.pi*k/9)
-        rivets.append(rod(-1134, -1128, 3.6, SHAFT+[0, y, z], n=16))
+        rivets.append(rod(g-1134, g-1128, 3.6, SHAFT+[0, y, z], n=16))
     fingers = []
     for k in range(18):
         q = 2*np.pi*k/18
         f = []
-        for r, x, w in ((70, -1137, 10.4), (53, -1135, 7.6), (20, -1129.4, 2.6)):
+        for r, x, u in ((70, -1137, 10.4), (53, -1135, 7.6), (20, -1129.4, 2.6)):
             z, y = polar(r, q)
             t = A(0, -np.sin(q), np.cos(q))
-            f += [A(x+e, SHAFT[1]+y, z)+t*g*w for e in (0, 2.2) for g in (-1, 1)]
+            f += [A(x+g+e, AXIS+y, z)+t*d*u for e in (0, 2.2) for d in (-1, 1)]
         fingers.append(hull(f))
-    plate = round_([(-1161, 76), (-1161, 114), (-1150, 114), (-1144, 96), (-1144, 82), (-1150, 76)], SHAFT)
+    b = F+52.4
+    plate = round_([(b, 76), (b, 114), (g-1150, 114), (g-1144, 96), (g-1144, 82), (g-1150, 76)])
     return {10: {3: [cover+union(pads)], 28: [plate], 10: fingers, 17: rivets, STEEL: bolts}}
 
 
 FLANGE = -1219.
+SHIFT = -2.                                                # talpa electromotorului pe peretele blocului, la −1221
 
 
 def starter():
+    def rod(x0, x1, r, c=C, r1=None, n=48):                # în electromotor axa implicită este a lui
+        return cylinder([x0, c[1], c[2]], [x1, c[1], c[2]], r, r if r1 is None else r1, n)
     outer = round_([(FLANGE-1, 0), (FLANGE-1, 41), (-1208, 40), (-1190, 35), (-1168, 26), (-1154, 18), (-1150, 14), (-1146, 13), (-1146, 0)], C, 72)
     ribs = []
     for q in np.radians([20, 60, 100, 140, 180]):            # nervurile dintre flanșă și bot, în afara ferestrei
@@ -148,9 +151,11 @@ def starter():
         t = A(0, -z, y)*1.8
         ribs.append(hull([p+g for p in (o(FLANGE, 38), o(FLANGE, 45), o(-1192, 36), o(-1192, 32)) for g in (-t, t)]))
     window = shape([(-1213, -32), (-1184, -32), (-1164, -12), (-1164, 12), (-1184, 32), (-1213, 32)], 4)
-    cut = window.extrude(60).translate([0, C[1], C[2]-68])
-    nose = outer+union(ribs)-round_([(FLANGE-20, 0), (FLANGE-20, 34), (-1208, 34), (-1190, 29), (-1168, 20), (-1160, 12), (-1160, 0)], C, 60)-cut
-    plate = joined([disc((0, 0), 45, 72), *[CrossSection.batch_hull([disc((0, 0), 26, 40), disc(e, 12, 32)]) for e in EAR]])
+    turn = np.arctan2(C[1]-AXIS, C[2])                      # fereastra se deschide spre coroană
+    u, v = A(0, np.cos(turn), -np.sin(turn)), A(0, np.sin(turn), np.cos(turn))
+    cut = window.extrude(60).transform(np.c_[[1, 0, 0], u, v, C-v*68])
+    nose = outer+union(ribs)-round_([(FLANGE-20, 0), (FLANGE-20, 34), (-1208, 34), (-1190, 29), (-1168, 20), (-1160, 12), (-1160, 0)], C, 60)-cut-rod(F+8.7-SHIFT, F+27.2-SHIFT, TIP+2.6, SHAFT, n=144)-rod(F+24-SHIFT, F+41-SHIFT, 146.2, SHAFT, n=144)
+    plate = joined([disc((0, 0), 46, 72), *[CrossSection.batch_hull([disc((0, 0), 26, 40), disc(e, 12, 32)]) for e in EAR]])
     flange = across(plate, FLANGE-8, FLANGE, C)-rod(FLANGE-20, FLANGE+2, 33)
     for e in EAR:
         flange -= rod(FLANGE-20, FLANGE+5, 5.4, C+[0, e[1], e[0]], n=24)
@@ -171,97 +176,19 @@ def starter():
         z1, y1 = polar(33, np.pi*k/3+1.9)
         end += hull([A(x, C[1]+y+d, C[2]+z+d) for x in (-1429.4, -1426) for y, z in ((y0, z0), (y1, z1)) for d in (-1, 1)])
     screws = [bolt([-1427, C[1]+y, C[2]+z], [-1, 0, 0], 8, 5, 0, 0, 6) for z, y in (polar(27, .5), polar(27, .5+np.pi))]
-    shaft = [rod(-1230, -1152, 6, n=24), rod(-1168, -1163, 9, n=24), round_([(-1232, 0), (-1232, 25), (-1218, 27), (-1217, 14), (-1217, 0)], C, 48)]
-    pinion = [across(spur(19, 14.2, 10), -1217, -1201, C), rod(-1201, -1199, 14)]
+    shaft = [rod(-1230, -1152, 6, n=24), rod(-1168, -1163, 9, n=24), round_([(-1232, 0), (-1232, 25), (-1212, 27), (-1209, 14), (-1209, 0)], C, 48)]
+    pinion = [across(spur(MODULE*6, MODULE*6-2.25*MODULE, 10), -1209, -1193, C), rod(-1193, -1191, 11)]
     sole = rod(-1371, -1290, 26, S, n=72)+rod(-1372.5, -1368, 26.8, S, n=72)
     cap = rod(-1386, -1371, 25, S, 25.6, 64)+rbox([-1392, S[1]-3, S[2]-20], [-1380, S[1]+3, S[2]+20], 1, 0)+rod(-1392, -1384, 9, S+[0, 9, 9], n=28)
-    strap = pipe([(-1388, 445, 190), (-1408, 443, 192), (-1421, 437, 188), (-1420, 426, 182)], 4.2, n=16, step=4, radius=9)
+    strap = pipe([(-1388, S[1]-6, S[2]-14.6), (-1408, S[1]-8, S[2]-12.6), (-1421, S[1]-20, S[2]-14), (-1420, C[1]+30, C[2]+6.4)], 4.2, n=16, step=4, radius=9)
     main = A(0, 9, 9)
     out = {613: {0: [nose, flange, barrel, neck], 18: [body, seam], BLK: [end, strap], STEEL: screws}, 614: {STEEL: [*shaft, *pinion]},
            615: {17: [sole], BLACKPL: [cap], STEEL: [bolt([-1283+17, S[1]+y, S[2]+z], [1, 0, 0], 8, 4, 0, 0, 0) for z, y in ((-22, 17), (22, 17), (0, -27))]},
            616: {STEEL: [rod(-1408, -1390, 4, S+main, n=20), nut(A(-1398, *(S+main)[1:]), A(-1392, *(S+main)[1:]), 13)]},
            617: {STEEL: [rod(-1402, -1384, 2.5, S+[0, -12, 11], n=16), nut(A(-1396, S[1]-12, S[2]+11), A(-1392, S[1]-12, S[2]+11), 8)], RUBBER: [rbox([-1397, S[1]-7, S[2]+16.5], [-1386, S[1]+.5, S[2]+24], 2, 0)]}}
-    return out
+    return {i: {m: [s.translate([SHIFT, 0, 0]) for s in q] for m, q in g.items()} for i, g in out.items()}
 
 
 def parts():
     out = {**flywheel(), **friction(), **pressure(), **starter()}
     return {i: {m: [lean(q) for q in items] for m, items in g.items()} for i, g in out.items()}
-
-
-FRONT = -1209.25                                           # fața clopotului, în reperul cutiei
-
-
-def rear_sheet(atlas):
-    """Tabla dintre bloc și clopot: conturul flanșei, cu trecere pentru arborele cotit, baie și electromotor."""
-    from forms import mesh
-    v = np.vstack([atlas.data_of(p)[0] for p in atlas.parts(516)])
-    v = (v-MOUTH)@TURN+MOUTH
-    v = v[:, [2, 1]]
-    ring = [v[np.hypot(*(v-g).T) < 14] for g in (A(174.6*np.sin(q), SHAFT[1]+174.6*np.cos(q)) for q in np.linspace(0, 2*np.pi, 13)[:-1]+np.pi/12)]
-    bolts = [(g.min(0)+g.max(0))/2 for g in ring if len(g)]  # mijlocul fiecărui șurub al clopotului
-    outer = joined([disc((0, SHAFT[1]), 179.8, 120), *[disc(b, 12, 32) for b in bolts]])
-    hole = disc((0, SHAFT[1]), 64, 72)
-    for ids in ((793,), (794, 1271)):                        # ce iese din bloc și din baie prin planul tablei
-        cut = []
-        for i in ids:
-            for p in atlas.parts(i):
-                v, _, f, _, _ = atlas.data_of(p)
-                t = ((v-MOUTH)@TURN+MOUTH)[f]
-                for a, b in ((0, 1), (1, 2), (2, 0)):
-                    d, e = t[:, a, 0]-FRONT+2.4, t[:, b, 0]-FRONT+2.4
-                    k = (d < 0) != (e < 0)
-                    cut.append((t[k, a]+(t[k, b]-t[k, a])*(d[k]/(d[k]-e[k]))[:, None])[:, [2, 1]])
-        cut = np.vstack(cut)
-        cut = cut[np.hypot(cut[:, 0], cut[:, 1]-SHAFT[1]) < 186]
-        hole += CrossSection.batch_hull([disc(q, 3, 10) for q in cut])
-    nose = joined([disc((C[2], C[1]), 50, 72), *[CrossSection.batch_hull([disc((C[2]+e[0], C[1]+e[1]), 14, 24), disc((C[2]+e[0]*.4, C[1]+e[1]*.4), 22, 32)]) for e in EAR]])
-    sheet = across(outer-hole-nose, FRONT-2, FRONT)
-    for b in bolts:
-        sheet -= rod(FRONT-9, FRONT+9, 5.8, [0, b[1], b[0]], n=24)
-    assert len(sheet.decompose()) == 1
-    atlas.parts(828)[:] = [atlas.primitive(atlas.parts(828)[0]['material'], *mesh(lean(sheet), 34))]
-
-
-def patch(atlas):
-    from forms import mesh
-    # locașul electromotorului în clopot: cupolă cu două urechi, deschisă spre volantă
-    p, *rest = atlas.parts(515)
-    v, n, f, color, uv = atlas.data_of(p)
-    u, back = np.unique(v.round(3), axis=0, return_inverse=True)
-    g = back.ravel()[f]
-    g = g[(g[:, 0] != g[:, 1]) & (g[:, 1] != g[:, 2]) & (g[:, 0] != g[:, 2])]
-    bell = Manifold(Mesh(u.astype('f4'), g.astype('u4')))
-    dome = round_([(FLANGE+.6, 0), (FLANGE+.6, 48), (-1190, 47), (-1160, 38), (-1140, 24), (-1128, 0)], C, 64)
-    lugs = [Manifold.batch_hull([rod(FLANGE+.6, -1196, 12, C+[0, e[1], e[0]]), rod(FLANGE+.6, -1190, 20, C+[0, e[1]*.4, e[0]*.4])]) for e in EAR]
-    shell = dome+union(lugs)-round_([(-1240, 0), (-1240, 164), (-1190, 162), (-1150, 156), (-1120, 148), (-1120, 0)], SHAFT, 96)
-    room = round_([(-1240, 0), (-1240, 43), (-1190, 42), (-1162, 33), (-1144, 19), (-1136, 0)], C, 64)
-    bell = bell+lean(shell)-lean(room)
-    for e in EAR:
-        bell -= lean(rod(-1240, -1180, 5, C+[0, e[1], e[0]], n=20))
-    assert len(bell.decompose()) == 1
-    atlas.parts(515)[:] = [atlas.primitive(p['material'], *mesh(bell, 34)), *rest]
-    rear_sheet(atlas)
-    # șurubul clopotului care cădea în locaș trece pe urechea de sus; pe cea de jos vine perechea lui
-    p = atlas.parts(516)[0]
-    v, n, f, color, uv = atlas.data_of(p)
-    hit = (np.abs(v[:, 1]-443) < 14) & (v[:, 2] > 150)
-    spots = [np.array([(C[1]+e[1]-MOUTH[1]-(443.2-MOUTH[1]))*np.tan(TILT), C[1]+e[1]-443.2, C[2]+e[0]-168.1]) for e in EAR]
-    w, k = v[hit], np.cumsum(hit)-1
-    g = k[f[hit[f].all(1)]]
-    v = v.copy()
-    v[hit] = w+spots[0]
-    same = lambda q: None if q is None else np.vstack([q, q[hit]])
-    atlas.parts(516)[0] = atlas.primitive(p['material'], np.vstack([v, w+spots[1]]), np.vstack([n, n[hit]]), np.vstack([f, g+len(v)]), same(color), same(uv))
-    # cablajul: aceleași capete la senzori, ocolind electromotorul; firele groase ajung la bornele noi
-    big, small = lean(A(-1398, S[1]+9.4, S[2]+9.4)), lean(A(-1399, S[1]-12, S[2]+11))
-    p = atlas.parts(287)[0]                                     # ramificația trece pe deasupra solenoidului
-    v, n, f, color, uv = atlas.data_of(p)
-    atlas.parts(287)[0] = atlas.primitive(p['material'], v+np.c_[0*v[:, 0], 26*ease(-1262, -1340, v[:, 0]), 0*v[:, 0]], n, f, color, uv)
-    hub = A(-1361, 496, 217)
-    wires = [pipe(q, r, n=12, step=4, radius=12) for r, q in (
-        (3.4, [hub, (-1376, 498, 218), big+[-3, 3, 18], big]),
-        (2.2, [hub, (-1398, 492, 226), small+[-10, 12, 8], small]),
-        (2.4, [hub, (-1410, 502, 224), (-1424, 470, 222), (-1420, 390, 224), (-1386, 322, 206), (-1370, 300, 176)]),
-        (2.4, [hub, (-1405, 510, 214), (-1428, 484, 190), (-1436, 462, 150), (-1392, 453, 138), (-1360, 447, 141)]))]
-    atlas.parts(287)[1] = atlas.primitive(atlas.parts(287)[1]['material'], *mesh(union(wires)))

@@ -10,37 +10,64 @@ FACE = 709+49-647
 I, O, S, D = P['pivot'], P['knuckle'], P['spring'], P['shock']
 
 
+# Suportul roții, măsurat din fotografia pieselor demontate (Survival Engineer, 52_10): cele două suporturi din aceeași poză au fost
+# potrivite împreună, cu scaunul rulmentului de 84 mm drept etalon. Abaterea la reproiecție este sub 3 mm, iar cotele au ±10 mm.
+SEAT = 661.                                                    # planul marginii interioare a scaunului
+BOSS = dict(thrust=A(1154, 169, 643), toe=A(1095, 263, 661), pull=A(1171, 398, 632), camber=A(1186, 435, 645))
+AXIS = dict(thrust=unit(A(.6, .4, -.69)), toe=unit(A(.85, .1, -.52)), pull=unit(A(.9, .1, -.42)), camber=A(1., 0, 0))
+CLAMP = [(1299.5, 330.5), (1291.5, 259.5)]                        # găurile din urechile etrierului, înainte de rotirea din SWING
+SWING = 8.                                                     # urechile stau simetric față de axa roții, ca în fotografie
+
+
+def swing(x, y):
+    q, c = np.radians(SWING), P['wheel']
+    return c[0]+(x-c[0])*np.cos(q)-(y-c[1])*np.sin(q), c[1]+(x-c[0])*np.sin(q)+(y-c[1])*np.cos(q)
+
+
+EARS = [swing(*q) for q in CLAMP]
+
+
 def knuckle():
-    """232: inel pentru rulment spre roată, cu două urechi sus, brațul biletei în față, urechea barei de împingere și cea a brațului arcului jos.
+    """232: cadru turnat în jurul scaunului rulmentului, cu două urechi sus, brațul bieletei în față, brațul lung al barei de împingere,
 
-    Ca în planșa 35/075-23, corpul rulmentului iese spre roată, iar urechile brațelor vin spre interior."""
-    c, z = P['wheel'], 544+FACE                                    # z: miezul inelului
+    ochiul articulației jos și două urechi pentru etrier în spate. Forma vine din piesele demontate, conturul din planșa 35/075-23."""
+    c = P['wheel']
     ring = lambda z0, z1, r: cylinder([c[0], c[1], z0], [c[0], c[1], z1], r, n=64)
-    s = ring(536+FACE, 580+FACE, 56)+ring(538+FACE, 556+FACE, 63)
-    q = lambda x, y, z, r, l=10, n=24: cylinder([x, y, z-l], [x, y, z+l], r, n=n)
-    chain = lambda *k: union([Manifold.batch_hull(list(p)) for p in zip(k, k[1:])])
-    for p, r in ((P['camber_out'], 17), (P['pull_out'], 16)):
-        dx = p[0]-c[0]
-        s += chain(q(p[0], p[1]-6, 556, r, 8), q(c[0]+dx*.8, 392, 604, 18, 12), q(c[0]+dx*.4, 346, z+4, 26, 12))
-        s += cylinder(p-[17, 0, 0], p+[17, 0, 0], 15, n=32)+Manifold.batch_hull([cylinder(p-[15, 0, 0], p+[15, 0, 0], 13, n=24), q(p[0], p[1]-14, 556, 15, 7)])
-    t = P['toe_out']
-    s += chain(q(1166, 298, z+4, 26, 12), q(1112, 280, 622, 17, 11), cylinder(t+[0, 12, 0], t+[0, 30, 0], 14, n=28))
-    b = P['thrust_out']
-    s += chain(q(1194, 262, z+4, 28, 12), q(1187, 208, 634, 18, 10), cylinder(b+[0, 0, 21], b+[0, 0, 37], 16, n=28))
-    s += chain(q(1226, 262, z+4, 28, 12), q(1254, 226, 622, 20, 13), cylinder(O-[18, 0, 0], O+[18, 0, 0], 25, n=32))
-    s += cylinder(O-[24, 0, 0], O+[24, 0, 0], 29, n=40)
-    for y in (256, 330):                                        # urechile etrierului, în spatele axei
-        s += Manifold.batch_hull([q(1246, 300+(y-293)*.4, 573+FACE, 18, 7), q(1293, y, 573+FACE, 13, 7)])
-    s = cast(s, 2.6, 2.6)
-    s -= ring(500, 660+4, 47)+ring(500, 800, 38)+cylinder(O-[40, 0, 0], O+[40, 0, 0], 24.2, n=40)
-    for p in (P['camber_out'], P['pull_out']):
-        s -= cylinder(p-[40, 0, 0], p+[40, 0, 0], 6.4, n=20)
-    for y in (256, 330):
-        s -= q(1293, y, 562+FACE, 5.5, 20)
-    return s-cylinder(t+[0, 0, 0], t+[0, 60, 0], 6, n=20)-cylinder(b, b+[0, 0, 60], 7, n=20)
+    hull = lambda *k: Manifold.batch_hull(list(k))
+    q = lambda x, y, z, r, l=6, n=24: cylinder([x, y, z-l], [x, y, z+l], r, n=n)
+    pad = lambda n, r, l0, l1, m=32: cylinder(BOSS[n]+AXIS[n]*l0, BOSS[n]+AXIS[n]*l1, r, n=m)
+    s = ring(652, 691, 51)+ring(676, 691, 58)
+    # rama: patru nervuri groase, cu buzunare între ele și scaun
+    frame = [(1150, 292), (1160, 372), (1183, 394), (1224, 371), (1259, 342), (1266, 306), (1254, 252), (1216, 226), (1174, 222), (1140, 256)]
+    web = shape(frame, 14).extrude(12).translate([0, 0, 664])
+    s += web+shape([(1150, 292), (1140, 256), (1174, 222), (1216, 226), (1254, 252), (1264, 296), (1209, 305)], 10).extrude(24).translate([0, 0, 652])      # plin între brațul bieletei și articulație
+    for i, (x, y) in enumerate(frame):
+        x1, y1 = frame[(i+1) % len(frame)]
+        s += hull(q(x, y, 662, 8.5, 12), q(x1, y1, 662, 8.5, 12))
+    # brațul barei de împingere: lat la bază, cu față plată și cap rotund
+    s += hull(pad('thrust', 17.5, -11, 11), q(1163, 200, 652, 15, 9), q(1150, 198, 652, 13, 9))+hull(q(1163, 200, 652, 15, 9), q(1150, 198, 652, 13, 9), q(1172, 224, 662, 11, 11), q(1152, 228, 662, 11, 11))
+    # brațul bieletei
+    s += hull(pad('toe', 15.5, -10, 10), q(1113, 262, 660, 13, 9))+hull(q(1113, 262, 660, 13, 9), q(1146, 256, 663, 13, 10), q(1146, 284, 663, 13, 10))
+    # urechea joasă din față, cu prindere pe o singură parte, și urechea înaltă
+    s += hull(pad('pull', 17, -15, 13), q(1172, 384, 652, 15, 12))+hull(q(1172, 384, 652, 15, 12), q(1163, 362, 662, 12, 11), q(1190, 384, 662, 12, 11))
+    s += hull(pad('camber', 16.5, -13, 13), q(1187, 418, 650, 12, 11))+hull(q(1187, 418, 650, 12, 11), q(1178, 396, 660, 12, 11), q(1200, 384, 662, 12, 11))
+    # ochiul articulației de sprijin
+    s += cylinder(O-[19, 0, 0], O+[19, 0, 0], 25.5, n=48)+hull(cylinder(O-[16, 0, 0], O+[13, 0, 0], 22, n=36), q(1222, 238, 660, 13, 12), q(1254, 256, 660, 13, 12))
+    for (x, y), (x0, y0) in zip(EARS, ((1256, 343), (1262, 270))):
+        s += hull(q(x, y, 664, 12.5, 7), q(x0, y0, 664, 14, 7))
+    for x, y, r in ((1166, 256, 13), (1146, 277, 10)):
+        s += q(x, y, 660, r, 12.5)
+    s = cast(s, 2.6, 2.4)
+    s -= ring(658, 800, 42.05)+ring(500, 800, 38)+ring(500, 654, 44)+cylinder(O-[19.5, 0, 0], O+[19.5, 0, 0], 21.2, n=40)
+    s -= rbox([1230, 150, 600], [1246.4, 236, 666], 1, 0)+rbox([1285.8, 150, 600], [1330, 252, 666], 1, 0)      # loc pentru furca brațului arcului
+    for n, r in (('thrust', 7), ('toe', 6), ('pull', 6.4), ('camber', 6.4)):
+        s -= pad(n, r, -60, 60, 24)
+    for x, y in EARS:
+        s -= q(x, y, 664, 6.4, 20)
+    return s-q(1166, 256, 640, 6.8, 60)-q(1146, 277, 640, 3.4, 60)
 
 
-ARM = [(1308, 206), (1302, 248), (1250, 356), (1236, 470), (1241, 604), (1326, 604), (1346, 500), (1386, 392), (1372, 306), (1354, 248), (1354, 206)]
+ARM = [(1308, 206), (1302, 248), (1250, 356), (1236, 470), (1241, 662), (1326, 662), (1346, 500), (1386, 392), (1372, 306), (1354, 248), (1354, 206)]
 
 
 def arm():
@@ -54,10 +81,10 @@ def arm():
     body -= shape([(1322, 262), (1350, 270), (1356, 330), (1300, 316)], 7).extrude(100)
     for p in ((1352, 344), (1254, 486), (1330, 498)):
         body -= disc(p, 6.5).extrude(100)
-    body -= shape([(1264, 496), (1318, 496), (1318, 700), (1264, 700)], 8).extrude(100).translate([0, 0, y1-y0-3.8])      # furca deschisă sus, pentru amortizor
+    body -= shape([(1264, 496), (1318, 496), (1318, 740), (1264, 740)], 8).extrude(100).translate([0, 0, y1-y0-3.8])      # furca deschisă sus, pentru amortizor
     body = body.translate([0, 0, y0])
     s = level(body)
-    s -= rbox([1238.5, 150, 562], [1287, 240, 640], 3, 0)
+    s -= rbox([1244.8, 150, 612], [1321.2, 262, 720], 1.5, 0)
     for z, y in ((O[2], O[1]), (D[2], D[1])):                    # urechile întărite ale furcii
         for x in (1242, 1324):
             s += cylinder([x-2.6, y, z], [x+2.6, y, z], 19, n=32)
@@ -71,10 +98,10 @@ def arm():
 def cover():
     """237: capacul de plastic A1243520088, văzut întreg în evo_6 și în 54006: corp bombat, guler pe margini, limbă cu gaură la articulație."""
     from ducting import spline
-    out = [(1311, 184), (1304, 232), (1296, 262), (1229, 369), (1214, 440), (1214, 520), (1229, 616), (1338, 616), (1370, 505), (1398, 420), (1402, 385), (1384, 306), (1352, 244), (1351, 184)]
+    out = [(1311, 184), (1304, 232), (1296, 262), (1229, 369), (1214, 440), (1214, 520), (1229, 650), (1338, 650), (1370, 505), (1398, 420), (1402, 385), (1384, 306), (1352, 244), (1351, 184)]
     left, right = curve([(x, z, 0) for x, z in out[:7]], 4, 200)[:, :2], curve([(x, z, 0) for x, z in out[7:]], 4, 200)[:, :2]
     c = area(np.vstack([left, right]))
-    long = area(np.vstack([left, [(1229, 700), (1338, 700)], right]))
+    long = area(np.vstack([left, [(1229, 760), (1338, 760)], right]))
     dome = raised(long.offset(-7, JoinType.Round, 2, 24), -44, 36)
     s = level(sheet(c, lambda u, v: 203+dome(u, v)*(1-.35*ease(300, 200, v)), 2.4, 4.5))
     for x, z, r in ((1300, 446, 6.5), (1289, 519, 9.5), (1290, 553, 7), (1331, 206, 9)):
@@ -111,13 +138,13 @@ def camber():
 
 def pull():
     a, b = P['pull_in'], P['pull_out']
-    return strut(a, b, 26, 22, 17, 10, axis_a=(1, 0, .25), axis_b=(1, 0, 0), length=32, side=(-.6, .6, 0))
+    return strut(a, b, 26, 22, 17, 10, axis_a=(1, 0, .25), axis_b=AXIS['pull'], length=32, side=(-.6, .6, 0))
 
 
 def thrust():
     """244: bara lungă de împingere, cu două nervuri adânci și capete mari. Bucșa din față are axa oblică, ca în evo_13."""
     a, b = P['thrust_in'], P['thrust_out']
-    out = strut(a, b, 31, 30, 24, 3, axis_a=(.25, 0, 1), axis_b=(0, 0, 1), length=38, waist=.12, lift=3)
+    out = strut(a, b, 31, 30, 24, 3, axis_a=(.25, 0, 1), axis_b=AXIS['thrust'], length=38, waist=.12, lift=3)
     return out
 
 
@@ -148,9 +175,10 @@ def toe():
     ring, rubber, sleeve = bush(a, [1, 0, .2], 18, 36)
     e = unit([1, 0, .2])*17
     head = cylinder(a-e, a+e, 20.5, n=36)-cylinder(a-e*2, a+e*2, 17.9, n=36)
-    ball = turned([(-13, 9), (-11, 14), (5, 15), (8, 12)], b, [0, 1, 0], 32)
-    boot = turned([(7, 13), (9, 13.6), (14, 10), (17, 7.5)], b, [0, 1, 0], 28)
-    stud = cylinder(b+[0, 6, 0], b+[0, 46, 0], 5.4, n=20)
+    n = -AXIS['toe']                                           # capul sferic stă spre interior, iar tija lui trece prin brațul fuzetei
+    ball = turned([(-13, 9), (-11, 14), (5, 15), (8, 12)], b, n, 32)
+    boot = turned([(7, 13), (9, 13.6), (14, 10), (17, 7.5)], b, n, 28)
+    stud = cylinder(b+n*6, b+n*50, 5.4, n=20)
     return {BLK: [rod-cylinder(a-e*2, a+e*2, 17.9, n=36), head, ring, ball], RUBBER: [rubber, boot], MACHINED: [sleeve, stud]}
 
 
@@ -179,18 +207,18 @@ def bolts():
     """Șuruburile de prindere, câte un grup pentru fiecare bară."""
     x = [1, 0, 0]
     return {236: {STEEL: [through(I, x, 34, 6, 19), through(A(1283, O[1], O[2]), x, 44, 7, 21, 8)]},
-            239: {STEEL: [through(P['camber_in'], x, 24), through(P['camber_out'], x, 24)]},
-            241: {STEEL: [through(P['pull_in'], [1, 0, .25], 22), through(P['pull_out'], [-1, 0, 0], 20)]},
-            243: {STEEL: [through(P['toe_in'], [1, 0, .2], 24), nut(P['toe_out']+[0, 31, 0], P['toe_out']+[0, 41, 0], 17)]},
-            245: {STEEL: [through(P['thrust_in'], [.25, 0, 1], 26, 7, 19), through(P['thrust_out']+[0, 0, 9], [0, 0, 1], 31, 7, 19)]},
+            239: {STEEL: [through(P['camber_in'], x, 24), through(P['camber_out']-[16, 0, 0], x, 36)]},
+            241: {STEEL: [through(P['pull_in'], [1, 0, .25], 22), through(P['pull_out']+AXIS['pull']*16, -AXIS['pull'], 34)]},
+            243: {STEEL: [through(P['toe_in'], [1, 0, .2], 24), nut(P['toe_out']-AXIS['toe']*38, P['toe_out']-AXIS['toe']*48, 17)]},
+            245: {STEEL: [through(P['thrust_in'], [.25, 0, 1], 26, 7, 19), through(P['thrust_out']-AXIS['thrust']*15, -AXIS['thrust'], 37, 7, 19)]},
             61: {STEEL: [through(A(1283, D[1], D[2]), [-1, 0, 0], 44, 6, 17, 7)]}}
 
 
 def parts():
     x = O
-    joint = {STEEL: [cylinder(x-[22, 0, 0], x+[22, 0, 0], 24, n=40)-cylinder(x-[30, 0, 0], x+[30, 0, 0], 20, n=36)],
-             RUBBER: [turned([(-23, 11), (-20, 19.5), (20, 19.5), (23, 11)], x, [1, 0, 0], 36)-cylinder(x-[30, 0, 0], x+[30, 0, 0], 10, n=28)],
-             MACHINED: [cylinder(x-[25, 0, 0], x+[25, 0, 0], 10, n=28)-cylinder(x-[30, 0, 0], x+[30, 0, 0], 7, n=20)]}
+    joint = {STEEL: [cylinder(x-[18, 0, 0], x+[18, 0, 0], 21, n=40)-cylinder(x-[30, 0, 0], x+[30, 0, 0], 17.6, n=36)],
+             RUBBER: [turned([(-20, 11), (-17, 17.1), (17, 17.1), (20, 11)], x, [1, 0, 0], 36)-cylinder(x-[30, 0, 0], x+[30, 0, 0], 10, n=28)],
+             MACHINED: [cylinder(x-[20.5, 0, 0], x+[17.5, 0, 0], 10, n=28)-cylinder(x-[30, 0, 0], x+[30, 0, 0], 7, n=20)]}
     top = A(S[0], 498, S[2])
     pad = turned([(0, 44), (0, 58), (6, 62), (34, 66), (36, 62), (36, 44)], top, [0, 1, 0], 56)-cylinder(top-[0, 5, 0], top+[0, 60, 0], 40, n=48)
     return {232: {CASTIRON: [knuckle()]}, 234: joint, 235: arm(), 237: cover(), 238: camber(), 240: pull(), 242: toe(), 244: thrust(), 246: thrust_cover(),
@@ -199,7 +227,7 @@ def parts():
 
 def turn(v, normal=False):
     """Etrierul din spate stă în spatele axei (evo_8 și 27), nu în fața ei: rotire în jurul butucului."""
-    q = np.radians(-167)
+    q = np.radians(-167+SWING)
     c, s = np.cos(q), np.sin(q)
     o = A(0, 0, 0) if normal else P['wheel']
     w = np.asarray(v, float)-o
@@ -225,6 +253,8 @@ OUT = (217, 233, 601, 602, 603, 604, 605, *range(607, 612), *range(1364, 1373), 
 
 
 def patch(atlas):
+    from forms import mesh
+
     def redo(i, place, spin=lambda n: n):
         for k, p in enumerate(atlas.parts(i)):
             v, n, f, color, uv = atlas.data_of(p)
@@ -232,11 +262,37 @@ def patch(atlas):
     for i, k in DAMPER.items():
         redo(i, lambda v: lean(v, k))
     for i in CORE:
-        redo(i, lambda v: v+[O[0]-1209, O[1]-190, np.sign(v[0, 2])*(O[2]-565)])
+        redo(i, lambda v: (v-[1209, 190, np.sign(v[0, 2])*565])*[.72, .93, .93]+[O[0], O[1], np.sign(v[0, 2])*O[2]])
     for i in CALIPER:
         redo(i, turn, lambda n: turn(n, True))
     for i in OUT:                                              # discul, butucul, rulmentul, etrierul și scutul, la fața de prindere a jantei
         redo(i, lambda v: v+[0, 0, np.sign(v[0, 2])*FACE])
+    for i in (217, 233, *range(1364, 1367), *range(1378, 1381)):   # rulmentul 84x45x39 umple scaunul; butucul are fusul de 45
+        def fit(v):
+            d = v[:, :2]-P['wheel'][:2]
+            r = np.hypot(*d.T)
+            k = (r > 17.5) & (r < 39) & (np.abs(v[:, 2]) > 655) & (np.abs(v[:, 2]) < 703)
+            v[:, :2] += d*np.where(k, (22.5+(np.maximum(r, 19)-19)*19.5/19)/np.maximum(r, 1)-1, 0)[:, None]
+            return v
+        redo(i, fit)
+    for i in (605, 611):                                       # scutul stă pe gulerul suportului, nu pe rulment
+        def collar(v):
+            d = v[:, :2]-P['wheel'][:2]
+            r = np.maximum(np.hypot(*d.T), 1)
+            v[:, :2] += d*(np.where(r < 62, 51+(r-39)*11/23, r)/r-1)[:, None]
+            return v
+        redo(i, collar)
+        p = atlas.parts(i)[0]                                  # gaura cablului frânei de mână, în dreptul celei din suport
+        v, n, f, color, uv = atlas.data_of(p)
+        assert color is None and uv is None
+        u, back = np.unique(v.round(3), axis=0, return_inverse=True)
+        g = back.ravel()[f]
+        g = g[(g[:, 0] != g[:, 1]) & (g[:, 1] != g[:, 2]) & (g[:, 0] != g[:, 2])]
+        plate = Manifold(Mesh(u.astype('f4'), g.astype('u4')))
+        assert plate.volume() > 0, plate.status()
+        atlas.parts(i)[0] = atlas.primitive(p['material'], *mesh(plate-cylinder([1166, 256, 680*np.sign(v[0, 2])], [1166, 256, 710*np.sign(v[0, 2])], 9, n=40), 34))
+    for i, k in ((603, -1), (609, 1)):                         # șuruburile M12 ale etrierului, cu capul spre interior (fotografia 10 din aceeași serie)
+        atlas.parts(i).append(atlas.primitive(STEEL, *mesh(union([cylinder([x, y, 655*k], [x, y, 688*k], 6, n=20)+cylinder([x, y, 655*k], [x, y, 657*k], 11.5, n=28)+nut(A(x, y, 647*k), A(x, y, 655*k), 17) for x, y in EARS]), 34)))
     for i in (945, 952):                                       # arborele planetar se lungește între burdufuri
         redo(i, lambda v: v+np.c_[np.zeros((len(v), 2)), np.sign(v[:, 2])*FACE*np.clip((np.abs(v[:, 2])-292)/(429-292), 0, 1)])
     for i in (730, 735):

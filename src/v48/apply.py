@@ -5,7 +5,7 @@ from forms import merge, mesh
 from manifold3d import Manifold
 from ducting import flip
 
-MODULES = ('suspension', 'subframe', 'chassis', 'bars', 'evacuare', 'podea', 'conducte', 'ambreiaj')
+MODULES = ('suspension', 'subframe', 'chassis', 'bars', 'evacuare', 'podea', 'conducte', 'ambreiaj', 'bloc')
 
 
 def _mirror(s):

@@ -7,26 +7,31 @@ from apply import apply
 SPRING = {52: 'Arc conic vopsit, așezat între brațul arcului și talerul din caroserie, după punctele de prindere din fotografii', 53: 'Tampon de cauciuc cu buză, sub talerul din caroserie',
           54: 'Amortizor cu gaz, tub și ochi de prindere jos, înclinat după punctele din fotografii', 55: 'Bolț, șaibă și piuliță în urechea brațului',
           56: 'Prinderea de sus, aliniată la noua axă a amortizorului', 1390: 'Tija, aliniată la noua axă', 1391: 'Pistonul, aliniat la noua axă', 1392: 'Ghidajul tijei, aliniat la noua axă', 1393: 'Tamponul de compresie, aliniat la noua axă'}
-ARMS = {216: 'Suport de roată turnat, cu urechi pentru cele cinci brațe și loc pentru rulment', 218: 'Articulația dintre suport și brațul arcului',
+ARMS = {216: 'Suport de roată turnat: ramă cu nervuri, scaun de 84 mm, două urechi sus, două brațe în față, ochiul articulației și urechile etrierului; măsurat din fotografia pieselor demontate', 218: 'Articulația dintre suport și brațul arcului',
         219: 'Braț presat, lat la mijloc și îngust spre cadru, cu scaunul arcului și buzele de margine', 220: 'Bolțuri cu șaibă și piuliță în cele două capete',
         221: 'Capac de plastic cu profil bombat, cele patru găuri din fotografii și cleme', 222: 'Braț de cambrare presat, cu bucșe la capete', 223: 'Bolțurile brațului de cambrare',
         224: 'Braț de tracțiune, din cadru spre partea de sus a suportului', 225: 'Bolțurile brațului de tracțiune', 226: 'Bieletă cu cap sferic și manșon de reglaj',
         227: 'Piulițele bieletei', 228: 'Braț de împingere în formă de U, de la cadru la partea de jos a suportului', 229: 'Bolțurile brațului de împingere',
-        230: 'Manșonul de plastic al brațului de împingere', 1395: 'Miezul articulației, mutat odată cu axa ei'}
+        230: 'Manșonul de plastic al brațului de împingere', 1395: 'Miezul articulației, pe axa ei nouă și la măsura ochiului'}
 HUB = 'Forma din V47, adusă la fața de prindere a jantei, ET 49'
-BRAKE = {601: HUB, 602: HUB, 603: 'Etrierul stă în spatele punții, ca în fotografii, la adâncimea dată de ET 49; forma din V47', 604: 'Plăcuțele, mutate odată cu etrierul', 605: 'Scutul, rotit odată cu etrierul'}
-INNER = {**{i: HUB for i in (217, 233, 1364, 1365, 1366, 1378, 1379, 1380, 946, 947, 953, 954, 731, 736)}, **{i: HUB for r in (range(1367, 1371), range(1381, 1385)) for i in r},
+BRAKE = {601: HUB, 602: HUB, 603: 'Etrierul stă în spatele punții, simetric față de axa roții, prins cu două șuruburi M12 de urechile suportului; forma din V47', 604: 'Plăcuțele, mutate odată cu etrierul', 605: 'Scutul, rotit odată cu etrierul și așezat pe gulerul suportului, cu gaura cablului frânei de mână'}
+BEARING = 'Forma din V47, la ET 49; rulmentul de 84×45×39 umple scaunul, iar butucul are fusul de 45 mm'
+INNER = {**{i: BEARING for i in (217, 233, 1364, 1365, 1366, 1378, 1379, 1380)}, **{i: HUB for i in (946, 947, 953, 954, 731, 736)}, **{i: HUB for r in (range(1367, 1371), range(1381, 1385)) for i in r},
          **{i: 'Mutat odată cu etrierul' for i in (1371, 1372, 1385, 1386)},
          **{i: 'Obada din V8; discul este întors spre exterior, cu fața de prindere la ET 49 și bombat peste etrier' for i in (730, 735)}}
 SHAFT = {942: 'Forma din V12, vopsită negru', 943: 'Forma din V12, cu finisaj de oțel închis', 945: 'Forma din V12, cu rugina din fotografii, lungită până la butuc'}
+
+AXIS = 'Forma din V46, coborâtă pe axa arborelui cotit'
 
 TEXT = {
     **INNER, **SPRING, **{i+6: t for i, t in SPRING.items() if i < 60}, **{i+9: t for i, t in SPRING.items() if i > 1000},
     **ARMS, **{i+16: t for i, t in ARMS.items() if i < 1000}, 1404: ARMS[1395], **BRAKE, **{i+6: t for i, t in BRAKE.items()}, **SHAFT, **{i+7: t for i, t in SHAFT.items()},
     292: 'Două traverse unite prin brațe în X, cu urechile celor cinci brațe pe fiecare parte și găurile din fotografii', 293: 'Suportul din față al punții, cu lagăr',
     294: 'Plăcile și șuruburile din spate ale punții', 295: 'Lagăre mari de cauciuc cu taler și șurub, în față', 296: 'Lagăre de cauciuc cu taler și șurub, în spate',
-    568: 'Carcasă turnată cu fețe teșite, nervuri, dop de umplere și flanșe laterale', 570: 'Capac din spate cu talpă și nervură', 571: 'Șuruburile capacului, pe contur',
-    573: 'Forma din V12, cu finisaj de oțel închis', 579: 'Discurile flanșelor de ieșire',
+    568: 'Carcasă turnată cu fețe teșite, brâu, nervuri, urechea din față în spatele flanșei și gulerele înșurubate de pe tuburi, ca în planșa variantei cu ASD', 569: 'Două dopuri cu locaș hexagonal: golire jos și umplere pe flancul stâng', 572: 'Aerisitorul stă în spate, sus, ca în planșă și în fotografia punții de diesel',
+    574: 'Simeringul, mutat odată cu nasul punții', 575: 'Axul pinionului, lungit odată cu nasul punții',
+    27: 'Tubul din spate, scurtat cu cei 28 mm cu care s-a lungit nasul punții', 28: 'Mutată odată cu flanșa punții', 29: 'Mutat odată cu flanșa punții', 30: 'Mutate odată cu flanșa punții', 570: 'Capac din spate cu talpă și nervură', 571: 'Șuruburile capacului, pe contur',
+    573: 'Forma din V12, cu finisaj de oțel închis, la capătul nasului mai lung', 579: 'Discurile flanșelor de ieșire, cu locașul în șase lobi al șuruburilor semiaxei',
     159: 'Bară îndoită pe deasupra brațelor, cu capete turtite', 160: 'Bucșe de cauciuc și bride pe caroserie', 161: 'Biele scurte cu bucșe, îndoite prin fața etrierului',
     1230: 'Țeava din față păstrată până la suport, apoi cot în S și catalizatorul din tunel', 1232: 'Șuruburi, piulițe și inel între catalizator și tobă',
     1146: 'Două cochilii presate cu bordură, brâuri transversale și stea; stă pe dreapta, în fața punții', 1147: 'Tampon rotund pe suport, în spatele tobei', 1236: 'Ștuț cu guler până la clemă',
@@ -45,16 +50,23 @@ TEXT = {
     457: 'Conductă de oțel pe stânga podelei, prinsă în cleme, apoi peste punte până la rezervor', 458: 'Conductă de retur, paralelă cu turul', 459: 'Furtun de la conductă la sita rezervorului', 460: 'Furtun de la rezervor la retur',
     461: 'Coliere cu șurub', 462: 'Coliere cu șurub', 463: 'Blocuri de cauciuc cu câte trei locașuri și benzi între ele', 464: 'Plăcuțe metalice sub blocuri', 465: 'Câte un șurub în mijlocul blocului',
     475: 'Conducta din față păstrată până sub podea, apoi alături de cele de combustibil', 476: 'Distribuitor în T pe podeaua de deasupra punții', 477: 'Câte o conductă de la distribuitor la fiecare furtun', 478: 'Furtune cu capete, până la etrierele din spatele punții',
-    663: 'Cablu cu capăt la pârghie, prin tunel', 665: 'Pârghie de egalizare din plăci, cu șurub de reglaj, cârlig și arc', 666: 'Cablu cu teacă, mufe și treceri de cauciuc, în arc prin fața semiaxei', 667: 'Cablu cu teacă, mufe și treceri de cauciuc, în arc prin fața semiaxei',
+    663: 'Cablu cu capăt la pârghie, prin tunel', 665: 'Pârghie de egalizare din plăci, cu șurub de reglaj, cârlig și arc', 666: 'Cablu cu teacă, mufe și treceri de cauciuc, prin gaura din suportul roții, prins cu șurubul M8 și cu furcă în spatele scutului', 667: 'Cablu cu teacă, mufe și treceri de cauciuc, prin gaura din suportul roții, prins cu șurubul M8 și cu furcă în spatele scutului',
     988: 'Două cochilii pe o bordură verticală cu urechi, șapte nervuri pe fața din față; gâtul din V8', 991: 'Plăci pe caroserie în spatele colțurilor bordurii', 992: 'Șaibe mari galvanizate galben, cu piulițe',
     995: 'Traductor tubular cu cap alb, colivie portocalie, trei pini și sită jos', 996: 'Capac oval de cauciuc', 997: 'Sită cu ferestre și dop hexagonal', 999: 'Furtun pe lateralul rezervorului', 1000: 'Colier cu șurub',
     1001: 'Supapă din două trepte, cu ștuț', 1002: 'Burduf în formă de pâlnie',
-    8: 'Volantă cu suprafață de frecare, prag pentru mecanism, opt șuruburi și coroană cu 134 de dinți', 9: 'Garnituri cu nituri, șase arcuri de torsiune și butuc canelat',
-    10: 'Capac presat cu tălpi, nituri și ferestre, arc-membrană cu 18 lamele și placă de presiune',
-    613: 'Electromotor Bosch: bot turnat cu fereastră, flanșă cu două urechi, corp și capac cu nervuri', 614: 'Pinion cu zece dinți, pe ax', 615: 'Solenoid deasupra motorului, cu capac negru',
-    616: 'Borna de alimentare cu piuliță', 617: 'Borna de comandă cu fișă', 515: 'Clopotul din V46, cu locașul electromotorului și urechile lui pe stânga', 516: 'Două șuruburi trec prin urechile electromotorului',
-    828: 'Tabla dintre bloc și clopot, pe conturul flanșei, cu trecere pentru arborele cotit, baie și electromotor',
-    287: 'Firele merg la noile borne și ocolesc electromotorul',
+    8: 'Volantă cu două mase, după manualul OM602: masa dinspre motor cu coroana de 144 de dinți, masa dinspre ambreiaj pe rulment, amortizor cu șase arcuri și opt șuruburi', 9: 'Garnituri cu nituri, arcuri și butuc canelat cu 26 de caneluri; discul este bombat peste șuruburile volantei',
+    10: 'Capac presat cu tălpi, nituri și ferestre, arc-membrană cu 18 lamele și placă de presiune, pe masa a doua a volantei',
+    613: 'Electromotor Bosch: bot turnat cu fereastră, flanșă cu două urechi, corp și capac cu nervuri; stă pe găurile din flanșa blocului', 614: 'Pinion cu zece dinți, pe ax', 615: 'Solenoid deasupra motorului, cu capac negru',
+    616: 'Borna de alimentare cu piuliță', 617: 'Borna de comandă cu fișă',
+    515: 'Clopot turnat nou, pe conturul flanșei din manual: găurile și știfturile blocului, cupola electromotorului, nervuri, peretele din spate și ghidajul rulmentului',
+    516: 'Șase șuruburi în bloc, dintre care două lungi prin urechile electromotorului, și două M10×45 în baie', 517: 'Forma din V46, cu locașul cilindrului receptor pe dreapta, pe noua axă',
+    828: 'Capacul din spate al blocului, cu simeringul arborelui cotit și șase șuruburi; în locul tablei din V46, care nu exista pe motor',
+    793: 'Forma din V47, cu spatele refăcut: carter turnat în jurul volantei, cu găuri, nervuri și deschiderea electromotorului', 794: 'Forma din V47, cu spatele care închide carterul volantei de jos',
+    1238: 'Forma din V45, cu flanșa de 93 mm pentru volantă', 526: 'Rulmentul, mutat pe degetele membranei, pe tubul de ghidare', 525: 'Furcă presată pe bolț sferic, în fereastra clopotului', 523: 'Cilindru receptor pe dreapta clopotului, cu două șuruburi',
+    524: 'Conductă și furtun până la cilindrul de pe dreapta, pe deasupra clopotului', 1041: AXIS, 1042: AXIS, **{i: AXIS for i in (518, 519, 520, 521, 522, *range(527, 541))},
+    80: 'Capătul din față al arborelui, pe noua axă a cutiei', 81: 'Capătul din față, pe noua axă a cutiei', 1118: 'Suportul urmează noua axă a cutiei', 1233: 'Capătul din față, pe noua axă a cutiei',
+    670: 'Furtunul de retur trece peste clopot', 926: 'Colțul de lângă clopot este mai retras', 778: 'Colțul de lângă clopot este mai retras', 826: 'Senzorul de presiune stă la baza carcasei filtrului de ulei, nu în bloc',
+    287: 'Firele merg la noile borne și la senzorul de presiune, pe lângă electromotor',
 }
 
 

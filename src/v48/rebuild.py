@@ -6,13 +6,14 @@ import mechanisms
 from compact import compact
 
 CMP = 'classicmercedesparts.co.uk'
-EVO, DIESEL = '190 E 2.5-16 Evolution I (The MB Market)', '190 D 2.5 (The MB Market)'
+EVO = '190 E 2.5-16 Evolution I (The MB Market)'
+SURV, MANUAL = 'puntea demontată a unui 190 D (Survival Engineer)', 'manualul de service OM602'
 GROUPS = [
-    ('Brațele punții spate', (*range(216, 231), *range(232, 247), 1364, 1365, 1366, 1378, 1379, 1380, 1395, 1404), f'EPC 35/075, {EVO}, {CMP} 54006'),
+    ('Brațele punții spate', (*range(216, 231), *range(232, 247), 1364, 1365, 1366, 1378, 1379, 1380, 1395, 1404), f'EPC 35/075, {SURV}, {EVO}, {CMP} 54006'),
     ('Arcurile și amortizoarele din spate', (*range(52, 57), *range(58, 63), *range(1390, 1394), *range(1399, 1403)), f'EPC 32/105, {EVO}, {CMP} 54201'),
     ('Frânele din spate', (*range(601, 606), *range(607, 612), *range(1367, 1373), *range(1381, 1387)), f'EPC 42/045, {EVO}; forma este cea din V47'),
     ('Jantele din spate', (730, 731, 735, 736), 'EPC 40/015; 6J×15 H2 ET 49, wheel-size.com și classicmercedesparts.co.uk 15414'),
-    ('Cadrul auxiliar și puntea', (*range(292, 297), 568, 570, 571, 573, 579, 942, 943, 945, 946, 947, 949, 950, 952, 953, 954), f'EPC 35/045 și 35/015, {EVO}, {CMP} 54207 și 54202'),
+    ('Cadrul auxiliar și puntea', (*range(292, 297), *range(568, 576), 579, 942, 943, 945, 946, 947, 949, 950, 952, 953, 954), f'EPC 35/045 și 35/015, {SURV}, {EVO}, {CMP} 54207 și 54202'),
     ('Bara stabilizatoare din spate', (159, 160, 161), f'EPC 32/165, {EVO}, {CMP} 54210'),
     ('Evacuarea', (1230, 1232, 1146, 1147, 1236, 1141, 1142, 1143, 1144), f'EPC 49/285 și 49/300, {EVO}, {CMP} 42843'),
     ('Scuturile termice', (1047, 1048, 1049, 1050), f'EPC 49/300, {EVO}, {CMP} 54116, 54115 și 54227'),
@@ -21,10 +22,21 @@ GROUPS = [
     ('Conductele de sub podea', (*range(457, 466), 475, 476, 477, 478), f'EPC 47/045 și 42/090, {EVO}'),
     ('Frâna de mână, sub podea', (663, 665, 666, 667), f'EPC 42/130, {EVO}, {CMP} 42834 și 42884'),
     ('Rezervorul', (988, 991, 992, 995, 996, 997, 999, 1000, 1001, 1002), f'EPC 47/015, {CMP} 54014, 53987 și 54000'),
-    ('Ambreiajul și volanta', (8, 9, 10), f'EPC 25/015, {CMP} 42725 și 42754'),
-    ('Electromotorul', (613, 614, 615, 616, 617, 515, 516, 287), f'EPC 54/030, {CMP} 42928, 38898 și 43032'),
-    ('Tabla dintre motor și cutie', (828,), 'Fără fotografie sau planșă; conturul vine din flanșa clopotului'),
+    ('Arborele cardanic, capătul din spate', (27, 28, 29, 30), 'EPC 35/015; forma din V12'),
+    ('Ambreiajul și volanta', (8, 9, 10, 523, 524, 525, 526), f'{MANUAL}, 03-410 și 03-420, EPC 25/015 și 26/517, {CMP} 42754 și 43032'),
+    ('Electromotorul', (613, 614, 615, 616, 617, 287, 826), f'EPC 54/030, {CMP} 42928 și 38898'),
+    ('Spatele motorului', (793, 794, 828, 1238), f'{MANUAL}, 01-130, 01-140 și 01-222'),
+    ('Cutia de viteze', (*range(515, 523), *range(527, 541), 1041, 1042, 80, 81, 1118, 1233), f'EPC 26/517 și 25/015, {MANUAL}, {CMP} 43032'),
+    ('Vecinii clopotului', (670, 778, 926), 'Corecție de loc; forma din versiunile anterioare'),
 ]
+
+
+DRAWN = {8, 515, 516, 793, 794, 828, 1238}
+
+
+def precision(i):
+    """Ce este citit la scară din manual și ce este estimat din fotografii."""
+    return 'Contur și secțiuni citite la scară din manual, restul estimat' if i in DRAWN else 'Cote estimate din fotografii'
 
 
 def narrow(atlas):
@@ -70,7 +82,7 @@ def build():
         size = np.ptp(points, axis=0)[[0, 2, 1]].round(2).tolist()
         count = sum(len(m[2]) for m in meshes)
         row, name = by_id[i], by_id[i][2]
-        row[5:12] = [text, source, 'Cote estimate din fotografii', *size, count]
+        row[5:12] = [text, source, precision(i), *size, count]
         row[-1] = 'V48'
         entry = [*size, text, 48, title]
         atlas.data['geo9'][name][members[name].index(i)] = entry

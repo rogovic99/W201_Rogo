@@ -111,33 +111,56 @@ def oct_ring(x, b, m, y0, y1, c):
     return A(*[(x, y, z) for z, y in ((-b, y0), (b, y0), (m, y0+c), (m, y1-c), (b, y1), (-b, y1), (-m, y1-c), (-m, y0+c))])
 
 
-SECTIONS = [(1046, 24, 47, 268, 366, 25), (1068, 27, 52, 260, 374, 28), (1112, 38, 64, 242, 388, 38), (1160, 54, 85, 214, 406, 50), (1230, 62, 90, 202, 416, 55), (1314, 62, 94, 202, 418, 50)]
+NOSE = 28.                                                     # planșa 35/015 pentru ASD: urechea stă în spatele flanșei cardanului, deci nasul este mai lung
+SECTIONS = [(1018, 24, 47, 268, 366, 25), (1042, 27, 52, 260, 374, 28), (1099, 38, 64, 242, 388, 38), (1160, 54, 85, 214, 406, 50), (1230, 62, 90, 202, 416, 55), (1314, 62, 94, 202, 418, 50)]
 EAR = A(1003, 392, -66)
+
+
+COLLAR = np.radians(np.arange(8)*45+22.5)
+FILL = A(1140, 303, 92)
 
 
 def housing():
     """568: carcasa de fontă din 54207: con octogonal, brâu transversal, trei nervuri pe flanc, tuburi laterale și urechea din față."""
     s = loft([oct_ring(*q) for q in SECTIONS])
-    s += cylinder([1040, 317, 0], [1066, 317, 0], 46, 48, 56)
+    s += cylinder([1012, 317, 0], [1040, 317, 0], 46, 48, 56)
     s += loft([oct_ring(1150, 55, 88, 209, 412, 50), oct_ring(1158, 58, 91, 206, 415, 52)])
     for k in (-1, 1):
         s += cylinder([1209, 310, 80*k], [1209, 310, 129*k], 56, 53, 56)+cylinder([1209, 310, 119*k], [1209, 310, 129*k], 58, n=56)
         for y0, y1, z1 in ((352, 372, 88), (318, 322, 92), (284, 262, 88)):
-            s += hull([(x, y+d, z*k) for x, y, zz in ((1066, y0, (40, 55)), (1168, y1, (70, z1+4))) for z in zz for d in (-3.5, 3.5)])
+            s += hull([(x, y+d, z*k) for x, y, zz in ((1042, y0, (40, 55)), (1168, y1, (70, z1+4))) for z in zz for d in (-3.5, 3.5)])
         s += hull([(x, y, z*k) for x, y, z in ((1170, 405, 40), (1170, 405, 47), (1312, 424, 40), (1312, 424, 47), (1170, 390, 40), (1312, 400, 47))])
         s += hull([(x, y, (z+e)*k) for x, y, z in ((1160, 212, 36), (1310, 196, 42), (1310, 206, 42), (1160, 220, 36)) for e in (0, 7)])
-    s += Manifold.batch_hull([cylinder(EAR-[0, 13, 0], EAR+[0, 8, 0], 14, n=32), cylinder([1056, 356, -34], [1056, 376, -30], 14, n=24)])
-    s += Manifold.batch_hull([cylinder(EAR-[-8, 13, 0], EAR-[-8, 5, 0], 9, n=20), cylinder([1062, 312, -46], [1066, 330, -44], 8, n=20)])
+    s += Manifold.batch_hull([cylinder(EAR-[0, 13, 0], EAR+[0, 8, 0], 14, n=32), cylinder([1032, 352, -34], [1032, 376, -30], 14, n=24)])
+    s += Manifold.batch_hull([cylinder(EAR-[-8, 13, 0], EAR-[-8, 5, 0], 9, n=20), cylinder([1040, 312, -46], [1044, 330, -44], 8, n=20)])
+    for k in (-1, 1):                                          # gulerul înșurubat de pe tuburi, la ASD
+        s += cylinder([1209, 310, 94*k], [1209, 310, 108*k], 60, n=64)
+        for a in COLLAR:
+            s += cylinder([1209+60*np.cos(a), 310+60*np.sin(a), 92*k], [1209+60*np.cos(a), 310+60*np.sin(a), 109*k], 9, n=24)
+    s += cylinder(FILL-[0, 0, 26], FILL, 17, n=36)             # bosajul dopului de umplere, pe flancul stâng
     s = cast(s, 3., 3.2, .12)
     s -= loft([oct_ring(x+(8 if n == 0 else 1 if n == 5 else 0), b-7, m-7, y0+7, y1-7, c-2) for n, (x, b, m, y0, y1, c) in enumerate(SECTIONS)])
-    s -= cylinder([1020, 317, 0], [1080, 317, 0], 36, n=48)+cylinder([1209, 310, -140], [1209, 310, 140], 45.5, n=56)
+    s -= cylinder([992, 317, 0], [1056, 317, 0], 36, n=48)+cylinder([1209, 310, -140], [1209, 310, 140], 45.5, n=56)
     s -= cylinder(EAR-[0, 40, 0], EAR+[0, 40, 0], 6.4, n=20)
-    return {AXLECAST: [s]}
+    s -= cylinder(FILL-[0, 0, 40], FILL+[0, 0, 2], 11.5, n=32)
+    heads = [bolt([1209+60*np.cos(a), 310+60*np.sin(a), 109*k], [0, 0, k], 11, 6, 10, 3, 7) for k in (-1, 1) for a in COLLAR]
+    return {AXLECAST: [s], STEELDARK: heads}
+
+
+def plugs():
+    """569: cele două dopuri 11 din planșa 35/015, cu locaș hexagonal: golire jos și umplere pe flancul stâng."""
+    drain = A(1246, 201, 0)
+    out = []
+    for c, n in ((drain, A(0, -1, 0)), (FILL, A(0, 0, 1))):
+        out.append(cylinder(c-n*14, c, 11.4, n=32)+cylinder(c-n*.2, c+n*4, 15, n=40)-cylinder(c-n*7, c+n*5, 8.1, n=6))
+    return {STEEL: out}
 
 
 def outputs():
     """579: discurile mari de ieșire, negre, cu butucul lor (evo_16)."""
-    s = turned([(131, 40), (133, 70), (136, 72), (155, 72), (158, 70), (159, 52)], [1209, 310, 0], [0, 0, 1], 72)-cylinder([1209, 310, 154], [1209, 310, 170], 38, n=48)
+    bore = joined([disc((0, 0), 56, 64)])-joined([disc((60*np.cos(a), 60*np.sin(a)), 13, 28) for a in np.radians(np.arange(6)*60)])
+    s = turned([(131, 40), (133, 70), (136, 72), (155, 72), (158, 70), (159, 52)], [1209, 310, 0], [0, 0, 1], 72)
+    s -= bore.extrude(18).translate([1209, 310, 146])          # locașul cu șase lobi, pentru șuruburile semiaxei
     s += cylinder([1209, 310, 96], [1209, 310, 134], 36, n=48)
     return both({AXLECAST: [s]})
 
@@ -179,8 +202,22 @@ def cap():
 
 
 DARK = {3: AXLECAST, 182: AXLECAST}
+
+
+def patch(atlas):
+    """Flanșa cardanului urmează nasul mai lung, iar tubul cardanic din spate se scurtează cu aceeași măsură. Aerisitorul 167 stă în spate, sus."""
+    def move(i, f):
+        for k, p in enumerate(atlas.parts(i)):
+            v, n, t, color, uv = atlas.data_of(p)
+            atlas.parts(i)[k] = atlas.primitive(p['material'], f(v), n, t, color, uv)
+    for i in (28, 29, 30, 573, 574, 575):
+        move(i, lambda v: v-np.c_[NOSE*(1-ease(1060, 1112, v[:, 0])), np.zeros((len(v), 2))])
+    move(27, lambda v: v-np.c_[NOSE*ease(450, 850, v[:, 0]), np.zeros((len(v), 2))])
+    move(572, lambda v: v+[108, 9, 30])
+
+
 RECOLOR = {942: DARK, 949: DARK, 943: {3: STEELDARK}, 950: {3: STEELDARK}, 945: {3: RUSTPIPE, 182: AXLECAST}, 952: {3: RUSTPIPE, 182: AXLECAST}, 573: {3: AXLECAST}}
 
 
 def parts():
-    return {292: {BLK: [half(frame_half())]}, **mounts(), **fixings(), **cap(), 568: housing(), 579: outputs()}
+    return {292: {BLK: [half(frame_half())]}, **mounts(), **fixings(), **cap(), 568: housing(), 569: plugs(), 579: outputs()}

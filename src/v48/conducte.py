@@ -4,6 +4,7 @@ Pe evo_2, 3 și 4 conductele merg grupat la 430–500 mm de mijloc, prinse în b
 ies din tunel și descriu câte un arc prin fața semiaxelor (evo_6 și 7). În V8 mergeau pe sub podea, la 255 mm, prin brațe.
 """
 from kit import *
+from suspension import swing
 from tailor import clip
 
 
@@ -77,7 +78,7 @@ def holders():
     return {463: {RUBBER: pads+bands}, 464: {278: plates}, 465: {STEEL: nuts}}
 
 
-CALIPER_PORT = A(1338, 296, 653)
+CALIPER_PORT = A(*swing(1338, 296), 653)          # racordul se rotește odată cu etrierul
 
 
 def brakes():
@@ -116,8 +117,8 @@ def handbrake():
     ends = [pipe([(440, 256, 30), (456, 250, 30), (470, 250, 30)], 1.2, n=8), pipe([(546, 250, 30), (560, 250, 32), (572, 240, 36)], 1.2, n=8)]
     out = {665: {BLK: plates, STEEL: [*screw_, spring_, *ends]}}
     out[663] = {237: [front], STEEL: [cylinder([544, 236, 44.5], [562, 236, 43.5], 4.6, n=16)]}
-    ways = {666: [(704, 231, 44), (760, 230, 40), (820, 228, 58), (900, 232, 90), (1013, 236, 120), (1090, 236, 158), (1140, 226, 236), (1158, 214, 366), (1156, 228, 500), (1150, 232, 580), (1150, 222, 640), (1150, 224, 693)],
-            667: [(704, 231, 34), (760, 230, 28), (820, 230, 4), (906, 240, -70), (1000, 244, -112), (1072, 240, -150), (1136, 228, -244), (1158, 214, -366), (1156, 228, -500), (1150, 232, -580), (1150, 222, -640), (1150, 224, -693)]}
+    ways = {666: [(704, 231, 44), (760, 230, 40), (820, 228, 58), (900, 232, 90), (1013, 236, 120), (1090, 236, 158), (1140, 226, 236), (1158, 214, 366), (1156, 238, 500), (1161, 253, 575), (1166, 256, 612), (1166, 256, 640)],
+            667: [(704, 231, 34), (760, 230, 28), (820, 230, 4), (906, 240, -70), (1000, 244, -112), (1072, 240, -150), (1136, 228, -244), (1158, 214, -366), (1156, 238, -500), (1161, 253, -575), (1166, 256, -612), (1166, 256, -640)]}
     for i, w in ways.items():
         k = 1 if i == 666 else -1
         core = pipe(curve(w[:3], 5, 20), 2, n=10)
@@ -125,14 +126,19 @@ def handbrake():
         p, q = A(*w[2]), A(*w[3])
         d = unit(q-p)
         metal = [cylinder(p-d*16, p+d*26, 6.6, n=20), cylinder(p-d*4, p+d*3, 9, n=6)]
-        e = A(*w[-1])
-        f = unit(e-A(*w[-2]))
-        metal += [cylinder(e-f*34, e, 7.4, n=20), rbox(e-[13, 9, 6], e+[13, 9, 0], 2, 2)]
+        e = A(1166, 256, 647.3*k)                              # gaura de 13,6 din suport; urechea se prinde lângă ea cu un M8 (planșa 42/130, 41 și 44)
+        z = A(0, 0, k)
+        eye = A(1146, 277, 647.3*k)
+        metal += [cylinder(e-z*30, e-z*2, 7.6, n=24), Manifold.batch_hull([cylinder(e-z*2.8, e, 10.5, n=28), cylinder(eye-z*2.8, eye, 9, n=28)]), bolt(eye-z*2.8, -z, 13, 5.5, 24, 3.3, 8),
+                  cylinder(e-z*3, e+z*34, 6.2, n=24), cylinder(e+z*33, e+z*36, 6.2, 4, 24), cylinder(e+z*34, e+z*56, 2, n=12)]
+        fork = rbox([1160, 251, 699], [1172, 261, 715], 1.5, 1)-rbox([1163.5, 240, 705], [1168.5, 270, 720], .01, 0)-cylinder([1150, 256, 711], [1190, 256, 711], 2.4, n=16)
+        metal.append(fork if k == 1 else fork.mirror([0, 0, 1]))
         grom = []
         for n in (3, 5):
             m = A(*w[n])
             g = unit(A(*w[n+1])-A(*w[n-1]))
             grom.append(turned([(-6, 7), (-5, 12), (5, 12), (6, 7)], m, g, 28))
+        grom.append(turned([(-6, 6.4), (-6, 9), (-1.8, 12), (-1.8, 8.8), (1.8, 8.8), (1.8, 12), (4, 11), (5, 6.4)], [1166, 256, 694.8*k], z, 32)-cylinder([1209, 305, 640*k], [1209, 305, 693.4*k], 59.5, n=72))   # manșonul 47, în scut
         out[i] = {CABLE: [sheath], STEEL: [core, *metal], RUBBER: grom}
     return out
 

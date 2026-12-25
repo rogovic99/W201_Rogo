@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V47 cu piesele V48 și adaugă scenele de control 350–365.
+"""Actualizează scena Blender V47 cu piesele V48 și adaugă scenele de control 350–369.
 
 blender -b src/v47/generated/W201_V47.blend --disable-autoexec --python-exit-code 1 -P src/v48/studio.py [-- --fara-randari]
 """
@@ -152,7 +152,7 @@ def shot(name, ids, center, offset, width, filename, height=1100):
 ids_set = set(ids)
 FLOOR = (956, 957, 958, 959, 960, 961, 1191, 1103, 1105, 1107, 1111, 1112, 1113, 1114, 1013, 1014, 1015)
 ARMS = tuple(i for i in ids if 216 <= i <= 246 or i in range(52, 63) or i in range(1390, 1405))
-AXLE = (*ARMS, 292, 293, 294, 295, 296, 568, 570, 571, 573, 579, 942, 943, 945, 949, 950, 952, 159, 160, 161, *range(601, 606), *range(607, 612))
+AXLE = (*ARMS, 292, 293, 294, 295, 296, *range(568, 576), 579, 942, 943, 945, 949, 950, 952, 159, 160, 161, *range(601, 606), *range(607, 612))
 PIPE = (1230, 1232, 1146, 1147, 1236, 1141, 1142, 1143, 1144)
 SHIELD = (1047, 1048, 1049, 1050)
 LINES = (*range(457, 466), 475, 476, 477, 478)
@@ -172,7 +172,11 @@ shot('360   Cablurile frânei de mână', BRAKE, (700, 260, 0), (-.3, -1, .3), 1
 shot('361   Rezervorul', TANK, (1420, 760, 0), (-.7, .4, .5), 1250, 'Rezervor.png', 1000)
 shot('362   Ambreiajul și volanta', (8, 9, 10), (-1180, 397, 0), (1, .15, .55), 400, 'Ambreiaj.png', 1000)
 shot('363   Electromotorul', (613, 614, 615, 616, 617), (-1300, 430, 180), (.2, .25, 1), 330, 'Electromotor.png', 900)
-shot('364   Electromotorul în clopot', (613, 614, 615, 616, 617, 287, 515, 516, 8, 828), (-1220, 400, 60), (-.45, .3, 1), 700, 'Electromotor_montat.png', 1000)
+shot('364   Electromotorul în clopot', (613, 614, 615, 616, 617, 287, 515, 516, 8, 793, 794), (-1220, 400, 60), (-.45, .3, 1), 700, 'Electromotor_montat.png', 1000)
 shot('365   Butucul, frâna și fuzeta din spate stânga', (*range(607, 612), *range(1378, 1387), *range(232, 246), 952, 953, 954, 735, 736), (1209, 305, 640), (.75, .35, -1), 760, 'Butuc.png', 1000)
+shot('366   Clopotul, văzut dinspre motor', (515, 523, 525, 526, 517), (-1100, 390, 0), (-1, .12, .25), 460, 'Clopot.png', 1100)
+shot('367   Spatele motorului, fără cutie', (793, 794, 828, 1238, 613, 615), (-1200, 400, 0), (1, .15, .3), 520, 'Spate_motor.png', 1100)
+shot('368   Diferențialul', (*range(568, 576), 579, 581, 293, 294), (1150, 310, 0), (-.6, .35, .85), 480, 'Diferential.png', 1000)
+shot('369   Suportul roții și cablul frânei de mână', (232, 666), (1190, 310, 640), (-.55, .1, -1), 420, 'Suport_roata.png', 1100)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V48.blend'),compress=True)

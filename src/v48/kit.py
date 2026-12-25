@@ -17,9 +17,9 @@ def A(*p):
     return np.array(p, float)
 
 
-P = dict(front=A(957, 432, 515), rear=A(1416, 430, 312), pivot=A(1331, 226, 209), knuckle=A(1262, 192, 584), spring=A(1306, 0, 428),
-         shock=A(1312, 214, 514), thrust_in=A(893, 322, 520), thrust_out=A(1186, 176, 590), toe_in=A(1000, 372, 452), toe_out=A(1070, 258, 594),
-         pull_in=A(1046, 462, 452), pull_out=A(1160, 436, 548), camber_in=A(1236, 486, 262), camber_out=A(1206, 440, 548), wheel=A(1209, 305, 0))
+P = dict(front=A(957, 432, 515), rear=A(1416, 430, 312), pivot=A(1331, 226, 209), knuckle=A(1266, 217, 641), spring=A(1306, 0, 428),
+         shock=A(1312, 214, 514), thrust_in=A(893, 322, 520), thrust_out=A(1175, 183, 619), toe_in=A(1000, 372, 452), toe_out=A(1118, 266, 647),
+         pull_in=A(1046, 462, 452), pull_out=A(1141, 395, 646), camber_in=A(1236, 486, 262), camber_out=A(1219, 435, 645), wheel=A(1209, 305, 0))
 
 
 def unit(v):
