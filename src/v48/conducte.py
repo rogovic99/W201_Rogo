@@ -103,46 +103,6 @@ def brakes():
     return {476: {200: [tee]}, 477: {LINE: pipes}, 478: {RUBBER: hose, GALVANIZED: metal}}, main
 
 
-def handbrake():
-    """Tija din față, pârghia de egalizare A 42834 cu arc și cele două cabluri. Pârghia stă în tunel, pe stânga."""
-    front = pipe(curve([(66, 171, 101), (76, 172, 88), (96, 184, 74), (140, 216, 58), (300, 232, 58), (556, 236, 44)], 6, 60), 2.4, n=12)
-    c = A(620, 236, 42)
-    side = lambda cs, z0, z1: cs.extrude(z1-z0).translate([0, 0, z0])
-    lever = joined([shape([(556, 226), (566, 222), (640, 232), (700, 222), (712, 232), (704, 240), (640, 250), (560, 244)], 4)])-disc((632, 240), 5, 20)
-    link = shape([(604, 262), (616, 268), (676, 230), (668, 218)], 3)-shape([(628, 250), (632, 254), (652, 242), (648, 238)], 1.5)
-    hook = joined([disc((668, 256), 11, 32), shape([(640, 232), (652, 226), (676, 250), (664, 260)], 3)])-disc((670, 257), 6, 24)-shape([(670, 250), (690, 250), (690, 264), (670, 264)])
-    plates = [side(lever, 38, 41), side(lever, 47, 50), side(link, 50.2, 53), side(hook, 33, 36), rbox([548, 218, 34], [596, 221, 54], 1, 1), cylinder([632, 240, 30], [632, 240, 56], 5, n=24)]
-    screw_ = [cylinder([596, 274, 44], [676, 224, 44], 4, n=18), nut(A(590, 278, 44), A(597, 273.6, 44), 13)]
-    spring_ = coil(A(470, 250, 30), A(546, 250, 30), 6.5, 1.2, 20, 12, 8)
-    ends = [pipe([(440, 256, 30), (456, 250, 30), (470, 250, 30)], 1.2, n=8), pipe([(546, 250, 30), (560, 250, 32), (572, 240, 36)], 1.2, n=8)]
-    out = {665: {BLK: plates, STEEL: [*screw_, spring_, *ends]}}
-    out[663] = {237: [front], STEEL: [cylinder([544, 236, 44.5], [562, 236, 43.5], 4.6, n=16)]}
-    ways = {666: [(704, 231, 44), (760, 230, 40), (820, 228, 58), (900, 232, 90), (1013, 236, 120), (1090, 236, 158), (1140, 226, 236), (1158, 214, 366), (1156, 238, 500), (1161, 253, 575), (1166, 256, 612), (1166, 256, 640)],
-            667: [(704, 231, 34), (760, 230, 28), (820, 230, 4), (906, 240, -70), (1000, 244, -112), (1072, 240, -150), (1136, 228, -244), (1158, 214, -366), (1156, 238, -500), (1161, 253, -575), (1166, 256, -612), (1166, 256, -640)]}
-    for i, w in ways.items():
-        k = 1 if i == 666 else -1
-        core = pipe(curve(w[:3], 5, 20), 2, n=10)
-        sheath = pipe(curve(w[2:], 6, 60), 5.4, n=18)
-        p, q = A(*w[2]), A(*w[3])
-        d = unit(q-p)
-        metal = [cylinder(p-d*16, p+d*26, 6.6, n=20), cylinder(p-d*4, p+d*3, 9, n=6)]
-        e = A(1166, 256, 647.3*k)                              # gaura de 13,6 din suport; urechea se prinde lângă ea cu un M8 (planșa 42/130, 41 și 44)
-        z = A(0, 0, k)
-        eye = A(1146, 277, 647.3*k)
-        metal += [cylinder(e-z*30, e-z*2, 7.6, n=24), Manifold.batch_hull([cylinder(e-z*2.8, e, 10.5, n=28), cylinder(eye-z*2.8, eye, 9, n=28)]), bolt(eye-z*2.8, -z, 13, 5.5, 24, 3.3, 8),
-                  cylinder(e-z*3, e+z*34, 6.2, n=24), cylinder(e+z*33, e+z*36, 6.2, 4, 24), cylinder(e+z*34, e+z*56, 2, n=12)]
-        fork = rbox([1160, 251, 699], [1172, 261, 715], 1.5, 1)-rbox([1163.5, 240, 705], [1168.5, 270, 720], .01, 0)-cylinder([1150, 256, 711], [1190, 256, 711], 2.4, n=16)
-        metal.append(fork if k == 1 else fork.mirror([0, 0, 1]))
-        grom = []
-        for n in (3, 5):
-            m = A(*w[n])
-            g = unit(A(*w[n+1])-A(*w[n-1]))
-            grom.append(turned([(-6, 7), (-5, 12), (5, 12), (6, 7)], m, g, 28))
-        grom.append(turned([(-6, 6.4), (-6, 9), (-1.8, 12), (-1.8, 8.8), (1.8, 8.8), (1.8, 12), (4, 11), (5, 6.4)], [1166, 256, 694.8*k], z, 32)-cylinder([1209, 305, 640*k], [1209, 305, 693.4*k], 59.5, n=72))   # manșonul 47, în scut
-        out[i] = {CABLE: [sheath], STEEL: [core, *metal], RUBBER: grom}
-    return out
-
-
 # ---------------------------------------------------------------- rezervorul
 def tank():
     """988: două cochilii de oțel îmbinate pe o bordură verticală; șapte nervuri pe fața din față, continuate pe muchii (planșa 47/015)."""
@@ -227,18 +187,17 @@ def tank_parts():
 
 def parts():
     br, _ = brakes()
-    return {**fuel(), **hoses(), **holders(), **br, **handbrake(), **tank_parts()}
+    return {**fuel(), **hoses(), **holders(), **br, **tank_parts()}
 
 
 def before(atlas):
     # gâtul de umplere rămâne; conducta de frână din față rămâne până sub podea
     atlas.parts(988)[:] = [atlas.keep(p, atlas.data_of(p)[0][atlas.data_of(p)[2]][:, :, 2].max(1) < -478) for p in atlas.parts(988)]
-    clip(atlas, 663, (64, 100, 80), (900, 172, 130))
     clip(atlas, 475, (-968, -np.inf, -np.inf), (np.inf, 300, np.inf))
     clip(atlas, 475, (0, -np.inf, -np.inf), (np.inf, np.inf, np.inf))
 
 
-KEEP = {988: {142: BLK}, 663: {}}
+KEEP = {988: {142: BLK}}
 
 
 def patch(atlas):

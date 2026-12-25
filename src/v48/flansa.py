@@ -6,11 +6,11 @@ găuri cad la cel mult 4 mm. EPC 25/015: șase șuruburi în bloc și două M10�
 from kit import *
 
 AXIS = 384.                                                # axul cotit, V45
-DROP, OUTPUT = 14.6, -515.                                 # cutia stătea cu 14,6 mm peste axul cotit; flanșa de ieșire rămâne pe loc
+DROP = 14.6                                                # în V47 cutia stătea cu 14,6 mm peste axul cotit și cobora cu 2,8° spre spate
 CRANK_FACE = -1202.                                        # fața flanșei arborelui cotit
 SHAFT = A(0, AXIS, 0)
 MOUTH = A(CRANK_FACE, AXIS, 0)
-TILT = np.arctan(np.tan(np.radians(2.8))-DROP/(OUTPUT-CRANK_FACE))
+TILT = 0.                                                  # arborele primar stă în rulmentul din arborele cotit: cutia este coaxială cu motorul
 TURN = np.array([[np.cos(TILT), np.sin(TILT), 0], [-np.sin(TILT), np.cos(TILT), 0], [0, 0, 1]])
 PLANE = -1157.                                             # planul bloc–clopot: 45 mm în spatele flanșei arborelui, din fotografia 43032_04
 JOINT = -94.                                               # linia bloc–baie, în reperul blocului

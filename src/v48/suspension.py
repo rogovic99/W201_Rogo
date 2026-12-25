@@ -304,13 +304,14 @@ OLD_DISH = [(35, 646), (85, 646), (100, 651), (125, 661), (150, 669), (162, 672)
 DISH = [(35, 758), (85, 758), (100, 766), (125, 772), (150, 767), (162, 749)]
 
 
-def rim(atlas, i):
+def rim(atlas, i, hub=None, old=0., new=0.):
     """Discul jantei, întors spre exterior. Obada, cu canalul ei, rămâne."""
+    hub = P['wheel'] if hub is None else hub
     out = []
     for p in atlas.parts(i):
         v, n, f, color, uv = atlas.data_of(p)
-        r, z = np.hypot(v[:, 0]-P['wheel'][0], v[:, 1]-P['wheel'][1]), np.abs(v[:, 2])
-        dish = (r[f] < 151.5).any(1) & (z[f] < 676).all(1)
+        r, z = np.hypot(v[:, 0]-hub[0], v[:, 1]-hub[1]), np.abs(v[:, 2])
+        dish = (r[f] < 151.5).any(1) & (z[f] < 676+old).all(1)
         assert dish.any()
         side = np.sign(v[0, 2])
         for part, turned_ in ((f[~dish], False), (f[dish], True)):
@@ -320,10 +321,10 @@ def rim(atlas, i):
             w, m = v[k].astype(float), n[k].astype(float)
             g = g.reshape(-1, 3)
             if turned_:
-                q = np.hypot(w[:, 0]-P['wheel'][0], w[:, 1]-P['wheel'][1])
-                depth = np.abs(w[:, 2])-np.interp(q, *zip(*OLD_DISH))
-                w[:, 2] = side*(np.interp(q, *zip(*DISH))-depth)
-                w[:, :2] = P['wheel'][:2]+(w[:, :2]-P['wheel'][:2])*np.where(q > 156, 165.5/np.maximum(q, 1), 1)[:, None]
+                q = np.hypot(w[:, 0]-hub[0], w[:, 1]-hub[1])
+                depth = np.abs(w[:, 2])-np.interp(q, *zip(*OLD_DISH))-old
+                w[:, 2] = side*(np.interp(q, *zip(*DISH))+new-depth)
+                w[:, :2] = hub[:2]+(w[:, :2]-hub[:2])*np.where(q > 156, 165.5/np.maximum(q, 1), 1)[:, None]
                 m[:, 2] *= -1
                 g = g[:, ::-1]
             out.append(atlas.primitive(p['material'], w, m, g, None if color is None else color[k], None if uv is None else uv[k]))

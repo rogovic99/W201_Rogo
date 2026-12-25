@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V47 cu piesele V48 și adaugă scenele de control 350–369.
+"""Actualizează scena Blender V47 cu piesele V48 și adaugă scenele de control 350–373.
 
 blender -b src/v47/generated/W201_V47.blend --disable-autoexec --python-exit-code 1 -P src/v48/studio.py [-- --fara-randari]
 """
@@ -158,6 +158,7 @@ SHIELD = (1047, 1048, 1049, 1050)
 LINES = (*range(457, 466), 475, 476, 477, 478)
 BRAKE = (663, 665, 666, 667)
 TANK = (988, 991, 992, 995, 996, 997, 999, 1000, 1001, 1002)
+FRONT_AXLE = tuple(i for i in (*range(32, 51), *range(583, 600), *range(673, 696), 155, 156, 157, *range(170, 184), 474, *range(1052, 1057), *range(1062, 1067), 1164, 1165, 1166, 1167, 720, 725, 1230) if i in rows)
 shot('350   Mașina văzută de dedesubt', ids, (450, 250, 0), (-.02, -1, 0), 3700, 'Dedesubt.png', 900)
 shot('351   Puntea spate, de dedesubt', (*AXLE, *PIPE, *LINES, *BRAKE, *FLOOR), (1290, 250, 0), (-.25, -1, 0), 1750, 'Punte.png', 1000)
 shot('352   Puntea spate, demontată', AXLE, (1250, 300, 0), (.7, .35, .8), 1750, 'Punte_izolata.png', 900)
@@ -178,5 +179,9 @@ shot('366   Clopotul, văzut dinspre motor', (515, 523, 525, 526, 517), (-1100, 
 shot('367   Spatele motorului, fără cutie', (793, 794, 828, 1238, 613, 615), (-1200, 400, 0), (1, .15, .3), 520, 'Spate_motor.png', 1100)
 shot('368   Diferențialul', (*range(568, 576), 579, 581, 293, 294), (1150, 310, 0), (-.6, .35, .85), 480, 'Diferential.png', 1000)
 shot('369   Suportul roții și cablul frânei de mână', (232, 666), (1190, 310, 640), (-.55, .1, -1), 420, 'Suport_roata.png', 1100)
+shot('370   Puntea față, de dedesubt', FRONT_AXLE, (-1420, 250, 0), (.05, -1, 0), 1800, 'Punte_fata.png', 1000)
+shot('371   Fuzeta din față stânga', (*range(688, 693), 599, 595, 44, 45, 1403), (-1440, 330, 660), (-.6, .15, -1), 520, 'Fuzeta.png', 1100)
+shot('372   Cutia de viteze și schimbătorul', (*range(515, 523), 527, 1041, 1042, 1043, 1118), (-720, 420, 0), (-.25, .25, 1), 1000, 'Cutie.png', 900)
+shot('373   Saboții frânei de mână', (608, 611, 666, *range(1381, 1385)), (1209, 305, 720), (0, .05, 1), 330, 'Saboti.png', 1100)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V48.blend'),compress=True)

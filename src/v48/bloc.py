@@ -8,7 +8,7 @@ from conducte import BLACKPL
 
 GEARBOX = (*range(515, 524), *range(525, 541), 1041, 1042)
 WALL = -1211.                                              # fața din spate a peretelui blocului
-SLAVE = A(0, 8, -92)                                       # axa cilindrului receptor față de axa cutiei
+SLAVE = A(0, -4, -92)                                      # axa cilindrului receptor față de axa cutiei
 SEAT = -1010.                                              # talpa cilindrului, pe umărul clopotului
 UP = A(0, 60, 14)/np.hypot(60, 14)
 at2 = lambda q: A(0, AXIS+q[1], q[0])
@@ -20,21 +20,6 @@ def gather(p, atlas):
     g = back.ravel()[f]
     g = g[(g[:, 0] != g[:, 1]) & (g[:, 1] != g[:, 2]) & (g[:, 0] != g[:, 2])]
     return Manifold(Mesh(u.astype('f4'), g.astype('u4')))
-
-
-def before(atlas):
-    """Cutia coboară pe axul cotit: 14,6 mm la volantă, nimic la flanșa de ieșire."""
-    k = DROP/(OUTPUT-CRANK_FACE)
-    weight = {80: lambda v: ease(-760, -660, v[:, 0]), 81: lambda v: 1+0*v[:, 0], 1118: lambda v: (1-ease(40, 100, np.abs(v[:, 2])))*ease(175, 215, v[:, 1]),
-              1233: lambda v: ease(-195, -60, v[:, 2])}
-    for i in (*GEARBOX, *weight):
-        for j, p in enumerate(atlas.parts(i)):
-            v, n, f, color, uv = atlas.data_of(p)
-            w = weight.get(i, lambda v: 1+0*v[:, 0])(v)
-            v[:, 1] -= k*np.clip(OUTPUT-v[:, 0], 0, None)*w
-            n[:, 0] -= n[:, 1]*k*w*(v[:, 0] < OUTPUT)
-            n /= np.linalg.norm(n, axis=1)[:, None]
-            atlas.parts(i)[j] = atlas.primitive(p['material'], v, n, f, color, uv)
 
 
 COVER = [(-29.5, 54.5), (39, 48), (-67, 1.5), (67, 3.5), (-68, -48), (69, -46)]
@@ -82,76 +67,6 @@ def bowl():
     return s
 
 
-def bell(old):
-    """Clopotul: gura urmează flanșa blocului, umărul din spate se leagă de carcasă la x −1003 (reperul cutiei)."""
-    inverse = Manifold.transform(old, np.c_[TURN.T, MOUTH-TURN.T@MOUTH])
-    rear = inverse.trim_by_plane([1, 0, 0], -1004)
-    cut = inverse.transform([[0, 0, 1, 0], [0, 1, 0, -AXIS], [1, 0, 0, 0]]).slice(-1002)
-    r2 = reach(cut)
-    n = len(r2)
-    t = np.arange(n)*2*np.pi/n
-    r0 = reach(scallop(CONTOUR.offset(-4), 13))
-    aim = np.arctan2(C[2], C[1]-AXIS)
-    near = np.abs((t-aim+np.pi) % (2*np.pi)-np.pi) < np.radians(26)
-    r0 = np.where(near, np.minimum(r0, 176), r0)
-    e = 2.3
-    r1 = (np.abs(np.sin(t)/141)**e+np.abs(np.cos(t)/149)**e)**(-1/e)+8*np.cos(t)
-    r1 = np.maximum(r1, r2+3)
-    MAIN = -1018.
-    side = lambda x: r0+(r1-r0)*(x-PLANE)/(MAIN-PLANE)
-    xs = (-1144, -1128, -1105, -1080, -1050, MAIN)
-    outer = skin([(PLANE+.2, r0), *[(x, side(x)) for x in xs], (-1010, r1*.45+r2*.55), (-1002, r2)])
-    mouth = reach(scallop(CONTOUR.offset(-13), 15.5))
-    assert mouth.min() > 148, mouth.min()
-    inner = skin([(PLANE-3, mouth), (-1145, mouth), (-1143.5, side(-1143.5)-5.5), *[(x, side(x)-5.5) for x in xs[1:-1]], (MAIN-3, r1-5.5), (-1015, r1*.6+r2*.4-6.5)])
-    r = lambda q, k: q+(k-.5)*4
-    ring = skin([(MAIN-4, r1-2), (MAIN-2, r1+4.5), (MAIN+2, r1+4.5), (MAIN+4, r1-2)])
-    dome = round_([(PLANE, 0), (PLANE, 52), (-1142, 51.5), (-1122, 45), (-1107, 33), (-1097, 16), (-1094, 0)], C, 72)
-    room = round_([(PLANE-3, 0), (PLANE-3, 46), (-1142, 45.5), (-1124, 39.5), (-1110, 27.5), (-1101, 11), (-1099, 0)], C, 72)
-    for k in ('H4', 'H5'):                                   # locul șuruburilor electromotorului, pe lângă cupolă
-        dome, room = dome-rod(-1143, -1080, 13, STUD[k], n=32), room-rod(-1170, -1080, 17, STUD[k], n=32)
-    ribs = []
-    for q in np.radians([-160, -128, -97, -60, -30, 2, 24, 140, 165, 190]):
-        k = int(round(np.degrees(q) % 360/360*n)) % n
-        d, u = A(0, np.cos(q), np.sin(q)), A(0, -np.sin(q), np.cos(q))*2
-        m = lambda x, h: A(x, AXIS, 0)+d*(side(x)[k]+h)
-        ribs.append(hull([m(x, h)+u*g for x, h in ((-1146, -4), (-1146, 3), (-1120, 4.5), (MAIN, 4.5), (MAIN, -4)) for g in (-1, 1)]))
-    s = outer+ring+dome+union(ribs)+across(CONTOUR, PLANE, PLANE+14, SHAFT)
-    for k in HOLES:
-        s -= rod(PLANE+14, PLANE+60, 12.6, STUD[k], n=32)
-    # peretele din spate, cu capacul rulmentului și tubul de ghidare
-    s = s-inner-(room-rod(-1200, -1000, 0.1, C))
-    plate = joined([disc((0, 0), 40, 64), *[CrossSection.batch_hull([disc((0, 0), 26, 40), disc(q, 9, 24)]) for q in ((-32, 48), (36, 45), (-40, -72), (38, -70))]])
-    s += across(plate, -1019, -1009, SHAFT)
-    pad = joined([CrossSection.batch_hull([disc((SLAVE[2], SLAVE[1]), 21, 40), *[disc((SLAVE[2]+UP[2]*g*31, SLAVE[1]+UP[1]*g*31), 11, 28) for g in (-1, 1)]])])
-    s += across(pad, -1030, SEAT, SHAFT)
-    s -= rod(-1040, -1000, 21, SHAFT)
-    guide = round_([(-1104, 16.8), (-1104, 18.6), (-1012, 18.6), (-1012, 22), (-1008, 22), (-1008, 16.8)], n=64)
-    s += rear+guide+round_([(-1016, 17.4), (-1016, 22.5), (-1009, 22.5), (-1009, 17.4)], n=64)
-    s = pocket(s, -985, -64.7)
-    s -= rod(-1040, SEAT+1, 14, SHAFT+SLAVE)
-    for g in (-1, 1):
-        s -= rod(-1040, SEAT+1, 4, SHAFT+SLAVE+UP*g*31, n=20)
-    # fantele de ușurare de pe fața flanșei
-    band_ = CONTOUR.offset(-4)-CONTOUR.offset(-8.6)
-    band_ -= joined([disc(SPOT[k], 14.5, 32) for k in SPOT]+[disc((C[2], C[1]-AXIS), 57, 48)])
-    band_ -= joined([shape([(0, -2.5), (260, -2.5), (260, 2.5), (0, 2.5)]).rotate(float(a)) for a in np.arange(7, 360, 14)])
-    s -= across(joined([CrossSection([p]) for p in band_.to_polygons() if abs(CrossSection([p]).area()) > 40]), PLANE-1, PLANE+6, SHAFT)
-    for k in SPOT:
-        s -= rod(PLANE-2, PLANE+16, 5.6 if k in HOLES else 5, STUD[k], n=24)
-    s = max(s.decompose(), key=lambda q: q.volume())
-    pins = [rod(PLANE-9, PLANE+13, 5, STUD[k], n=24) for k in DOWELS]
-    heads = [bolt([-1019, AXIS+q[1], q[0]], [-1, 0, 0], 13, 6, 0, 0, 8) for q in ((-32, 48), (36, 45), (-40, -72), (38, -70))]
-    return s, pins+heads
-
-
-def pocket(s, end=None, face=-64.):
-    """Buzunarul din dreapta al carcasei, în care intră cilindrul receptor."""
-    y = AXIS+SLAVE[1]
-    liner = rbox([-1008, y-46, -90], [-898, y+46, -59], 3, 0)
-    return s+(liner ^ rbox([s.bounding_box()[0]-1, 0, -400], [end or s.bounding_box()[3], 900, 400], .01, 0))-rbox([SEAT, y-41, -260], [-903, y+41, face], 4, 0)
-
-
 def fork():
     """Furca presată, cu pivotul sferic pe stânga și tija cilindrului pe dreapta (EPC 26/517, pozițiile 8, 11 și 12)."""
     p = shape([(-99, 30), (-62, 33), (-34, 46), (34, 44), (62, 28), (99, 21), (99, -1), (62, -9), (32, -27), (-32, -25), (-62, 5), (-99, 9)], 5)
@@ -161,14 +76,17 @@ def fork():
     return {525: {2: [s], STEEL: [ball]}}
 
 
+PORT = A(-950, 7, -19)                                      # racordul conductei, spre exterior
+
+
 def slave():
     c = SHAFT+SLAVE
     ear = CrossSection.batch_hull([disc((SLAVE[2], SLAVE[1]), 19, 40), *[disc((SLAVE[2]+UP[2]*g*31, SLAVE[1]+UP[1]*g*31), 9, 28) for g in (-1, 1)]])
     s = across(ear, SEAT, SEAT+9, SHAFT)+rod(SEAT+8, -944, 15.5, c)+rod(-945, -938, 15, c, r1=12)+rod(-1022, SEAT+1, 13, c)
-    s += cylinder(c+A(-958, 8, -3), c+A(-958, 24, -5), 9, n=28)
+    s += cylinder(c+PORT-[0, 5, -16], c+PORT, 8, n=28)
     s -= rod(-1030, -1012, 9, c)
     screws = [bolt(A(SEAT+9, *(c+UP*g*31)[1:]), [1, 0, 0], 13, 6, 26, 3.9, 8) for g in (-1, 1)]
-    push = [rod(-1062, -1012, 4.6, c+[0, 6, 1], n=24)]
+    push = [cylinder([-1062, AXIS+14, -91], [-1012, c[1]+2, c[2]], 4.6, n=24)]
     bleed = rod(-940, -930, 4.5, c, n=6)+rod(-931, -924, 3, c, n=16)
     return {523: {0: [s], 3: [*screws, *push, bleed], RUBBER: [round_([(-1026, 5.2), (-1026, 9), (-1014, 12), (-1014, 5.2)], c+[0, 0, 0], 32)]}}
 
@@ -191,14 +109,6 @@ def parts():
 def patch(atlas):
     from forms import mesh
     prim = lambda m, s: atlas.primitive(m, *mesh(s, 34))
-    # clopotul
-    old = gather(atlas.parts(515)[0], atlas)
-    s, steel = bell(old)
-    atlas.parts(515)[:] = [prim(0, lean(s)), prim(STEEL, lean(union(steel)))]
-    case = gather(atlas.parts(517)[0], atlas).transform(np.c_[TURN.T, MOUTH-TURN.T@MOUTH])
-    case = pocket(case)
-    assert len([q for q in case.decompose() if q.volume() > 50]) == 1
-    atlas.parts(517)[0] = prim(atlas.parts(517)[0]['material'], lean(case))
     # blocul și baia: spatele vechi se retrage sub perete, apoi vine clopotul turnat, tăiat la linia băii
     for i, p in [(i, j) for i in (793, 794) for j in range(len(atlas.parts(i)))]:
         q = atlas.parts(i)[p]
@@ -228,11 +138,12 @@ def patch(atlas):
         w = (v-MOUTH)@TURN                                  # alunecă pe tubul de ghidare: alezajul crește la 37,8 mm
         q = np.hypot(w[:, 1], w[:, 2])
         w[:, 1:] *= np.where(q < 20, 18.9/np.maximum(q, 1), 1)[:, None]
-        atlas.parts(526)[j] = atlas.primitive(p['material'], (w+[22, 0, 0])@TURN.T+MOUTH, n, f, color, uv)
+        atlas.parts(526)[j] = atlas.primitive(p['material'], (w+[21, 0, 0])@TURN.T+MOUTH, n, f, color, uv)
+    warp(atlas, 613, lambda v: v+np.c_[3*(1-ease(-1433, -1412, v[:, 0])), 0*v[:, 1:]])      # capacul electromotorului trece pe lângă suportul 1116
     # conducta: de la cilindrul din dreapta, peste carcasă, la furtunul vechi
-    port = lean(SHAFT+SLAVE+A(-958, 24, -5))
-    line = [port, port+[0, 14, -3], (-976, 450, -98), (-987, 490, -90), (-1000, 514, -44), (-1003, 523, 30), (-1000, 534, 116), (-998, 547, 190), (-998, 548, 206)]
-    pipe_ = pipe(line, 2.6, n=14, step=5, radius=14)+nut(port, port+A(0, 10.5, -3), 13)+nut(A(-998, 548, 196), A(-998, 548, 206), 13)
+    port = SHAFT+SLAVE+PORT
+    line = [port, port+[0, 3, -8], port+[-6, 5, -8], (-968, 393, -109), (-982, 397, -109), (-988, 418, -127), (-988, 456, -128), (-996, 490, -126), (-1000, 526, -92), (-998, 542, -36), (-994, 547, 40), (-994, 547, 116), (-998, 547, 190), (-998, 548, 206)]
+    pipe_ = pipe(line, 2.6, n=14, step=5, radius=14)+nut(port, port+A(0, 3, -8), 13)+nut(A(-998, 548, 196), A(-998, 548, 206), 13)
     atlas.parts(524)[:] = [prim(3, pipe_), *[p for p in atlas.parts(524) if p['material'] != 3]]
     neighbours(atlas)
     wiring(atlas)
@@ -250,7 +161,6 @@ def warp(atlas, i, move, where=None):
 def refine(p, atlas, region, longest=14., rounds=7):
     """Împarte triunghiurile lungi dintr-o zonă, cu aceleași puncte pe muchiile comune."""
     v, n, f, color, uv = atlas.data_of(p)
-    assert color is None and uv is None
     for _ in range(rounds):
         t = v[f]
         touch = region(t.min(1), t.max(1))
@@ -271,6 +181,7 @@ def refine(p, atlas, region, longest=14., rounds=7):
         i, j = f[a, b], f[a, (b+1) % 3]
         v, m = np.vstack([v, (v[i]+v[j])/2]), n[i]+n[j]
         n = np.vstack([n, m/np.linalg.norm(m, axis=1)[:, None]])
+        color, uv = [a if a is None else np.vstack([a, (a[i].astype(float)+a[j])/2]).astype(a.dtype) for a in (color, uv)]
         for tri, c, q in zip(f, cut, mids):
             k = c.sum()
             if k == 0:
@@ -286,7 +197,7 @@ def refine(p, atlas, region, longest=14., rounds=7):
                     x, y, z, u, w = tri[r], tri[(r+1) % 3], tri[(r+2) % 3], q[(r+1) % 3], q[(r+2) % 3]
                     new += [(x, y, u), (x, u, w), (w, u, z)]
         f = np.array(new)
-    return atlas.primitive(p['material'], v, n, f)
+    return atlas.primitive(p['material'], v, n, f, color, uv)
 
 
 def neighbours(atlas):
