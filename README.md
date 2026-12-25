@@ -2,9 +2,13 @@
 
 Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga • cutie manuală cu cinci trepte • ABS și ASD • fără climatizare.
 
-[Atlas interactiv](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [Inventar](releases/v16/Geometrie_V16.csv)
+[Atlas interactiv V49](https://w201-atlas.vercel.app) · [Descrierea V49](docs/V49.md) · [Codul V49](src/v49) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
 
-**V16** include 1.250 de poziții, 182 de ansambluri și 2.492.786 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Descarcă fișierele înainte de a le deschide. Folosește Chrome sau Edge cu WebGL 2 pentru atlas și Fișiere pentru USDZ pe iPhone.
+**V49** este versiunea curentă și include 1.255 de poziții, 188 de ansambluri și 7.443.354 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
+
+De la V17 încoace, depozitul păstrează codul, nu și fișierele generate. Acestea se reconstruiesc local în `src/vN/generated`, exclus din Git ([comenzile](#colaborare)). Ultima versiune cu fișiere gata făcute în depozit este V16: [atlas](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [inventar](releases/v16/Geometrie_V16.csv). Descarcă-le înainte de a le deschide. Pe iPhone, USDZ se deschide din Fișiere.
+
+Randări din livrările V13, V14 și V16:
 
 | Motor | Tren de rulare |
 | --- | --- |
@@ -77,13 +81,24 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
 
-Cu Python 3.12 și Blender 4.3.2 în PATH, din rădăcina proiectului poți verifica livrările și reconstrui V16 din V15.
+Din rădăcina proiectului poți verifica livrările V13–V16 și reconstrui V49. Ai nevoie de Python 3.12 sau mai nou și de Node 20 sau mai nou, fără Blender. `tools/publish.py` reconstruiește pe rând versiunile V17–V49 care lipsesc, apoi face `site/`. Atlasul `W201_V49.html` și inventarul `Geometrie_V49.csv` apar în `src/v49/generated`.
 
 ```sh
 python -m pip install -r requirements.txt
 python tests/current.py
-python src/v16/rebuild.py
+python tools/publish.py
+python src/v49/check.py
 ```
+
+Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiecare versiune, în ordine de la V17, fiindcă fiecare pornește de la fișierul versiunii precedente. Pentru V49, când fișierele V48 există deja în `src/v48/generated`:
+
+```sh
+python src/v49/usd.py
+blender -b src/v48/generated/W201_V48.blend --disable-autoexec --python-exit-code 1 -P src/v49/studio.py
+blender -b src/v49/generated/W201_V49.blend --disable-autoexec --python-exit-code 1 -P src/v49/check_blender.py
+```
+
+Reconstrucția V16 din V15, cu `python src/v16/rebuild.py`, a fost testată cu Python 3.12 și Blender 4.3.2. De la V17 încoace, jurnalul menționează Blender 5.3.1.
 
 [Motor V13](docs/V13.md) · [Injecție V14](docs/V14.md) · [Accesorii V15](docs/V15.md) · [Tren de rulare V16](docs/V16.md) · [Sacco și bare V17](docs/V17.md) · [Evacuare și exterior V18](docs/V18.md)
 
@@ -102,17 +117,19 @@ Proprietarul a aprobat ca datele din atlas să fie publice, dar nu și restul de
 
 ## Arhiva și instrumentele pentru V12
 
-Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v16 și releases/v16.
+Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v49 și [comenzile de mai sus](#colaborare).
 
 ## Structură
 
 | Director | Rol |
 | --- | --- |
+| releases/v13–v16 | Livrările V13–V16: atlas, Blender, USDZ, inventar și randări |
 | releases/v12 | Livrare V12 și șase randări |
 | releases/v9 | Baza de reconstrucție completă |
 | releases/v10 și v11 | Tabele de control și randări pentru reconstrucția incrementală |
 | src/common | Citirea atlasului și scrierea noilor primitive |
 | src/v10, v11, v12 | Geometrie, atlas, USD, Blender, verificări |
+| src/v13–v49 | Câte un director pentru fiecare versiune, cu geometria, reconstrucția și verificările ei |
 | viewer | Interfața extrasă, lista componentelor, informațiile mașinii și dimensiunile |
 | references | 191 de planșe, texturi, galerie, desene și pachetul EPC inițial |
 | legacy | Codul inițial și V3 recuperat din arhive |

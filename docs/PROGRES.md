@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## Documentație • AGENTS.md și README.md aduse la V49 • 25 decembrie 2026
+
+Claude • claude/project-thread-s325ku • de la c9d2ed5 (main după integrarea V49). Niciun ID modificat; modelul și codul au rămas neschimbate. Versiunea, cifrele și căile din cele două fișiere sunt acum cele ale V49, iar regulile de lucru sunt aceleași. README.md spune și că fișierele generate de la V17 încoace nu sunt în Git. CLAUDE.md trimite acum la docs/Surse.csv pentru ID-uri, în locul inventarului V16.
+
+Am reconstruit V17–V49 cu tools/publish.py. Au trecut src/v49/check.py (1.255 poziții, 7.443.354 triunghiuri) și tests/current.py. Registrul atlasului are 188 de ansambluri, iar docs/Surse.csv are aceleași 1.255 de ID-uri ca inventarul. Linkurile locale din cele două fișiere duc la fișiere din depozit. Nu am rulat comenzile Blender și USDZ.
+
 ## V49 • greșelile din listă, reparate • 25 decembrie 2026
 
 Claude • claude/intelligent-faraday-b7krqk • bază V48. ID 5, 68, 73, 74, 110, 117, 123, 129, 139, 140, 143, 144, 153, 155, 156, 164, 168–183, 210, 248, 254, 260, 265, 289, 290, 299, 304, 307, 312, 353, 356, 383–401, 433–436, 453, 454, 457, 458, 463, 464, 466–470, 473, 475, 486, 488, 542, 568, 651, 771, 774, 776, 778, 821, 875, 881, 887, 893, 925, 926, 957, 968, 1046, 1072–1076, 1100, 1116, 1123, 1125, 1134–1136, 1164–1166, 1168, 1196, 1230, 1328, 1354–1356, 1405, 1406. La cererea proprietarului am adunat greșelile cunoscute în docs/GRESELI.md și le-am reparat. Din primele 23 de puncte, 17 sunt reparate, 4 reparate parțial (caseta de direcție, bara centrală, bara stabilizatoare, suportul motorului), iar două nu erau greșeli (mânerele ușilor, după fotografie, și antena cu steaua de deasupra grilei, după proprietar). Scutul termic 822 a fost scos din model la cererea proprietarului; rămân 1.255 de poziții, cu aceleași ID-uri. Lucrul a scos la iveală încă nouă, dintre care patru sunt reparate. Surse: fotografiile de dedesubt și de interior ale unui 190 E 2.5-16 Evolution I (The MB Market), un 190 D 1992 (Anglia Car Auctions), catalogul Mann pentru filtrul WK 817/3 x, două fotografii nepublicate ale proprietarului și planșele 24/015, 30/015, 32/060, 42/090, 46/030, 46/060, 46/075, 46/120, 47/045, 54/075, 54/675, 62/030, 68/300, 72/030, 73/030 și 83/165. Cod în src/v49, detalii în docs/V49.md. Inventar local Geometrie_V49.csv.
