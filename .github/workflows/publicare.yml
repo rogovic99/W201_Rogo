@@ -35,7 +35,7 @@ concurrency:
 jobs:
   atlas:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40  # o construcție completă, de la V17, durează 10–15 minute
     env:
       PYTHONUTF8: '1'
     steps:
@@ -65,6 +65,16 @@ jobs:
       - name: Instalează dependențele
         run: python -m pip install -r requirements.txt
 
+      # Ultimele două versiuni construite și paginile fără model ale celorlalte. publish.py le compară
+      # amprenta cu codul din depozit și reface numai ce s-a schimbat; fără ele reface tot, de la V17.
+      - name: Adu versiunile păstrate
+        id: pastrate
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: src/v*/generated
+          key: atlas-${{ hashFiles('src/**', 'releases/v16/**', 'requirements.txt') }}
+          restore-keys: atlas-
+
       - name: Construiește site/
         run: python tools/publish.py
 
@@ -78,6 +88,29 @@ jobs:
           wait $current
           wait $publish
           wait $ui
+
+      - name: Alege ce se păstrează
+        if: steps.pastrate.outputs.cache-hit != 'true'
+        run: |
+          python - <<'EOF'
+          import sys
+          sys.path.insert(0, 'tools')
+          import publish
+          keep = publish.versions()[-2:]
+          for v in publish.versions():
+              for p in publish.generated(v).parent.glob('*'):
+                  if p.name != 'schelet.html' and (v not in keep or p.suffix == '.npz'):
+                      p.unlink()
+          EOF
+          du -shc src/v*/generated | tail -1
+
+      # numai după verificări, ca o versiune greșită să nu fie refolosită
+      - name: Păstrează versiunile construite
+        if: steps.pastrate.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: src/v*/generated
+          key: ${{ steps.pastrate.outputs.cache-primary-key }}
 
       - name: Publică pe Vercel
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

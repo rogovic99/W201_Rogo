@@ -3,9 +3,15 @@
 Versiunea implicită este cea mai mare N din src/vN/rebuild.py sau
 releases/vN/W201_VN.html. Atlasul se ia din releases/vN dacă a fost livrat,
 altfel din src/vN/generated, reconstruit cu src/vN/rebuild.py dacă lipsește
-sau dacă un fișier .py din src/vN e mai nou decât el. Versiunile intermediare
+sau dacă s-a schimbat ceva din ce îl produce. Versiunile intermediare
 nelivrate se reconstruiesc întâi, în ordine, pentru că o versiune poate porni
 din cea anterioară.
+
+Lângă fiecare atlas reconstruit rămâne amprenta lui: a codului tuturor
+versiunilor până la el, a livrării de bază și a atlasului însuși. Dacă amprenta
+corespunde, versiunile dinaintea lui nu mai sunt necesare. Așa păstrează GitHub
+numai ultimele două versiuni între publicări. Un atlas făcut direct cu
+rebuild.py nu are amprentă; la el contează data fișierelor.
 
 site/ conține index.html, vercel.json, robots.txt și imaginile din atlas:
 galerie/ (randările, WebP, plus miniaturi) și epc/ (planșele PNG, neschimbate),
@@ -88,10 +94,58 @@ def versions():
 
 
 def stale(v):
+    """Fără amprentă, după data fișierelor."""
     atlas = generated(v)
     if not atlas.is_file():
         return True
     return any(p.stat().st_mtime > atlas.stat().st_mtime for p in (ROOT / f'src/v{v}').glob('*.py'))
+
+
+def digest(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def fingerprints(chain):
+    """Amprenta codului pentru fiecare versiune din lanț; include tot ce este înaintea ei."""
+    def add(folder):
+        for p in sorted(folder.rglob('*'), key=lambda p: p.relative_to(folder).as_posix()):
+            inside = p.relative_to(folder).parts
+            if p.is_file() and not {'generated', '__pycache__'} & set(inside):
+                total.update(f'{folder.name}/{"/".join(inside)} {digest(p)}\n'.encode())
+
+    total, result = hashlib.sha256(), {}
+    for p in (ROOT / 'requirements.txt', *(released(v) for v in versions() if v < chain[0])):
+        if p.is_file():
+            total.update(f'{p.name} {digest(p)}\n'.encode())
+    for folder in sorted(p for p in (ROOT / 'src').iterdir() if p.is_dir()):
+        if folder.name not in {f'v{v}' for v in versions() if v >= chain[0]}:
+            add(folder)
+    for v in chain:
+        add(ROOT / f'src/v{v}')
+        result[v] = total.copy().hexdigest()
+    return result
+
+
+def stamp(v):
+    return generated(v).with_name('amprenta.json')
+
+
+def current(v, print_):
+    """Adevărat sau fals după amprentă; None dacă lipsește ori atlasul a fost refăcut separat."""
+    if not generated(v).is_file() or not stamp(v).is_file():
+        return None
+    saved = json.loads(stamp(v).read_text(encoding='utf8'))
+    if saved['atlas'] != digest(generated(v)):
+        return None
+    return saved['cod'] == print_
+
+
+def skeleton(v):
+    """Pagina fără model, pentru tests/ui.py, când atlasul versiunii nu mai este păstrat."""
+    head, body = generated(v).read_text(encoding='utf8').split(MARK, 1)
+    tail = body[json.JSONDecoder().raw_decode(body)[1]:] if body.startswith('{') else body
+    generated(v).with_name('schelet.html').write_text(head + MARK + '{}' + tail, encoding='utf8', newline='')
 
 
 def atlas(version, force=False):
@@ -107,12 +161,21 @@ def atlas(version, force=False):
         elif (ROOT / f'src/v{v}/rebuild.py').is_file():
             chain.append(v)
     assert version in chain, f'V{version} nu are nici livrare, nici src/v{version}/rebuild.py'
+    prints = fingerprints(chain)
+    known = {} if force else {v: current(v, prints[v]) for v in chain}
+    good = [v for v in chain if known.get(v)]
+    if good:  # se pornește de la cea mai nouă versiune cu amprenta bună
+        print(f'V{good[-1]} are amprenta bună, nu se reface', flush=True)
+        chain = chain[chain.index(good[-1]) + 1:]
     dirty = False
     for v in chain:
-        dirty = dirty or force or stale(v)
+        dirty = dirty or force or known[v] is False or stale(v)
         if dirty:  # dacă o bază s-a schimbat, tot ce urmează se reface
             print(f'Reconstruiesc V{v}…', flush=True)
+            stamp(v).unlink(missing_ok=True)
             subprocess.run([sys.executable, 'rebuild.py'], cwd=ROOT / f'src/v{v}', check=True)
+            skeleton(v)
+            stamp(v).write_text(json.dumps({'cod': prints[v], 'atlas': digest(generated(v))}) + '\n', encoding='utf8')
     path = generated(version)
     assert path.is_file(), f'src/v{version}/rebuild.py nu a scris {path.relative_to(ROOT)}'
     return path

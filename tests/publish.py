@@ -47,11 +47,48 @@ with tempfile.TemporaryDirectory() as work:
     assert log.read_text() == '17 18 ', log.read_text()
     publish.atlas(18)
     assert log.read_text() == '17 18 ', 'nimic schimbat, nu trebuia refăcut'
+    def built():
+        """Ce s-a reconstruit la o nouă chemare."""
+        log.write_text('')
+        publish.check(publish.atlas(18), 18)
+        return log.read_text()
+
+    def edit(name):
+        with (root/name).open('a', encoding='utf8') as f:
+            f.write('\n# schimbat\n')
+
+    old, new = root/'src/v17/generated', root/'src/v18/generated'
     future = time.time() + 5
     os.utime(root/'src/v17/rebuild.py', (future, future))
-    publish.atlas(18)
-    assert log.read_text() == '17 18 17 18 ', 'V17 schimbat, trebuiau refăcute V17 și V18'
-    publish.check(publish.atlas(18), 18)
+    assert built() == '', 'numai data s-a schimbat, codul este același'
+    edit('src/v17/rebuild.py')
+    assert built() == '17 18 ', 'V17 schimbat, trebuiau refăcute V17 și V18'
+    edit('src/v18/rebuild.py')
+    assert built() == '18 ', 'V18 schimbat, V17 este bun'
+    (root/'src/v17/modul.py').write_text('')
+    assert built() == '17 18 ', 'un fișier nou în V17'
+    (root/'src/v17/modul.py').unlink()
+    assert built() == '17 18 ', 'un fișier șters din V17'
+    # GitHub păstrează numai ultimele versiuni
+    shutil.rmtree(old)
+    assert built() == '', 'V18 are amprenta bună, V17 nu mai este necesar'
+    edit('src/v17/rebuild.py')
+    assert built() == '17 18 ', 'V17 lipsește și s-a schimbat'
+    (root/'releases/v16/W201_V16.html').write_text(page(16) + ' ', encoding='utf8')
+    assert built() == '17 18 ', 'livrarea de bază s-a schimbat'
+    (new/'W201_V18.html').unlink()
+    assert built() == '18 ', 'atlasul lipsește'
+    # un atlas stricat sau făcut direct cu rebuild.py nu trece după amprentă; acolo contează data
+    (new/'W201_V18.html').write_text(page(18) + ' ', encoding='utf8')
+    os.utime(new/'W201_V18.html', (1, 1))
+    assert built() == '18 ', 'atlas diferit de amprentă și mai vechi decât codul'
+    subprocess.run([sys.executable, 'rebuild.py'], cwd=root/'src/v18', check=True)
+    edit('src/v17/rebuild.py')
+    (new/'amprenta.json').unlink()
+    assert built() == '17 18 ', 'V17 schimbat, iar V18 este fără amprentă'
+    publish.atlas(18, force=True)
+    assert log.read_text() == '17 18 17 18 ', 'cu --rebuild se refac toate'
+    assert '<title>W201 Atlas V18 ' in (new/'schelet.html').read_text(encoding='utf8')
 # republicarea scoate fișierele vechi, dar păstrează legătura cu proiectul Vercel
 with tempfile.TemporaryDirectory() as work:
     site = Path(work)/'site'
@@ -140,4 +177,4 @@ with tempfile.TemporaryDirectory() as work:
     assert run('c.glb').returncode == 0, run('c.glb').stderr
     bad = run('b.glb')
     assert bad.returncode and 'un vârf s-a mutat' in bad.stderr, bad.stderr
-print('publish.py OK •', len(cases), 'controale • versiuni • imagini separate • model comprimat și verificat')
+print('publish.py OK •', len(cases), 'controale • versiuni și amprente • imagini separate • model comprimat și verificat')

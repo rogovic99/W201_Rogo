@@ -10,7 +10,9 @@ import ui
 
 css, js = ui.build()
 checked = []
-for path in (ROOT / 'releases/v16/W201_V16.html', *sorted(ROOT.glob('src/v*/generated/W201_V*.html'))):
+pages = {p.parent.parent.name: p for p in sorted(ROOT.glob('src/v*/generated/schelet.html'))}   # versiuni din care s-a păstrat numai pagina
+pages |= {p.parent.parent.name: p for p in sorted(ROOT.glob('src/v*/generated/W201_V*.html'))}
+for path in (ROOT / 'releases/v16/W201_V16.html', *(pages[v] for v in sorted(pages))):
     head, body = path.read_text(encoding='utf8').split(ui.MARK, 1)
     end = json.JSONDecoder().raw_decode(body)[1]
     old = body[end:]
@@ -24,7 +26,7 @@ for path in (ROOT / 'releases/v16/W201_V16.html', *sorted(ROOT.glob('src/v*/gene
     assert tail.index('window.__w201=') < tail.index(js), 'interfața trebuie să pornească după codul 3D'
     loads = re.findall(r'<(?:script|link|img|iframe)[^>]+(?:src|href)=[^>]*>', new_head + tail[-len(js) - 100:])
     assert not loads and not re.search(r'@import|url\(\s*["\']?(?:https?:)?//', css), f'resurse externe: {loads}'
-    checked.append(path.stem)
+    checked.append(re.search(r'V\d+', title).group())
 
 head, tail = '<style></style></head><body></body>', '</body>'
 try:
