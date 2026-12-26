@@ -1,10 +1,10 @@
 # Greșeli cunoscute
 
-Lista adună ce este scris în documentele V33–V50 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
+Lista adună ce este scris în documentele V33–V52 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
 
 Stări: **deschis** · **reparat în Vn** · **reparat parțial** (scrie ce a rămas) · **infirmat** (o fotografie sau proprietarul arată că nu era greșeală).
 
-După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două infirmate. Lucrul la ele a scos la iveală încă nouă: patru sunt reparate, cinci erau deschise. În V50 s-au adăugat patru puncte văzute de proprietar în atlas, toate reparate, iar punctul 30 este reparat parțial.
+După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două infirmate. Lucrul la ele a scos la iveală încă nouă: patru sunt reparate, cinci erau deschise. În V50 s-au adăugat patru puncte văzute de proprietar în atlas, toate reparate. V51 închide punctele 28–32 (primul nu era greșeală) și repară punctul 37, găsit atunci. Rămân deschise punctele 38 și 39. V52 repară punctele 40–42, văzute de proprietar la panoul de climatizare.
 
 ## Greșite ca loc
 
@@ -52,11 +52,11 @@ După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două 
 | 25 | 486, 488 | Spuma de pe dosul căptușelilor ieșea prin mochetă în câteva locuri | randare V49 | **reparat în V49** |
 | 26 | 542 | Două plăcuțe pluteau în aer lângă tava cutiei de siguranțe | randare V49 | **reparat în V49** |
 | 27 | 299, 304, 307, 312 | Montantul C și garnitura lui intrau în colțul de jos al ușii din spate închise | control V49 | **reparat în V49** |
-| 28 | 293 | Suportul din față al diferențialului are fixare numai pe dreapta; fotografia de dedesubt arată una pe fiecare parte | V49 | deschis |
-| 29 | 654 | O piesă a filtrului de aer iese prin fața carcasei | V49 | deschis |
-| 30 | 875, 881, 887, 893 | Panourile ușilor nu ajung până la cant deasupra și sub ornamentul broaștei; în fotografii acoperă acolo tabla și garnitura | V49 | **reparat parțial în V50**: deasupra broaștei din spate panoul ajunge la garnitură; rămân o fâșie sub ea și cantul de lângă broasca din față |
-| 31 | 487, 489 | Șuruburile de sus ale consolei plutesc deasupra ei | randare V49, la fel în V48 | deschis |
-| 32 | 78 cu 299, 79 cu 307 | Între aripa din spate și montantul C rămâne o fantă, vizibilă cu ușa scoasă | randare V49, la fel în V48 | deschis |
+| 28 | 293 | Suportul din față al diferențialului are fixare numai pe dreapta; fotografia de dedesubt arată una pe fiecare parte | V49 | **infirmat în V51**: planșa 35/045 și trei fotografii de dedesubt arată o singură fixare, pe dreapta, ca în model |
+| 29 | 654 | O piesă a filtrului de aer iese prin fața carcasei | V49 | **reparat în V51**; carcasa rămâne prea mică, vezi punctul 38 |
+| 30 | 875, 881, 887, 893 | Panourile ușilor nu ajung până la cant deasupra și sub ornamentul broaștei; în fotografii acoperă acolo tabla și garnitura | V49 | **reparat în V51**; în spate rămâne un prag de circa 4 mm unde buza nouă întâlnește marginea veche |
+| 31 | 487, 489 | Șuruburile de sus ale consolei plutesc deasupra ei | randare V49, la fel în V48 | **reparat în V51**; înălțimea lor în spatele consolei este estimată |
+| 32 | 78 cu 299, 79 cu 307 | Între aripa din spate și montantul C rămâne o fantă, vizibilă cu ușa scoasă | randare V49, la fel în V48 | **reparat în V51**: marginile aparțineau nodurilor ușilor |
 
 ## Văzute de proprietar, 25 decembrie 2026
 
@@ -66,6 +66,24 @@ După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două 
 | 34 | 697–707, 747, 753, 760, 766, 1200–1203 | Macaralele geamurilor ieșeau peste linia ușii, fiindcă geamul se oprea la chedere | captura proprietarului | **reparat în V50**; adâncimea geamului în ușă este estimată |
 | 35 | 875, 881, 887, 893 | Panourile ușilor se terminau sub geam, iar în spate aveau o cută și o margine ruptă lângă broască | captura proprietarului | **reparat în V50** |
 | 36 | 134 | Între bancheta din spate și ușă se vedea pasajul roții, fiindcă lipseau lateralele spătarului | captura proprietarului | **reparat în V50**; bombarea este estimată |
+
+## Găsite în V51
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 37 | 556 | Ornamentul din spatele portbagajului era montat cu susul în jos | planșa 69/045 | **reparat în V51**; nu există o fotografie |
+| 38 | 653, 655 | Carcasa filtrului de aer este prea mică: elementul real are 379 × 170 mm, iar în model încap 342 × 126 mm | MB00168, V51 | deschis |
+| 39 | 790 | Montantul C are o fantă subțire în tabla de afară | randare V51, la fel în V50 | deschis |
+
+## Văzute de proprietar, 26 decembrie 2026
+
+Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparându-l cu fotografiile.
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 40 | 441, 480, 499 | Banda ventilatorului era făcută din două plăci decalate, care acopereau simbolurile și treptele | captura proprietarului | **reparat în V52** |
+| 41 | 439, 440, 442, 480 | În jurul inelelor rămânea un gol prin care se vedea suportul alb, ca o margine ruptă | captura proprietarului | **reparat în V52**; raza și adâncimea buzei sunt estimate |
+| 42 | 480, 500, 978 | Radioul stătea la 1 mm de inelele butoanelor | captura proprietarului | **reparat în V52**; distanța este estimată |
 
 ## Nesigure
 
