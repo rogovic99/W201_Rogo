@@ -73,6 +73,8 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [V49 · Greșelile din listă, reparate](docs/V49.md) mută lonjeroanele din față și direcția la locul lor, reface senzorul și mufa ABS, filtrul de motorină, pompa de servodirecție, mecanismul accelerației, montantul C, ornamentele broaștelor, bagheta cromată și piesele de sub bord și de pe tunel. Scutul termic al galeriei de evacuare a fost scos la cererea proprietarului. Lista ține evidența a ce este reparat și ce rămâne: [GRESELI.md](docs/GRESELI.md).
 
+[V50 · Aripile din față, geamurile și panourile ușilor](docs/V50.md) netezește aripile din față, coboară geamurile și macaralele în uși, ridică tapițeria ușilor până la linia geamului și pune lateralele spătarului din spate, după un 190 D din 1992 și planșele EPC.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
