@@ -33,7 +33,7 @@ def swap(text, old, new, count=1):
 # Stările pe care codul compilat nu le expune. Numele scurte sunt cele din codul compilat:
 # Ss ansamblu izolat, In componentă izolată, lt și Pi selecția, zr transparență, Wo dezasamblare,
 # Gp ansambluri ascunse, qo grupe vizibile, di și Hr sistemul EPC, Ms și bs capota (țintă, acum).
-BRIDGE = '''ui:{changed(){},dblclick(){},
+BRIDGE = '''ui:{changed(){},dblclick(){},posed(){},veil(){},stir(){ae.dirty=2;Fa()},
 get solo(){return Ss},set solo(v){Ss=!!v&&lt>=0;if(Ss)In=!1;vn()},
 hidden:Gp,groups:qo,refresh:vn,
 get xray(){return zr},set xray(v){zr=!!v;vn()},
@@ -46,6 +46,9 @@ box(i,k){const n=Ce[i],s=k===void 0?null:n.subs[k],b=new rt;Ru.updateMatrixWorld
 
 PATCHES = [
     ('window.__w201={parts:Ce,', 'window.__w201={' + BRIDGE + 'parts:Ce,'),
+    # motorul în mișcare: piesele se așază după fiecare revenire la locul de repaus, iar carcasele se ascund la urmă
+    ('function jo(n){n.obj.position.copy', 'function jo(n){w201rest(n);window.__w201&&__w201.ui.posed(n)}function w201rest(n){n.obj.position.copy'),
+    ('}),NA(),Ax(),', '}),NA(),window.__w201&&__w201.ui.veil(),Ax(),'),
     # interfața află când se schimbă starea; Fotorealist reface scena doar dacă s-a schimbat forma ei
     ('ae.dirty=2,rr()}var fx=',
      'ae.dirty=Math.max(ae.dirty,w201form()),rr(),window.__w201&&__w201.ui.changed()}'

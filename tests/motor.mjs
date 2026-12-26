@@ -1,0 +1,72 @@
+// Verifică mișcarea motorului și linkurile directe, fără model:  node tests/motor.mjs
+import assert from 'node:assert/strict';
+import {
+  BORES, chainLength, chainPoint, CRANK, CYCLE, lift, link, LINKS, LOBES, moved, ORDER, phase, REST, RIGID, slider, STEP, stroke, TEETH,
+} from '../tools/web/ui/motor.js';
+import { decode, encode, numbers, slugs } from '../tools/web/ui/link.js';
+
+const near = (a, b, tol, text) => assert(Math.abs(a - b) <= tol, `${text}: ${a}, așteptat ${b} ± ${tol}`);
+const deg = Math.PI / 180;
+
+// cursa și biela, pentru fiecare cilindru
+for (let k = 0; k < 5; k++) {
+  const w = Array.from({ length: 1440 }, (_, d) => slider(k, d / 2 * deg));
+  near(Math.max(...w.map(s => s.wrist)) - Math.min(...w.map(s => s.wrist)), 84, .01, `cursa ${k + 1}`);
+  for (const s of w) near(Math.hypot(s.wrist - s.pin[0], s.pin[1]), 149, 1e-9, `biela ${k + 1}`);
+}
+// pozițiile de repaus sunt cele din src/v13/parts.json
+for (const [k, wrist] of [188.6579, 119.8991, 108.6595, 143.6929, 169.0638].entries()) near(slider(k, REST).wrist - CRANK[0], wrist, .001, `bolțul ${k + 1}`);
+
+// ordinea de aprindere: câte un cilindru la 144°
+const fired = [];
+for (let d = 0; d < 720; d++) for (let k = 0; k < 5; k++) if (phase(k, d * deg + 1e-9) < deg) fired.push([k + 1, d]);
+assert.deepEqual(fired, ORDER.map((n, i) => [n, i * 144]));
+assert.deepEqual([0, 1, 2, 3, 4].map(k => stroke(k, .01)), ['Ardere', 'Compresie', 'Ardere', 'Admisie', 'Evacuare']);
+
+// supapele: fiecare se deschide o dată pe ciclu, numai la timpul ei, și nu atinge pistonul
+let gap = 99;
+for (let k = 0; k < 5; k++) for (const kind of ['admisie', 'evacuare']) {
+  let top = 0, at;
+  for (let d = 0; d < 720; d++) {
+    const q = d * deg, h = lift(k, kind, q), c = phase(k, q) / deg;
+    if (h > top) { top = h; at = c; }
+    if (h > 1) assert(kind === 'admisie' ? c > 330 && c < 600 : c > 120 && c < 390, `${kind} ${k + 1} deschisă la ${c}°`);
+    gap = Math.min(gap, 621.8 - h - slider(k, q).wrist - 44.65);
+  }
+  near(top, 6.7, .01, 'ridicarea');
+  near(at, kind === 'admisie' ? 464 : 248.5, 1, 'vârful camei');
+}
+assert(gap > 0, `supapa atinge pistonul: ${gap}`);
+assert.equal(new Set(LOBES.map(l => l.x)).size, 10);
+
+// lanțul: se închide, are pas egal și merge odată cu pinioanele
+near(chainLength / 9.525, LINKS, .35, 'numărul de zale');
+for (let u = 0; u < LINKS; u += .5) {
+  const [a, b] = [chainPoint(u), chainPoint(u + 1)];
+  near(Math.hypot(a[0] - b[0], a[1] - b[1]), STEP, .06, `zala ${u}`);
+}
+near(link(0).c[0], link(LINKS).c[0], 1e-6, 'lanț închis');
+assert.equal(TEETH[1], 2 * TEETH[0]);
+
+// în poziția din model, doar supapele deschise se mută
+for (const e of Object.values(RIGID).flat().filter(e => !e.name.startsWith('Supapă'))) {
+  const p = moved(e.move(0), [500, 20]);
+  near(Math.hypot(p[0] - 500, p[1] - 20), 0, 1e-9, e.name);
+}
+// după un ciclu complet, piesele motorului sunt iar la locul lor
+for (const e of RIGID['Motor OM602.911'].filter(e => !/^Supapă|apă|ventilator|Ventilator|bimetalică/.test(e.name))) {
+  const p = moved(e.move(CYCLE), [500, 20]);
+  near(Math.hypot(p[0] - 500, p[1] - 20), 0, 1e-6, e.name);
+}
+
+// linkuri
+assert.deepEqual(slugs(['Far stânga', 'Far stânga', 'Far stânga 2', 'Ușă față', '']), ['far-stanga', 'far-stanga-2', 'far-stanga-2-2', 'usa-fata', 'piesa']);
+const o = { piesa: 'motor-om602-911/piston-1', izolat: true, camera: [1, -2, 3, 4, 5, 6], fov: false, sistem: '01 A&B=ț', ascunse: [] };
+assert.equal(encode({ piesa: 'a/b', izolat: true }), 'piesa=a/b&izolat');
+const back = decode('#' + encode(o));
+assert.deepEqual(Object.keys(back), ['piesa', 'izolat', 'camera', 'sistem']);
+assert.equal(back.sistem, o.sistem);
+assert.deepEqual(numbers(back.camera, 6), o.camera);
+for (const bad of ['1,2', '1,2,3,4,5,x', '1,2,3,4,5,', 'Infinity,1,1,1,1,1', true, undefined]) assert.equal(numbers(bad, 6), null);
+assert.deepEqual(decode('#piesa=%E0%A4%A'), {});
+console.log(`motor OK • cursă 84 mm • ${LINKS} de zale • ${gap.toFixed(2)} mm între supapă și piston • linkuri OK`);

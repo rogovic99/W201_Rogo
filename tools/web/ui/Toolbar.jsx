@@ -5,11 +5,11 @@ import { Switch } from '@base-ui/react/switch';
 import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import {
-  BookOpen, Camera, Car, Download, Ellipsis, FlipHorizontal2, History, Images, Info, List, RotateCcw, SlidersHorizontal,
+  BookOpen, Camera, Car, Download, Ellipsis, FlipHorizontal2, History, Images, Info, Link, List, Pause, Play, RotateCcw, SlidersHorizontal,
   SquareSplitHorizontal, X,
 } from 'lucide-react';
 import {
-  ANGLES, FOV, LIGHTS, PLACES, angle, canPhoto, catalog, detail, details, openEPC, openRenders, parts, renders, reset, saveGLB,
+  ANGLES, FOV, LIGHTS, PLACES, angle, canPhoto, canRun, catalog, copyView, detail, details, openEPC, openRenders, parts, renders, reset, run, saveGLB,
   savePNG, set, useViewer, vehicle,
 } from './viewer.js';
 
@@ -52,22 +52,23 @@ const Pick = ({ label, value, options, onChange, className = '' }) => (
 
 function Views({ s, close }) {
   const p = parts()[s.sel], name = s.isolated && (s.isolated === 'sub' ? p.subs[s.sub].name : p.name);
-  const run = f => () => { close(); f(); };
+  const then = f => () => { close(); f(); };
   return <>
     <Range label="Câmp vizual (FOV)" value={s.fov} text={s.fov + '°'} min={FOV.min} max={FOV.max} onChange={set.fov} />
     <h3>{name ? `Unghi: ${name}` : 'Unghi'}</h3>
-    <div className="grid">{ANGLES.map(([t, d]) => <button key={t} onClick={run(() => angle(d))}>{t}</button>)}</div>
+    <div className="grid">{ANGLES.map(([t, d]) => <button key={t} onClick={then(() => angle(d))}>{t}</button>)}</div>
     <h3>Zone</h3>
-    <div className="grid">{PLACES.map(([t, f]) => <button key={t} onClick={run(f)}>{t}</button>)}</div>
+    <div className="grid">{PLACES.map(([t, f]) => <button key={t} onClick={then(f)}>{t}</button>)}</div>
     <h3>Detalii</h3>
     <div className="stack">
-      {details().map((t, n, all) => all.indexOf(t) === n && <button key={n} onClick={run(() => detail(n))}>{t}</button>)}
+      {details().map((t, n, all) => all.indexOf(t) === n && <button key={n} onClick={then(() => detail(n))}>{t}</button>)}
     </div>
   </>;
 }
 
-function Display({ s }) {
+function Display({ s, close }) {
   return <>
+    {canRun() && <Row label="Motor în mișcare" checked={!!s.motor} onCheckedChange={v => { if (v) { close(); run.start(); } else run.stop(); }} />}
     <Row label="Capotă deschisă" checked={s.hood} onCheckedChange={set.hood} />
     <Row label="Caroserie transparentă" checked={s.xray} onCheckedChange={set.xray} />
     <Range label="Dezasamblare" value={s.explode} text={s.explode + '%'} onChange={set.explode} />
@@ -98,19 +99,20 @@ function More({ s, close, show }) {
     try { await saveGLB(kind); close(); } catch (e) { setError('Modelul nu s-a putut salva: ' + (e.message || e)); }
     setBusy('');
   };
-  const run = f => () => { close(); f(); };
+  const go = f => () => { close(); f(); };
   const one = s.sel >= 0;
   return (
     <div className="stack icons">
-      <button className="phone-only" onClick={run(reset)}><RotateCcw />Resetează tot</button>
-      {!!renders && <button onClick={run(openRenders)}><Images />Randări</button>}
-      <button onClick={run(() => openEPC((one && parts()[s.sel].epc[0]) || catalog[0].id))}><BookOpen />Planșe EPC</button>
-      <button onClick={run(savePNG)}><Camera />Salvează imaginea (PNG)</button>
+      <button className="phone-only" onClick={go(reset)}><RotateCcw />Resetează tot</button>
+      {!!renders && <button onClick={go(openRenders)}><Images />Randări</button>}
+      <button onClick={go(() => openEPC((one && parts()[s.sel].epc[0]) || catalog[0].id))}><BookOpen />Planșe EPC</button>
+      <button onClick={go(copyView)}><Link />Copiază linkul vederii</button>
+      <button onClick={go(savePNG)}><Camera />Salvează imaginea (PNG)</button>
       {one && <button disabled={!!busy} onClick={glb('part')}><Download />{busy === 'part' ? 'Se pregătește…' : 'Salvează piesa 3D (GLB)'}</button>}
       <button disabled={!!busy} onClick={glb('car')}><Download />{busy === 'car' ? 'Se pregătește…' : 'Salvează mașina 3D (GLB)'}</button>
       {error && <p className="note bad" role="alert">{error}</p>}
-      <button onClick={run(() => show('changes'))}><History />Modificări pe versiuni</button>
-      <button onClick={run(() => show('about'))}><Info />Despre mașină și surse</button>
+      <button onClick={go(() => show('changes'))}><History />Modificări pe versiuni</button>
+      <button onClick={go(() => show('about'))}><Info />Despre mașină și surse</button>
     </div>
   );
 }
@@ -132,13 +134,36 @@ export function Section() {
   );
 }
 
+const VIEWS = [['mecanism', 'Mecanism'], ['transparent', 'Transparent'], ['masina', 'În mașină']];
+
+export function Motor() {
+  const s = useViewer(), m = s.motor;
+  if (!m) return null;
+  return (
+    <div className="pop section motor" role="group" aria-label="Motor în mișcare">
+      <div className="section-top">
+        <button className="icon play" aria-label={m.playing ? 'Oprește mișcarea' : 'Pornește mișcarea'} onClick={() => run.play(!m.playing)}>{m.playing ? <Pause /> : <Play />}</button>
+        <Pick label="Ce se vede" value={m.view} options={VIEWS} onChange={run.view} />
+        <button className="icon" aria-label="Închide motorul în mișcare" onClick={run.stop}><X /></button>
+      </div>
+      <ol className="strokes" aria-label="Timpul fiecărui cilindru">
+        {m.strokes.map((t, k) => <li key={k} data-t={t}><b>{k + 1}</b>{t}</li>)}
+      </ol>
+      <div className="pair">
+        <Range label="Turație" value={m.rpm} min={5} max={120} text={m.rpm + ' rot/min'} onChange={run.speed} />
+        <Range label="Arbore cotit" value={m.angle} max={719} text={m.angle + '°'} onChange={run.angle} />
+      </div>
+    </div>
+  );
+}
+
 export function Toolbar({ menu, setMenu, show, list }) {
   const s = useViewer(), common = { menu, setMenu }, close = () => setMenu(null);
   return (
     <nav className="bar" aria-label="Instrumente">
       <button className="tool phone-only" aria-pressed={list.open} onClick={list.toggle}><List /><span>Piese</span></button>
       <Menu id="views" icon={Car} label="Vederi" {...common}><Views s={s} close={close} /></Menu>
-      <Menu id="display" icon={SlidersHorizontal} label="Afișare" {...common}><Display s={s} /></Menu>
+      <Menu id="display" icon={SlidersHorizontal} label="Afișare" {...common}><Display s={s} close={close} /></Menu>
       <button className="tool" aria-pressed={s.section} onClick={() => { close(); list.close(); set.section(!s.section); }}><SquareSplitHorizontal /><span>Secțiune</span></button>
       <Menu id="more" icon={Ellipsis} label="Mai mult" {...common}><More s={s} close={close} show={show} /></Menu>
       <button className="tool desk-only split" onClick={reset} title="Revine la mașina întreagă"><RotateCcw /><span>Resetează</span></button>
