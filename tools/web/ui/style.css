@@ -19,8 +19,14 @@ svg { width: 18px; height: 18px; flex: none; stroke-width: 1.75; }
 main { position: fixed; inset: 0 0 0 var(--side); }
 body.slim { --side: 0px; }
 #car { width: 100%; height: 100%; display: block; touch-action: none; }
-#loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; white-space: pre-line; color: var(--mute); }
-#loading.err { color: #ffb38f; background: var(--bg); }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; place-content: center; gap: 16px; padding: 24px; text-align: center; white-space: pre-line; color: var(--mute); background: var(--bg); }
+#loading.err { color: #ffb38f; }
+#loading span { font-variant-numeric: tabular-nums; }
+#loading progress { appearance: none; width: 220px; height: 4px; border: 0; border-radius: 2px; overflow: hidden; background: var(--line); }
+#loading progress::-webkit-progress-bar { background: var(--line); }
+#loading progress::-webkit-progress-value { background: var(--acc); }
+#loading progress::-moz-progress-bar { background: var(--acc); }
+#loading button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); color: var(--ink); }
 #hover { position: absolute; z-index: 5; pointer-events: none; max-width: 340px; background: #0f141aeb; border: 1px solid #3d4b59; border-radius: 6px; padding: 4px 8px; font-size: 12.5px; line-height: 1.35; }
 #hover i { font-style: normal; color: var(--cyan); }
 #hover div { color: var(--mute); font-size: 12px; }

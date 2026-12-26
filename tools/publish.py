@@ -15,8 +15,10 @@ rebuild.py nu are amprentă; la el contează data fișierelor.
 
 site/ conține index.html, vercel.json, robots.txt și imaginile din atlas:
 galerie/ (randările, WebP, plus miniaturi) și epc/ (planșele PNG, neschimbate),
-descărcate doar când sunt deschise. Interfața din tools/web/ui se pune acum,
-prin tools/ui.py. Modelul din index.html este comprimat cu
+descărcate doar când sunt deschise. Modelul și texturile stau în model/, iar
+tools/web/load.js le aduce în bucăți, cu progres și reluare; înglobate în
+pagină, cereau o descărcare fără întrerupere în mai puțin de 60 s. Interfața
+din tools/web/ui se pune acum, prin tools/ui.py. Modelul este comprimat cu
 meshopt și verificat vârf cu vârf de tools/web/optimize.mjs. Limita Vercel se
 aplică pe totalul din site/, nu pe atlasul necomprimat. Atlasul din
 releases/ sau generated rămâne neatins. Nu copiază Blender, USDZ, EPC brut,
@@ -54,6 +56,7 @@ SITE = ROOT / 'site'
 WEB = Path(__file__).resolve().parent / 'web'
 MARK = '<script>window.W201='
 LIMIT = 100 * 10**6  # Vercel Hobby: 100 MB pentru toate fișierele unei încărcări
+PIECE = 2 * 10**6  # o bucată de model; la o întrerupere se cere din nou numai ea
 
 VERCEL = {
     'cleanUrls': True,
@@ -64,7 +67,7 @@ VERCEL = {
             {'key': 'Referrer-Policy', 'value': 'no-referrer'},
         ]},
         # numele conține amprenta fișierului, deci conținutul nu se schimbă niciodată
-        {'source': '/(galerie|epc)/(.*)', 'headers': [
+        {'source': '/(galerie|epc|model)/(.*)', 'headers': [
             {'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'},
         ]},
     ],
@@ -213,17 +216,25 @@ def picture(raw, width=None):
     return out.getvalue()
 
 
+def named(folder, raw, ext):
+    return f'{folder}/{hashlib.sha256(raw).hexdigest()[:16]}.{ext}'
+
+
 def split(text):
-    """Scoate galeria și planșele din pagină. Întoarce pagina, datele și fișierele."""
+    """Scoate galeria, planșele și texturile din pagină. Întoarce pagina, datele și fișierele."""
     head, body = text.split(MARK, 1)
     data, end = json.JSONDecoder().raw_decode(body)
     tail, files = body[end:], {}
 
     def add(folder, raw, ext):
-        name = f'{folder}/{hashlib.sha256(raw).hexdigest()[:16]}.{ext}'
+        name = named(folder, raw, ext)
         files[name] = raw
         return name
 
+    for i, src in enumerate(data['imgs']):
+        kind, raw = re.fullmatch(r'data:image/(jpeg|png);base64,(.+)', src).groups()
+        raw = base64.b64decode(raw)
+        data['imgs'][i] = [add('model', raw, {'jpeg': 'jpg'}.get(kind, kind)), len(raw)]
     for item in data['gallery']:
         raw = base64.b64decode(item['src'].split(',', 1)[1])
         item.update(src=add('galerie', picture(raw), 'webp'), m=add('galerie', picture(raw, 240), 'webp'))
@@ -245,6 +256,22 @@ def compress(data):
                               check=True, stdout=subprocess.PIPE, encoding='utf8')
         data['glbz'] = base64.b64encode(zlib.compress(target.read_bytes(), 9)).decode()
     return json.loads(done.stdout)
+
+
+def detach(head, data, tail):
+    """Scoate modelul comprimat din pagină, în bucăți, și pune încărcătorul. Întoarce pagina și fișierele."""
+    raw = base64.b64decode(data.pop('glbz'))
+    pieces = [raw[i:i + PIECE] for i in range(0, len(raw), PIECE)]
+    names = [named('model', piece, 'bin') for piece in pieces]
+    data['model'] = [[name, len(piece)] for name, piece in zip(names, pieces)]
+    head = swap(head, "setTimeout(function(){var l=document.getElementById('loading');if(l&&!l.classList.contains('err'))"
+                "window.__w201fail('timp de încărcare depășit (60 s)')},60000);\n", (WEB / 'load.js').read_text(encoding='utf8'))
+    head = swap(head, 'Dacă fișierul e deschis într-o previzualizare (aplicație, e-mail, telefon), descarcă-l și '
+                'deschide-l direct într-un browser: Chrome, Edge, Firefox sau Safari.',
+                'Închide alte pagini deschise și reîncarcă atlasul. Dacă se repetă, deschide-l pe un calculator.')
+    tail = swap(tail, 'return Rt.glbz?new Response(new Blob([Dp(Rt.glbz)]).stream().pipeThrough('
+                'new DecompressionStream("deflate"))).arrayBuffer():', 'return Rt.model?window.__w201load(Rt):')
+    return head, tail, dict(zip(names, pieces))
 
 
 def clean(site):
@@ -270,11 +297,12 @@ def main():
     head, data, tail, files = split(path.read_text(encoding='utf8'))
     head, tail = ui.dress(head, tail, *ui.build())
     report = compress(data)
+    head, tail, model = detach(head, data, tail)
     page = head + MARK + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + tail
     clean(SITE)
     (SITE / 'index.html').write_text(page, encoding='utf8', newline='')
     check(SITE / 'index.html', version)
-    for name, raw in files.items():
+    for name, raw in (files | model).items():
         (SITE / name).parent.mkdir(exist_ok=True)
         (SITE / name).write_bytes(raw)
     (SITE / 'vercel.json').write_text(json.dumps(config(args.indexare), indent=2) + '\n', encoding='utf8')
@@ -283,7 +311,8 @@ def main():
     total = weigh(SITE)
     print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html '
           f'{size/1e6:.1f} → {(SITE / "index.html").stat().st_size/1e6:.1f} MB • '
-          f'{len(files)} imagini separate, {sum(map(len, files.values()))/1e6:.1f} MB')
+          f'{len(files)} imagini separate, {sum(map(len, files.values()))/1e6:.1f} MB • '
+          f'model în {len(model)} bucăți, {sum(map(len, model.values()))/1e6:.1f} MB')
     print(f'Model verificat: {report["piese"]} piese, {report["triunghiuri"]} triunghiuri, '
           f'abatere maximă {report["abatere_mm"]} mm și {report["normala_grade"]}° la normale')
     print(f'Total de încărcat: {total/1e6:.1f} din {LIMIT/1e6:.0f} MB')

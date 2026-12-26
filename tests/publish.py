@@ -125,7 +125,7 @@ assert 'X-Robots-Tag' in keys(publish.config()) and 'X-Robots-Tag' not in keys(p
 assert 'X-Robots-Tag' not in keys(publish.VERCEL), 'config nu trebuie să modifice VERCEL'
 # numai imaginile cu amprentă în nume se păstrează în cache
 cache = {r['source']: h['value'] for r in publish.config()['headers'] for h in r['headers'] if h['key'] == 'Cache-Control'}
-assert 'immutable' in cache['/(galerie|epc)/(.*)'] and 'must-revalidate' in cache['/(.*)']
+assert 'immutable' in cache['/(galerie|epc|model)/(.*)'] and 'must-revalidate' in cache['/(.*)']
 
 # galeria și planșele ies din pagină, iar planșele rămân identice
 from PIL import Image
@@ -133,12 +133,14 @@ raw = io.BytesIO()
 Image.new('RGB', (640, 400), (90, 120, 150)).save(raw, 'PNG')
 raw = raw.getvalue()
 b64 = base64.b64encode(raw).decode()
-data = {'gallery': [{'t': 'A', 'src': 'data:image/png;base64,' + b64}], 'pics': {'Planse/x.png': b64}, 'glbz': ''}
+data = {'gallery': [{'t': 'A', 'src': 'data:image/png;base64,' + b64}], 'pics': {'Planse/x.png': b64}, 'glbz': '',
+        'imgs': ['data:image/png;base64,' + b64, 'data:image/jpeg;base64,' + base64.b64encode(b'jpeg').decode()]}
 viewer = 'f.href="data:image/png;base64,"+Rt.pics[c];return"data:image/png;base64,"+Rt.pics[e];s.src=i.src'
 source = '<p>' + publish.MARK + json.dumps(data) + '</script>' + viewer
 head, new, tail, files = publish.split(source)
 assert head == '<p>' and 'base64' not in tail + json.dumps(new) and 's.src=i.m||i.src' in tail
-assert files[new['pics']['Planse/x.png']] == raw and len(files) == 3
+assert files[new['pics']['Planse/x.png']] == raw and len(files) == 5
+assert [(name.split('.')[1], size, files[name]) for name, size in new['imgs']] == [('png', len(raw), raw), ('jpg', 4, b'jpeg')]
 size = lambda name: Image.open(io.BytesIO(files[name])).size
 assert size(new['gallery'][0]['src']) == (640, 400) and size(new['gallery'][0]['m']) == (240, 150)
 try:
@@ -146,6 +148,20 @@ try:
     raise SystemExit('un vizualizator schimbat trebuia respins')
 except AssertionError as e:
     assert 'vizualizator schimbat' in str(e)
+
+# modelul iese din pagină în bucăți care, puse cap la cap, dau aceiași octeți
+blob = bytes(range(256)) * 20
+stock = (Path(__file__).resolve().parents[1]/'viewer/head.html').read_text(encoding='utf8')
+code = 'return Rt.glbz?new Response(new Blob([Dp(Rt.glbz)]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer():x'
+data, piece = {'glbz': base64.b64encode(blob).decode()}, publish.PIECE
+try:
+    publish.PIECE = 2000
+    head, tail, files = publish.detach(stock, data, code)
+finally:
+    publish.PIECE = piece
+assert 'glbz' not in data and [size for _, size in data['model']] == [2000, 2000, 1120]
+assert b''.join(files[name] for name, _ in data['model']) == blob
+assert '60000)' not in head and 'window.__w201load = ' in head and tail == 'return Rt.model?window.__w201load(Rt):x'
 
 
 def glb(shift=0):
@@ -177,4 +193,5 @@ with tempfile.TemporaryDirectory() as work:
     assert run('c.glb').returncode == 0, run('c.glb').stderr
     bad = run('b.glb')
     assert bad.returncode and 'un vârf s-a mutat' in bad.stderr, bad.stderr
+subprocess.run([shutil.which('node'), Path(__file__).with_name('load.mjs')], check=True)  # descărcarea modelului
 print('publish.py OK •', len(cases), 'controale • versiuni și amprente • imagini separate • model comprimat și verificat')

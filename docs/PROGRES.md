@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## Viewer • încărcarea pe conexiuni lente • 26 decembrie 2026
+
+Claude • claude/intelligent-meitner-cvtaax • bază V56, fără ID-uri rezervate și fără modificări de geometrie. Proprietarul a primit pe telefon, prin LTE, „timp de încărcare depășit (60 s)”. Modelul era înglobat în pagină, care ajunsese la 32,6 MB de descărcat, iar limita de 60 s pornea la deschidere și nu ținea cont de descărcare: sub circa 4,3 Mbit/s apărea mereu eroarea. Acum tools/publish.py scoate modelul și texturile în model/, iar tools/web/load.js le aduce în bucăți de cel mult 2 MB, cu progres. O bucată care nu mai primește nimic timp de 20 s se cere din nou; după șase încercări apare un buton care continuă de unde a rămas. Fișierele au amprenta în nume și rămân în memoria browserului. Atlasele din releases și generated păstrează modelul înglobat și limita veche.
+
+Au trecut tests/publish.py (pornește și noul tests/load.mjs: descărcare lentă, tăcută, tăiată, căzută și reluată, versiune înlocuită), tests/ui.py pe V16–V56, tests/current.py, src/v56/check.py și tools/publish.py local. În Chromium, la 390 × 844 și 3,6 Mbit/s, pagina veche a dat eroarea la 60 s, iar cea nouă a pornit, inclusiv după 6 s fără semnal; după 35 s fără semnal a continuat din buton. index.html are 3,8 MB în loc de 46,4 MB, iar site/ 45,8 MB din 100.
+
+De descărcat rămân 32 MB la prima vizită. Memoria folosită la pornire nu a scăzut: circa 1 GB în Chromium, atât înainte, cât și după. Un telefon cu puțină memorie poate închide pagina din acest motiv. Fără test pe iPhone.
+
 ## V56 • piesele care lipseau • 26 decembrie 2026
 
 Claude • claude/optimistic-pasteur-ifaqx3 • bază V55. Lucrat ca V53 pe baza V52 și așezat peste V54 și V55, care au intrat primele în main; niciuna nu atinge aceleași ID-uri. Numărul V53 rămâne nefolosit. Sunt 55 de poziții noi, cu ID-uri între 1435 și 1500, unde intră și nodurile de ansamblu. ID schimbate: 299, 307, 470, 473, 486, 488, 515, 518–521, 528–540, 653–657, 771, 773–774, 776, 793–795, 801–802, 810–814, 816–818, 824, 960–961, 967–968, 985, 1024, 1036, 1082, 1099, 1116, 1239–1240, 1271, 1296–1300, 1310, 1316, 1322, 1328–1342, 1347, 1407–1408. Proprietarul a aprobat lista pieselor care lipseau. S-au adăugat ungerea motorului, întinzătorul și șinele distribuției, interiorul cutiei, inscripțiile, traversele scaunelor, scurgerile, dopurile, izolațiile și etichetele. Au fost reparate punctele 38, 39 și 47–51 din docs/GRESELI.md; punctul 52, traversa din fața banchetei, rămâne deschis. Sursele fiecărei piese sunt în docs/V56.md și docs/Surse.csv. Planșele 01–22 au fost citite pe catcar.info și nu sunt în depozit. Cod în src/v56. Inventar local Geometrie_V56.csv.
