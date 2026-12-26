@@ -61,6 +61,9 @@ PATCHES = [
     # la apropiere, direcția se calculează înainte ca poziția camerei să fie suprascrisă
     ('zt.target.copy(i),wt.position.copy(i).addScaledVector((e?new R(...e):wt.position.clone().sub(i)).normalize(),s)',
      'e=(e?new R(...e):wt.position.clone().sub(i)).normalize(),zt.target.copy(i),wt.position.copy(i).addScaledVector(e,s)'),
+    # umbra acoperă și ce intră în cadru la un câmp vizual mai larg decât cele 32° inițiale
+    ('Math.max(.7,wt.position.distanceTo(zt.target)*.38)',
+     'Math.max(.7,wt.position.distanceTo(zt.target)*.38)*Math.max(1,Math.tan(wt.fov*Math.PI/360)/Math.tan(Math.PI*32/360))'),
     # Escape și dublu clic sunt tratate de interfața nouă
     ('addEventListener("keydown",n=>{n.key==="Escape"&&!$("epc").open&&$("reset").click()});', ''),
     ('en.addEventListener("dblclick",Cx)', 'en.addEventListener("dblclick",()=>__w201.ui.dblclick())'),
