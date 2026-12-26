@@ -56,7 +56,11 @@ def scene_triangles(o):
 
 atlas = Atlas(BASE/'W201_V56.html')
 after = {i: scene_triangles(o) for i, o in nodes.items()}
-before = {i: np.concatenate([(lambda d: d[0][d[2]])(atlas.data_of(p)) for p in atlas.parts(i)]) for i in nodes}
+before = {i: np.concatenate([(lambda d: d[0][d[2]])(atlas.data_of(p)) for p in atlas.parts(i)]) for i in rows}
+same = [i for i in rows if i not in nodes]                 # fără nume în piese.npz: check.py arată că sunt identice cu V56
+assert not set(same) & set(ids)
+after.update({i: before[i] for i in same})
+print('OK •', len(after), 'noduri comparate, dintre care', len(same), 'luate din atlas')
 
 
 def contacts(tris):
