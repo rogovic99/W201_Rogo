@@ -67,6 +67,11 @@ PATCHES = [
     # umbra acoperă și ce intră în cadru la un câmp vizual mai larg decât cele 32° inițiale
     ('Math.max(.7,wt.position.distanceTo(zt.target)*.38)',
      'Math.max(.7,wt.position.distanceTo(zt.target)*.38)*Math.max(1,Math.tan(wt.fov*Math.PI/360)/Math.tan(Math.PI*32/360))'),
+    # Fotorealist: sticla colorează lumina cât acoperă în modul normal. Culoarea întreagă, la fiecare
+    # trecere printr-o suprafață, înnegrea farurile ca o folie
+    ('i.color.r+i.color.g+i.color.b<.3&&i.color.copy(J1))',
+     '(i.color.r+i.color.g+i.color.b<.3?i.color.copy(J1):w201tint(i.color,e[e.length-1][2])))'),
+    ('function Q1(n){', 'function w201tint(c,o){c.setRGB(1-o*(1-c.r),1-o*(1-c.g),1-o*(1-c.b))}function Q1(n){'),
     # Escape și dublu clic sunt tratate de interfața nouă
     ('addEventListener("keydown",n=>{n.key==="Escape"&&!$("epc").open&&$("reset").click()});', ''),
     ('en.addEventListener("dblclick",Cx)', 'en.addEventListener("dblclick",()=>__w201.ui.dblclick())'),

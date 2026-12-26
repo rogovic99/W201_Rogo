@@ -1,6 +1,6 @@
 # Greșeli cunoscute
 
-Lista adună ce este scris în documentele V33–V54 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
+Lista adună ce este scris în documentele V33–V55 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
 
 Stări: **deschis** · **reparat în Vn** · **reparat parțial** (scrie ce a rămas) · **infirmat** (o fotografie sau proprietarul arată că nu era greșeală).
 
@@ -85,6 +85,9 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 41 | 439, 440, 442, 480 | În jurul inelelor rămânea un gol prin care se vedea suportul alb, ca o margine ruptă | captura proprietarului | **reparat în V52**; raza și adâncimea buzei sunt estimate |
 | 42 | 480, 500, 978 | Radioul stătea la 1 mm de inelele butoanelor | captura proprietarului | **reparat în V52**; distanța este estimată |
 | 43 | 499, 441, 500 | Panoul avea comutator de recirculare, pe care mașina proprietarului nu îl are | proprietarul | **reparat în V54**; 499 a fost scos |
+| 44 | 619, 635 | În modul Fotorealist, farurile păreau acoperite cu folie întunecată | captura proprietarului | **reparat în vizualizator** (tools/ui.py), 26 decembrie 2026 |
+| 45 | 619, 635 | În modul Fotorealist, striațiile sticlei aproape că nu se văd, iar farul pare mai limpede decât cel real | 53875, 190 E Evolution I | **reparat în V55** |
+| 46 | 619, 635, 637 | În Fotorealist, fundalul din jurul reflectoarelor este mai închis decât pe mașina fotografiată; cauza nu este stabilită | 190 E Evolution I, 10506 | deschis |
 
 ## Nesigure
 

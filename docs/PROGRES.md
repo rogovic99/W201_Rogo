@@ -1,5 +1,17 @@
 # Jurnal de predare
 
+## V55 • sticla farurilor turnată dintr-o bucată • 26 decembrie 2026
+
+Claude • claude/friendly-shannon-6ddphe • bază V54. ID schimbate 619 și 635. Proprietarul a cerut ca striațiile să se vadă în Fotorealist. Sticla este acum un singur corp închis, cu spatele striat, iar Fotorealist o tratează ca volum și refractă lumina prin ea. V53 rămâne numărul lucrării paralele. Surse: EPC 82/180, farurile demontate 53875 și 10506 (Classic Mercedes Parts), 190 E 2.5-16 Evolution I (The MB Market). Cod în src/v55, detalii în docs/V55.md. Inventar local Geometrie_V55.csv.
+
+Au trecut src/v55/check.py (1.273 poziții, 7.981.933 triunghiuri, 1.271 noduri identice cu V54), usd.py, check_blender.py după redeschidere, tools/publish.py local și testele current, publish, ui și check. tests/mobile.py nu a fost rulat; verifică numai V12. În modul obișnuit, farul a fost pus lângă cel din V54 și arată la fel. site/ are 55,1 MB din 100. În Fotorealist, la 260 de treceri, farul a fost pus lângă fotografia Evolution I: striațiile se văd, dar fundalul din jurul reflectoarelor rămâne mai închis (punctul 46 din docs/GRESELI.md). Adâncimile, pantele și grosimea sunt estimate. Fără test pe mașină, pe iPhone sau pe o placă video reală.
+
+## Viewer • sticla farurilor în modul Fotorealist • 26 decembrie 2026
+
+Claude • claude/friendly-shannon-6ddphe • bază V54, fără modificări de geometrie, materiale sau ID-uri. Proprietarul a văzut că în Fotorealist farurile par acoperite cu folie întunecată. Materialul „Sticlă far” are culoarea 0,37 · 0,42 · 0,46 și opacitatea 15%. Modul normal folosea opacitatea, dar Fotorealist o ignora și înmulțea lumina cu toată culoarea la fiecare suprafață, dus și întors. Acum sticla colorează lumina numai cât acoperă în modul normal. Corecția este o înlocuire în tools/ui.py și schimbă, pe lângă sticla farului, sticla becurilor și dispersorul semnalizatorului. Geamurile verzi foloseau deja altă culoare și au rămas la fel.
+
+Am randat V54 în Chromium din unghiul capturii, înainte și după: luminozitatea medie a farului trece de la circa 65 la 122 din 255, iar capota și semnalizatorul diferă în limita zgomotului. Mai multe treceri prin sticlă sau șanțuri de prismă transparente nu au schimbat vizibil rezultatul, deci nu au fost adăugate. Randarea a fost pusă lângă un 190 E 2.5-16 Evolution I (The MB Market) din unghi apropiat și văzută lângă farul demontat 53875 (Classic Mercedes Parts). Pe fotografii, sticla striată împrăștie lumina și pare mai deschisă și lăptoasă; în Fotorealist striațiile aproape că nu se văd (punctul 45 din docs/GRESELI.md). Au trecut tests/ui.py pe V16–V54, tests/publish.py și tests/current.py. Randările au fost făcute numai cu partea din față a mașinii, fără placă grafică reală și fără test pe iPhone.
+
 ## V54 • panoul de climatizare fără recirculare • 26 decembrie 2026
 
 Claude • claude/project-thread-o89hlu • bază V52. ID scos 499, ID schimbate 441 și 500. Proprietarul a confirmat că mașina lui nu are buton de recirculare. Banda ventilatorului merge acum până la capătul din stânga, comutatorul a ieșit din model ca scutul 822 în V49, iar mufa lui a ieșit din 500. V53 este lucrat în paralel în altă sesiune; cine ajunge al doilea în main se așază peste celălalt. Surse: confirmarea proprietarului, rama demontată 201 680 05 50 (benzwerk) și fotografia 0023 a unui 190 D 1992 (Anglia Car Auctions). Cod în src/v54, detalii în docs/V54.md. Inventar local Geometrie_V54.csv.
