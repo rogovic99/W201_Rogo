@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## Publicare • GitHub păstrează versiunile construite • 26 decembrie 2026
+
+Claude • claude/quirky-heisenberg-fner6c • de la 407d8c6 (main după PR 28). Fără ID-uri rezervate, geometria nu se schimbă. Publicarea dura 10–12 minute, fiindcă GitHub reconstruia la fiecare rulare toate versiunile de la V17. Acum tools/publish.py pune lângă fiecare atlas o amprentă a codului din care provine, împreună cu versiunile dinaintea lui, și pornește de la cea mai nouă versiune cu amprenta bună. Fluxul de publicare păstrează între rulări ultimele două versiuni și paginile fără model ale celorlalte, pentru tests/ui.py. Salvează numai după ce trec verificările.
+
+Am simulat rulările într-o copie curată a depozitului. Construcția completă a durat 584 s, cea fără schimbări 88 s, iar cea cu V50 modificat 173 s. În toate trei, atlasul V50 și site/index.html au fost identice la octet. Au trecut tests/publish.py, cu cazuri noi pentru amprente, tests/ui.py pe V16–V50, tests/current.py și src/v50/check.py. Salvarea și aducerea versiunilor pe GitHub se pot verifica numai în rulările de acolo. Ce păstrează un PR nu este disponibil în main, deci prima publicare după integrare este încă una completă.
+
 ## V50 • aripile din față, geamurile și panourile ușilor, lateralele banchetei • 26 decembrie 2026
 
 Claude • claude/quirky-heisenberg-fner6c • bază V49. ID 76, 77, 134, 250, 256, 261, 266, 275, 697, 698, 700, 701, 703, 704, 706, 707, 747, 753, 760, 766, 875, 879, 881, 885, 887, 890, 893, 896, 1098, 1200–1203. Proprietarul a arătat în trei capturi piese ale macaralei care ieșeau prin ușă, aripi din față care păreau lovite și panouri de ușă terminate sub geam. Sunt punctele 33–36 din docs/GRESELI.md. Aripile au o singură suprafață netedă. Geamurile coboară în uși, cu profilul și șinele lor, iar macaralele stau sub linia ușii. Panourile urcă până la geam, iar spătarul din spate are laterale până la garnitură. Surse: fotografiile 0010, 0013, 0014, 0017, 0019 și 0025–0027 ale unui 190 D 1992 (Anglia Car Auctions) și planșele 72/045, 72/060, 72/200, 73/045, 73/060, 73/075, 88/015 și 92/015. Cod în src/v50, detalii în docs/V50.md. Inventar local Geometrie_V50.csv.
