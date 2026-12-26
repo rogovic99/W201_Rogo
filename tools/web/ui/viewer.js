@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { clamp, decode, encode, numbers, slugs } from './link.js';
 import { mechanism, motor, onTick, play, setAngle, setup, setView, turnOn, visible } from './motion.js';
 import { CYCLE, STROKES, stroke } from './motor.js';
+import { IDLE, sound, toggle } from './sound.js';
 
 const W = window.W201;
 export const $ = id => document.getElementById(id);
@@ -40,7 +41,7 @@ function read() {
     section: s.on, axis: s.axis, cut: s.t, flip: s.flip, cutAt: s.on && Math.round(s.s * 1000),
     fov: Math.round(cam.fov), light: w.lights.mode, studio: w.studio.on, quality: w.gfx.quality, photo: w.gfx.pt.on, samples: w.gfx.pt.max,
     paint: $('paint').value, notice,
-    motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
+    motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, idle: motor.rpm === IDLE, sound: sound.on, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
   };
 }
 function emit() {
@@ -103,7 +104,7 @@ const snap = () => ({ t: controls.target.clone(), p: cam.position.clone(), o: [.
 function free(sheet) {
   const { width: W0, height: H0 } = $('car').getBoundingClientRect();
   const edge = phone.matches ? { r: 0, t: 104, b: sheet ? 244 : 64 } : { r: sheet ? 352 : 0, t: 52, b: 72 };
-  if (motor.on) edge.b += 165; // panoul motorului
+  if (motor.on) edge.b += 210; // panoul motorului
   return { W0, H0, w: W0 - edge.r, h: H0 - edge.t - edge.b, o: [-edge.r / W0, (edge.b - edge.t) / H0] };
 }
 function look(target, dir, dist, o) {
@@ -375,6 +376,8 @@ export function changes() {
 const mod = q => ((q % CYCLE) + CYCLE) % CYCLE;
 export { STROKES };
 export const canRun = () => motor.ready;
+export const canHear = sound.can;
+let slow = motor.rpm;
 /** Arată mecanismul, transparent sau în mașină, și pune camera pe el. */
 export const run = {
   start: (view = 'mecanism') => own(() => {
@@ -390,6 +393,8 @@ export const run = {
   view: v => own(() => { const from = snap(); show(v); glide(from); }),
   play: v => own(() => play(v)),
   speed: v => own(() => { motor.rpm = v; }),
+  idle: v => own(() => { if (v) { slow = motor.rpm; motor.rpm = IDLE; play(true); } else motor.rpm = slow; }),
+  sound: v => own(() => { toggle(v); if (v) play(true); }),
   angle: v => own(() => { play(false); setAngle(v * Math.PI / 180); }),
 };
 function show(view) {

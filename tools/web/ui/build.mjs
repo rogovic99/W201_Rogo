@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const out = await build({
   entryPoints: [fileURLToPath(new URL('main.jsx', import.meta.url))],
   bundle: true, minify: true, write: false, outdir: 'out', format: 'iife', charset: 'utf8',
-  target: ['chrome111', 'firefox115', 'safari16.4'], jsx: 'automatic',
+  target: ['chrome111', 'firefox115', 'safari16.4'], jsx: 'automatic', loader: { '.wav': 'binary' },
   banner: { js: '/*! React © Meta Platforms, Base UI © Material-UI SAS, Floating UI © contributors (MIT); Lucide © contributors (ISC). */' },
   define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'warning',
 });

@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## Viewer • sunetul motorului și ralanti • 26 decembrie 2026
+
+Claude • claude/project-thread-btskl1 • bază V50, fără ID-uri rezervate și fără modificări de geometrie. La cererea proprietarului, panoul Motor în mișcare are două butoane: Ralanti (750 rot/min) și Sunet, oprit la început. Sub 120 rot/min, fiecare aprindere are bătaia ei; la ralanti se aude o buclă de 3,84 s. La ralanti, timpii cilindrilor și unghiul nu se mai afișează, fiindcă s-ar schimba prea repede. Cod în tools/sunet.py, tools/web/ui (sound.js, ralanti.wav, motion.js, viewer.js, Toolbar.jsx, style.css, build.mjs) și tests/motor.mjs.
+
+Sursa este „diesel mercedes 190 D” (ninebilly, prin freesound_community pe Pixabay, licența Pixabay Content), adusă de proprietar. Ritmul ei, 32 de aprinderi pe secundă cu un tipar repetat la patru, arată un motor cu patru cilindri la circa 960 rot/min, deci nu OM602. Bucla ia câte cinci aprinderi la rând și repetă tiparul la cinci. Originalul nu este în depozit, fiindcă licența nu permite redistribuirea lui ca atare. Turația de 750 rot/min este aproximativă, după [un forum](https://www.peachparts.com/shopforum/diesel-discussion/77254-once-all-how-adjust-idle-601-a-print.html), nu dintr-un manual.
+
+Au trecut tests/motor.mjs, tests/ui.py pe V16–V50, tests/publish.py și tests/current.py. În Chromium, la 1280 × 800 și 390 × 844, am înregistrat ieșirea audio: la ralanti 31,2–31,3 aprinderi pe secundă, fără goluri, iar la pauză și cu sunetul oprit, liniște. Autorul nu poate asculta, deci timbrul rămâne de judecat de proprietar. Fără test pe iPhone.
+
 ## Viewer • linkuri directe și motorul în mișcare • 26 decembrie 2026
 
 Claude • claude/project-thread-btskl1 • bază V50, fără ID-uri rezervate și fără modificări de geometrie. La cererea proprietarului, după comparația cu proiecte asemănătoare. Bara de adrese urmează piesa aleasă, iar fișa piesei și meniul Mai mult copiază linkul piesei sau al vederii. Afișare → Motor în mișcare rotește arborele cotit, pistoanele, bielele, distribuția, supapele, volanta, ambreiajul, ventilatorul și fuliile, în trei vederi: mecanism, transparent și în mașină. Cod în tools/web/ui (link.js, motor.js, motion.js, viewer.js, Toolbar.jsx, PartSheet.jsx, App.jsx, StateChips.jsx, style.css) și patru înlocuiri în tools/ui.py.

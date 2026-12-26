@@ -3,6 +3,7 @@ import {
   BORES, body, CAM, CAMSHAFT, CASES, CHAIN, chainShift, COMPANIONS, CRANK, CYCLE, lift, link, LINKS, LOBES, moved, PUMP, REST, RIGID,
   SPRINGS, springShare, UP, upright,
 } from './motor.js';
+import { hum, IDLE, knock, quiet } from './sound.js';
 
 const ENGINE = 'Motor OM602.911';
 const mm = 1000, rad = Math.PI / 180;
@@ -213,13 +214,21 @@ export const visible = (i, k) => !motor.on || motor.view === 'masina'
 export const mechanism = () => [...shown].map(key => key.split(':').map(Number)).filter(([i]) => i === engine);
 
 // ——— pornire, oprire, ritm ———
+const FIRE = CYCLE / BORES.length; // între două aprinderi
 let last = 0, told = 0, tell = () => {};
 export const onTick = f => { tell = f; };
 function step(now) {
   if (!motor.playing) return;
   const dt = Math.min(.1, (now - last) / 1000);
   last = now;
+  const fire = Math.floor(motor.q / FIRE);
   motor.q += dt * motor.rpm * 6 * rad; // fără întoarcere la zero, ca fuliile curelei să nu sară
+  if (motor.rpm === IDLE) hum(motor.q / CYCLE % 1);
+  else {
+    quiet();
+    const next = Math.floor(motor.q / FIRE);
+    if (next > fire) knock(next % BORES.length);
+  }
   pose();
   if (now - told > 90) { told = now; tell(); }
   requestAnimationFrame(step);
@@ -227,7 +236,7 @@ function step(now) {
 export function play(on) {
   if (on === motor.playing || on && !motor.on) return;
   motor.playing = on;
-  if (on) { last = performance.now(); requestAnimationFrame(step); }
+  if (on) { last = performance.now(); requestAnimationFrame(step); } else quiet();
 }
 /** Mută motorul la unghiul `q`, 0…720°, în ciclul curent. */
 export function setAngle(q) { motor.q = Math.floor(motor.q / CYCLE) * CYCLE + q; pose(); }
@@ -243,4 +252,6 @@ export function turnOn(on) {
   pose(); // la oprire, readuce fiecare piesă exact ca în model
   ui.refresh();
 }
+// într-o filă ascunsă mișcarea stă pe loc, deci tace și motorul; la revenire, pasul următor îl pornește iar
+document.addEventListener('visibilitychange', () => document.hidden && quiet());
 export function setView(view) { motor.view = view; ui.refresh(); }
