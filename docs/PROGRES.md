@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V50 • aripile din față, geamurile și panourile ușilor, lateralele banchetei • 26 decembrie 2026
+
+Claude • claude/quirky-heisenberg-fner6c • bază V49. ID 76, 77, 134, 250, 256, 261, 266, 275, 697, 698, 700, 701, 703, 704, 706, 707, 747, 753, 760, 766, 875, 879, 881, 885, 887, 890, 893, 896, 1098, 1200–1203. Proprietarul a arătat în trei capturi piese ale macaralei care ieșeau prin ușă, aripi din față care păreau lovite și panouri de ușă terminate sub geam. Sunt punctele 33–36 din docs/GRESELI.md. Aripile au o singură suprafață netedă. Geamurile coboară în uși, cu profilul și șinele lor, iar macaralele stau sub linia ușii. Panourile urcă până la geam, iar spătarul din spate are laterale până la garnitură. Surse: fotografiile 0010, 0013, 0014, 0017, 0019 și 0025–0027 ale unui 190 D 1992 (Anglia Car Auctions) și planșele 72/045, 72/060, 72/200, 73/045, 73/060, 73/075, 88/015 și 92/015. Cod în src/v50, detalii în docs/V50.md. Inventar local Geometrie_V50.csv.
+
+Au trecut src/v50/check.py (1.255 poziții, 7.605.657 triunghiuri, 1.222 noduri identice cu V49), usd.py, check_blender.py după redeschidere, tools/publish.py local și testele current, publish, ui și check. Playwright pentru Python lipsea din mediu, așa că pașii din tests/mobile.py au fost rulați din Node, pe V12, și au trecut. Abateri maxime după compresie de 0,0323 mm și 0,081° la normale. Pagina locală se încarcă fără erori, iar izolarea unei componente din panoul ușii din spate funcționează. Randările au fost puse lângă fotografiile 0010, 0014 și 0026. Atlasul are 179,8 MB, iar site/ 53,5 MB din 100.
+
+Rămân deschise punctele 28, 29, 31 și 32, plus o parte din 30: fâșia de tablă de sub broasca din spate și cantul de lângă broasca din față. Cât coboară geamul în ușă, profilul lui, suportul din spate și bombarea lateralelor sunt estimate. Fără test pe mașină sau pe iPhone.
+
 ## Viewer • câmp vizual reglabil • 25 decembrie 2026
 
 Claude • claude/project-thread-o9ura3 • bază V49, fără modificări de geometrie sau ID-uri. La cererea proprietarului, meniul Vederi are un glisor „Câmp vizual (FOV)”, între 20° și 100°, pe verticală. Valoarea inițială rămâne 32°. Camera stă pe loc când se schimbă câmpul. O etichetă arată valoarea aleasă și o anulează, iar Resetează revine la 32°. Zona de umbră crește odată cu câmpul vizual, printr-o înlocuire nouă în tools/ui.py. Cod în tools/web/ui (viewer.js, Toolbar.jsx, StateChips.jsx).
