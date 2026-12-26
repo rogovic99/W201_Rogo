@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V55 • sticla farurilor turnată dintr-o bucată • 26 decembrie 2026
+
+Claude • claude/friendly-shannon-6ddphe • bază V54. ID schimbate 619 și 635. Proprietarul a cerut ca striațiile să se vadă în Fotorealist. Sticla este acum un singur corp închis, cu spatele striat, iar Fotorealist o tratează ca volum și refractă lumina prin ea. V53 rămâne numărul lucrării paralele. Surse: EPC 82/180, farurile demontate 53875 și 10506 (Classic Mercedes Parts), 190 E 2.5-16 Evolution I (The MB Market). Cod în src/v55, detalii în docs/V55.md. Inventar local Geometrie_V55.csv.
+
+Au trecut src/v55/check.py (1.273 poziții, 7.981.933 triunghiuri, 1.271 noduri identice cu V54), usd.py, check_blender.py după redeschidere, tools/publish.py local și testele current, publish, ui și check. tests/mobile.py nu a fost rulat; verifică numai V12. În modul obișnuit, farul a fost pus lângă cel din V54 și arată la fel. site/ are 55,1 MB din 100. Comparația Fotorealist cu fotografiile este în lucru. Adâncimile, pantele și grosimea sunt estimate. Fără test pe mașină, pe iPhone sau pe o placă video reală.
+
 ## Viewer • sticla farurilor în modul Fotorealist • 26 decembrie 2026
 
 Claude • claude/friendly-shannon-6ddphe • bază V54, fără modificări de geometrie, materiale sau ID-uri. Proprietarul a văzut că în Fotorealist farurile par acoperite cu folie întunecată. Materialul „Sticlă far” are culoarea 0,37 · 0,42 · 0,46 și opacitatea 15%. Modul normal folosea opacitatea, dar Fotorealist o ignora și înmulțea lumina cu toată culoarea la fiecare suprafață, dus și întors. Acum sticla colorează lumina numai cât acoperă în modul normal. Corecția este o înlocuire în tools/ui.py și schimbă, pe lângă sticla farului, sticla becurilor și dispersorul semnalizatorului. Geamurile verzi foloseau deja altă culoare și au rămas la fel.

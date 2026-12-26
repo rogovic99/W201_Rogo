@@ -1,6 +1,6 @@
 # Greșeli cunoscute
 
-Lista adună ce este scris în documentele V33–V54 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
+Lista adună ce este scris în documentele V33–V55 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
 
 Stări: **deschis** · **reparat în Vn** · **reparat parțial** (scrie ce a rămas) · **infirmat** (o fotografie sau proprietarul arată că nu era greșeală).
 
