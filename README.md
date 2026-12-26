@@ -2,9 +2,9 @@
 
 Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga • cutie manuală cu cinci trepte • ABS și ASD • fără climatizare.
 
-[Atlas interactiv V52](https://w201-atlas.vercel.app) · [Descrierea V52](docs/V52.md) · [Codul V52](src/v52) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
+[Atlas interactiv V54](https://w201-atlas.vercel.app) · [Descrierea V54](docs/V54.md) · [Codul V54](src/v54) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
 
-**V52** este versiunea curentă și include 1.274 de poziții, 192 de ansambluri și 7.904.333 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
+**V54** este versiunea curentă și include 1.273 de poziții, 192 de ansambluri și 7.902.369 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
 
 De la V17 încoace, depozitul păstrează codul, nu și fișierele generate. Acestea se reconstruiesc local în `src/vN/generated`, exclus din Git ([comenzile](#colaborare)). Ultima versiune cu fișiere gata făcute în depozit este V16: [atlas](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [inventar](releases/v16/Geometrie_V16.csv). Descarcă-le înainte de a le deschide. Pe iPhone, USDZ se deschide din Fișiere.
 
@@ -83,31 +83,35 @@ Randări din livrările V13, V14 și V16:
 
 [V52 · Panoul de climatizare din bord](docs/V52.md) reface banda ventilatorului dintr-o singură bucată, comutatorul de recirculare și buza ramei din jurul inelelor. Închide golurile prin care se vedea suportul alb și coboară radioul sub butoane.
 
+[V54 · Panoul de climatizare fără recirculare](docs/V54.md) scoate comutatorul de recirculare, pe care mașina proprietarului nu îl are, și întinde banda ventilatorului până la capăt.
+
 ## Linkuri directe și motorul în mișcare
 
 Bara de adrese urmează piesa aleasă, de exemplu `#piesa=motor-om602-911/piston-1`. În fișa piesei, butonul cu lanț copiază linkul ei; Mai mult → Copiază linkul vederii păstrează și camera, secțiunea, piesele ascunse și restul stării. Numele din link vin din numele pieselor, deci o redenumire strică linkurile vechi.
 
 Afișare → Motor în mișcare rotește mecanismul OM602.911 după cotele din model: cursă de 84 mm, biele de 149 mm, ordinea 1-2-4-5-3 și lanțul de 122 de zale. Fazele supapelor sunt estimate. Calculul este în [motor.js](tools/web/ui/motor.js), legătura cu modelul în [motion.js](tools/web/ui/motion.js), iar verificarea în [tests/motor.mjs](tests/motor.mjs).
 
+Butonul Ralanti trece la 750 rot/min, valoare aproximativă, iar Sunet, oprit la început, dă drumul la bătăi: câte una la fiecare aprindere în mișcarea lentă și o buclă la ralanti. Sunetul este prelucrat din [diesel mercedes 190 D](https://pixabay.com/sound-effects/city-diesel-mercedes-190-d-33940/) (ninebilly, prin freesound_community, licența Pixabay Content), un motor cu patru cilindri rearanjat la cinci de [sunet.py](tools/sunet.py). Nu este o înregistrare a unui OM602. Redarea este în [sound.js](tools/web/ui/sound.js).
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
 
-Din rădăcina proiectului poți verifica livrările V13–V16 și reconstrui V52. Ai nevoie de Python 3.12 sau mai nou și de Node 20 sau mai nou, fără Blender. `tools/publish.py` reconstruiește pe rând versiunile V17–V52 care lipsesc, apoi face `site/`. Atlasul `W201_V52.html` și inventarul `Geometrie_V52.csv` apar în `src/v52/generated`.
+Din rădăcina proiectului poți verifica livrările V13–V16 și reconstrui V54. Ai nevoie de Python 3.12 sau mai nou și de Node 20 sau mai nou, fără Blender. `tools/publish.py` reconstruiește pe rând versiunile V17–V54 care lipsesc, apoi face `site/`. Atlasul `W201_V54.html` și inventarul `Geometrie_V54.csv` apar în `src/v54/generated`.
 
 ```sh
 python -m pip install -r requirements.txt
 python tests/current.py
 python tools/publish.py
-python src/v52/check.py
+python src/v54/check.py
 ```
 
-Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiecare versiune, în ordine de la V17, fiindcă fiecare pornește de la fișierul versiunii precedente. Pentru V52, când fișierele V51 există deja în `src/v51/generated`:
+Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiecare versiune, în ordine de la V17, fiindcă fiecare pornește de la fișierul versiunii precedente. Pentru V54, când fișierele V52 există deja în `src/v52/generated`:
 
 ```sh
-python src/v52/usd.py
-blender -b src/v51/generated/W201_V51.blend --disable-autoexec --python-exit-code 1 -P src/v52/studio.py
-blender -b src/v52/generated/W201_V52.blend --disable-autoexec --python-exit-code 1 -P src/v52/check_blender.py
+python src/v54/usd.py
+blender -b src/v52/generated/W201_V52.blend --disable-autoexec --python-exit-code 1 -P src/v54/studio.py
+blender -b src/v54/generated/W201_V54.blend --disable-autoexec --python-exit-code 1 -P src/v54/check_blender.py
 ```
 
 Reconstrucția V16 din V15, cu `python src/v16/rebuild.py`, a fost testată cu Python 3.12 și Blender 4.3.2. De la V17 încoace, jurnalul menționează Blender 5.3.1.
@@ -131,7 +135,7 @@ Proprietarul a aprobat ca datele din atlas să fie publice, dar nu și restul de
 
 ## Arhiva și instrumentele pentru V12
 
-Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v52 și [comenzile de mai sus](#colaborare).
+Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v54 și [comenzile de mai sus](#colaborare).
 
 ## Structură
 
@@ -143,7 +147,7 @@ Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește 
 | releases/v10 și v11 | Tabele de control și randări pentru reconstrucția incrementală |
 | src/common | Citirea atlasului și scrierea noilor primitive |
 | src/v10, v11, v12 | Geometrie, atlas, USD, Blender, verificări |
-| src/v13–v52 | Câte un director pentru fiecare versiune, cu geometria, reconstrucția și verificările ei |
+| src/v13–v54 | Câte un director pentru fiecare versiune, cu geometria, reconstrucția și verificările ei |
 | viewer | Interfața extrasă, lista componentelor, informațiile mașinii și dimensiunile |
 | references | 191 de planșe, texturi, galerie, desene și pachetul EPC inițial |
 | legacy | Codul inițial și V3 recuperat din arhive |
