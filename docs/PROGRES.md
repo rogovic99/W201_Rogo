@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V51 • închiderea centralizată, maneta capotei, contactele ușilor și punctele rămase • 26 decembrie 2026
+
+Claude • claude/optimistic-pasteur-ifaqx3 • bază V50. ID noi 1413–1426, 1428, 1429, 1431, 1432 și 1434, cu nodurile de ansamblu 1427, 1430 și 1433. ID schimbate 76–79, 105, 110, 112, 117, 123, 129, 300, 308, 487, 489, 556, 654, 656, 657, 789, 790, 875, 881, 887, 893, 1114, 1200–1203. Proprietarul a confirmat că mașina are închidere centralizată și a aprobat completarea sistemului, a trei ansambluri mici care lipseau și a punctelor 28–32 din docs/GRESELI.md. Punctul 28 nu era o greșeală. Lucrul a mai găsit ornamentul 556 montat cu susul în jos, acum refăcut (punctul 37), carcasa filtrului de aer prea mică (38) și o fantă în montantul C (39); ultimele două sunt deschise. Surse: planșele 35/045, 68/300, 69/045, 72/030, 73/030, 80/045, 82/045, 82/585, 83/165 și 88/120, piese demontate de la Classic Mercedes Parts, elementul de filtru MB00168 de la Mecatechnic și un 190 E 2.5-16 Evolution I (The MB Market). Cod în src/v51, detalii în docs/V51.md. Inventar local Geometrie_V51.csv.
+
+Au trecut src/v51/check.py (1.274 poziții, 7.888.663 triunghiuri, 1.226 noduri identice cu V50), usd.py, check_blender.py după redeschidere, tools/publish.py local și testele current, publish, ui și check. Playwright pentru Python lipsește din mediu, așa că pașii din tests/mobile.py au fost rulați din Node, pe V12, și au trecut. Pagina V51 se încarcă fără erori, iar căutarea și izolarea pompei de vid funcționează. Randările au fost puse lângă nouă fotografii de piese și trei de broaște. Controalele au prins două trasee greșite înainte de predare: un furtun trecea prin gâtul rezervorului, iar cablul prin pedala de accelerație. Atlasul are 184,3 MB, iar site/ 54,5 MB din 100.
+
+Cotele pieselor noi și traseele furtunurilor sunt estimate. Cutia pompei și elementele de la portbagaj și de la clapeta rezervorului au ca fotografie piese de pe alte modele Mercedes. Fără test pe mașină sau pe iPhone. Urmează propunerea pentru V52: piesele care lipsesc încă.
+
 ## Publicare • GitHub păstrează versiunile construite • 26 decembrie 2026
 
 Claude • claude/quirky-heisenberg-fner6c • de la 407d8c6 (main după PR 28). Fără ID-uri rezervate, geometria nu se schimbă. Publicarea dura 10–12 minute, fiindcă GitHub reconstruia la fiecare rulare toate versiunile de la V17. Acum tools/publish.py pune lângă fiecare atlas o amprentă a codului din care provine, împreună cu versiunile dinaintea lui, și pornește de la cea mai nouă versiune cu amprenta bună. Fluxul de publicare păstrează între rulări ultimele două versiuni și paginile fără model ale celorlalte, pentru tests/ui.py. Salvează numai după ce trec verificările.

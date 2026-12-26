@@ -2,9 +2,9 @@
 
 Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga • cutie manuală cu cinci trepte • ABS și ASD • fără climatizare.
 
-[Atlas interactiv V50](https://w201-atlas.vercel.app) · [Descrierea V50](docs/V50.md) · [Codul V50](src/v50) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
+[Atlas interactiv V51](https://w201-atlas.vercel.app) · [Descrierea V51](docs/V51.md) · [Codul V51](src/v51) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
 
-**V50** este versiunea curentă și include 1.255 de poziții, 188 de ansambluri și 7.605.657 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
+**V51** este versiunea curentă și include 1.274 de poziții, 192 de ansambluri și 7.888.663 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
 
 De la V17 încoace, depozitul păstrează codul, nu și fișierele generate. Acestea se reconstruiesc local în `src/vN/generated`, exclus din Git ([comenzile](#colaborare)). Ultima versiune cu fișiere gata făcute în depozit este V16: [atlas](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [inventar](releases/v16/Geometrie_V16.csv). Descarcă-le înainte de a le deschide. Pe iPhone, USDZ se deschide din Fișiere.
 
@@ -79,25 +79,27 @@ Randări din livrările V13, V14 și V16:
 
 [V50 · Aripile din față, geamurile și panourile ușilor](docs/V50.md) netezește aripile din față, coboară geamurile și macaralele în uși, ridică tapițeria ușilor până la linia geamului și pune lateralele spătarului din spate, după un 190 D din 1992 și planșele EPC.
 
+[V51 · Închiderea centralizată și punctele rămase](docs/V51.md) adaugă pompa de vid, elementele, furtunurile și cablajul închiderii centralizate, maneta capotei, contactele ușilor și aerisirea portbagajului. Repară elementul filtrului de aer, panourile de lângă broaște, marginile aripilor, șuruburile consolei și ornamentul din spatele portbagajului.
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
 
-Din rădăcina proiectului poți verifica livrările V13–V16 și reconstrui V50. Ai nevoie de Python 3.12 sau mai nou și de Node 20 sau mai nou, fără Blender. `tools/publish.py` reconstruiește pe rând versiunile V17–V50 care lipsesc, apoi face `site/`. Atlasul `W201_V50.html` și inventarul `Geometrie_V50.csv` apar în `src/v50/generated`.
+Din rădăcina proiectului poți verifica livrările V13–V16 și reconstrui V51. Ai nevoie de Python 3.12 sau mai nou și de Node 20 sau mai nou, fără Blender. `tools/publish.py` reconstruiește pe rând versiunile V17–V51 care lipsesc, apoi face `site/`. Atlasul `W201_V51.html` și inventarul `Geometrie_V51.csv` apar în `src/v51/generated`.
 
 ```sh
 python -m pip install -r requirements.txt
 python tests/current.py
 python tools/publish.py
-python src/v50/check.py
+python src/v51/check.py
 ```
 
-Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiecare versiune, în ordine de la V17, fiindcă fiecare pornește de la fișierul versiunii precedente. Pentru V50, când fișierele V49 există deja în `src/v49/generated`:
+Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiecare versiune, în ordine de la V17, fiindcă fiecare pornește de la fișierul versiunii precedente. Pentru V51, când fișierele V50 există deja în `src/v50/generated`:
 
 ```sh
-python src/v50/usd.py
-blender -b src/v49/generated/W201_V49.blend --disable-autoexec --python-exit-code 1 -P src/v50/studio.py
-blender -b src/v50/generated/W201_V50.blend --disable-autoexec --python-exit-code 1 -P src/v50/check_blender.py
+python src/v51/usd.py
+blender -b src/v50/generated/W201_V50.blend --disable-autoexec --python-exit-code 1 -P src/v51/studio.py
+blender -b src/v51/generated/W201_V51.blend --disable-autoexec --python-exit-code 1 -P src/v51/check_blender.py
 ```
 
 Reconstrucția V16 din V15, cu `python src/v16/rebuild.py`, a fost testată cu Python 3.12 și Blender 4.3.2. De la V17 încoace, jurnalul menționează Blender 5.3.1.
@@ -121,7 +123,7 @@ Proprietarul a aprobat ca datele din atlas să fie publice, dar nu și restul de
 
 ## Arhiva și instrumentele pentru V12
 
-Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v50 și [comenzile de mai sus](#colaborare).
+Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v51 și [comenzile de mai sus](#colaborare).
 
 ## Structură
 
@@ -133,7 +135,7 @@ Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește 
 | releases/v10 și v11 | Tabele de control și randări pentru reconstrucția incrementală |
 | src/common | Citirea atlasului și scrierea noilor primitive |
 | src/v10, v11, v12 | Geometrie, atlas, USD, Blender, verificări |
-| src/v13–v50 | Câte un director pentru fiecare versiune, cu geometria, reconstrucția și verificările ei |
+| src/v13–v51 | Câte un director pentru fiecare versiune, cu geometria, reconstrucția și verificările ei |
 | viewer | Interfața extrasă, lista componentelor, informațiile mașinii și dimensiunile |
 | references | 191 de planșe, texturi, galerie, desene și pachetul EPC inițial |
 | legacy | Codul inițial și V3 recuperat din arhive |
