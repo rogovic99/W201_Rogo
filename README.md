@@ -79,6 +79,12 @@ Randări din livrările V13, V14 și V16:
 
 [V50 · Aripile din față, geamurile și panourile ușilor](docs/V50.md) netezește aripile din față, coboară geamurile și macaralele în uși, ridică tapițeria ușilor până la linia geamului și pune lateralele spătarului din spate, după un 190 D din 1992 și planșele EPC.
 
+## Linkuri directe și motorul în mișcare
+
+Bara de adrese urmează piesa aleasă, de exemplu `#piesa=motor-om602-911/piston-1`. În fișa piesei, butonul cu lanț copiază linkul ei; Mai mult → Copiază linkul vederii păstrează și camera, secțiunea, piesele ascunse și restul stării. Numele din link vin din numele pieselor, deci o redenumire strică linkurile vechi.
+
+Afișare → Motor în mișcare rotește mecanismul OM602.911 după cotele din model: cursă de 84 mm, biele de 149 mm, ordinea 1-2-4-5-3 și lanțul de 122 de zale. Fazele supapelor sunt estimate. Calculul este în [motor.js](tools/web/ui/motor.js), legătura cu modelul în [motion.js](tools/web/ui/motion.js), iar verificarea în [tests/motor.mjs](tests/motor.mjs).
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.

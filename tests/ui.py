@@ -1,6 +1,8 @@
 """Verifică interfața pusă de tools/ui.py: ID-urile, înlocuirile și lipsa resurselor externe."""
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -8,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import ui
 
+subprocess.run([shutil.which('node'), str(ROOT / 'tests/motor.mjs')], check=True)  # mișcarea motorului și linkurile
 css, js = ui.build()
 checked = []
 pages = {p.parent.parent.name: p for p in sorted(ROOT.glob('src/v*/generated/schelet.html'))}   # versiuni din care s-a păstrat numai pagina

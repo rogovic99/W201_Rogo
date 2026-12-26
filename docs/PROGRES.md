@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## Viewer • linkuri directe și motorul în mișcare • 26 decembrie 2026
+
+Claude • claude/project-thread-btskl1 • bază V50, fără ID-uri rezervate și fără modificări de geometrie. La cererea proprietarului, după comparația cu proiecte asemănătoare. Bara de adrese urmează piesa aleasă, iar fișa piesei și meniul Mai mult copiază linkul piesei sau al vederii. Afișare → Motor în mișcare rotește arborele cotit, pistoanele, bielele, distribuția, supapele, volanta, ambreiajul, ventilatorul și fuliile, în trei vederi: mecanism, transparent și în mașină. Cod în tools/web/ui (link.js, motor.js, motion.js, viewer.js, Toolbar.jsx, PartSheet.jsx, App.jsx, StateChips.jsx, style.css) și patru înlocuiri în tools/ui.py.
+
+Cotele vin din src/v13/geometry.py, src/v45/engine.py și src/v45/drive.py. Fazele supapelor (vârful la 104° după PMS la admisie și la 111,5° înainte de PMS la evacuare) sunt estimate: pagina din manual nu a putut fi citită. Camele modelului au unghiuri întâmplătoare din V13, așa că atlasul le rotește cât merge motorul și le pune la loc la oprire. Ventilatorul se rotește odată cu fulia, fără alunecarea cuplajului vâscos, iar sensul pompei de apă este presupus. Rola întinzătorului, elementele pompei de injecție și pompa ASD stau pe loc.
+
+Au trecut tests/motor.mjs (nou, pornit și de tests/ui.py), tests/ui.py pe V16–V50, tests/publish.py, tests/current.py și tools/publish.py. În Chromium, pe pagina comprimată, am măsurat piesele la șase unghiuri: manetoanele și bolțurile sunt la locul calculat, supapele închise stau pe scaun, iar camele ating tacheții cu cel mult 0,02 mm abatere. La oprire, sumele coordonatelor sunt identice cu cele ale modelului pornit fără mișcare, pentru șase piese controlate. Linkurile au fost verificate dus-întors, inclusiv cu o piesă inexistentă. Interfața a fost văzută la 1280 × 800 și 390 × 844. Fără test pe un iPhone sau pe o placă grafică reală, deci fluiditatea nu este măsurată.
+
 ## Publicare • GitHub păstrează versiunile construite • 26 decembrie 2026
 
 Claude • claude/quirky-heisenberg-fner6c • de la 407d8c6 (main după PR 28). Fără ID-uri rezervate, geometria nu se schimbă. Publicarea dura 10–12 minute, fiindcă GitHub reconstruia la fiecare rulare toate versiunile de la V17. Acum tools/publish.py pune lângă fiecare atlas o amprentă a codului din care provine, împreună cu versiunile dinaintea lui, și pornește de la cea mai nouă versiune cu amprenta bună. Fluxul de publicare păstrează între rulări ultimele două versiuni și paginile fără model ale celorlalte, pentru tests/ui.py. Salvează numai după ce trec verificările.

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, EyeOff, Focus, SquareDashed, SquareDashedMousePointer, X } from 'lucide-react';
+import { ChevronLeft, EyeOff, Focus, Link, Play, SquareDashed, SquareDashedMousePointer, X } from 'lucide-react';
 import { Host } from './PartList.jsx';
 import { norm } from './search.js';
 import {
-  choose, clear, geo, hide, isolate, leaveSystem, openEPC, parts, showSystem, subgroup, systemName, useViewer, zoom,
+  canRun, choose, clear, copyPart, geo, hide, isolate, leaveSystem, openEPC, parts, run, showSystem, subgroup, systemName, useViewer, zoom,
 } from './viewer.js';
 
 const mm = v => v.toLocaleString('ro-RO', { maximumFractionDigits: 1 });
@@ -83,6 +83,7 @@ export function PartSheet() {
           ? <button className="crumb" onClick={() => choose(s.sel)}><ChevronLeft />{p.name}</button>
           : <p className="crumb">{p.group}</p>}
         <h2>{inner ? c.name : p.name}</h2>
+        <button className="icon close share" aria-label="Copiază linkul piesei" title="Copiază linkul piesei" onClick={copyPart}><Link /></button>
         <button className="icon close" aria-label="Închide fișa" onClick={clear}><X /></button>
         <div className="actions">
           <button onClick={() => isolate(!done)}>{done ? <SquareDashed /> : <SquareDashedMousePointer />}{done ? 'Arată restul' : 'Izolează'}</button>
@@ -91,6 +92,9 @@ export function PartSheet() {
         </div>
       </header>
       <div className="scroll">
+        {p.name === 'Motor OM602.911' && canRun() && !s.motor && (
+          <section><button className="wide" onClick={() => run.start()}><Play />Vezi motorul în mișcare</button></section>
+        )}
         {inner && (
           <section>
             <h3>Poziție în planșă</h3>
