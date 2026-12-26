@@ -1,6 +1,6 @@
-"""Actualizează scena Blender V54 cu piesele V55 și pune pozițiile noi în scenă și adaugă scenele de control 413–430.
+"""Actualizează scena Blender V55 cu piesele V56 și pune pozițiile noi în scenă și adaugă scenele de control 416–433.
 
-blender -b src/v54/generated/W201_V54.blend --disable-autoexec --python-exit-code 1 -P src/v55/studio.py [-- --fara-randari]
+blender -b src/v55/generated/W201_V55.blend --disable-autoexec --python-exit-code 1 -P src/v56/studio.py [-- --fara-randari]
 """
 import csv
 import sys
@@ -11,11 +11,11 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 out = Path(__file__).resolve().parent/'generated'
-assert Path(bpy.data.filepath).name == 'W201_V54.blend'
+assert Path(bpy.data.filepath).name == 'W201_V55.blend'
 data = np.load(out/'piese.npz')
 ids = sorted({int(k.split('_')[0]) for k in data.files if k.endswith('_name')})
 scene = bpy.data.scenes[0]
-with (out/'Geometrie_V55.csv').open(encoding='utf-8-sig') as file:
+with (out/'Geometrie_V56.csv').open(encoding='utf-8-sig') as file:
     rows = {int(r[0]): r for r in list(csv.reader(file, delimiter=';'))[1:]}
 
 
@@ -45,7 +45,7 @@ def object_for(i, name):
     if found:
         assert len(found) == 1, (name, [o.name for o in found])
         return found[0]
-    assert i >= 1435, name                                      # pozițiile adăugate în V55
+    assert i >= 1435, name                                      # pozițiile adăugate în V56
     obj = bpy.data.objects.new(name, bpy.data.meshes.new(name))
     home = object_for(771, str(data['771_name']))
     obj.matrix_world = home.matrix_world
@@ -145,7 +145,7 @@ def find(i):
     return found[0]
 
 
-# Direcțiile urmează fotografiile din docs/V55.md; coordonatele sunt cele din atlas, în milimetri.
+# Direcțiile urmează fotografiile din docs/V56.md; coordonatele sunt cele din atlas, în milimetri.
 def shot(name, ids, offset, filename, height=1100, focus=None):
     """Cadrul se potrivește singur pe piesele din `focus` (implicit toate), privite din direcția `offset`."""
     global mounted
@@ -163,23 +163,23 @@ ids_set = set(ids)
 OIL = (*range(1435, 1441), 1296)
 CHAIN = (1296, 1297, 1298, 1299, 1300, 1444, 1445, 1446)
 BOX = (*range(528, 541), 1493, *range(1495, 1500))
-shot('413   Distribuția, din față', (*CHAIN, *OIL[:-1]), (-1, 0, 0), 'Distributie.png', 1800)
-shot('414   Pompa de ulei', OIL, (-1, .3, .8), 'Pompa_ulei.png', 1300)
-shot('415   Baia de ulei', (794, 795, 1271, 1441, 1448, 1449), (-.7, .35, -1), 'Baie.png', 900)
-shot('416   Întinzătorul și șina', (1300, 1444), (-1, .1, -.3), 'Intinzator.png', 1500)
-shot('417   Interiorul cutiei de viteze', BOX, (-.25, .35, 1), 'Cutie.png', 800)
-shot('418   Capacul din față al cutiei', (1493,), (-1, .25, .5), 'Capac_cutie.png', 1100)
-shot('419   Sincronul 3/4', (535, 530, 1496), (-.8, .4, .8), 'Sincron.png', 1100, (535, 530))
-shot('420   Filtrul de aer, din lateral', (653, 655, 656, 657), (.3, .7, 1), 'Filtru_aer.png', 900, (653, 655))
-shot('421   Elementul în carcasă, fără capac', (653, 654), (0, .1, 1), 'Filtru_deschis.png', 900)
-shot('422   Inscripțiile din spate', (874, 1456, 1457), (1, .1, 0), 'Inscriptii.png', 700)
-shot('423   Clapetele cricului', (1408, 1458, 1459), (0, -.05, 1), 'Cric.png', 500, (1408,))
-shot('424   Traversele și consolele scaunelor', (960, 961, 1191, 1461, 1462, 1464, 1466), (-.7, 1, .5), 'Traverse.png', 1000, (1461, 1462, 1464))
-shot('425   Întăriturile de sub tunel', (1461, 1463, 1465), (-.5, -1, .4), 'Tunel_jos.png', 1000)
-shot('426   Scurgerile de sub parbriz', (1468, 1469, 1470), (.6, .5, 1), 'Scurgeri.png', 700)
-shot('427   Izolația de pe peretele despărțitor', (1477, 1478, 925), (1, .25, .2), 'Izolatie_perete.png', 900, (1477, 1478))
-shot('428   Izolația din spate', (1480, 1481, 1482, 1484), (-1, .7, .5), 'Izolatie_spate.png', 1100)
-shot('429   Izolația plafonului', (1483,), (-.3, -1, .4), 'Izolatie_plafon.png', 1000)
-shot('430   Eticheta de ulei', (1488,), (0, 1, .02), 'Eticheta_ulei.png', 1300)
+shot('416   Distribuția, din față', (*CHAIN, *OIL[:-1]), (-1, 0, 0), 'Distributie.png', 1800)
+shot('417   Pompa de ulei', OIL, (-1, .3, .8), 'Pompa_ulei.png', 1300)
+shot('418   Baia de ulei', (794, 795, 1271, 1441, 1448, 1449), (-.7, .35, -1), 'Baie.png', 900)
+shot('419   Întinzătorul și șina', (1300, 1444), (-1, .1, -.3), 'Intinzator.png', 1500)
+shot('420   Interiorul cutiei de viteze', BOX, (-.25, .35, 1), 'Cutie.png', 800)
+shot('421   Capacul din față al cutiei', (1493,), (-1, .25, .5), 'Capac_cutie.png', 1100)
+shot('422   Sincronul 3/4', (535, 530, 1496), (-.8, .4, .8), 'Sincron.png', 1100, (535, 530))
+shot('423   Filtrul de aer, din lateral', (653, 655, 656, 657), (.3, .7, 1), 'Filtru_aer.png', 900, (653, 655))
+shot('424   Elementul în carcasă, fără capac', (653, 654), (0, .1, 1), 'Filtru_deschis.png', 900)
+shot('425   Inscripțiile din spate', (874, 1456, 1457), (1, .1, 0), 'Inscriptii.png', 700)
+shot('426   Clapetele cricului', (1408, 1458, 1459), (0, -.05, 1), 'Cric.png', 500, (1408,))
+shot('427   Traversele și consolele scaunelor', (960, 961, 1191, 1461, 1462, 1464, 1466), (-.7, 1, .5), 'Traverse.png', 1000, (1461, 1462, 1464))
+shot('428   Întăriturile de sub tunel', (1461, 1463, 1465), (-.5, -1, .4), 'Tunel_jos.png', 1000)
+shot('429   Scurgerile de sub parbriz', (1468, 1469, 1470), (.6, .5, 1), 'Scurgeri.png', 700)
+shot('430   Izolația de pe peretele despărțitor', (1477, 1478, 925), (1, .25, .2), 'Izolatie_perete.png', 900, (1477, 1478))
+shot('431   Izolația din spate', (1480, 1481, 1482, 1484), (-1, .7, .5), 'Izolatie_spate.png', 1100)
+shot('432   Izolația plafonului', (1483,), (-.3, -1, .4), 'Izolatie_plafon.png', 1000)
+shot('433   Eticheta de ulei', (1488,), (0, 1, .02), 'Eticheta_ulei.png', 1300)
 if not only:                                    # o randare parțială nu rescrie scena
-    bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V55.blend'),compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V56.blend'),compress=True)

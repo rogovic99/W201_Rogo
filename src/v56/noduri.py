@@ -1,4 +1,4 @@
-"""Pozițiile noi din V55: piesele care lipseau față de planșele EPC."""
+"""Pozițiile noi din V56: piesele care lipseau față de planșele EPC."""
 
 FIRST = 1435
 # ansamblu, secțiune, decalaj în vederea descompusă (m), planșe, [(cheie, componentă, repere, decalaj propriu)]

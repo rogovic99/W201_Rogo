@@ -1,4 +1,4 @@
-"""Reconstrucție locală din V54. Export comun pentru atlas, inventar și Blender."""
+"""Reconstrucție locală din V55. Export comun pentru atlas, inventar și Blender."""
 import csv
 import numpy as np
 from base import Atlas, BASE, OUT
@@ -53,9 +53,9 @@ def narrow(atlas):
 
 
 def build():
-    atlas = Atlas(BASE/'W201_V54.html')
+    atlas = Atlas(BASE/'W201_V55.html')
     OUT.mkdir(exist_ok=True)
-    with (BASE/'Geometrie_V54.csv').open(encoding='utf-8-sig', newline='') as source:
+    with (BASE/'Geometrie_V55.csv').open(encoding='utf-8-sig', newline='') as source:
         header, *rows = csv.reader(source, delimiter=';')
     before = [list(r) for r in rows]
     noduri.add(atlas, rows)
@@ -78,8 +78,8 @@ def build():
         count = sum(len(m[2]) for m in meshes)
         row, name = by_id[i], by_id[i][2]
         row[5:12] = [text, source, precision(i), *size, count]
-        row[-1] = 'V55'
-        entry = [*size, text, 55, title]
+        row[-1] = 'V56'
+        entry = [*size, text, 56, title]
         atlas.data['geo9'][name][members[name].index(i)] = entry
         for k, (p, (v, n, f, color, uv)) in enumerate(zip(parts, meshes)):
             for label, a in (('v', v.astype('f4')), ('n', n.astype('f4')), ('f', f.astype('i4')), ('c', color), ('t', uv)):
@@ -98,22 +98,22 @@ def build():
         arrays['material_'+m['name']] = np.array(m['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1, 1]))
     np.savez_compressed(OUT/'piese.npz', **arrays)
     order = {i: k for k, i in enumerate(changed)}
-    with (OUT/'Geometrie_V55.csv').open('w', encoding='utf-8-sig', newline='') as target:
+    with (OUT/'Geometrie_V56.csv').open('w', encoding='utf-8-sig', newline='') as target:
         csv.writer(target, delimiter=';').writerows([header]+sorted(rows, key=lambda r: order.get(int(r[0]), 10**6)))
 
     def swap(text, old, new):
         assert text.count(old) == 1, (old, text.count(old))
         return text.replace(old, new)
-    atlas.pre = swap(swap(atlas.pre, 'ATLAS 3D 54', 'ATLAS 3D 55'), 'W201 Atlas V54', 'W201 Atlas V55')
-    post = swap(atlas.post, "entry[4]===54?", "entry[4]===55?'PIESE ȘI CORECTURI V55':entry[4]===54?")
-    post = swap(post, "v[4]===54?v[5]:", "v[4]===55?v[5]:v[4]===54?'V54 · '+v[5]:")
-    post = swap(post, f'CORECTURI V54 · {sum(r[-1] == "V54" for r in before)} COMPONENTE', f'V55 · {len(changed)} COMPONENTE')
-    assert post.count('3[0-9]|4[0-9]|5[012])/') == 2
-    atlas.post = post.replace('3[0-9]|4[0-9]|5[012])/', '3[0-9]|4[0-9]|5[0-24])/')
+    atlas.pre = swap(swap(atlas.pre, 'ATLAS 3D 55', 'ATLAS 3D 56'), 'W201 Atlas V55', 'W201 Atlas V56')
+    post = swap(atlas.post, "entry[4]===55?", "entry[4]===56?'PIESE ȘI CORECTURI V56':entry[4]===55?")
+    post = swap(post, "v[4]===55?v[5]:", "v[4]===56?v[5]:v[4]===55?'V55 · '+v[5]:")
+    post = swap(post, f'CORECTURI V55 · {sum(r[-1] == "V55" for r in before)} COMPONENTE', f'V56 · {len(changed)} COMPONENTE')
+    assert post.count('3[0-9]|4[0-9]|5[0124])/') == 2
+    atlas.post = post.replace('3[0-9]|4[0-9]|5[0124])/', '3[0-9]|4[0-9]|5[0-245])/')
     narrow(atlas)
     freed = compact(atlas)
-    atlas.save(OUT/'W201_V55.html')
-    print('V55', len(changed), 'piese,', sum(int(r[11]) for r in rows), 'triunghiuri,', len(rows), 'poziții •', round(freed/2**20, 1), 'MB nefolosiți scoși')
+    atlas.save(OUT/'W201_V56.html')
+    print('V56', len(changed), 'piese,', sum(int(r[11]) for r in rows), 'triunghiuri,', len(rows), 'poziții •', round(freed/2**20, 1), 'MB nefolosiți scoși')
 
 
 if __name__ == '__main__':

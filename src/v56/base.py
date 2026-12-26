@@ -7,7 +7,7 @@ for v in ('v18', 'v26', 'v36', 'v35', 'v40', 'v41', 'v42', 'v43', 'v45', 'v46', 
     sys.path.append(str(HERE.parent/v))
 from atlas import Atlas
 
-BASE = HERE.parent/'v54/generated'
+BASE = HERE.parent/'v55/generated'
 OUT = HERE/'generated'
 
 

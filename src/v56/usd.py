@@ -1,4 +1,4 @@
-"""Pachetul USDZ V55: reface toate grupurile de materiale atinse de V55 în pachetul V54."""
+"""Pachetul USDZ V56: reface toate grupurile de materiale atinse de V56 în pachetul V55."""
 import os
 import shutil
 import zipfile
@@ -9,14 +9,14 @@ from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade, UsdUtils, Vt
 
 from base import Atlas, BASE, OUT
 
-new, old = Atlas(OUT/'W201_V55.html'), Atlas(BASE/'W201_V54.html')
+new, old = Atlas(OUT/'W201_V56.html'), Atlas(BASE/'W201_V55.html')
 os.chdir(OUT)
 shutil.rmtree('usd', ignore_errors=True)
-with zipfile.ZipFile(BASE/'W201_V54.usdz') as source:
+with zipfile.ZipFile(BASE/'W201_V55.usdz') as source:
     source.extractall('usd')
-stage = Usd.Stage.Open('usd/W201_V54.usdc')
+stage = Usd.Stage.Open('usd/W201_V55.usdc')
 layer = stage.GetRootLayer()
-layer.documentation = layer.documentation.replace('V54', 'V55')
+layer.documentation = layer.documentation.replace('V55', 'V56')
 
 
 def groups(atlas):
@@ -37,7 +37,7 @@ def corner(atlas):
     return center
 
 
-# Reperul pachetului rămâne cel din V54, calculat din toate componentele.
+# Reperul pachetului rămâne cel din V55, calculat din toate componentele.
 center = corner(old)
 after, before = groups(new), groups(old)
 # Numerele accesoriilor s-au schimbat la compactare, deci comparăm conținutul.
@@ -53,7 +53,7 @@ def write(mesh, parts, atlas):
     v, n, f = (np.vstack(v)-center).astype('f4'), np.vstack(n).astype('f4'), np.concatenate(f).astype('i4')
     st = UsdGeom.PrimvarsAPI(mesh).GetPrimvar('st')
     if st:
-        # coordonatele V54 din pachet dau direct relația dintre UV-ul glTF și cel din USD
+        # coordonatele V55 din pachet dau direct relația dintre UV-ul glTF și cel din USD
         st.Set(Vt.Vec2fArray.FromNumpy(convert(mesh, st, np.vstack(uv)).astype('f4')))
         st.SetInterpolation(UsdGeom.Tokens.vertex)
     mesh.GetPointsAttr().Set(Vt.Vec3fArray.FromNumpy(v))
@@ -65,7 +65,7 @@ def write(mesh, parts, atlas):
 
 
 def convert(mesh, st, uv):
-    """Potrivire afină între UV-ul V54 din atlas și cel din pachet, verificată la 0,001."""
+    """Potrivire afină între UV-ul V55 din atlas și cel din pachet, verificată la 0,001."""
     material = int(mesh.GetPrim().GetName()[4:])
     if material == 221:
         return np.c_[uv[:,0],1-uv[:,1]]
@@ -107,9 +107,9 @@ for prim in list(stage.Traverse()):
 assert done == touched, touched-done
 for i in (1407, 1408):                                       # pragurile au geometrii proprii în pachet
     write(UsdGeom.Mesh(stage.GetPrimAtPath(f'/Model/Prag_{i}')), new.parts(i), new)
-layer.Export('usd/W201_V55.usdc')
-name = 'W201_V55.usdz'
-assert UsdUtils.CreateNewARKitUsdzPackage(Sdf.AssetPath(str(OUT/'usd/W201_V55.usdc')), name)
+layer.Export('usd/W201_V56.usdc')
+name = 'W201_V56.usdz'
+assert UsdUtils.CreateNewARKitUsdzPackage(Sdf.AssetPath(str(OUT/'usd/W201_V56.usdc')), name)
 stage = Usd.Stage.Open(name)
 total = sum(new.g['accessors'][p['indices']]['count']//3 for i, n in enumerate(new.g['nodes']) if 'mesh' in n for p in new.parts(i))
 count = 0

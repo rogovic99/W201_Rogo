@@ -1,4 +1,4 @@
-"""Piesele V55. Întoarce {nod: descriere} pentru tot ce s-a schimbat față de V54, cu tot cu pozițiile noi."""
+"""Piesele V56. Întoarce {nod: descriere} pentru tot ce s-a schimbat față de V55, cu tot cu pozițiile noi."""
 from copy import deepcopy
 
 from apply import apply

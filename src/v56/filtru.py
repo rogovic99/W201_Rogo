@@ -18,8 +18,8 @@ from solid import circle
 
 import clear
 
-repair = module('reparatii', 'v51', 'reparatii_v55')
-air = module('airbox', 'v45', 'airbox_v55')
+repair = module('reparatii', 'v51', 'reparatii_v56')
+air = module('airbox', 'v45', 'airbox_v56')
 CASE, WIRE, RUBBER = 96, 17, 14
 X0, X1 = -1711., -1316.
 JOINT = 316.                                              # planul dintre carcasă și capac

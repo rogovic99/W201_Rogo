@@ -1,4 +1,4 @@
-"""Controale pe atlasul V55 reconstruit: integritate, piese păstrate, forme și racorduri."""
+"""Controale pe atlasul V56 reconstruit: integritate, piese păstrate, forme și racorduri."""
 import ast
 import csv
 import json
@@ -14,16 +14,16 @@ import noduri
 from noduri import ID
 from base import Atlas, BASE, OUT
 
-new, old = Atlas(OUT/'W201_V55.html'), Atlas(BASE/'W201_V54.html')
-with (OUT/'Geometrie_V55.csv').open(encoding='utf-8-sig', newline='') as f:
+new, old = Atlas(OUT/'W201_V56.html'), Atlas(BASE/'W201_V55.html')
+with (OUT/'Geometrie_V56.csv').open(encoding='utf-8-sig', newline='') as f:
     header, *rows = csv.reader(f, delimiter=';')
-with (BASE/'Geometrie_V54.csv').open(encoding='utf-8-sig', newline='') as f:
+with (BASE/'Geometrie_V55.csv').open(encoding='utf-8-sig', newline='') as f:
     before = {int(r[0]): r for r in list(csv.reader(f, delimiter=';'))[1:]}
 rows = {int(r[0]): r for r in rows}
 changed = {i for g in rebuild.GROUPS for i in g[1]}
 NEW = set(noduri.NEW)
 assert len(rows) == 1328 and set(rows) == set(before) | NEW and not NEW & set(before) and NEW <= changed
-assert {i for i, r in rows.items() if r[-1] == 'V55'} == changed
+assert {i for i, r in rows.items() if r[-1] == 'V56'} == changed
 
 
 def points(atlas, i, material=None):
@@ -39,7 +39,7 @@ def tris(atlas, i, material=None):
 
 
 def same(i):
-    """Nodul are aceleași date ca în V54."""
+    """Nodul are aceleași date ca în V55."""
     return new.g['nodes'][i] == old.g['nodes'][i]
 
 
@@ -92,13 +92,13 @@ for i in changed-NEW:
 for i, title, group, label, pos, name, sub, key in noduri.names():
     assert new.g['nodes'][i]['name'] == name and rows[i][1:5] == [group, title, label, ', '.join(pos)], i
 assert len(new.g['nodes']) == len(old.g['nodes'])+len(NEW)+sum(len(a[4]) > 1 for a in noduri.ASSEMBLIES) and new.g['nodes'][:len(old.g['nodes'])] == old.g['nodes']
-print('OK •', len(rows), 'poziții •', total, 'triunghiuri •', len(rows)-len(changed), 'noduri identice cu V54')
+print('OK •', len(rows), 'poziții •', total, 'triunghiuri •', len(rows)-len(changed), 'noduri identice cu V55')
 
-rows55 = [row for group in new.data['geo9'].values() for row in group if row and len(row) > 5 and row[4] == 55]
-assert len(rows55) == len(changed) and {r[5] for r in rows55} == {g[0] for g in rebuild.GROUPS}
+rows56 = [row for group in new.data['geo9'].values() for row in group if row and len(row) > 5 and row[4] == 56]
+assert len(rows56) == len(changed) and {r[5] for r in rows56} == {g[0] for g in rebuild.GROUPS}
 
 
-# 2. Materialele rămân cele din V54; indici pe 32 de biți numai unde sunt necesari.
+# 2. Materialele rămân cele din V55; indici pe 32 de biți numai unde sunt necesari.
 assert new.g['materials'] == old.g['materials']
 for i, node in enumerate(new.g['nodes']):
     for p in new.parts(i) if 'mesh' in node else ():

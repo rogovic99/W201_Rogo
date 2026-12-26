@@ -1,8 +1,8 @@
-"""Control după redeschiderea scenei V55: număr de fețe, materiale și contacte.
+"""Control după redeschiderea scenei V56: număr de fețe, materiale și contacte.
 
-blender -b src/v55/generated/W201_V55.blend --disable-autoexec --python-exit-code 1 -P src/v55/check_blender.py
+blender -b src/v56/generated/W201_V56.blend --disable-autoexec --python-exit-code 1 -P src/v56/check_blender.py
 
-Piesele schimbate pot atinge numai piesele pe care le atingeau și în V54 și cele din NEW, unde fiecare contact are un motiv.
+Piesele schimbate pot atinge numai piesele pe care le atingeau și în V55 și cele din NEW, unde fiecare contact are un motiv.
 """
 import csv
 import sys
@@ -19,7 +19,7 @@ from base import Atlas, BASE
 out = here/'generated'
 scene = bpy.data.scenes[0]
 data = np.load(out/'piese.npz')
-with (out/'Geometrie_V55.csv').open(encoding='utf-8-sig') as file:
+with (out/'Geometrie_V56.csv').open(encoding='utf-8-sig') as file:
     rows = {int(r[0]): r for r in list(csv.reader(file, delimiter=';'))[1:]}
 names = {}                                                 # numele nodurilor, din toate versiunile reconstruite
 for package in sorted(here.parent.glob('v*/generated/piese.npz'), key=lambda q: int(q.parts[-3][1:])):
@@ -54,7 +54,7 @@ def scene_triangles(o):
     return (np.c_[v[:, 0], v[:, 2], -v[:, 1]]*1000)[f.reshape(-1, 3)]
 
 
-atlas = Atlas(BASE/'W201_V54.html')
+atlas = Atlas(BASE/'W201_V55.html')
 after = {i: scene_triangles(o) for i, o in nodes.items()}
 before = {i: np.concatenate([(lambda d: d[0][d[2]])(atlas.data_of(p)) for p in atlas.parts(i)]) for i in nodes if i < 1435}
 
@@ -79,7 +79,7 @@ def contacts(tris):
     return found
 
 
-# Contacte noi, cu motivul lor. Restul perechilor trebuie să existe și în V54.
+# Contacte noi, cu motivul lor. Restul perechilor trebuie să existe și în V55.
 SEAT = 'piesa stă strânsă pe cealaltă, cu garnitura sau cu șuruburile trecute prin ea'
 MESH = 'dinții sau rolele angrenează'
 FIT = 'piesa intră în locașul ei'

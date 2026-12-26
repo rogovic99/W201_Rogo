@@ -88,7 +88,7 @@ function contour(arcs, links) {
   };
   return { links, length, step, point, link };
 }
-/** Lanțul de distribuție, din src/v55/distributie.py; începe unde coboară de pe șină pe pinionul arborelui. */
+/** Lanțul de distribuție, din src/v56/distributie.py; începe unde coboară de pe șină pe pinionul arborelui. */
 export const TIMING = (() => {
   const ang = [0, 1].map(j => {
     const c = CENTERS[j], e = CENTERS[j + 1], dz = e[0] - c[0], dy = e[1] - c[1];
@@ -101,7 +101,7 @@ export const TIMING = (() => {
     ...RAIL.map(([c, r, from, to]) => [c, r, from, to - from]),
   ], LINKS);
 })();
-/** Lanțul pompei de ulei, din src/v55/ungere.py: arborele cotit, pinionul de 36 de dinți și patina care îl apasă din afară. */
+/** Lanțul pompei de ulei, din src/v56/ungere.py: arborele cotit, pinionul de 36 de dinți și patina care îl apasă din afară. */
 const OIL = [278.15911, 39.52342];
 export const OILING = contour([
   [[0, 384], 28.93473, .421075, 2.848341], [[39.52342, 278.15911], 54.64356, -3.013769, 3.713116], [[75.37589, 379.45659], 38, -2.442246, -.278272],
@@ -151,7 +151,7 @@ export const clipLift = (x, q) => {
   const k = BORES.reduce((best, b, j) => Math.abs(b - x) < Math.abs(BORES[best] - x) ? j : best, 0);
   return slider(k, q).wrist - slider(k, REST).wrist;
 };
-/** Ansambluri care există de la V55 încoace. La un atlas mai vechi, mișcarea merge fără ele. */
+/** Ansambluri care există de la V56 încoace. La un atlas mai vechi, mișcarea merge fără ele. */
 export const LATER = ['Ungerea motorului', 'Piese mici ale mecanismului motor', 'Șinele lanțului de distribuție'];
 /** Cât din ridicarea supapei face un punct din nodul arcului: ghidul stă, talerul și tachetul merg cu supapa. */
 export function springShare(y, r) {
