@@ -6,7 +6,7 @@ import { PartList } from './PartList.jsx';
 import { PartSheet } from './PartSheet.jsx';
 import { Search } from './Search.jsx';
 import { StateChips } from './StateChips.jsx';
-import { Section, Toolbar } from './Toolbar.jsx';
+import { Motor, Section, Toolbar } from './Toolbar.jsx';
 import { back, clear, leaveSystem, lift, phone, resize, useViewer, vehicle } from './viewer.js';
 
 const usePhone = () => useSyncExternalStore(
@@ -61,11 +61,11 @@ export function App() {
   }, [small, list]);
 
   const tools = <Toolbar menu={menu} setMenu={setMenu} show={show} list={{ open: list, toggle: () => setList(!list), close: () => setList(false) }} />;
-  const dialogs = <Dialogs shown={shown} show={show} />;
+  const dialogs = <><Dialogs shown={shown} show={show} /><p className="toast" role="status">{s.notice}</p></>;
 
   if (small) return <>
     <div className="top"><Search onPick={() => setList(false)} /><StateChips /></div>
-    {!list && <div className={sheet ? 'above' : undefined}><Section /></div>}
+    {!list && <div className={sheet ? 'above' : undefined}>{s.section ? <Section /> : <Motor />}</div>}
     {tools}
     <Bottom open={list} onClose={() => setList(false)} label="Lista pieselor" snaps={LIST} start={.55}>
       <PartList onPick={() => setList(false)} /><Credit />
@@ -92,7 +92,7 @@ export function App() {
     <div className="stage">
       <StateChips />
       {sheet && <aside className="pop sheet" aria-label="Fișa piesei"><PartSheet /></aside>}
-      <div className="dock"><Section />{tools}</div>
+      <div className="dock"><Section /><Motor />{tools}</div>
     </div>
     {dialogs}
   </>;

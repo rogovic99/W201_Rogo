@@ -1,0 +1,246 @@
+// Leagă calculul din motor.js de piesele modelului: poziții, arcuri, came, lanț și ce se vede în fiecare vedere.
+import {
+  BORES, body, CAM, CAMSHAFT, CASES, CHAIN, chainShift, COMPANIONS, CRANK, CYCLE, lift, link, LINKS, LOBES, moved, PUMP, REST, RIGID,
+  SPRINGS, springShare, UP, upright,
+} from './motor.js';
+
+const ENGINE = 'Motor OM602.911';
+const mm = 1000, rad = Math.PI / 180;
+let w, ui, parts, engine = -1, rigid = [], shown = new Set(), cases = new Set(), soft = null, faded = [];
+
+export const motor = { ready: false, on: false, playing: false, view: 'mecanism', rpm: 30, q: REST };
+
+/** Găsește piesele. Rămâne indisponibil dacă modelul nu are motorul înclinat din V45 sau dacă lipsește o piesă. */
+export function setup(w201) {
+  w = w201; ui = w.ui; parts = w.parts;
+  engine = parts.findIndex(p => p.name === ENGINE);
+  const find = (i, name) => parts[i].subs.findIndex(s => s.name === name && !s.whole);
+  const lost = [];
+  for (const [name, list] of Object.entries(RIGID)) {
+    const i = parts.findIndex(p => p.name === name);
+    for (const e of list) {
+      const k = i < 0 ? -1 : find(i, e.name);
+      if (k < 0) { lost.push(name + ': ' + e.name); continue; }
+      const { obj } = parts[i].subs[k];
+      rigid.push({ i, k, move: e.move, q0: obj.quaternion.clone() });
+      shown.add(i + ':' + k);
+    }
+  }
+  if (engine >= 0) {
+    for (const s of SPRINGS) { s.sub = find(engine, s.name); if (s.sub < 0) lost.push(s.name); else shown.add(engine + ':' + s.sub); }
+    for (const n of [CHAIN, ...COMPANIONS]) { const k = find(engine, n); if (k < 0) lost.push(n); else shown.add(engine + ':' + k); }
+    for (const n of CASES) { const k = find(engine, n); if (k < 0) lost.push(n); else cases.add(engine + ':' + k); }
+  }
+  if (!lost.length) {
+    for (const [name, c] of [['Pinion arbore cotit', CRANK], ['Pinion arbore cu came', CAM], ['Pinion pompă injecție', PUMP]]) {
+      const p = ui.box(engine, find(engine, name)).getCenter(w.camera.position.clone()), [y, z] = body(c);
+      if (Math.hypot(p.y * mm - y, p.z * mm - z) > 3) lost.push(name + ': altă axă');
+    }
+  }
+  motor.ready = !lost.length;
+  if (lost.length) console.info('Motorul nu poate fi pus în mișcare:', lost.join(', '));
+  Object.defineProperty(ui, 'posed', { value: n => motor.on && place(parts.indexOf(n)) });
+  Object.defineProperty(ui, 'veil', { value: veil });
+}
+
+// ——— forme care se schimbă ———
+const meshes = o => { const out = []; o.traverse(m => m.isMesh && out.push(m)); return out; };
+/** Trece vârfurile unui nod în reperul ansamblului, ca vectori simpli, ca să poată fi mutate unul câte unul. */
+function bake(s) {
+  const o = s.obj;
+  o.updateWorldMatrix(true, true);
+  const toGroup = o.parent.matrixWorld.clone().invert(), out = [];
+  for (const m of meshes(o)) {
+    const g = m.geometry, old = g.attributes.position, n = old.count, M = toGroup.clone().multiply(m.matrixWorld);
+    const v = m.position.clone(), p = new Float32Array(n * 3), off = o.position.clone().sub(s.base);
+    for (let j = 0; j < n; j++) { v.fromBufferAttribute(old, j).applyMatrix4(M).sub(off).toArray(p, j * 3); }
+    g.setAttribute('position', new g.index.constructor(p, 3));
+    g.computeBoundingSphere();
+    out.push({ m, p, rest: p.slice(), n });
+  }
+  // de acum nodul stă în originea ansamblului; doar dezasamblarea îl mai mută
+  o.traverse(c => { c.position.set(0, 0, 0); c.quaternion.identity(); c.scale.set(1, 1, 1); });
+  s.base.set(0, 0, 0);
+  return out;
+}
+/** Piesele legate prin muchii comune: fiecare vârf primește numărul grupului său. */
+function islands(index, n) {
+  const up = Uint32Array.from({ length: n }, (_, j) => j);
+  const root = a => { while (up[a] !== a) a = up[a] = up[up[a]]; return a; };
+  for (let t = 0; t < index.count; t += 3) {
+    const a = root(index.getX(t));
+    up[root(index.getX(t + 1))] = a;
+    up[root(index.getX(t + 2))] = a;
+  }
+  return up.map((_, j) => root(j));
+}
+
+function soften() {
+  const subs = parts[engine].subs, sub = name => subs.find(s => s.name === name);
+  soft = { lobes: [], springs: [], chain: [] };
+  // camele: cât merge motorul, fiecare este rotită pe loc, ca să apese supapa la momentul ei
+  for (const { m, p, n } of bake(sub(CAMSHAFT))) {
+    const N = m.geometry.attributes.normal, c = body(CAM);
+    let far = 0;
+    for (let j = 0; j < n; j++) far = Math.max(far, Math.hypot(p[j * 3 + 1] * mm - c[0], p[j * 3 + 2] * mm - c[1]));
+    if (far < 17) continue;
+    const rest = [p.slice(), N.array.slice()];
+    for (let j = 0; j < n; j++) {
+      const x = p[j * 3] * mm, e = LOBES.find(l => Math.abs(l.x - x) < 10);
+      if (!e) continue;
+      const [y, z] = moved({ a: e.turn, from: c, to: c }, [p[j * 3 + 1] * mm, p[j * 3 + 2] * mm]);
+      p[j * 3 + 1] = y / mm; p[j * 3 + 2] = z / mm;
+      const [a, b] = moved({ a: e.turn, from: [0, 0], to: [0, 0] }, [N.getY(j), N.getZ(j)]);
+      N.setY(j, a); N.setZ(j, b);
+    }
+    soft.lobes.push({ g: m.geometry, rest, run: [p.slice(), N.array.slice()] });
+  }
+  for (const s of SPRINGS) {
+    const x = (s.kind === 'admisie' ? -20 : 20) + BORES[s.k];
+    for (const e of bake(subs[s.sub])) {
+      const move = [];
+      for (let j = 0; j < e.n; j++) {
+        const [y, z] = upright([e.p[j * 3 + 1] * mm, e.p[j * 3 + 2] * mm]);
+        const share = springShare(y, Math.hypot(e.p[j * 3] * mm - x, z - CAM[1]));
+        if (share) move.push([j * 3, share]);
+      }
+      if (move.length) soft.springs.push({ ...e, ...s, move });
+    }
+  }
+  const frames = Array.from({ length: LINKS * 2 }, (_, j) => link(j / 2));
+  for (const e of bake(sub(CHAIN))) {
+    const N = e.m.geometry.attributes.normal, own = islands(e.m.geometry.index, e.n), sums = new Map();
+    const flat = new Float32Array(e.n * 4);
+    for (let j = 0; j < e.n; j++) {
+      const [y, z] = upright([e.p[j * 3 + 1] * mm, e.p[j * 3 + 2] * mm]);
+      const [a, b] = upright([N.getY(j) + CRANK[0], N.getZ(j)]);
+      flat.set([y, z, a - CRANK[0], b], j * 4);
+      const s = sums.get(own[j]) || sums.set(own[j], { lo: [1e9, 1e9], hi: [-1e9, -1e9] }).get(own[j]);
+      s.lo = [Math.min(s.lo[0], y), Math.min(s.lo[1], z)];
+      s.hi = [Math.max(s.hi[0], y), Math.max(s.hi[1], z)];
+    }
+    for (const s of sums.values()) {
+      const y = (s.lo[0] + s.hi[0]) / 2, z = (s.lo[1] + s.hi[1]) / 2;
+      let best = 1e9;
+      frames.forEach((f, u) => { const d = Math.hypot(f.c[0] - y, f.c[1] - z); if (d < best) { best = d; s.u = u; } });
+    }
+    const at = new Uint16Array(e.n);
+    for (let j = 0; j < e.n; j++) {
+      const u = at[j] = sums.get(own[j]).u, f = frames[u], [y, z, a, b] = flat.subarray(j * 4, j * 4 + 4);
+      const c = Math.cos(f.a), s = Math.sin(f.a), dy = y - f.c[0], dz = z - f.c[1];
+      flat.set([dy * c + dz * s, dz * c - dy * s, a * c + b * s, b * c - a * s], j * 4); // în reperul zalei
+    }
+    soft.chain.push({ ...e, N, at, flat });
+  }
+}
+
+const TILT = Math.atan2(-UP[1], UP[0]);
+function flex() {
+  if (soft.on !== motor.on) {
+    soft.on = motor.on;
+    for (const { g, rest, run } of soft.lobes) ['position', 'normal'].forEach((name, j) => {
+      g.attributes[name].array.set((motor.on ? run : rest)[j]);
+      g.attributes[name].needsUpdate = true;
+    });
+  }
+  for (const s of soft.springs) {
+    const h = motor.on ? lift(s.k, s.kind, motor.q) / mm : 0;
+    if (s.h === h) continue;
+    s.h = h;
+    for (const [j, share] of s.move) {
+      s.p[j + 1] = s.rest[j + 1] - h * share * UP[0];
+      s.p[j + 2] = s.rest[j + 2] - h * share * UP[1];
+    }
+    s.m.geometry.attributes.position.needsUpdate = true;
+  }
+  const shift = chainShift(motor.q - REST);
+  // zala → reperul mașinii: rotire și mijloc
+  const F = Array.from({ length: LINKS * 2 }, (_, u) => { const f = link(u / 2 + shift), a = f.a - TILT; return [Math.cos(a), Math.sin(a), ...body(f.c)]; });
+  for (const { m, p, n, N, at, flat } of soft.chain) {
+    const q = N.array;
+    for (let j = 0, i = 0, k = 0; j < n; j++, i += 3, k += 4) {
+      const [c, s, y, z] = F[at[j]];
+      p[i + 1] = (y + flat[k] * c - flat[k + 1] * s) / mm;
+      p[i + 2] = (z + flat[k] * s + flat[k + 1] * c) / mm;
+      q[i + 1] = flat[k + 2] * c - flat[k + 3] * s;
+      q[i + 2] = flat[k + 2] * s + flat[k + 3] * c;
+    }
+    m.geometry.attributes.position.needsUpdate = N.needsUpdate = true;
+  }
+}
+
+const STILL = { a: 0, from: [0, 0], to: [0, 0] };
+/** Așază piesele rigide ale unui ansamblu, după ce codul compilat le-a pus la locul lor de repaus. */
+function place(i) {
+  const dq = motor.q - REST;
+  for (const r of rigid) {
+    if (r.i !== i) continue;
+    const s = parts[i].subs[r.k], m = motor.on ? r.move(dq) : STILL, [y, z] = moved(m, [s.base.y * mm, s.base.z * mm]);
+    s.obj.position.set(s.base.x, y / mm, z / mm).addScaledVector(s.off, ui.explode);
+    s.obj.quaternion.set(Math.sin(m.a / 2), 0, 0, Math.cos(m.a / 2)).multiply(r.q0);
+  }
+}
+const owners = () => new Set(rigid.map(r => r.i));
+
+function pose() {
+  owners().forEach(place);
+  if (soft) flex();
+  ui.stir();
+}
+
+/** Ascunde sau estompează ce nu se mișcă. Rulează după fiecare reîmprospătare a modelului. */
+function veil() {
+  for (const m of faded) m.visible = true;
+  faded = [];
+  if (!motor.on || motor.view === 'masina' || w.comp.on || ui.solo) return;
+  parts.forEach((p, i) => {
+    if (i !== engine && ![...shown].some(key => key.startsWith(i + ':'))) { p.obj.visible = false; return; }
+    p.obj.traverse(m => {
+      if (!m.isMesh) return;
+      const key = i + ':' + m.userData.sub;
+      if (shown.has(key)) return;
+      if (motor.view === 'transparent' && cases.has(key)) {
+        // un material desenat întâi opac își ignoră opacitatea până la recompilare
+        if (!m.material.userData.glass) { m.material.userData.glass = true; m.material.needsUpdate = true; }
+        m.material.transparent = true; m.material.opacity = Math.min(.13, m.material.opacity); m.material.depthWrite = false; m.castShadow = false;
+      } else if (m.visible) { m.visible = false; faded.push(m); }
+    });
+  });
+}
+/** Se vede piesa în vederea aleasă? */
+export const visible = (i, k) => !motor.on || motor.view === 'masina'
+  || (k === undefined || parts[i].subs[k]?.whole ? i === engine : shown.has(i + ':' + k) || motor.view === 'transparent' && cases.has(i + ':' + k));
+export const mechanism = () => [...shown].map(key => key.split(':').map(Number)).filter(([i]) => i === engine);
+
+// ——— pornire, oprire, ritm ———
+let last = 0, told = 0, tell = () => {};
+export const onTick = f => { tell = f; };
+function step(now) {
+  if (!motor.playing) return;
+  const dt = Math.min(.1, (now - last) / 1000);
+  last = now;
+  motor.q += dt * motor.rpm * 6 * rad; // fără întoarcere la zero, ca fuliile curelei să nu sară
+  pose();
+  if (now - told > 90) { told = now; tell(); }
+  requestAnimationFrame(step);
+}
+export function play(on) {
+  if (on === motor.playing || on && !motor.on) return;
+  motor.playing = on;
+  if (on) { last = performance.now(); requestAnimationFrame(step); }
+}
+/** Mută motorul la unghiul `q`, 0…720°, în ciclul curent. */
+export function setAngle(q) { motor.q = Math.floor(motor.q / CYCLE) * CYCLE + q; pose(); }
+export function turnOn(on) {
+  if (on === motor.on || on && !motor.ready) return;
+  if (on && !soft) {
+    soften();
+    for (const r of rigid) if (parts[r.i].subs[r.k].name === CAMSHAFT) r.q0.identity();
+  }
+  play(false);
+  motor.on = on;
+  motor.q = REST;
+  pose(); // la oprire, readuce fiecare piesă exact ca în model
+  ui.refresh();
+}
+export function setView(view) { motor.view = view; ui.refresh(); }

@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { FOV, isolate, leaveSystem, parts, set, showHidden, systemName, useViewer } from './viewer.js';
+import { FOV, isolate, leaveSystem, parts, run, set, showHidden, systemName, useViewer } from './viewer.js';
 
 const many = n => `${n}${n % 100 > 19 || (n > 99 && n % 100 === 0) ? ' de' : ''} ansambluri ascunse`;
 
@@ -17,6 +17,7 @@ export function StateChips() {
   if (s.xray && !s.isolated) chips.push(['Caroserie transparentă', () => set.xray(false)]);
   if (s.hood && !s.isolated) chips.push(['Capotă deschisă', () => set.hood(false)]);
   if (s.explode) chips.push([`Dezasamblare ${s.explode}%`, () => set.explode(0)]);
+  if (s.motor) chips.push(['Motor în mișcare', run.stop]);
   if (s.fov !== FOV.start) chips.push([`Câmp vizual ${s.fov}°`, () => set.fov(FOV.start)]);
   if (s.section) chips.push(['Secțiune', () => set.section(false)]);
   return (
