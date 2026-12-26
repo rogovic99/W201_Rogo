@@ -1,5 +1,11 @@
 # Jurnal de predare
 
+## V54 • panoul de climatizare fără recirculare • 26 decembrie 2026
+
+Claude • claude/project-thread-o89hlu • bază V52. ID scos 499, ID schimbate 441 și 500. Proprietarul a confirmat că mașina lui nu are buton de recirculare. Banda ventilatorului merge acum până la capătul din stânga, comutatorul a ieșit din model ca scutul 822 în V49, iar mufa lui a ieșit din 500. V53 este lucrat în paralel în altă sesiune; cine ajunge al doilea în main se așază peste celălalt. Surse: confirmarea proprietarului, rama demontată 201 680 05 50 (benzwerk) și fotografia 0023 a unui 190 D 1992 (Anglia Car Auctions). Cod în src/v54, detalii în docs/V54.md. Inventar local Geometrie_V54.csv.
+
+Au trecut src/v54/check.py (1.273 poziții, 7.902.369 triunghiuri, 1.271 noduri identice cu V52), usd.py, check_blender.py după redeschidere, tools/publish.py local și testele current, publish, ui și check. tests/mobile.py nu a fost rulat; verifică numai V12. Panoul a fost privit de aproape în Chromium, fără erori, iar randarea a fost pusă lângă fotografia 0023. site/ are 54,8 MB din 100. Cotele rămân estimate. Fără test pe mașină sau pe iPhone.
+
 ## Viewer • sunetul motorului și ralanti • 26 decembrie 2026
 
 Claude • claude/project-thread-btskl1 • bază V50, fără ID-uri rezervate și fără modificări de geometrie. La cererea proprietarului, panoul Motor în mișcare are două butoane: Ralanti (750 rot/min) și Sunet, oprit la început. Sub 120 rot/min, fiecare aprindere are bătaia ei; la ralanti se aude o buclă de 3,84 s. La ralanti, timpii cilindrilor și unghiul nu se mai afișează, fiindcă s-ar schimba prea repede. Cod în tools/sunet.py, tools/web/ui (sound.js, ralanti.wav, motion.js, viewer.js, Toolbar.jsx, style.css, build.mjs) și tests/motor.mjs.
