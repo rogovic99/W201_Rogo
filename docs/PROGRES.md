@@ -4,7 +4,7 @@
 
 Claude • claude/friendly-shannon-6ddphe • bază V54. ID schimbate 619 și 635. Proprietarul a cerut ca striațiile să se vadă în Fotorealist. Sticla este acum un singur corp închis, cu spatele striat, iar Fotorealist o tratează ca volum și refractă lumina prin ea. V53 rămâne numărul lucrării paralele. Surse: EPC 82/180, farurile demontate 53875 și 10506 (Classic Mercedes Parts), 190 E 2.5-16 Evolution I (The MB Market). Cod în src/v55, detalii în docs/V55.md. Inventar local Geometrie_V55.csv.
 
-Au trecut src/v55/check.py (1.273 poziții, 7.981.933 triunghiuri, 1.271 noduri identice cu V54), usd.py, check_blender.py după redeschidere, tools/publish.py local și testele current, publish, ui și check. tests/mobile.py nu a fost rulat; verifică numai V12. În modul obișnuit, farul a fost pus lângă cel din V54 și arată la fel. site/ are 55,1 MB din 100. Comparația Fotorealist cu fotografiile este în lucru. Adâncimile, pantele și grosimea sunt estimate. Fără test pe mașină, pe iPhone sau pe o placă video reală.
+Au trecut src/v55/check.py (1.273 poziții, 7.981.933 triunghiuri, 1.271 noduri identice cu V54), usd.py, check_blender.py după redeschidere, tools/publish.py local și testele current, publish, ui și check. tests/mobile.py nu a fost rulat; verifică numai V12. În modul obișnuit, farul a fost pus lângă cel din V54 și arată la fel. site/ are 55,1 MB din 100. În Fotorealist, la 260 de treceri, farul a fost pus lângă fotografia Evolution I: striațiile se văd, dar fundalul din jurul reflectoarelor rămâne mai închis (punctul 46 din docs/GRESELI.md). Adâncimile, pantele și grosimea sunt estimate. Fără test pe mașină, pe iPhone sau pe o placă video reală.
 
 ## Viewer • sticla farurilor în modul Fotorealist • 26 decembrie 2026
 
