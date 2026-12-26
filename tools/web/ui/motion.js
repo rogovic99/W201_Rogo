@@ -1,7 +1,7 @@
 // Leagă calculul din motor.js de piesele modelului: poziții, arcuri, came, lanț și ce se vede în fiecare vedere.
 import {
-  BORES, body, CAM, CAMSHAFT, CASES, CHAIN, chainShift, COMPANIONS, CRANK, CYCLE, lift, link, LINKS, LOBES, moved, PUMP, REST, RIGID,
-  SPRINGS, springShare, UP, upright,
+  BORES, body, CAM, CAMSHAFT, CASES, CHAINS, chainShift, CLIPS, clipLift, COMPANIONS, CRANK, CYCLE, LATER, lift, LOBES, moved, PUMP, REST,
+  RIGID, SPRINGS, springShare, UP, upright,
 } from './motor.js';
 import { hum, IDLE, knock, quiet } from './sound.js';
 
@@ -17,11 +17,17 @@ export function setup(w201) {
   engine = parts.findIndex(p => p.name === ENGINE);
   const find = (i, name) => parts[i].subs.findIndex(s => s.name === name && !s.whole);
   const lost = [];
+  /** Un nod dintr-un ansamblu, [ansamblu, piesă]; `null` dacă lipsește. */
+  const node = ([name, sub]) => {
+    const i = parts.findIndex(p => p.name === name), k = i < 0 ? -1 : find(i, sub);
+    if (k < 0) { if (i >= 0 || !LATER.includes(name)) lost.push(name + ': ' + sub); return null; }
+    return [i, k];
+  };
   for (const [name, list] of Object.entries(RIGID)) {
-    const i = parts.findIndex(p => p.name === name);
     for (const e of list) {
-      const k = i < 0 ? -1 : find(i, e.name);
-      if (k < 0) { lost.push(name + ': ' + e.name); continue; }
+      const at = node([name, e.name]);
+      if (!at) continue;
+      const [i, k] = at;
       const { obj } = parts[i].subs[k];
       rigid.push({ i, k, move: e.move, q0: obj.quaternion.clone() });
       shown.add(i + ':' + k);
@@ -29,7 +35,7 @@ export function setup(w201) {
   }
   if (engine >= 0) {
     for (const s of SPRINGS) { s.sub = find(engine, s.name); if (s.sub < 0) lost.push(s.name); else shown.add(engine + ':' + s.sub); }
-    for (const n of [CHAIN, ...COMPANIONS]) { const k = find(engine, n); if (k < 0) lost.push(n); else shown.add(engine + ':' + k); }
+    for (const e of [...CHAINS, CLIPS, ...COMPANIONS]) { const at = node(e); if (at) shown.add(at.join(':')); }
     for (const n of CASES) { const k = find(engine, n); if (k < 0) lost.push(n); else cases.add(engine + ':' + k); }
   }
   if (!lost.length) {
@@ -77,8 +83,8 @@ function islands(index, n) {
 }
 
 function soften() {
-  const subs = parts[engine].subs, sub = name => subs.find(s => s.name === name);
-  soft = { lobes: [], springs: [], chain: [] };
+  const subs = parts[engine].subs, sub = (name, part = ENGINE) => parts.find(p => p.name === part)?.subs.find(s => s.name === name && !s.whole);
+  soft = { lobes: [], springs: [], clips: [], chains: [] };
   // camele: cât merge motorul, fiecare este rotită pe loc, ca să apese supapa la momentul ei
   for (const { m, p, n } of bake(sub(CAMSHAFT))) {
     const N = m.geometry.attributes.normal, c = body(CAM);
@@ -108,8 +114,14 @@ function soften() {
       if (move.length) soft.springs.push({ ...e, ...s, move });
     }
   }
-  const frames = Array.from({ length: LINKS * 2 }, (_, j) => link(j / 2));
-  for (const e of bake(sub(CHAIN))) {
+  const clips = sub(CLIPS[1], CLIPS[0]);
+  if (clips) soft.clips = bake(clips);
+  for (const [part, name, loop] of CHAINS) if (sub(name, part)) soft.chains.push({ loop, meshes: hang(bake(sub(name, part)), loop) });
+}
+/** Leagă vârfurile unui lanț de zalele lui. */
+function hang(meshes, loop) {
+  const frames = Array.from({ length: loop.links * 2 }, (_, j) => loop.link(j / 2));
+  return meshes.map(e => {
     const N = e.m.geometry.attributes.normal, own = islands(e.m.geometry.index, e.n), sums = new Map();
     const flat = new Float32Array(e.n * 4);
     for (let j = 0; j < e.n; j++) {
@@ -131,8 +143,8 @@ function soften() {
       const c = Math.cos(f.a), s = Math.sin(f.a), dy = y - f.c[0], dz = z - f.c[1];
       flat.set([dy * c + dz * s, dz * c - dy * s, a * c + b * s, b * c - a * s], j * 4); // în reperul zalei
     }
-    soft.chain.push({ ...e, N, at, flat });
-  }
+    return { ...e, N, at, flat };
+  });
 }
 
 const TILT = Math.atan2(-UP[1], UP[0]);
@@ -154,10 +166,21 @@ function flex() {
     }
     s.m.geometry.attributes.position.needsUpdate = true;
   }
+  for (const s of soft.clips) {
+    for (let j = 0; j < s.n * 3; j += 3) {
+      const h = clipLift(s.rest[j] * mm, motor.q) / mm;
+      s.p[j + 1] = s.rest[j + 1] + h * UP[0];
+      s.p[j + 2] = s.rest[j + 2] + h * UP[1];
+    }
+    s.m.geometry.attributes.position.needsUpdate = true;
+  }
   const shift = chainShift(motor.q - REST);
+  for (const { loop, meshes } of soft.chains) run(loop, meshes, shift);
+}
+function run(loop, meshes, shift) {
   // zala → reperul mașinii: rotire și mijloc
-  const F = Array.from({ length: LINKS * 2 }, (_, u) => { const f = link(u / 2 + shift), a = f.a - TILT; return [Math.cos(a), Math.sin(a), ...body(f.c)]; });
-  for (const { m, p, n, N, at, flat } of soft.chain) {
+  const F = Array.from({ length: loop.links * 2 }, (_, u) => { const f = loop.link(u / 2 + shift), a = f.a - TILT; return [Math.cos(a), Math.sin(a), ...body(f.c)]; });
+  for (const { m, p, n, N, at, flat } of meshes) {
     const q = N.array;
     for (let j = 0, i = 0, k = 0; j < n; j++, i += 3, k += 4) {
       const [c, s, y, z] = F[at[j]];
