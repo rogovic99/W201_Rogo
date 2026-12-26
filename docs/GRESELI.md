@@ -92,4 +92,6 @@ Nu sunt neapărat greșite, dar nu au o măsurătoare sau o a doua sursă.
 - Aproape toate cotele sunt estimate din fotografii. Puntea față are ±20 mm.
 - Lungimea de 510 mm a cutiei are o singură sursă.
 - Lățimea tunelului, raportul punții și grosimea de 22 mm a barei stabilizatoare nu sunt confirmate.
+- Camele din nodul 1272 au în model unghiuri întâmplătoare și nu ating tacheții (V13). Atlasul le rotește la fazele estimate numai cât merge motorul; în Blender și în USDZ au rămas ca înainte.
+- Traseul curelei din V45 trece de două ori peste fulia pompei de apă, o dată cu fiecare față. O fulie nu se poate roti în ambele sensuri, deci traseul trebuie recitit din desenul 13.10-342/6.
 - Traseele ascunse ale conductelor și cablurilor sunt presupuse.

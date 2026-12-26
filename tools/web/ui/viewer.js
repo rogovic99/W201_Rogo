@@ -1,5 +1,8 @@
 // Singura legătură dintre interfață și codul 3D (window.__w201, vezi tools/ui.py).
 import { useSyncExternalStore } from 'react';
+import { clamp, decode, encode, numbers, slugs } from './link.js';
+import { mechanism, motor, onTick, play, setAngle, setup, setView, turnOn, visible } from './motion.js';
+import { CYCLE, STROKES, stroke } from './motor.js';
 
 const W = window.W201;
 export const $ = id => document.getElementById(id);
@@ -36,7 +39,8 @@ function read() {
     xray: ui.xray, hood: ui.hoodOpen, explode: Math.round(ui.explode * 100),
     section: s.on, axis: s.axis, cut: s.t, flip: s.flip, cutAt: s.on && Math.round(s.s * 1000),
     fov: Math.round(cam.fov), light: w.lights.mode, studio: w.studio.on, quality: w.gfx.quality, photo: w.gfx.pt.on, samples: w.gfx.pt.max,
-    paint: $('paint').value,
+    paint: $('paint').value, notice,
+    motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
   };
 }
 function emit() {
@@ -47,6 +51,7 @@ function emit() {
     const old = state;
     state = read();
     if (state.sel < 0 && !state.system) undoAuto();
+    address();
     // un sistem ales în arborele EPC își pune singur camera; o aducem în zona liberă
     if (!ours && state.sel < 0 && state.system && (old.system !== state.system || old.marked !== state.marked)) {
       const list = (w.hl.size ? [...w.hl] : w.hlSub.size ? null : [...(w.sys || [])])?.map(i => [i]);
@@ -63,8 +68,10 @@ const own = f => { ours = true; try { return f(); } finally { emit(); queueMicro
 export function connect() {
   w = window.__w201; ui = w.ui; cam = w.camera; controls = w.controls;
   Object.defineProperty(ui, 'changed', { value: emit });
+  setup(w);
+  onTick(emit);
   ui.dblclick = () => isolate(!state.isolated);
-  $('reset').addEventListener('click', () => { auto.hood = auto.xray = false; before = null; shift(0, 0); emit(); });
+  $('reset').addEventListener('click', () => { auto.hood = auto.xray = false; before = null; shift(0, 0); turnOn(false); emit(); });
 
   // decalează proiecția, ca piesa să stea în mijlocul zonei neacoperite de panouri
   const proto = Object.getPrototypeOf(cam).updateProjectionMatrix;
@@ -80,6 +87,8 @@ export function connect() {
   document.addEventListener('visibilitychange', () => w.gfx.invalidate(0));
   w.gfx.envReady.finally(() => w.gfx.invalidate(0));
   state = read();
+  addEventListener('hashchange', open);
+  open();
 }
 const hood = v => { w.setHood(!!v); emit(); };
 
@@ -94,6 +103,7 @@ const snap = () => ({ t: controls.target.clone(), p: cam.position.clone(), o: [.
 function free(sheet) {
   const { width: W0, height: H0 } = $('car').getBoundingClientRect();
   const edge = phone.matches ? { r: 0, t: 104, b: sheet ? 244 : 64 } : { r: sheet ? 352 : 0, t: 52, b: 72 };
+  if (motor.on) edge.b += 165; // panoul motorului
   return { W0, H0, w: W0 - edge.r, h: H0 - edge.t - edge.b, o: [-edge.r / W0, (edge.b - edge.t) / H0] };
 }
 function look(target, dir, dist, o) {
@@ -226,6 +236,7 @@ export const go = (i, k) => own(() => {
   undoAuto();
   ui.hidden.delete(i);
   ui.groups[w.parts[i].group] = true;
+  if (!visible(i, k)) setView('masina');
   if (ui.system && !w.sys?.has(i)) ui.leaveSystem();
   w.select(i, k);
   if (iso || ui.system) { if (iso) apply(); place([[i, k]], directions(i, k)[0]); } else reveal(i, k);
@@ -358,4 +369,132 @@ export function changes() {
     list.push({ i, k: p.subs.length > 1 ? k : undefined, name: p.subs.length > 1 ? p.subs[k].name : p.name, of: v[5] || p.name });
   }));
   return [...out].sort((a, b) => b[0] - a[0]);
+}
+
+// ——— motorul în mișcare ———
+const mod = q => ((q % CYCLE) + CYCLE) % CYCLE;
+export { STROKES };
+export const canRun = () => motor.ready;
+/** Arată mecanismul, transparent sau în mașină, și pune camera pe el. */
+export const run = {
+  start: (view = 'mecanism') => own(() => {
+    const from = snap();
+    w.select(-1);
+    ui.leaveSystem();
+    turnOn(true);
+    show(view);
+    play(!calm.matches);
+    glide(from);
+  }),
+  stop: () => own(() => { undoAuto(); turnOn(false); }),
+  view: v => own(() => { const from = snap(); show(v); glide(from); }),
+  play: v => own(() => play(v)),
+  speed: v => own(() => { motor.rpm = v; }),
+  angle: v => own(() => { play(false); setAngle(v * Math.PI / 180); }),
+};
+function show(view) {
+  undoAuto();
+  setView(view);
+  if (view === 'masina') {
+    if (!ui.hoodOpen) { hood(true); auto.hood = true; }
+    look(cam.position.clone().set(-1.53, .68, 0), cam.position.clone().set(-1.42, 1.72, .42), 2.27, [0, 0]);
+  } else place(mechanism(), [-.75, .45, 1], false);
+}
+
+// ——— linkuri directe ———
+let names, linked = '', notice = '', hush;
+const table = () => names ||= { parts: slugs(w.parts.map(p => p.name)), subs: w.parts.map(p => slugs(p.subs.map(s => s.name))) };
+const partSlug = (i, k) => table().parts[i] + (k === undefined || w.parts[i].subs[k].whole || w.parts[i].subs.length < 2 ? '' : '/' + table().subs[i][k]);
+const picked = () => state.sel < 0 ? {} : { piesa: partSlug(state.sel, state.sub), izolat: !!state.isolated && !auto.solo };
+
+/** Bara de adrese urmează piesa aleasă; o vedere deschisă din link rămâne până la prima alegere. */
+function address() {
+  const now = encode(picked());
+  if (now === linked) return;
+  linked = now;
+  try { history.replaceState(null, '', now ? '#' + now : location.pathname + location.search); } catch { /* pagină deschisă într-un cadru fără istoric */ }
+}
+function view() {
+  const c = [cam.position, controls.target].flatMap(v => v.toArray().map(x => Math.round(x * 1000)));
+  return {
+    ...picked(), sistem: state.system, camera: c, fov: state.fov !== FOV.start && state.fov,
+    transparent: state.xray, capota: state.hood, dezasamblare: state.explode || false,
+    sectiune: state.section && [state.axis, Math.round(state.cut * 100), +state.flip],
+    ascunse: state.hidden.map(i => table().parts[i]), grupe: state.groupsOff.map(g => slugs([g])[0]),
+    lumini: state.light || false, vopsea: state.paint !== ui.defaultPaint && state.paint.slice(1),
+    motor: state.motor && [state.motor.view, state.motor.angle],
+  };
+}
+function say(text) {
+  notice = text;
+  emit();
+  clearTimeout(hush);
+  hush = setTimeout(() => { notice = ''; emit(); }, 4000);
+}
+async function copy(data) {
+  const url = location.href.split('#')[0] + '#' + encode(data);
+  if (phone.matches && navigator.share) {
+    try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  let done = false;
+  try { await navigator.clipboard.writeText(url); done = true; } catch {
+    const box = Object.assign(document.createElement('textarea'), { value: url });
+    document.body.append(box);
+    box.select();
+    done = document.execCommand('copy');
+    box.remove();
+  }
+  say(done ? 'Link copiat' : 'Browserul nu a permis copierea linkului');
+}
+export const copyPart = () => copy(picked());
+export const copyView = () => copy(view());
+
+function open() {
+  const o = decode(location.hash);
+  if (!o.piesa && !o.camera && !o.sistem) return;
+  let lost = false, i = -1, k;
+  if (o.piesa) {
+    const [a, b] = String(o.piesa).split('/');
+    i = table().parts.indexOf(a);
+    if (i >= 0 && b) { k = table().subs[i].indexOf(b); if (k < 0) { k = undefined; lost = true; } }
+    lost ||= i < 0;
+  }
+  const c = numbers(o.camera, 6), apart = c && Math.hypot(c[0] - c[3], c[1] - c[4], c[2] - c[5]);
+  own(() => {
+    $('reset').click();
+    widen(FOV.start);
+    if (c || o.sistem) {
+      const off = String(o.ascunse || '').split(','), groups = String(o.grupe || '').split(',');
+      table().parts.forEach((s, n) => off.includes(s) && ui.hidden.add(n));
+      for (const g of new Set(w.parts.map(p => p.group))) if (groups.includes(slugs([g])[0])) ui.groups[g] = false;
+      if (o.sistem && catalog.some(g => g.group === o.sistem)) w.showSystem(o.sistem);
+      if (o.transparent) ui.xray = true;
+      if (o.capota) hood(true);
+      const n = (key, lo, hi) => { const v = numbers(o[key], 1); return v && clamp(v[0], lo, hi); };
+      if (n('dezasamblare', 0, 100)) ui.explode = n('dezasamblare', 0, 100) / 100;
+      if (n('lumini', 0, LIGHTS.length - 1)) w.lights.set(Math.round(n('lumini', 0, LIGHTS.length - 1)));
+      if (/^[0-9a-f]{6}$/i.test(o.vopsea)) ui.paint('#' + o.vopsea);
+      if (n('fov', FOV.min, FOV.max)) widen(n('fov', FOV.min, FOV.max));
+      const [mode, angle] = String(o.motor || '').split(',');
+      if (['mecanism', 'transparent', 'masina'].includes(mode) && motor.ready) {
+        turnOn(true);
+        setView(mode);
+        setAngle(clamp(+angle || 0, 0, 719) * Math.PI / 180);
+      }
+      if (i >= 0) { w.select(i, k); if (o.izolat) apply(); }
+      const [axis, cut, flip] = String(o.sectiune || '').split(',');
+      if (['x', 'y', 'z'].includes(axis)) { w.section.toggle(true); w.section.set({ axis, t: clamp(+cut || 0, 0, 100) / 100, flip: flip === '1' }); }
+      ui.refresh();
+      if (apart > 1) {
+        const [p, t] = [c.slice(0, 3), c.slice(3)].map(v => cam.position.clone().set(...v.map(x => clamp(x, -2e4, 2e4) / 1000)));
+        look(t, p.sub(t), clamp(apart / 1000, .045, 19), free(i >= 0 || !!ui.system).o);
+      }
+    } else if (i >= 0) {
+      go(i, k);
+      if (o.izolat) isolate(true);
+    }
+    state = read();
+    linked = encode(picked());
+  });
+  if (lost) say('Piesa din link nu există în această versiune');
 }
