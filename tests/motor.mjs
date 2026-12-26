@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import {
-  BORES, chainLength, chainPoint, CRANK, CYCLE, lift, link, LINKS, LOBES, moved, ORDER, phase, REST, RIGID, slider, STEP, stroke, TEETH,
+  BORES, clipLift, CRANK, CYCLE, lift, LINKS, LOBES, moved, OILING, ORDER, phase, REST, RIGID, slider, stroke, TEETH, TIMING,
 } from '../tools/web/ui/motor.js';
 import { decode, encode, numbers, slugs } from '../tools/web/ui/link.js';
 
@@ -40,13 +40,18 @@ for (let k = 0; k < 5; k++) for (const kind of ['admisie', 'evacuare']) {
 assert(gap > 0, `supapa atinge pistonul: ${gap}`);
 assert.equal(new Set(LOBES.map(l => l.x)).size, 10);
 
-// lanțul: se închide, are pas egal și merge odată cu pinioanele
-near(chainLength / 9.525, LINKS, .35, 'numărul de zale');
-for (let u = 0; u < LINKS; u += .5) {
-  const [a, b] = [chainPoint(u), chainPoint(u + 1)];
-  near(Math.hypot(a[0] - b[0], a[1] - b[1]), STEP, .06, `zala ${u}`);
+// lanțurile: se închid, au pas egal și merg odată cu pinioanele
+assert.deepEqual([TIMING.links, OILING.links], [LINKS, 52]);
+for (const { links, length, step, point, link } of [TIMING, OILING]) {
+  near(length / 9.525, links, .35, 'numărul de zale');
+  for (let u = 0; u < links; u += .5) {
+    const [a, b] = [point(u), point(u + 1)];
+    near(Math.hypot(a[0] - b[0], a[1] - b[1]), step, .06, `zala ${u}`);
+  }
+  near(link(0).c[0], link(links).c[0], 1e-6, 'lanț închis');
 }
-near(link(0).c[0], link(LINKS).c[0], 1e-6, 'lanț închis');
+// siguranțele merg cu bolțul lor
+for (const [k, x] of BORES.entries()) for (const s of [-33, 33]) near(clipLift(x + s, 2), slider(k, 2).wrist - slider(k, REST).wrist, 1e-9, 'siguranța');
 assert.equal(TEETH[1], 2 * TEETH[0]);
 
 // în poziția din model, doar supapele deschise se mută

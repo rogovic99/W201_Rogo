@@ -6,7 +6,7 @@ const { sin, cos, asin, atan2, acos, hypot, PI, max } = Math;
 export const TAU = 2 * PI, CYCLE = 4 * PI;
 const rad = PI / 180, TILT = 15 * rad;
 
-export const CRANK = [384, 0], CAM = [763.5, -8.5], PUMP = [511, 139.6]; // (y, z) în reperul motorului drept
+export const CRANK = [384, 0], CAM = [763.5, -8.5], PUMP = [523.475, 135.766]; // (y, z) în reperul motorului drept
 export const UP = [cos(TILT), -sin(TILT)];                                // axa cilindrilor, în reperul mașinii
 export const REST = 17 * rad;                                             // unghiul în care este modelat motorul (src/v13/geometry.py)
 export const ORDER = [1, 2, 4, 5, 3];                                     // ordinea de aprindere, docs/V13.md
@@ -49,43 +49,64 @@ export const LOBES = BORES.flatMap((x, k) => ['admisie', 'evacuare'].map((kind, 
 }));
 
 // ——— lanț ———
-export const TEETH = [19, 38, 38], LINKS = 122;
+export const TEETH = [19, 38, 38], LINKS = 126;
 const PITCH = 9.525, CENTERS = [CRANK, PUMP, CAM].map(([y, z]) => [z, y]), RADII = TEETH.map(n => PITCH / 2 / sin(PI / n));
-/** Conturul lanțului din src/v45/drive.py: arce și drepte, parametrizat prin lungime, în planul (z, y). */
-const PATH = (() => {
-  const ang = CENTERS.map((c, j) => {
-    const e = CENTERS[(j + 1) % 3], dz = e[0] - c[0], dy = e[1] - c[1];
-    return atan2(dy, dz) - acos((RADII[j] - RADII[(j + 1) % 3]) / hypot(dz, dy));
+const RAIL = [ // șina întinzătorului, de sus în jos: capătul rotunjit, arcul mare, capătul rotunjit; centru (z, y), rază, unghiuri
+  [[-48.6607, 634.06783], 60, .7509, .50792], [[-215.16945, 541.38332], 250.56648, .50792, -.39868], [[-25.72491, 461.58142], 45, -.39868, -.81018],
+];
+/** Un lanț închis din arce [centru (z, y), rază, unghi, rotire] unite prin drepte, parametrizat prin lungime. Începe cu primul arc. */
+function contour(arcs, links) {
+  const on = (c, r, a) => [c[0] + r * cos(a), c[1] + r * sin(a)];
+  const parts = [], first = on(...arcs[0]);
+  let length = 0, end = first;
+  const line = p => {
+    const d = hypot(p[0] - end[0], p[1] - end[1]);
+    if (d < .01) return;
+    parts.push({ s: length, p: end, d: [(p[0] - end[0]) / d, (p[1] - end[1]) / d] });
+    length += d;
+  };
+  for (const [c, r, from, turn] of arcs) {
+    line(on(c, r, from));
+    parts.push({ s: length, c, r, from, way: Math.sign(turn) });
+    length += Math.abs(turn) * r;
+    end = on(c, r, from + turn);
+  }
+  line(first);
+  const step = length / links;
+  /** Punctul de la `u` pași de-a lungul lanțului, ca (y, z). */
+  const point = u => {
+    const s = mod(u * step, length), e = parts.findLast(p => p.s <= s), t = s - e.s;
+    if (e.d) return [e.p[1] + e.d[1] * t, e.p[0] + e.d[0] * t];
+    const a = e.from + e.way * t / e.r;
+    return [e.c[1] + e.r * sin(a), e.c[0] + e.r * cos(a)];
+  };
+  /** Reperul unui bolț (u întreg) sau al unei eclise (u + 0,5): mijloc și direcție, în reperul motorului drept. */
+  const link = u => {
+    const a = point(u - .5), b = point(u + .5);
+    const c = Math.abs(u - Math.round(u)) < .01 ? point(u) : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    return { c, a: atan2(b[1] - a[1], b[0] - a[0]) };
+  };
+  return { links, length, step, point, link };
+}
+/** Lanțul de distribuție, din src/v55/distributie.py; începe unde coboară de pe șină pe pinionul arborelui. */
+export const TIMING = (() => {
+  const ang = [0, 1].map(j => {
+    const c = CENTERS[j], e = CENTERS[j + 1], dz = e[0] - c[0], dy = e[1] - c[1];
+    return atan2(dy, dz) - acos((RADII[j] - RADII[j + 1]) / hypot(dz, dy));
   });
-  const parts = [];
-  let s = 0;
-  CENTERS.forEach((c, j) => {
-    const from = ang[(j + 2) % 3], arc = mod(ang[j] - from, TAU), r = RADII[j], n = (j + 1) % 3;
-    parts.push({ s, c, r, from, length: arc * r });
-    s += arc * r;
-    const p = [c[0] + r * cos(ang[j]), c[1] + r * sin(ang[j])];
-    const e = [CENTERS[n][0] + RADII[n] * cos(ang[j]), CENTERS[n][1] + RADII[n] * sin(ang[j])];
-    const length = hypot(e[0] - p[0], e[1] - p[1]);
-    parts.push({ s, p, d: [(e[0] - p[0]) / length, (e[1] - p[1]) / length], length });
-    s += length;
-  });
-  return { parts, length: s };
+  // Lanțul trece de pe roată pe șină printr-o tangentă interioară, deci unghiul roții este opus celui de pe șină.
+  const enter = [RAIL.at(-1)[3] + PI, ...ang], leave = [...ang, RAIL[0][2] + PI];
+  return contour([
+    ...CENTERS.map((c, j) => [c, RADII[j], enter[j], mod(leave[j] - enter[j], TAU)]),
+    ...RAIL.map(([c, r, from, to]) => [c, r, from, to - from]),
+  ], LINKS);
 })();
-export const chainLength = PATH.length;
-export const STEP = PATH.length / LINKS;
-/** Punctul de la `u` pași de-a lungul lanțului, ca (y, z). */
-export function chainPoint(u) {
-  const s = mod(u * STEP, PATH.length), e = PATH.parts.findLast(p => p.s <= s), t = s - e.s;
-  if (e.d) return [e.p[1] + e.d[1] * t, e.p[0] + e.d[0] * t];
-  const a = e.from + t / e.r;
-  return [e.c[1] + e.r * sin(a), e.c[0] + e.r * cos(a)];
-}
-/** Reperul unui bolț (u întreg) sau al unei eclise (u + 0,5): mijloc și direcție, în reperul motorului drept. */
-export function link(u) {
-  const a = chainPoint(u - .5), b = chainPoint(u + .5);
-  const c = Math.abs(u - Math.round(u)) < .01 ? chainPoint(u) : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  return { c, a: atan2(b[1] - a[1], b[0] - a[0]) };
-}
+/** Lanțul pompei de ulei, din src/v55/ungere.py: arborele cotit, pinionul de 36 de dinți și patina care îl apasă din afară. */
+const OIL = [278.15911, 39.52342];
+export const OILING = contour([
+  [[0, 384], 28.93473, .421075, 2.848341], [[39.52342, 278.15911], 54.64356, -3.013769, 3.713116], [[75.37589, 379.45659], 38, -2.442246, -.278272],
+], 52);
+export const chainLength = TIMING.length, STEP = TIMING.step, chainPoint = TIMING.point, link = TIMING.link;
 /** Pașii parcurși de lanț; desenul se repetă la două zale. */
 export const chainShift = dq => -mod(dq * TEETH[0] / TAU, 2);
 
@@ -112,19 +133,38 @@ export const RIGID = {
       ];
     }),
   ],
+  'Ungerea motorului': spin(['Pinion pompă de ulei cu șurub'], body(OIL), TEETH[0] / 36),
+  'Piese mici ale mecanismului motor': [
+    ...spin(['Pene disc arbore cotit (2)'], CRANK, 1), ...spin(['Variator avans pompă de injecție'], body(PUMP), .5),
+  ],
   'Ambreiaj și volantă': spin(['Volantă cu coroană dințată', 'Disc ambreiaj', 'Placă presiune (mecanism ambreiaj)'], CRANK, 1),
   Alternator: spin(['Fulie și ventilator alternator', 'Rotor cu poli în gheară', 'Ax și inele colectoare'], [395, -193.3], BELT / 32.4),
   'Casetă servodirecție': spin(['Fulie servodirecție', 'Rotor cu palete'], [591.1, 289.2], BELT / 67.7),
 };
 export const SPRINGS = BORES.flatMap((_, k) => ['admisie', 'evacuare'].map(kind => ({ name: `Arc ${kind} ${k + 1}`, k, kind })));
-export const CHAIN = 'Lanț duplex', CAMSHAFT = 'Arbore cu came';
+export const CAMSHAFT = 'Arbore cu came';
+const ENGINE = 'Motor OM602.911';
+export const CHAINS = [[ENGINE, 'Lanț duplex', TIMING], ['Ungerea motorului', 'Lanț pompă de ulei', OILING]];
+/** Siguranțele celor cinci bolțuri sunt într-un singur nod; fiecare urcă și coboară cu pistonul ei. */
+export const CLIPS = ['Piese mici ale mecanismului motor', 'Siguranțe bolț piston (10)'];
+export const clipLift = (x, q) => {
+  const k = BORES.reduce((best, b, j) => Math.abs(b - x) < Math.abs(BORES[best] - x) ? j : best, 0);
+  return slider(k, q).wrist - slider(k, REST).wrist;
+};
+/** Ansambluri care există de la V55 încoace. La un atlas mai vechi, mișcarea merge fără ele. */
+export const LATER = ['Ungerea motorului', 'Piese mici ale mecanismului motor', 'Șinele lanțului de distribuție'];
 /** Cât din ridicarea supapei face un punct din nodul arcului: ghidul stă, talerul și tachetul merg cu supapa. */
 export function springShare(y, r) {
   if (r > 16) return 1; // tachetul, singurul cu raza peste 16 mm
   return Math.min(1, max(0, (y - 720.5) / (742.9 - 720.5)));
 }
 /** Piese fixe care rămân vizibile lângă mecanism. */
-export const COMPANIONS = ['Patine distribuție', 'Curea Poly-V'];
+export const COMPANIONS = [
+  [ENGINE, 'Patine distribuție'], [ENGINE, 'Curea Poly-V'], ['Ungerea motorului', 'Pompă de ulei cu sorb și șuruburi'],
+  ['Ungerea motorului', 'Întinzător lanț pompă cu bolț și arc'], ['Ungerea motorului', 'Duze de răcire pistoane (5)'],
+  ['Șinele lanțului de distribuție', 'Întinzător hidraulic cu inel de etanșare'],
+  ['Șinele lanțului de distribuție', 'Șină chiulasă cu știfturi'], ['Șinele lanțului de distribuție', 'Șină bloc cu știfturi'],
+];
 /** Carcase arătate transparent în vederea „Transparent”. */
 export const CASES = ['Bloc motor', 'Baie de ulei', 'Chiulasă', 'Capac culbutori', 'Carcasă distribuție (capac lanț)'];
 

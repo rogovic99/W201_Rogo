@@ -1,5 +1,15 @@
 # Jurnal de predare
 
+## V55 • piesele care lipseau • 26 decembrie 2026
+
+Claude • claude/optimistic-pasteur-ifaqx3 • bază V54. Lucrat ca V53 pe baza V52 și așezat peste V54, care a intrat primul în main; cele două nu ating aceleași ID-uri. Numărul V53 rămâne nefolosit. Sunt 55 de poziții noi, cu ID-uri între 1435 și 1500, unde intră și nodurile de ansamblu. ID schimbate: 299, 307, 470, 473, 486, 488, 515, 518–521, 528–540, 653–657, 771, 773–774, 776, 793–795, 801–802, 810–814, 816–818, 824, 960–961, 967–968, 985, 1024, 1036, 1082, 1099, 1116, 1239–1240, 1271, 1296–1300, 1310, 1316, 1322, 1328–1342, 1347, 1407–1408. Proprietarul a aprobat lista pieselor care lipseau. S-au adăugat ungerea motorului, întinzătorul și șinele distribuției, interiorul cutiei, inscripțiile, traversele scaunelor, scurgerile, dopurile, izolațiile și etichetele. Au fost reparate punctele 38, 39 și 44–48 din docs/GRESELI.md; punctul 49, traversa din fața banchetei, rămâne deschis. Sursele fiecărei piese sunt în docs/V55.md și docs/Surse.csv. Planșele 01–22 au fost citite pe catcar.info și nu sunt în depozit. Cod în src/v55. Inventar local Geometrie_V55.csv.
+
+Pagina are lanțul de distribuție de 126 de zale, iar Motor în mișcare mișcă și piesele noi: lanțul și pinionul pompei de ulei, variatorul, penele și siguranțele bolțurilor (motor.js, motion.js, tests/motor.mjs).
+
+Au trecut src/v55/check.py (1.328 de poziții, 8.169.492 de triunghiuri, 1.187 de noduri identice cu V54), usd.py, check_blender.py după redeschidere (116 contacte noi, fiecare cu motiv), tools/publish.py local și testele current, publish, ui, check și motor. Arborele, bielele și pistoanele trec la cel puțin 1,8 mm de piesele din carter. Randările de comparație au fost făcute înainte de mutarea peste V54, cu aceeași geometrie; scena V55 a fost refăcută fără randări. În Chromium, pagina V55 se încarcă fără erori, pompa de ulei se găsește și se izolează, iar mecanismul a fost privit la 17° și 200°. Abateri maxime după compresie de 0,0323 mm și 0,081° la normale. site/ are 56,2 MB din 100. tests/mobile.py nu a fost rulat; verifică numai V12.
+
+Aproape toate cotele noi sunt estimate. Pentru interiorul cutiei, izolații, scurgeri și cele mai multe dopuri nu am găsit fotografii utile, numai planșe. Fără test pe mașină sau pe iPhone. Dotările opționale neconfirmate de proprietar nu au fost adăugate.
+
 ## V54 • panoul de climatizare fără recirculare • 26 decembrie 2026
 
 Claude • claude/project-thread-o89hlu • bază V52. ID scos 499, ID schimbate 441 și 500. Proprietarul a confirmat că mașina lui nu are buton de recirculare. Banda ventilatorului merge acum până la capătul din stânga, comutatorul a ieșit din model ca scutul 822 în V49, iar mufa lui a ieșit din 500. V53 este lucrat în paralel în altă sesiune; cine ajunge al doilea în main se așază peste celălalt. Surse: confirmarea proprietarului, rama demontată 201 680 05 50 (benzwerk) și fotografia 0023 a unui 190 D 1992 (Anglia Car Auctions). Cod în src/v54, detalii în docs/V54.md. Inventar local Geometrie_V54.csv.

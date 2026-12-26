@@ -1,10 +1,10 @@
 # Greșeli cunoscute
 
-Lista adună ce este scris în documentele V33–V54 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
+Lista adună ce este scris în documentele V33–V55 la „Abateri cunoscute”, „Diferențe rămase” și „Limite”. Se actualizează la fiecare versiune. Un punct trece la „Reparat” după control și după comparația cu o fotografie. Excepție fac punctele 13–16 și 20: la primele fotografiile vechi nu mai pot fi deschise și am folosit măsurile notate atunci, iar la 20 nu există fotografie.
 
 Stări: **deschis** · **reparat în Vn** · **reparat parțial** (scrie ce a rămas) · **infirmat** (o fotografie sau proprietarul arată că nu era greșeală).
 
-După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două infirmate. Lucrul la ele a scos la iveală încă nouă: patru sunt reparate, cinci erau deschise. În V50 s-au adăugat patru puncte văzute de proprietar în atlas, toate reparate. V51 închide punctele 28–32 (primul nu era greșeală) și repară punctul 37, găsit atunci. Rămân deschise punctele 38 și 39. V52 repară punctele 40–42, văzute de proprietar la panoul de climatizare.
+După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două infirmate. Lucrul la ele a scos la iveală încă nouă: patru sunt reparate, cinci erau deschise. În V50 s-au adăugat patru puncte văzute de proprietar în atlas, toate reparate. V51 închide punctele 28–32 (primul nu era greșeală) și repară punctul 37, găsit atunci. V52 repară punctele 40–42, văzute de proprietar la panoul de climatizare. V55 închide punctele 38 și 39, repară punctele 44–48 și lasă deschis punctul 49.
 
 ## Greșite ca loc
 
@@ -72,8 +72,8 @@ După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două 
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
 | 37 | 556 | Ornamentul din spatele portbagajului era montat cu susul în jos | planșa 69/045 | **reparat în V51**; nu există o fotografie |
-| 38 | 653, 655 | Carcasa filtrului de aer este prea mică: elementul real are 379 × 170 mm, iar în model încap 342 × 126 mm | MB00168, V51 | deschis |
-| 39 | 790 | Montantul C are o fantă subțire în tabla de afară | randare V51, la fel în V50 | deschis |
+| 38 | 653, 655 | Carcasa filtrului de aer este prea mică: elementul real are 379 × 170 mm, iar în model încap 342 × 126 mm | MB00168, V51 | **reparat în V55**; peretele dinspre motor este estimat |
+| 39 | 790 | Montantul C are o fantă subțire în tabla de afară | randare V51, la fel în V50 | **reparat în V55**; marginea care ieșea era a nodurilor 299 și 307 |
 
 ## Văzute de proprietar, 26 decembrie 2026
 
@@ -85,6 +85,17 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 41 | 439, 440, 442, 480 | În jurul inelelor rămânea un gol prin care se vedea suportul alb, ca o margine ruptă | captura proprietarului | **reparat în V52**; raza și adâncimea buzei sunt estimate |
 | 42 | 480, 500, 978 | Radioul stătea la 1 mm de inelele butoanelor | captura proprietarului | **reparat în V52**; distanța este estimată |
 | 43 | 499, 441, 500 | Panoul avea comutator de recirculare, pe care mașina proprietarului nu îl are | proprietarul | **reparat în V54**; 499 a fost scos |
+
+## Găsite în V55
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 44 | 793, 794 | Îmbinarea dintre bloc și baia de ulei era la 94 mm sub axul cotit, nu la 62 mm | manualul, 05.10-330, 01.10-040 și 01.1014-222 | **reparat în V55** |
+| 45 | 1296–1300, 801, 810–818 | Lanțul de distribuție avea 122 de zale în loc de 126 și mergea drept; pompa de injecție era cu 12 mm prea jos | manualul, 05.10-330 | **reparat în V55** |
+| 46 | 515, 519, 520, 528–540 | Arborii cutiei și alezajele lor aveau distanțe diferite, iar sincronul treptei a cincea era pe alt arbore | planșele 26/545 și 26/560 | **reparat în V55**; distanța de 62 mm este estimată și nu există fotografie |
+| 47 | 1024, 1036 | Șinele scaunelor din față stăteau direct pe podea, fără traverse și console | 190 E din 1987 cu interiorul scos | **reparat în V55** |
+| 48 | 960, 961 | Benzile cu găuri de lângă suportul cutiei stăteau în aer, la 12 mm sub podea | 190 E din 1987 cu interiorul scos | **reparat în V55**, ca piesa 1465 |
+| 49 | 958, 960, 961, 1113, 1191 | Traversa din fața banchetei are în model 38 mm înălțime și se oprește la tunel. Pe mașină este înaltă, are trei goluri ovale și trece peste tunel, iar în spatele ei podeaua coboară într-o adâncitură | planșa 61/015:35, 190 E din 1987 cu interiorul scos | deschis |
 
 ## Nesigure
 
