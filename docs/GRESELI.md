@@ -98,7 +98,23 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 49 | 515, 519, 520, 528–540 | Arborii cutiei și alezajele lor aveau distanțe diferite, iar sincronul treptei a cincea era pe alt arbore | planșele 26/545 și 26/560 | **reparat în V56**; distanța de 62 mm este estimată și nu există fotografie |
 | 50 | 1024, 1036 | Șinele scaunelor din față stăteau direct pe podea, fără traverse și console | 190 E din 1987 cu interiorul scos | **reparat în V56** |
 | 51 | 960, 961 | Benzile cu găuri de lângă suportul cutiei stăteau în aer, la 12 mm sub podea | 190 E din 1987 cu interiorul scos | **reparat în V56**, ca piesa 1465 |
-| 52 | 958, 960, 961, 1113, 1191 | Traversa din fața banchetei are în model 38 mm înălțime și se oprește la tunel. Pe mașină este înaltă, are trei goluri ovale și trece peste tunel, iar în spatele ei podeaua coboară într-o adâncitură | planșa 61/015:35, 190 E din 1987 cu interiorul scos | deschis |
+| 52 | 958, 960, 961, 1113, 1191 | Traversa din fața banchetei avea în model 38 mm înălțime și se oprea la tunel. Pe mașină este înaltă, are trei adâncituri ovale presate pe fiecare parte și trece peste tunel, iar în spatele ei podeaua are două cupole | planșa 61/015:35, 190 E din 1987 cu interiorul scos | **reparat în V57**; cotele sunt estimate. 1113 nu a fost nevoie să se schimbe |
+
+## Văzută de proprietar, în timpul lucrului la V57
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 53 | 709 | Medalionul mic de pe rama grilei nu avea email albastru, text, lauri și mărgele, iar steaua lui era prea mică | piesa A 201 880 00 88, 190 E (Bilweb Auctions) | **reparat în V57**; reliefurile sunt estimate |
+
+## Găsite în V57
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 54 | 322, 324, 874 | Jumătatea de jos a stelei de pe capac era vopsită albastru și ținea de panoul spate, împreună cu tabla capacului | 33628, 190 D 2.5 din 1986 | **reparat în V57** |
+| 55 | 1191, 27 | În față (X sub 200), tunelul stă cu circa 50–70 mm prea sus, iar cardanul trece aproape de el | 190 E din 1987 cu interiorul scos | deschis; cardanul și consola trebuie coborâte împreună |
+| 56 | 1146 | Toba centrală lasă prea mult loc sub cupola podelei | 190 E din 1987 cu interiorul scos | deschis |
+| 57 | 22, 42, 43, 67, 82, 84, 85, 212–214, 274, 276, 278–282, 285, 350, 419, 547, 551, 553, 554, 559–561, 563–566, 718, 723, 728, 733, 738, 787, 791, 973, 989, 990, 993, 994, 998, 1018, 1030, 1104, 1108, 1109, 1122, 1124, 1130, 1132, 1174, 1176–1180 | Poziții cu forma neschimbată de la V12 sau mai devreme, simplificate; multe sunt numai blocuri | comparația din V57 | deschis; trebuie căutate fotografii pentru fiecare |
+| 58 | 718–1468, 213–1478, 67–1474 | Piese care se întrepătrund, din V56: izolația capotei cu scurgerea din stânga, panoul lateral al bordului cu izolația stâlpului A și suportul arcului stânga cu dopul lonjeronului | comparația tuturor nodurilor, verificată pe atlasul V57 | deschis; 67, 213 și 718 sunt și la punctul 57 |
 
 ## Nesigure
 
