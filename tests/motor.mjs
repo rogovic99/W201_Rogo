@@ -1,4 +1,5 @@
 // Verifică mișcarea motorului și linkurile directe, fără model:  node tests/motor.mjs
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import {
   BORES, chainLength, chainPoint, CRANK, CYCLE, lift, link, LINKS, LOBES, moved, ORDER, phase, REST, RIGID, slider, STEP, stroke, TEETH,
@@ -58,6 +59,10 @@ for (const e of RIGID['Motor OM602.911'].filter(e => !/^Supapă|apă|ventilator|
   const p = moved(e.move(CYCLE), [500, 20]);
   near(Math.hypot(p[0] - 500, p[1] - 20), 0, 1e-6, e.name);
 }
+
+// bucla de ralanti: mono, 24 kHz, 24 de cicluri a câte cinci aprinderi la 750 rot/min
+const wav = readFileSync(new URL('../tools/web/ui/ralanti.wav', import.meta.url));
+assert.deepEqual([wav.readUInt16LE(22), wav.readUInt32LE(24), wav.toString('latin1', 36, 40), wav.length - 44], [1, 24000, 'data', 24 * 5 * 768 * 2]);
 
 // linkuri
 assert.deepEqual(slugs(['Far stânga', 'Far stânga', 'Far stânga 2', 'Ușă față', '']), ['far-stanga', 'far-stanga-2', 'far-stanga-2-2', 'usa-fata', 'piesa']);

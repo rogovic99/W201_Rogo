@@ -89,6 +89,8 @@ Bara de adrese urmează piesa aleasă, de exemplu `#piesa=motor-om602-911/piston
 
 Afișare → Motor în mișcare rotește mecanismul OM602.911 după cotele din model: cursă de 84 mm, biele de 149 mm, ordinea 1-2-4-5-3 și lanțul de 122 de zale. Fazele supapelor sunt estimate. Calculul este în [motor.js](tools/web/ui/motor.js), legătura cu modelul în [motion.js](tools/web/ui/motion.js), iar verificarea în [tests/motor.mjs](tests/motor.mjs).
 
+Butonul Ralanti trece la 750 rot/min, valoare aproximativă, iar Sunet, oprit la început, dă drumul la bătăi: câte una la fiecare aprindere în mișcarea lentă și o buclă la ralanti. Sunetul este prelucrat din [diesel mercedes 190 D](https://pixabay.com/sound-effects/city-diesel-mercedes-190-d-33940/) (ninebilly, prin freesound_community, licența Pixabay Content), un motor cu patru cilindri rearanjat la cinci de [sunet.py](tools/sunet.py). Nu este o înregistrare a unui OM602. Redarea este în [sound.js](tools/web/ui/sound.js).
+
 ## Colaborare
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.

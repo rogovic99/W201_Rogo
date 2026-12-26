@@ -6,10 +6,10 @@ import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import {
   BookOpen, Camera, Car, Download, Ellipsis, FlipHorizontal2, History, Images, Info, Link, List, Pause, Play, RotateCcw, SlidersHorizontal,
-  SquareSplitHorizontal, X,
+  SquareSplitHorizontal, Volume2, VolumeX, X,
 } from 'lucide-react';
 import {
-  ANGLES, FOV, LIGHTS, PLACES, angle, canPhoto, canRun, catalog, copyView, detail, details, openEPC, openRenders, parts, renders, reset, run, saveGLB,
+  ANGLES, FOV, LIGHTS, PLACES, angle, canHear, canPhoto, canRun, catalog, copyView, detail, details, openEPC, openRenders, parts, renders, reset, run, saveGLB,
   savePNG, set, useViewer, vehicle,
 } from './viewer.js';
 
@@ -139,6 +139,7 @@ const VIEWS = [['mecanism', 'Mecanism'], ['transparent', 'Transparent'], ['masin
 export function Motor() {
   const s = useViewer(), m = s.motor;
   if (!m) return null;
+  const blur = m.idle && m.playing; // la ralanti, timpii se schimbă prea repede ca să fie citiți
   return (
     <div className="pop section motor" role="group" aria-label="Motor în mișcare">
       <div className="section-top">
@@ -147,11 +148,15 @@ export function Motor() {
         <button className="icon" aria-label="Închide motorul în mișcare" onClick={run.stop}><X /></button>
       </div>
       <ol className="strokes" aria-label="Timpul fiecărui cilindru">
-        {m.strokes.map((t, k) => <li key={k} data-t={t}><b>{k + 1}</b>{t}</li>)}
+        {m.strokes.map((t, k) => <li key={k} data-t={blur ? undefined : t}><b>{k + 1}</b>{blur ? '–' : t}</li>)}
       </ol>
       <div className="pair">
-        <Range label="Turație" value={m.rpm} min={5} max={120} text={m.rpm + ' rot/min'} onChange={run.speed} />
-        <Range label="Arbore cotit" value={m.angle} max={719} text={m.angle + '°'} onChange={run.angle} />
+        <Range label="Turație" value={Math.min(120, m.rpm)} min={5} max={120} text={m.rpm + ' rot/min'} onChange={run.speed} />
+        <Range label="Arbore cotit" value={blur ? 0 : m.angle} max={719} text={blur ? '–' : m.angle + '°'} onChange={run.angle} />
+      </div>
+      <div className="pair modes">
+        <Toggle pressed={m.idle} onPressedChange={run.idle}>Ralanti</Toggle>
+        {canHear && <Toggle pressed={m.sound} onPressedChange={run.sound}>{m.sound ? <Volume2 /> : <VolumeX />}Sunet</Toggle>}
       </div>
     </div>
   );
