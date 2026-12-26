@@ -35,7 +35,7 @@ concurrency:
 jobs:
   atlas:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40  # o construcție completă, de la V17, durează 10–15 minute
     env:
       PYTHONUTF8: '1'
     steps:
