@@ -250,7 +250,7 @@ function step(now) {
   // peste ralanti, imaginea accelerează mai puțin decât sunetul: la turația adevărată, pistoanele ar părea că stau sau că merg invers
   const seen = Math.min(motor.rpm, IDLE + (motor.rpm - IDLE) * .12);
   motor.q += dt * seen * 6 * rad; // fără întoarcere la zero, ca fuliile curelei să nu sară
-  if (motor.rpm >= IDLE) hum(motor.q / CYCLE % 1, motor.rpm);
+  if (motor.rpm >= IDLE) hum(motor.q / CYCLE % 1, motor.rpm, motor.target > motor.rpm);
   else {
     quiet();
     const next = Math.floor(motor.q / FIRE);

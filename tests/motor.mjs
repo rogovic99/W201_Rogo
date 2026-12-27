@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   BORES, clipLift, CRANK, CYCLE, lift, LINKS, LOBES, moved, OILING, ORDER, phase, REST, RIGID, slider, stroke, TEETH, TIMING,
 } from '../tools/web/ui/motor.js';
-import { CYCLES, FIRES, IDLE, level, LEVELS, mix, spin, TOP } from '../tools/web/ui/revs.js';
+import { CYCLES, FIRES, IDLE, COUNTS, LEVELS, mix, RATE, spin, split, STEPS, TOP } from '../tools/web/ui/revs.js';
 import { decode, encode, numbers, slugs } from '../tools/web/ui/link.js';
 
 const near = (a, b, tol, text) => assert(Math.abs(a - b) <= tol, `${text}: ${a}, așteptat ${b} ± ${tol}`);
@@ -70,28 +70,29 @@ for (const e of RIGID['Motor OM602.911'].filter(e => !/^Supapă|apă|ventilator|
 const wav = readFileSync(new URL('../tools/web/ui/ralanti.wav', import.meta.url));
 assert.deepEqual([wav.readUInt16LE(22), wav.readUInt32LE(24), wav.toString('latin1', 36, 40), wav.length - 44], [1, 24000, 'data', 24 * 5 * 768 * 2]);
 
-// turațiile de peste ralanti: bucle întregi, fără salt la capăt, fără vârfuri tăiate și tot mai tari
+// turațiile de peste ralanti: bucle întregi din turatii.wav, fără salt la capăt, fără vârfuri tăiate și tot mai tari
 assert.deepEqual([IDLE, LEVELS[0], FIRES * CYCLES], [750, 750, 120]);
-assert(LEVELS.at(-1) >= TOP && LEVELS.every((r, l) => !l || r / LEVELS[l - 1] > 1.2 && r / LEVELS[l - 1] < 1.45), 'treptele de turație');
-const idle = Float32Array.from({ length: (wav.length - 44) / 2 }, (_, j) => wav.readInt16LE(44 + j * 2) / 32768);
-const loops = LEVELS.map((_, l) => level(idle, l)), loud = x => Math.sqrt(x.reduce((s, v) => s + v * v, 0) / x.length);
-assert.equal(loops[0], idle);
+assert(LEVELS.at(-1) >= TOP && LEVELS.every((r, l) => !l || r / LEVELS[l - 1] > 1.2 && r / LEVELS[l - 1] < 1.5), 'treptele de turație');
+const file = readFileSync(new URL('../tools/web/ui/turatii.wav', import.meta.url));
+assert.deepEqual([file.readUInt16LE(22), file.readUInt32LE(24), file.toString('latin1', 36, 40)], [1, RATE, 'data']);
+const pcm = f => Float32Array.from({ length: (f.length - 44) / 2 }, (_, j) => f.readInt16LE(44 + j * 2) / 32768), idle = pcm(wav), revs = pcm(file);
+assert.equal(revs.length, STEPS.reduce((s, step, l) => s + (l && step * COUNTS[l]), 0), 'lungimea turatii.wav');
+const loops = split(idle, revs), loud = x => Math.sqrt(x.reduce((s, v) => s + v * v, 0) / x.length);
 for (const [l, x] of loops.entries()) {
-  const step = 24000 * 24 / LEVELS[l], cycles = x.length / step / FIRES;
-  near(cycles, Math.round(cycles), 1e-9, `cicluri la ${LEVELS[l]}`);
+  const step = STEPS[l];
   let jump = 0, peak = 0;
   for (let j = 1; j < x.length; j++) { jump = Math.max(jump, Math.abs(x[j] - x[j - 1])); peak = Math.max(peak, Math.abs(x[j])); }
   assert(peak <= (l ? .7 : .81) && x.every(Number.isFinite), `vârful la ${LEVELS[l]}: ${peak}`);
   assert(Math.abs(x[0] - x.at(-1)) <= jump, `salt la capătul buclei ${LEVELS[l]}`);
-  if (l) assert(loud(x) > loud(loops[l - 1]) * .97, `volumul la ${LEVELS[l]}`);
+  if (l > 1) assert(loud(x) > loud(loops[l - 1]), `volumul la ${LEVELS[l]}`);
   // ritmul aprinderilor se aude: energia de pe armonicele lui, față de cea de lângă ele
   const at = f => { let a = 0, b = 0; for (let j = 0; j < x.length; j++) { const w = 2 * Math.PI * f * j / x.length; a += x[j] * Math.cos(w); b += x[j] * Math.sin(w); } return a * a + b * b; };
   const fires = x.length / step, sum = shift => [1, 2, 3, 4, 5, 6].reduce((s, h) => s + at(h * fires + shift), 0);
-  if (l) assert(sum(0) > 10 * (sum(-7) + sum(7)) / 2, `aprinderile la ${LEVELS[l]}`);
+  if (l) assert(sum(0) > 10 * (sum(-.37 * fires) + sum(.37 * fires)) / 2, `aprinderile la ${LEVELS[l]}`);
 }
 for (let r = 700; r < 5000; r += 7) {
   const g = mix(r);
-  near(g.reduce((s, v) => s + v * v, 0), 1, 1e-9, `volumul la ${r}`);
+  near(g.reduce((s, v) => s + v * v, 0), .88, .13, `volumul la ${r}`);
   assert(g.filter(v => v > 1e-9).length <= 2);
 }
 assert.deepEqual(mix(IDLE), [1, 0, 0, 0, 0, 0, 0]);

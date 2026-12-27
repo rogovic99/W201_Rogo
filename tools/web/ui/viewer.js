@@ -4,7 +4,7 @@ import { clamp, decode, encode, numbers, slugs } from './link.js';
 import { mechanism, motor, onTick, play, setAngle, setup, setView, speed, turnOn, visible } from './motion.js';
 import { CYCLE, STROKES, stroke } from './motor.js';
 import { IDLE } from './revs.js';
-import { sound, toggle } from './sound.js';
+import { listen, sound, toggle } from './sound.js';
 
 const W = window.W201;
 export const $ = id => document.getElementById(id);
@@ -42,7 +42,7 @@ function read() {
     section: s.on, axis: s.axis, cut: s.t, flip: s.flip, cutAt: s.on && Math.round(s.s * 1000),
     fov: Math.round(cam.fov), light: w.lights.mode, studio: w.studio.on, quality: w.gfx.quality, photo: w.gfx.pt.on, samples: w.gfx.pt.max,
     paint: $('paint').value, notice,
-    motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, target: motor.target, fast: motor.target >= IDLE, sound: sound.on, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
+    motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, target: motor.target, fast: motor.target >= IDLE, sound: sound.on, cabin: sound.cabin, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
   };
 }
 function emit() {
@@ -397,6 +397,7 @@ export const run = {
   /** O turație aleasă din butoane; 0 readuce mișcarea lentă, la viteza de dinainte. */
   gear: v => own(() => { if (motor.target < IDLE) slow = motor.target; speed(v || slow); if (v) play(true); }),
   sound: v => own(() => { toggle(v); if (v) play(true); }),
+  listen: v => own(() => listen(v === 'habitaclu')),
   angle: v => own(() => { play(false); setAngle(v * Math.PI / 180); }),
 };
 function show(view) {

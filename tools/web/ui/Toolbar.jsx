@@ -139,6 +139,7 @@ const VIEWS = [['mecanism', 'Mecanism'], ['transparent', 'Transparent'], ['masin
 
 // ralanti, la mijloc, zona cuplului maxim (2.600–3.100) și puterea maximă (4.600), după arhiva Mercedes-Benz
 const GEARS = [[0, 'Lent'], [IDLE, 'Ralanti'], [1500, '1.500'], [2800, '2.800'], [TOP, '4.600']];
+const EARS = [['habitaclu', 'Din habitaclu'], ['motor', 'De lângă motor']];
 const rev = v => v.toLocaleString('ro-RO', { useGrouping: 'always' }) + ' rot/min';
 
 export function Motor() {
@@ -165,6 +166,7 @@ export function Motor() {
         <Pick label="Turația motorului" className="gears" value={m.fast ? m.target : 0} options={GEARS} onChange={v => run.gear(+v)} />
         {canHear && <Toggle pressed={m.sound} onPressedChange={run.sound}>{m.sound ? <Volume2 /> : <VolumeX />}Sunet</Toggle>}
       </div>
+      {m.sound && <Pick label="De unde se aude" className="ear" value={m.cabin ? 'habitaclu' : 'motor'} options={EARS} onChange={run.listen} />}
     </div>
   );
 }
