@@ -190,5 +190,12 @@ shot('467   Prinderea coloanei pe traversă', HOLD, (.6, .6, .5), 'Coloana_prind
 shot('468   Suportul coloanei, dinspre volan', (1181,), (.75, -.35, .1), 'Suport_coloana.png', 1300)
 shot('469   Prinderea coloanei, din stânga', HOLD, (-.35, .3, .9), 'Coloana_stanga.png', 1200, (1181,))
 shot('470   Traversa cu vecinii ei', (*HOLD, 1177, 1178, 1179, 1180, 270, 363, 449, 450, 451), (.8, .5, .1), 'Traversa_vecini.png', 800, (1176,))
+LINING = (550, 551)
+shot('471   Căptușeala din stânga a portbagajului', LINING, (.15, .5, -1), 'Portbagaj_capitonaj.png', 1200)
+shot('472   Buzunarul lateral, de sus', LINING, (.1, 2, -1), 'Portbagaj_buzunar.png', 1200)
+shot('473   Portbagajul, fără capac', (549, 550, 551, 552, 553, 555, 556, 97, 100, 98, 101, 1093), (.75, 1, 0), 'Portbagaj.png', 1000, (549, 550, 552))
+shot('474   Colțul din stânga spate', (549, 550, 551, 555, 97, 98, 1093, 1114, 275), (-.12, .8, -1), 'Portbagaj_colt.png', 1200, (550,))
+shot('475   Lampa în capacul portbagajului', (324, 99, 554, 279, 1223), (-.55, -.8, .1), 'Lampa_capac.png', 1000, (554, 99))
+shot('476   Lampa portbagajului, din spate', (554, 279), (1, .1, -.4), 'Lampa_spate.png', 1000, (554,))
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)

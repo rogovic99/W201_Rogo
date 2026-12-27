@@ -14,6 +14,8 @@ SILENCER = 'Urcat în cupola podelei, cu toba centrală'+EST
 BEAM = 'Urcat cu 18 mm, odată cu capetele traversei'+EST
 RADIATOR = 'cleme de arc, ca pe un 190 D din 1986'
 LONG = 'Placa din capăt, în dreptul talpei barei, ridicată până la prezonul de sus'+EST
+BOOT = 'Pasajul roții, buzunarul și peretele turnate într-o singură piesă, continuată de colțul din spate'+EST
+CORNER = 'Colțul din spate al căptușelii: treapta, cutia mică și clapeta în D; stopul rămâne descoperit'+EST
 
 TEXT = {
     558: LINER, 563: LINER, 559: FIX, 564: FIX, 67: CUP, 72: CUP,
@@ -39,6 +41,11 @@ TEXT = {
     429: 'Găurile flanșei de jos cu 16 mm deasupra axului, în dreptul prezoanelor suportului'+EST, 430: 'Piulițele flanșei urcate odată cu găurile'+EST,
     363: 'Buza de jos a gurii din mijloc urcă peste traversă'+EST, 449: 'Ocolește prin față suportul coloanei'+EST, 451: 'Partea de jos turtită cu câțiva milimetri peste traversă'+EST,
     270: 'Trunchiul trece peste traversă și peste prinderile coloanei; traseul este estimat',
+    550: BOOT, 552: BOOT, 551: CORNER, 553: CORNER,
+    549: 'Covor mai îngust, care ocolește pasajele și lasă descoperite buzunarele laterale; capac cu nervuri în raze'+EST,
+    554: 'Mutată în decupajul capacului, lângă tamponul din stânga; becul stă între cele două contacte'+EST,
+    279: 'Trece pe brațul balamalei, prin ovalul tablei interioare, până la limba lămpii; traseul este estimat',
+    324: 'Trei ovale în tabla interioară, lângă tampoane'+EST,
 }
 
 

@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • căptușeala și lampa portbagajului • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a patra parte din V59. ID-uri schimbate: 279, 324, 549–554. Fără ID-uri noi. Punctul 65 din docs/GRESELI.md este închis; punctele 66 (înălțimea capacului roții de rezervă) și 67 (partea elementului de închidere) sunt noi și deschise. Module: portbagaj.py și lampa.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.431.066 de triunghiuri, 1.255 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar căptușeala și lampa se deschid din link direct. site/ are 62,2 MB din 100. studio.py, cu cele douăzeci și trei de randări, și check_blender.py au trecut pe scena echivalentă făcută din atlasul V58; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Căptușeala și lampa au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii, iar căptușeala este comprimată pe lungime după caroseria din model. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
 ## V59 • traversa bordului și prinderea coloanei • 27 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a treia parte din V59. ID-uri schimbate: 270, 363, 429, 430, 449, 451, 1176–1182. Fără ID-uri noi. Punctul 61 din docs/GRESELI.md este închis; punctul 65, căptușeala portbagajului, este nou și deschis. Modul: bord.py din src/v59. Sursele sunt în docs/V59.md.

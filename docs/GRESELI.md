@@ -131,7 +131,9 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 62 | 1098, 1167 | Arătau a doua oară căptușeala (558, 563) și suportul arcului (67, 72) | codurile EPC 88/015:41 și 62/030:44 | **scoase în V59** |
 | 63 | 65, 70, 558, 563 | Deschiderea pentru amortizor din pasajul de tablă urcă prea aproape de căptușeală, iar urechea a treia a ei stă cu circa 50 mm mai în față decât pe piesa reală | 54218 | deschis |
 | 64 | 1197 | Cablul de masă al unității ABS iese prin tabla pasajului din stânga, spre roată | comparația din V59 | deschis; căptușeala îl ocolește |
-| 65 | 550–554 | Căptușeala portbagajului este din plăci și cutii separate, iar pe mașină pasajul roții, peretele și capacul stopului sunt turnate împreună; lampa 554 nu se vede în fotografii pe peretele lateral | fotografiile portbagajului unui 190 D 2.5 din 1986 (The MB Market) | deschis |
+| 65 | 550–554 | Căptușeala portbagajului este din plăci și cutii separate, iar pe mașină pasajul roții, peretele și capacul stopului sunt turnate împreună; lampa 554 nu se vede în fotografii pe peretele lateral | 36559, 33752, 53832, 25243, 54186 și fotografiile unui 190 D 2.5 din 1986 | **reparat în V59**; lampa stă în capac |
+| 66 | 549 | Capacul roții de rezervă stă cu circa 12 cm peste platforma de tablă și ține toată lățimea; pe mașină acoperă numai locașul roții, aproape la nivelul platformei | fotografiile unui 190 D 2.5 din 1986; 38787 | deschis; depinde de adâncimea locașului din 1114 |
+| 67 | 1421, 1422 | Elementul de închidere al capacului este în dreapta broaștei; pe două capace fotografiate suportul lui este în stânga | 54186 (1989) și 25230 (190 D) | deschis |
 
 ## Nesigure
 
