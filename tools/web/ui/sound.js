@@ -5,7 +5,9 @@ import revs from './turatii.wav';
 import { CYCLES, FIRES, LEVELS, mix, split } from './revs.js';
 
 export const sound = { on: false, cabin: true, can: typeof AudioContext === 'function' };
-let ctx, out, inside, outside, buffer, levels, loop = null;
+let ctx, out, melt, inside, outside, buffer, levels, loop = null;
+// în habitaclu, cu cât motorul e mai turat, cu atât bătăile se topesc într-un sunet neted (proprietarul, despre mașina lui); cotele sunt estimate
+const smooth = rpm => Math.max(600, 5000 * (750 / Math.max(750, rpm)) ** 1.3);
 const LOAD = 1.3; // cât se aude mai tare motorul cât urcă în turație; estimat
 
 function setup() {
@@ -29,15 +31,16 @@ function setup() {
 }
 /**
  * Drumul din compartimentul motor până în habitaclu. Curba urmează diferența măsurată, pe treimi de octavă, între 190 D de afară și
- * trei mașini înregistrate din interior la ralanti (Freesound 437457, 241720 și 89948), dar taie mai puțin peste 250 Hz, ca în două
- * înregistrări din mers (521768 și 210582). Peretele oprește pocnetele, iar huruitul trece.
+ * trei mașini înregistrate din interior la ralanti (Freesound 437457, 241720 și 89948).
+ * Peretele oprește pocnetele, iar huruitul trece.
  */
 function cabin(input) {
   let node = input;
-  for (const [type, frequency, gain] of [['highpass', 28], ['lowshelf', 80, 8], ['highshelf', 420, -6], ['highshelf', 1100, -13], ['lowpass', 5000]]) {
+  for (const [type, frequency, gain] of [['highpass', 28], ['lowshelf', 80, 8], ['highshelf', 320, -9], ['highshelf', 900, -15], ['lowpass', 5000]]) {
     const f = ctx.createBiquadFilter();
     f.type = type; f.frequency.value = frequency; f.gain.value = gain || 0; f.Q.value = type === 'highpass' ? 0 : -3;
     node = node.connect(f);
+    if (type === 'lowpass') melt = f;
   }
   // reflexii scurte, altele în fiecare ureche: sunetul vine din jur, nu dintr-un punct
   const n = Math.round(ctx.sampleRate * .09), ir = ctx.createBuffer(2, n, ctx.sampleRate), room = ctx.createConvolver(), sum = ctx.createGain();
@@ -50,7 +53,7 @@ function cabin(input) {
   room.buffer = ir;
   const wet = ctx.createGain();
   wet.gain.value = .5;
-  sum.gain.value = 1.3; // nivel apropiat de cel de afară, fără vârfuri tăiate
+  sum.gain.value = .45; // în habitaclu este mult mai liniște decât lângă motor; cât anume este estimat
   node.connect(sum);
   node.connect(room).connect(wet).connect(sum);
   return sum;
@@ -103,6 +106,7 @@ export function hum(at, rpm, pull) {
     }) };
   }
   loop.rpm = rpm;
+  melt.frequency.setTargetAtTime(smooth(rpm), t, .05);
   loop.layers.forEach(({ src, gain }, l) => {
     for (const [param, v] of [[src.playbackRate, rpm / LEVELS[l]], [gain.gain, gains[l]]]) {
       if (fresh) param.setValueAtTime(v, t); else param.setTargetAtTime(v, t, .02);
@@ -113,6 +117,7 @@ export function quiet() {
   if (!loop) return;
   const { layers, g } = loop, t = ctx.currentTime;
   loop = null;
+  melt.frequency.setTargetAtTime(smooth(0), t + .25, .02);
   g.gain.cancelScheduledValues(t);
   g.gain.setTargetAtTime(0, t, .03);
   for (const { src } of layers) src.stop(t + .25);

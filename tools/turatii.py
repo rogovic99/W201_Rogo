@@ -78,13 +78,13 @@ def loop(x, t, f0, step, rng):
     grid = np.arange(len(soft)) / FINE
 
     def cut(start):
-        want = np.interp(start, t, phase) + np.arange(piece + join) / step
+        want = np.interp(start, t, phase) + np.arange(piece + 2 * join) / step
         return np.interp(np.interp(want, phase, t), grid, soft)
 
     starts = []
     for a, b in SPANS:
         for s in np.arange(a, b, .001):
-            end = np.interp(np.interp(s, t, phase) + (piece + join) / step, phase, t)
+            end = np.interp(np.interp(s, t, phase) + (piece + 2 * join) / step, phase, t)
             v = f0[(t >= s) & (t <= end)]
             if end < b and len(v) and v.min() > source / 1.2 and v.max() < source * 1.2:
                 starts.append(s)
@@ -94,7 +94,7 @@ def loop(x, t, f0, step, rng):
     pool *= .1 / pool.std(1, keepdims=True)
     bass = np.array([low(p[:join * 2], 900, RATE)[:join] for p in pool])
     bass /= np.linalg.norm(bass, axis=1, keepdims=True)
-    out, used, match = np.zeros(total + join), [], []
+    out, used, match = np.zeros(total + 2 * join), [], []
     up = np.sin(np.linspace(0, np.pi / 2, join)) ** 2     # bucățile legate seamănă, deci se adună amplitudinile
     for n, size in enumerate(sizes):
         at = sum(sizes[:n])
@@ -108,15 +108,29 @@ def loop(x, t, f0, step, rng):
         else:
             k = int(rng.integers(len(starts)))
         used.append(starts[k])
-        grain = pool[k][:size + join].copy()
+        grain = pool[k][:size + (2 if n == len(sizes) - 1 else 1) * join].copy()
         if n:
             grain[:join] *= up
             out[at:at + join] *= 1 - up
         out[at:at + len(grain)] += grain
+    moved = []
+    for _ in range(3):                                    # înainte de a închide bucla; al doilea `join` este rezerva pentru corecție
+        out, late = steady(out, step)
+        moved.append(late)
     head = out[total:total + join]
     result = out[:total].copy()
     result[:join] = result[:join] * up + head * (1 - up)
-    return result, np.mean(match), len({round(s, 1) for s in used})
+    return result, np.mean(match), len({round(s, 1) for s in used}), max(moved)
+
+
+def steady(y, step):
+    """Ține aprinderile pe pas: urmărirea ritmului are mici erori, iar două bucle vecine decalate s-ar anula pe rând și sunetul ar tremura."""
+    n, f = np.arange(len(y)), np.fft.fftfreq(len(y), 1 / RATE)
+    turns = [np.fft.ifft(np.fft.fft(y * np.exp(-2j * np.pi * h * n / step)) * np.exp(-.5 * (f / 4) ** 2)) for h in (1, 2)]
+    h = int(np.argmax([np.abs(a).mean() for a in turns])) + 1   # armonica mai puternică
+    late = np.unwrap(np.angle(turns[h - 1]))
+    late = (late - late[0]) / (2 * np.pi * h) * step
+    return np.interp(n - late, n, y), np.abs(late).max() / step
 
 
 def wave4(y, step, own=4):
@@ -144,14 +158,14 @@ def main(source):
     x = x / np.sqrt((power[ends[:, 1]] - power[ends[:, 0]]) / (ends[:, 1] - ends[:, 0]) + 1e-6)
     rng, loops = np.random.default_rng(602), []
     for step in STEPS:
-        y, fit, places = loop(x, t, f0, step, rng)
+        y, fit, places, late = loop(x, t, f0, step, rng)
         if RATE / step > 100:                             # timbrul celei mai rapide turări înregistrate
             c, now = envelope(y)
             gain = np.clip(envelope(loops[3])[1] - now, -18, 18)
             f = np.fft.rfftfreq(len(y), 1 / RATE)
             y = np.fft.irfft(np.fft.rfft(y) * 10 ** (np.interp(np.log(f + 1e-9), np.log(c), gain) / 20), len(y))
         loops.append(y / y.std())
-        print(f'{RATE * 24 / step:.0f} rot/min: {len(y) / RATE:.2f} s, {places} locuri, potrivirea legăturilor {fit:.2f}')
+        print(f'{RATE * 24 / step:.0f} rot/min: {len(y) / RATE:.2f} s, {places} locuri, potrivirea legăturilor {fit:.2f}, abaterea corectată {late:.1f} aprinderi')
     with wave.open(str(OUT.with_name('ralanti.wav'))) as f:
         before = wave4(np.frombuffer(f.readframes(f.getnframes()), '<i2') / 32768, 768, 1)
     for l, step in enumerate(STEPS):
