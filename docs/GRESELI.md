@@ -113,8 +113,16 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 54 | 322, 324, 874 | Jumătatea de jos a stelei de pe capac era vopsită albastru și ținea de panoul spate, împreună cu tabla capacului | 33628, 190 D 2.5 din 1986 | **reparat în V57** |
 | 55 | 1191, 27 | În față (X sub 200), tunelul stă cu circa 50–70 mm prea sus, iar cardanul trece aproape de el | 190 E din 1987 cu interiorul scos | deschis; cardanul și consola trebuie coborâte împreună |
 | 56 | 1146 | Toba centrală lasă prea mult loc sub cupola podelei | 190 E din 1987 cu interiorul scos | deschis |
-| 57 | 22, 42, 43, 67, 82, 84, 85, 212–214, 274, 276, 278–282, 285, 350, 419, 547, 551, 553, 554, 559–561, 563–566, 718, 723, 728, 733, 738, 787, 791, 973, 989, 990, 993, 994, 998, 1018, 1030, 1104, 1108, 1109, 1122, 1124, 1130, 1132, 1174, 1176–1180 | Poziții cu forma neschimbată de la V12 sau mai devreme, simplificate; multe sunt numai blocuri | comparația din V57 | deschis; trebuie căutate fotografii pentru fiecare |
-| 58 | 718–1468, 213–1478, 67–1474 | Piese care se întrepătrund, din V56: izolația capotei cu scurgerea din stânga, panoul lateral al bordului cu izolația stâlpului A și suportul arcului stânga cu dopul lonjeronului | comparația tuturor nodurilor, verificată pe atlasul V57 | deschis; 67, 213 și 718 sunt și la punctul 57 |
+| 57 | 67, 559, 563, 564, 787, 791, 1104, 1108 | Poziții cu forma neschimbată de la V12 sau mai devreme, simplificate. Din lista de 59, 50 au fost refăcute în V58, iar arcul 42 a rămas așa fiindcă forma lui este bună | comparația din V57 | parțial reparat; 559, 563 și 564 se refac împreună cu 558 și 1098, 67 împreună cu 72, iar pentru 787, 791, 1104 și 1108 lipsesc fotografii |
+| 58 | 718–1468, 213–1478, 67–1474 | Piese care se întrepătrundeau, din V56: izolația capotei cu scurgerea din stânga, panoul lateral al bordului cu izolația stâlpului A și suportul arcului stânga cu dopul lonjeronului | comparația tuturor nodurilor | primele două **reparate în V58**; 67–1474 este deschis |
+
+## Găsite în V58
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 59 | 1120, 426 | Armătura barei din față are 68 mm înălțime, față de vreo 112 mm pe piesa reală; claxonul și învelișul îi ocupă locul | 42976 | deschis |
+| 60 | 971, 973, 1170 | Știfturile de sus ale radiatorului sunt cu circa 50 mm alături de tampoanele de pe traversă | planșa 50/015, seturile The MB Market | deschis |
+| 61 | 1176, 363, 449–451, 429 | Traversa bordului este coborâtă și îndreptată față de piesa reală, ca să treacă de carcasa încălzirii, conducte și coloană | 53956, 10489 | deschis |
 
 ## Nesigure
 
