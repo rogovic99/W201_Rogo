@@ -10,7 +10,17 @@ Pentru habitaclu, filtrul din sound.js urmează diferența de spectru dintre în
 
 Puterea maximă la 4.600 rot/min și zona cuplului maxim sunt din [arhiva Mercedes-Benz](https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/190-D-25.xhtml?oid=5517), citită prin rezultatul căutării. Turația la care taie regulatorul nu a fost găsită pentru OM602. Peste ralanti, imaginea accelerează de circa opt ori mai puțin decât sunetul, altfel pistoanele ar părea că stau sau că merg invers.
 
-Au trecut tests/motor.mjs, tests/ui.py pe V16–V57, tests/publish.py, tests/current.py, src/v57/check.py și tools/publish.py local. În Chromium, pe pagina V57, la 1280 × 800 și 390 × 844, am înregistrat ieșirea audio în ambele moduri: ritmul corespunde turației, nu sunt goluri sau vârfuri tăiate, iar la pauză este liniște. Desenarea 3D a fost oprită în timpul acestor probe, deci mișcarea la turații mari nu a fost privită. Autorul nu poate asculta: sunetul rămâne de judecat de proprietar. Fără test pe iPhone.
+Au trecut tests/motor.mjs, tests/ui.py pe V16–V57, tests/publish.py, tests/current.py, src/v57/check.py și tools/publish.py local. În Chromium, pe pagina V57, la 1280 × 800 și 390 × 844, am înregistrat ieșirea audio în ambele moduri: ritmul corespunde turației, nu sunt goluri sau vârfuri tăiate, iar la pauză este liniște. Desenarea 3D a fost oprită în timpul acestor probe, deci mișcarea la turații mari nu a fost privită. Proprietarul a ascultat mostrele și le-a acceptat. Fără test pe iPhone.
+
+V58 a intrat în main între timp, fără să atingă aceleași fișiere în afară de README.md și acest jurnal. După îmbinare au trecut din nou testele current, publish, ui și motor, src/v58/check.py și proba de sunet pe pagina V58, la 1280 × 800.
+
+## V58 • piesele vechi, refăcute • 27 decembrie 2026
+
+Claude • claude/exciting-cerf-kagfew • bază V57. Numai ID-uri vechi, 59 schimbate: 22, 43, 82, 84, 85, 212–214, 274, 276, 278–282, 285, 350, 419, 547, 550, 551, 553, 554, 560, 561, 565, 566, 718, 723, 728, 733, 738, 973, 989, 990, 993–995, 998, 1018, 1030, 1109, 1120, 1122–1125, 1127, 1129–1132, 1174, 1176–1180, 1221. Din punctul 57 al listei din docs/GRESELI.md rămân 67, 559, 563, 564, 787, 791, 1104 și 1108; din punctul 58 rămâne 67–1474. Sursele sunt în docs/V58.md și docs/Surse.csv. Cod în src/v58. Inventar local Geometrie_V58.csv.
+
+Au trecut src/v58/check.py (1.328 de poziții, 8.681.122 de triunghiuri, 1.269 de noduri identice cu V57), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V58 se încarcă fără erori, iar izolația capotei se deschide din link direct. site/ are 58,6 MB din 100. Fișierele Blender și USDZ V57 nu existau în mediul de lucru: studio.py fără randări și check_blender.py (35 de contacte noi, fiecare cu motiv) au trecut pe o scenă echivalentă făcută din atlasul V57, iar usd.py nu a fost rulat. tests/mobile.py nu a fost rulat; verifică numai V12.
+
+Toate cotele sunt estimate, iar aproape jumătate din poziții au numai planșa, fără fotografie. Traversa bordului și armătura barei din față sunt adaptate la piesele vecine și diferă de fotografii (docs/V58.md). Fără test pe mașină sau pe iPhone. Dotările neconfirmate de proprietar nu au fost adăugate.
 
 ## V57 • traversa din spate, bancheta și stemele • 26 decembrie 2026
 
