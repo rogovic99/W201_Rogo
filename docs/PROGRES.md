@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • pasajele roților din față și suporturile arcurilor • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • bază V58. ID-uri schimbate: 67, 72, 558, 559, 563, 564. Scoase: 1098 și 1167, care arătau aceleași piese a doua oară. Fără ID-uri noi; numerele libere continuă de la 1501. Din punctul 57 al listei din docs/GRESELI.md rămân 787, 791, 1104 și 1108; punctul 58 este închis. Sursele sunt în docs/V59.md și docs/Surse.csv. Cod în src/v59. Inventar local Geometrie_V59.csv.
+
+Au trecut src/v59/check.py (1.326 de poziții, 8.860.850 de triunghiuri, 1.320 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar căptușeala și suportul arcului se deschid din link direct. site/ are 59,5 MB din 100. Fișierele Blender și USDZ V58 nu existau în mediul de lucru: studio.py, cu cele șase randări, și check_blender.py (patru contacte noi, fiecare cu motiv) au trecut pe o scenă echivalentă făcută din atlasul V58, iar usd.py nu a fost rulat. tests/mobile.py nu a fost rulat; verifică numai V12.
+
+Toate cotele sunt estimate din fotografii; diferențele față de ele sunt în docs/V59.md. Fără test pe mașină sau pe iPhone. Ce a rămas din lista pentru V59 este la sfârșitul documentului versiunii.
+
 ## V58 • piesele vechi, refăcute • 27 decembrie 2026
 
 Claude • claude/exciting-cerf-kagfew • bază V57. Numai ID-uri vechi, 59 schimbate: 22, 43, 82, 84, 85, 212–214, 274, 276, 278–282, 285, 350, 419, 547, 550, 551, 553, 554, 560, 561, 565, 566, 718, 723, 728, 733, 738, 973, 989, 990, 993–995, 998, 1018, 1030, 1109, 1120, 1122–1125, 1127, 1129–1132, 1174, 1176–1180, 1221. Din punctul 57 al listei din docs/GRESELI.md rămân 67, 559, 563, 564, 787, 791, 1104 și 1108; din punctul 58 rămâne 67–1474. Sursele sunt în docs/V58.md și docs/Surse.csv. Cod în src/v58. Inventar local Geometrie_V58.csv.
