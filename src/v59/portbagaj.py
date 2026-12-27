@@ -194,8 +194,12 @@ def carpet(edge=0., n=60):
     return c.offset(-edge-14, JoinType.Round, 2, 48).offset(14, JoinType.Round, 2, 48)
 
 
+# Marginea platformei de tablă din stânga (1114), ondulată în dreptul cricului; capacul 14 stă pe ea cu 8 mm.
+EDGE = [(1530, 303), (1600, 304), (1640, 312), (1680, 328), (1720, 346), (1760, 355), (1810, 357), (1860, 350), (1910, 340), (1950, 335), (2100, 334)]
+
+
 def floor_cover():
-    """Capacul 14 are nervuri în raze și un disc la mijloc (38787, A 201 693 16 33); aici ține toată lățimea covorului, ca în versiunile vechi."""
+    """Capacul 14 are nervuri în raze și un disc la mijloc (38787, A 201 693 16 33); acoperă numai locașul roții și cricul. Covorul ține toată lățimea."""
     cx, cz = 1786., -125.
 
     def relief(u, v):
@@ -203,10 +207,13 @@ def floor_cover():
         t = np.degrees(np.arctan2(v-cz, u-cx))
         s = np.abs((t+10) % 20-10)*np.radians(1)*q            # distanța până la cea mai apropiată rază, la fiecare 20°
         far = sm(150, 165, q)*(1-sm(np.minimum(560, 220+0*q+np.abs(v-cz)*.9), np.minimum(590, 250+np.abs(v-cz)*.9), q))
+        far = far*(1-sm(-16, -6, v-line(u, EDGE)))*sm(-498, -488, v)   # nervurile se opresc înainte de tabla pe care stă capacul
         near = sm(30, 40, q)*(1-sm(96, 106, q))
         t2 = np.abs((t+18) % 36-18)*np.radians(1)*q
         return 503-7*(1-sm(4, 9, s))*far-7*(1-sm(4, 9, t2))*near-7*sm(112, 118, q)*(1-sm(126, 132, q))
-    shell_ = level(sheet(carpet(3), relief, 2.2, 5, .06))
+    x = np.linspace(1560, 2110, 60)
+    left = poly([(1560, -600), *((q, line(q, EDGE)+8) for q in x), (2110, -600)])
+    shell_ = level(sheet(carpet(3) ^ left, relief, 2.2, 5, .06))
     c = carpet(2)
     felt = level(c.extrude(8.4).translate([0, 0, 506.6]))
     ring = carpet(.2)-carpet(6)
@@ -217,8 +224,7 @@ def floor_cover():
 def parts():
     a, b = lining()
     a = a+union(clips())
-    jack = rbox((1660, 290, -573), (2060, 420, -540), 1, 1)  # dreapta: marginea podelei stă lângă banda 508 a cricului
-    return {550: {PP: [a]}, 551: {PP: [b]}, 552: {PP: [mirror(a)-jack]}, 553: {PP: [mirror(b)-jack]}}
+    return {550: {PP: [a]}, 551: {PP: [b]}, 552: {PP: [mirror(a)]}, 553: {PP: [mirror(b)]}}
 
 
 def patch(atlas):

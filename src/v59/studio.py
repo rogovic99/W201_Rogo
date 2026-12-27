@@ -197,5 +197,12 @@ shot('473   Portbagajul, fără capac', (549, 550, 551, 552, 553, 555, 556, 97, 
 shot('474   Colțul din stânga spate', (549, 550, 551, 555, 97, 98, 1093, 1114, 275), (-.12, .8, -1), 'Portbagaj_colt.png', 1200, (550,))
 shot('475   Lampa în capacul portbagajului', (324, 99, 554, 279, 1223), (-.55, -.8, .1), 'Lampa_capac.png', 1000, (554, 99))
 shot('476   Lampa portbagajului, din spate', (554, 279), (1, .1, -.4), 'Lampa_spate.png', 1000, (554,))
+FLOOR = (1114, 507, 508, 509, 510, 511)
+shot('477   Podeaua portbagajului, fără roată', (*FLOOR, 550, 551, 552, 553), (.55, 1, 0), 'Podea_portbagaj.png', 1000, (507, 550, 552))
+shot('478   Podeaua, cu roata de rezervă', (*FLOOR, 1013, 1014, 1015, 550, 551, 552, 553), (.55, 1, 0), 'Podea_roata.png', 1000, (507, 550, 552))
+shot('479   Platforma din stânga', (1114, 507, 508, 550, 551), (.1, .9, -.6), 'Podea_platforma.png', 1100, (550, 551))
+shot('480   Cricul', (507, 508), (.3, 1, -.3), 'Cric.png', 1000)
+shot('481   Triunghiul pe capacul portbagajului', (324, 512, 513, 554, 99, 103, 1421, 1422), (.15, -1, 0), 'Triunghi_capac.png', 1000)
+shot('482   Clema triunghiului', (513, 512), (.35, -1, -.2), 'Triunghi_clema.png', 1000, (513,))
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)

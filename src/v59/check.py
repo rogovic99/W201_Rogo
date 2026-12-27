@@ -202,9 +202,11 @@ TOUCH += [(1176, 1181), (1181, 429), (1181, 430), (429, 430), (1176, 1178), (117
 CLEAR += [(1176, 363, .8), (1176, 449, 2.), (1176, 451, .5), (1176, 270, 3.), (1181, 270, 1.5), (1181, 449, 2.), (1181, 433, 2.), (1181, 929, 4.), (1181, 80, 2.), (1176, 429, 5.),
           (1176, 1221, 5.), (449, 923, 1.), (449, 930, 2.), (270, 203, .5), (1181, 916, 5.)]
 # Portbagajul: căptușeala, covorul și lampa din capac.
-TOUCH += [(550, 551), (552, 553), (554, 324), (554, 279), (279, 275)]
+TOUCH += [(550, 551), (552, 553), (554, 324), (513, 324), (513, 512), (508, 507), (508, 1114), (554, 279), (279, 275)]
 CLEAR += [(549, 550, 1.), (549, 552, 1.), (550, 275, 1.), (550, 281, 1.), (550, 1186, 1.), (550, 1432, .5), (552, 1431, .5), (550, 1114, 1.), (552, 1114, 1.), (551, 1093, 3.), (553, 1093, 0.),
-          (550, 79, 3.), (552, 80, 3.), (552, 508, .5), (550, 97, 2.), (549, 1013, 15.), (549, 510, .5), (279, 97, .3), (279, 98, 2.), (279, 324, .3), (279, 99, .5), (279, 103, 2.), (554, 99, 5.)]
+          (550, 79, 3.), (552, 80, 3.), (550, 97, 2.), (549, 1013, 15.), (279, 97, .3), (279, 98, 2.), (279, 324, .3), (279, 99, .5), (279, 103, 2.), (554, 99, 5.),
+          (549, 1114, .3), (549, 507, 5.), (549, 510, 5.), (549, 1013, 15.), (507, 1013, 3.), (507, 1114, .5), (509, 1114, .3), (509, 507, 2.), (510, 1013, .5), (510, 1114, .3), (511, 1013, 5.),
+          (511, 1114, .1), (1114, 550, .5), (1114, 552, .5), (1114, 1130, .5), (1114, 1132, .5), (1114, 1109, .3), (512, 324, .3), (512, 1422, 20.), (512, 554, 15.), (512, 555, 20.)]
 gaps = {t[:2]: gap(*t[:2]) for t in TOUCH+CLEAR}
 wrong = [('nu se ating', p, gaps[p]) for p in TOUCH if gaps[p] >= 2.6]+[('se ating', (i, j), low, gaps[i, j]) for i, j, low in CLEAR if gaps[i, j] < low]
 assert not wrong, wrong
@@ -258,14 +260,19 @@ import portbagaj
 a, b = portbagaj.lining()
 assert len(a.decompose()) == len(b.decompose()) == 1
 for i, j in ((550, 552), (551, 553)):
-    p, q = points(new, i), points(new, j)*[1, 1, -1]
-    for k, m in ((p, q), (q, p)):                            # în afara marginii tăiate în dreapta, lângă cricul 508
-        m = m[(m[:, 2] > 574) | (m[:, 1] > 421) | (m[:, 0] < 1659)]
-        assert cKDTree(k).query(m)[0].max() < .5, i
+    assert apart(new, i, j) < .5, (i, apart(new, i, j))
 p, q = points(new, 550), points(new, 551)
 d = cKDTree(p).query(q)[0]
 assert (d < .5).sum() > 20, (d < .5).sum()
 lo, hi = box(554)
 assert lo[2] > 295 and hi[2] < 390 and lo[0] > 2080 and lo[1] > 820, (lo, hi)
 assert points(new, 549)[:, 2].max() < 551
-print('OK • căptușeala portbagajului, lampa în capac')
+# Podeaua: platforma la nivelul capacului, cricul între ea și roată, triunghiul în stânga broaștei.
+q = points(new, 1114)
+q = q[(q[:, 0] > 1650) & (q[:, 0] < 2050) & (q[:, 2] > 400) & (q[:, 2] < 470)]
+assert 496 < q[:, 1].max() < 506, q[:, 1].max()
+lo, hi = box(507)
+assert lo[2] > 20 and hi[2] < 330 and np.ptp([lo[0], hi[0]]) > 500, (lo, hi)
+lo, hi = box(512)
+assert abs((lo[2]+hi[2])/2-115) < 1 and 417 < hi[2]-lo[2] < 423 and lo[1] > 890, (lo, hi)
+print('OK • căptușeala portbagajului, podeaua, sculele, lampa în capac')
