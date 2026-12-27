@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • traversa bordului și prinderea coloanei • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a treia parte din V59. ID-uri schimbate: 270, 363, 429, 430, 449, 451, 1176–1182. Fără ID-uri noi. Punctul 61 din docs/GRESELI.md este închis; punctul 65, căptușeala portbagajului, este nou și deschis. Modul: bord.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.327.524 de triunghiuri, 1.263 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar suportul coloanei se deschide din link direct. site/ are 61,5 MB din 100. studio.py, cu cele șaptesprezece randări, și check_blender.py (opt contacte noi, fiecare cu motiv) au trecut pe scena echivalentă făcută din atlasul V58; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Traversa, șaua, suportul și contrafișa au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii. Suportul coloanei nu are fotografie montat, iar tijele 26 au numai planșa. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
 ## V59 • tunelul, toba, armătura barei, claxoanele și radiatorul • 27 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a doua parte din V59, peste cea de mai jos. ID-uri schimbate: 20–27, 68, 73, 407, 415, 426, 427, 486, 488, 660, 663, 664, 667, 771–773, 973, 974, 1041–1043, 1101, 1120–1125, 1141, 1142, 1146, 1147, 1170, 1173, 1191, 1236, 1464. Fără ID-uri noi. Punctele 55, 56, 59 și 60 din docs/GRESELI.md sunt închise. Module: tunel.py, toba.py și fata.py din src/v59. Sursele sunt în docs/V59.md.

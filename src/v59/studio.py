@@ -184,5 +184,11 @@ shot('462   Armătura barei din față, dinspre motor', (1120, 1122, 1123, 1124,
 shot('463   Claxoanele pe montant', FRONT, (-.8, .35, -.45), 'Claxoane.png', 1100, (426, 1173))
 shot('464   Clemele radiatorului', (971, 973, 974, 1170, 1101, 94), (-.35, 1, 0), 'Radiator_cleme.png', 800, (971,))
 shot('465   Partea din față, fără bară', FRONT, (-.8, .35, .45), 'Fata_structura.png', 1000, (1120, 1170))
+HOLD = (1176, 1181, 1182, 429, 430, 431, 433)
+shot('466   Traversa bordului', (1176, 1177, 1178, 1179, 1180), (1, .35, .1), 'Traversa_bord.png', 700)
+shot('467   Prinderea coloanei pe traversă', HOLD, (.6, .6, .5), 'Coloana_prindere.png', 1200, (1181,))
+shot('468   Suportul coloanei, dinspre volan', (1181,), (.75, -.35, .1), 'Suport_coloana.png', 1300)
+shot('469   Prinderea coloanei, din stânga', HOLD, (-.35, .3, .9), 'Coloana_stanga.png', 1200, (1181,))
+shot('470   Traversa cu vecinii ei', (*HOLD, 1177, 1178, 1179, 1180, 270, 363, 449, 450, 451), (.8, .5, .1), 'Traversa_vecini.png', 800, (1176,))
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)

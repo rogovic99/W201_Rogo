@@ -11,6 +11,7 @@ CUP = 'Cupă presată cu două aripi sudate pe lonjeron și bridă pentru furtun
 LOWER = 'Coborât odată cu tunelul, după înălțimea spinării din fotografii'+EST
 SHAFT = 'Lagărul din mijloc și crucea coboară cu circa 26 mm; capetele rămân prinse de cutie și de diferențial'+EST
 SILENCER = 'Urcat în cupola podelei, cu toba centrală'+EST
+BEAM = 'Urcat cu 18 mm, odată cu capetele traversei'+EST
 RADIATOR = 'cleme de arc, ca pe un 190 D din 1986'
 LONG = 'Placa din capăt, în dreptul talpei barei, ridicată până la prezonul de sus'+EST
 
@@ -31,6 +32,13 @@ TEXT = {
     973: 'Bucșe jos și patru '+RADIATOR+', în locul tampoanelor ovale'+EST,
     974: 'Cordon întrerupt la cleme'+EST, 1101: 'Patru fante pentru clemele radiatorului'+EST, 1170: 'Fante pentru cleme; plăcuța este mutată între fantă și șurub'+EST,
     68: LONG, 73: LONG,
+    1176: 'Lăsătura de la coloană de circa 36 mm, capetele cu 18 mm mai sus, șa îngustă cu două urechi la 72 mm'+EST,
+    1177: BEAM, 1178: BEAM, 1179: BEAM, 1180: BEAM,
+    1181: 'Suport ambutisat, contrafișă din aluminiu în Y și două tije, cu șuruburile lor, în locul plăcii provizorii'+EST,
+    1182: 'Capătul de sus stă pe spatele țevii'+EST,
+    429: 'Găurile flanșei de jos cu 16 mm deasupra axului, în dreptul prezoanelor suportului'+EST, 430: 'Piulițele flanșei urcate odată cu găurile'+EST,
+    363: 'Buza de jos a gurii din mijloc urcă peste traversă'+EST, 449: 'Ocolește prin față suportul coloanei'+EST, 451: 'Partea de jos turtită cu câțiva milimetri peste traversă'+EST,
+    270: 'Trunchiul trece peste traversă și peste prinderile coloanei; traseul este estimat',
 }
 
 

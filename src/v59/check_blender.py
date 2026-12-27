@@ -89,7 +89,8 @@ def contacts(tris):
 STUD = 'prezonul piuliței trece prin tablă'
 CLAMP = 'piulița-clemă și șurubul prind marginea pragului'
 PLATE = 'placa din capătul lonjeronului este sudată de rama farului'
-NEW = {(559, 70): STUD, (564, 65): STUD, (559, 1099): CLAMP, (564, 1099): CLAMP, (68, 1171): PLATE, (73, 1171): PLATE}
+COLUMN = 'suportul 20 și tijele 26 stau pe flanșa și pe urechile mantalei, sub aceleași piulițe'
+NEW = {(559, 70): STUD, (564, 65): STUD, (559, 1099): CLAMP, (564, 1099): CLAMP, (68, 1171): PLATE, (73, 1171): PLATE, (429, 1181): COLUMN, (430, 1181): COLUMN}
 old = {frozenset(p) for p in contacts(before)}
 bad = {p: h for p, h in contacts(after).items() if frozenset(p) not in old and frozenset(p) not in {frozenset(q) for q in NEW}}
 assert not bad, '\n'.join(f'{i} {rows[i][2][:40]} – {j} {rows[j][2][:40]}: {h}' for (i, j), h in bad.items())

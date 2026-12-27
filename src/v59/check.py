@@ -197,6 +197,10 @@ TOUCH += [(1146, 1147), (1146, 1236), (1120, 1121), (1120, 1122), (1120, 1124), 
           (973, 971), (973, 974)]
 CLEAR += [(26, 1191, 4.), (21, 1191, 3.), (27, 1191, 8.), (1146, 1191, 5.), (1146, 667, 2.), (1236, 667, 1.), (426, 710, 4.), (426, 1120, 1.5), (426, 971, 8.), (1120, 971, 20.),
           (1120, 149, 1.), (1120, 150, 1.), (973, 95, 1.), (427, 150, 3.)]
+# Traversa bordului: ce se prinde și ce îi face loc.
+TOUCH += [(1176, 1181), (1181, 429), (1181, 430), (429, 430), (1176, 1178), (1176, 1179), (1176, 1182)]
+CLEAR += [(1176, 363, .8), (1176, 449, 2.), (1176, 451, .5), (1176, 270, 3.), (1181, 270, 1.5), (1181, 449, 2.), (1181, 433, 2.), (1181, 929, 4.), (1181, 80, 2.), (1176, 429, 5.),
+          (1176, 1221, 5.), (449, 923, 1.), (449, 930, 2.), (270, 203, .5), (1181, 916, 5.)]
 gaps = {t[:2]: gap(*t[:2]) for t in TOUCH+CLEAR}
 wrong = [('nu se ating', p, gaps[p]) for p in TOUCH if gaps[p] >= 2.6]+[('se ating', (i, j), low, gaps[i, j]) for i, j, low in CLEAR if gaps[i, j] < low]
 assert not wrong, wrong
@@ -235,3 +239,12 @@ q = points(new, 1120)
 assert 112 < np.ptp(q[abs(q[:, 0]-q[:, 0].min()) < 5][:, 1]) < 122 and apart(new, 1122, 1124) < .2 and apart(new, 1123, 1125) < .2
 assert points(new, 426)[:, 2].max() < -40 and len(new.parts(426)) == 2
 print('OK • tunel, cardan, armătură, claxoane')
+
+# 8. Traversa: lăsătura de la coloană, în mijlocul a două urechi egale; suportul 20 este concentric cu mantaua.
+import bord
+y = lambda z: bord.on(z)[0][1]
+assert 33 < y(470)-y(350) < 41, (y(470), y(350))
+assert abs(np.mean([e[2] for e in bord.EARS])-bord.ZS) < .01 and abs(bord.EARS[0][2]-bord.EARS[1][2]-72) < .01
+reach = np.linalg.norm(bord.APEX-np.mean(bord.EARS, axis=0))
+assert 140 < reach < 185, reach
+print('OK • traversa bordului, contrafișe')

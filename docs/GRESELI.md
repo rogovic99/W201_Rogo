@@ -122,7 +122,7 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | --- | --- | --- | --- | --- |
 | 59 | 1120, 426 | Armătura barei din față are 68 mm înălțime, față de vreo 112 mm pe piesa reală; claxonul și învelișul îi ocupă locul | 42976 | **reparat în V59**; claxoanele stăteau și în alt loc decât pe mașină |
 | 60 | 971, 973, 1170 | Știfturile de sus ale radiatorului sunt cu circa 50 mm alături de tampoanele de pe traversă | planșa 50/015, seturile The MB Market | **reparat în V59**; pe un 190 D 2.5 din 1986 radiatorul nu are știfturi, ci patru cleme de arc |
-| 61 | 1176, 363, 449–451, 429 | Traversa bordului este coborâtă și îndreptată față de piesa reală, ca să treacă de carcasa încălzirii, conducte și coloană | 53956, 10489 | deschis |
+| 61 | 1176, 363, 449–451, 429 | Traversa bordului este coborâtă și îndreptată față de piesa reală, ca să treacă de carcasa încălzirii, conducte și coloană | 53956, 10489 | **reparat în V59**; placa 1181 dintre traversă și coloană era tot o improvizație și are acum piesele din planșă |
 
 ## Găsite în V59
 
@@ -131,6 +131,7 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 62 | 1098, 1167 | Arătau a doua oară căptușeala (558, 563) și suportul arcului (67, 72) | codurile EPC 88/015:41 și 62/030:44 | **scoase în V59** |
 | 63 | 65, 70, 558, 563 | Deschiderea pentru amortizor din pasajul de tablă urcă prea aproape de căptușeală, iar urechea a treia a ei stă cu circa 50 mm mai în față decât pe piesa reală | 54218 | deschis |
 | 64 | 1197 | Cablul de masă al unității ABS iese prin tabla pasajului din stânga, spre roată | comparația din V59 | deschis; căptușeala îl ocolește |
+| 65 | 550–554 | Căptușeala portbagajului este din plăci și cutii separate, iar pe mașină pasajul roții, peretele și capacul stopului sunt turnate împreună; lampa 554 nu se vede în fotografii pe peretele lateral | fotografiile portbagajului unui 190 D 2.5 din 1986 (The MB Market) | deschis |
 
 ## Nesigure
 
