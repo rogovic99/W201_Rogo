@@ -8,7 +8,30 @@ LINER = 'O singură căptușeală, de la spoiler la prag, cu nervuri, urechi, bu
 FIX = 'Garnitură pe marginea din afară, șase piulițe de plastic, șurub și piuliță-clemă'+EST
 CUP = 'Cupă presată cu două aripi sudate pe lonjeron și bridă pentru furtun și cabluri; include fosta poziție 1167'+EST
 
-TEXT = {558: LINER, 563: LINER, 559: FIX, 564: FIX, 67: CUP, 72: CUP}
+LOWER = 'Coborât odată cu tunelul, după înălțimea spinării din fotografii'+EST
+SHAFT = 'Lagărul din mijloc și crucea coboară cu circa 26 mm; capetele rămân prinse de cutie și de diferențial'+EST
+SILENCER = 'Urcat în cupola podelei, cu toba centrală'+EST
+RADIATOR = 'cleme de arc, ca pe un 190 D din 1986'
+LONG = 'Placa din capăt, în dreptul talpei barei, ridicată până la prezonul de sus'+EST
+
+TEXT = {
+    558: LINER, 563: LINER, 559: FIX, 564: FIX, 67: CUP, 72: CUP,
+    1191: 'Spinarea coborâtă la 390-420 mm în față, cu platformă lată de circa 120 mm'+EST,
+    **{i: SHAFT for i in (20, 21, 22, 23, 24, 25, 27)}, 26: 'Suportul lagărului coboară cu tunelul'+EST,
+    **{i: LOWER for i in (407, 415, 486, 488, 660, 663, 664, 771, 772, 773, 1041, 1042, 1043, 1464)},
+    1146: 'Toba urcată cu 76 mm în cupola podelei, cu cochilia de jos mai adâncă și țevile lângă îmbinare'+EST,
+    **{i: SILENCER for i in (1141, 1142, 1147, 1236)}, 667: 'Cablul din dreapta trece peste țeava urcată'+EST,
+    1120: 'Profil U de circa 114 mm, sub buza de sus a barei, cu o nervură între suporți și capete închise'+EST,
+    1121: 'Urcat cu 62 mm, odată cu armătura'+EST,
+    1122: 'Suport în Z cu talpa pe capătul lonjeronului'+EST, 1124: 'Suport în Z cu talpa pe capătul lonjeronului'+EST,
+    1123: 'Șuruburi pe aripile traversei și piulițe în spatele lonjeronului'+EST, 1125: 'Șuruburi pe aripile traversei și piulițe în spatele lonjeronului'+EST,
+    426: 'Două claxoane unul sub altul, în dreapta montantului din mijloc, pe același șurub'+EST,
+    427: 'Cablul claxoanelor ajunge de la farul stânga la montant; traseul este estimat',
+    1173: 'Montant plin, cu plăcuța claxoanelor numai spre dreapta'+EST,
+    973: 'Bucșe jos și patru '+RADIATOR+', în locul tampoanelor ovale'+EST,
+    974: 'Cordon întrerupt la cleme'+EST, 1101: 'Patru fante pentru clemele radiatorului'+EST, 1170: 'Fante pentru cleme; plăcuța este mutată între fantă și șurub'+EST,
+    68: LONG, 73: LONG,
+}
 
 
 def update(atlas):

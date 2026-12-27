@@ -8,9 +8,17 @@ from compact import compact
 
 CMP = 'classicmercedesparts.co.uk'
 EVO = '190 E 2.5-16 Evolution I (The MB Market)'
+MB87 = '190 E din 1987 fără interior (The MB Market)'
+D86 = '190 D din 1986 (The MB Market)'
 GROUPS = [
     ('Căptușelile pasajelor față', (558, 559, 563, 564), f'EPC 88/015; {CMP} 54218, 54217 și 14716; {EVO}'),
     ('Suporturile arcurilor față', (67, 72), f'EPC 62/030; TrabHan 22371, rpm-depot ART-000456; {EVO}'),
+    ('Tunelul din față', (407, 415, 486, 488, 660, 663, 664, 771, 772, 773, 1041, 1042, 1043, 1191, 1464), f'EPC 61/015; {MB87}'),
+    ('Cardanul', (20, 21, 22, 23, 24, 25, 26, 27), f'EPC 41/015; {MB87}; urmează tunelul'),
+    ('Toba centrală', (667, 1141, 1142, 1146, 1147, 1236), f'EPC 49/015; {EVO}'),
+    ('Armătura barei din față', (68, 73, 1120, 1121, 1122, 1123, 1124, 1125), f'EPC 88/030; {CMP} 42976'),
+    ('Claxoanele', (426, 427, 1173), f'EPC 54/090 și 62/060; {D86}'),
+    ('Prinderea radiatorului', (973, 974, 1101, 1170), f'EPC 50/015; {D86}'),
 ]
 
 

@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • tunelul, toba, armătura barei, claxoanele și radiatorul • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a doua parte din V59, peste cea de mai jos. ID-uri schimbate: 20–27, 68, 73, 407, 415, 426, 427, 486, 488, 660, 663, 664, 667, 771–773, 973, 974, 1041–1043, 1101, 1120–1125, 1141, 1142, 1146, 1147, 1170, 1173, 1191, 1236, 1464. Fără ID-uri noi. Punctele 55, 56, 59 și 60 din docs/GRESELI.md sunt închise. Module: tunel.py, toba.py și fata.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.320.863 de triunghiuri, 1.276 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar claxoanele și clemele radiatorului se deschid din link direct. site/ are 60 MB din 100. studio.py, cu cele douăsprezece randări, și check_blender.py (șase contacte noi, fiecare cu motiv) au trecut pe scena echivalentă făcută din atlasul V58, fiindcă fișierele Blender și USDZ V58 nu existau în mediul de lucru; usd.py nu a fost rulat. Armătura și clemele au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
 ## V59 • pasajele roților din față și suporturile arcurilor • 27 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • bază V58. ID-uri schimbate: 67, 72, 558, 559, 563, 564. Scoase: 1098 și 1167, care arătau aceleași piese a doua oară. Fără ID-uri noi; numerele libere continuă de la 1501. Din punctul 57 al listei din docs/GRESELI.md rămân 787, 791, 1104 și 1108; punctul 58 este închis. Sursele sunt în docs/V59.md și docs/Surse.csv. Cod în src/v59. Inventar local Geometrie_V59.csv.

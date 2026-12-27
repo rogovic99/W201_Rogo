@@ -111,8 +111,8 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
 | 54 | 322, 324, 874 | Jumătatea de jos a stelei de pe capac era vopsită albastru și ținea de panoul spate, împreună cu tabla capacului | 33628, 190 D 2.5 din 1986 | **reparat în V57** |
-| 55 | 1191, 27 | În față (X sub 200), tunelul stă cu circa 50–70 mm prea sus, iar cardanul trece aproape de el | 190 E din 1987 cu interiorul scos | deschis; cardanul și consola trebuie coborâte împreună |
-| 56 | 1146 | Toba centrală lasă prea mult loc sub cupola podelei | 190 E din 1987 cu interiorul scos | deschis |
+| 55 | 1191, 27 | În față (X sub 200), tunelul stă cu circa 50–70 mm prea sus, iar cardanul trece aproape de el | 190 E din 1987 cu interiorul scos | **reparat în V59**, cu ±15 mm; diferența măsurată a fost de 25–50 mm |
+| 56 | 1146 | Toba centrală lasă prea mult loc sub cupola podelei | 190 E din 1987 cu interiorul scos | **reparat în V59**, după un 190 E Evolution I văzut de dedesubt |
 | 57 | 787, 791, 1104, 1108 | Poziții cu forma neschimbată de la V12 sau mai devreme, simplificate. Din lista de 59, 50 au fost refăcute în V58, iar arcul 42 a rămas așa fiindcă forma lui este bună | comparația din V57 | parțial reparat; 67, 72, 558, 559, 563 și 564 au fost **refăcute în V59**, iar pentru cele patru rămase lipsesc fotografii |
 | 58 | 718–1468, 213–1478, 67–1474 | Piese care se întrepătrundeau, din V56: izolația capotei cu scurgerea din stânga, panoul lateral al bordului cu izolația stâlpului A și suportul arcului stânga cu dopul lonjeronului | comparația tuturor nodurilor | primele două **reparate în V58**, 67–1474 **reparat în V59** |
 
@@ -120,8 +120,8 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
-| 59 | 1120, 426 | Armătura barei din față are 68 mm înălțime, față de vreo 112 mm pe piesa reală; claxonul și învelișul îi ocupă locul | 42976 | deschis |
-| 60 | 971, 973, 1170 | Știfturile de sus ale radiatorului sunt cu circa 50 mm alături de tampoanele de pe traversă | planșa 50/015, seturile The MB Market | deschis |
+| 59 | 1120, 426 | Armătura barei din față are 68 mm înălțime, față de vreo 112 mm pe piesa reală; claxonul și învelișul îi ocupă locul | 42976 | **reparat în V59**; claxoanele stăteau și în alt loc decât pe mașină |
+| 60 | 971, 973, 1170 | Știfturile de sus ale radiatorului sunt cu circa 50 mm alături de tampoanele de pe traversă | planșa 50/015, seturile The MB Market | **reparat în V59**; pe un 190 D 2.5 din 1986 radiatorul nu are știfturi, ci patru cleme de arc |
 | 61 | 1176, 363, 449–451, 429 | Traversa bordului este coborâtă și îndreptată față de piesa reală, ca să treacă de carcasa încălzirii, conducte și coloană | 53956, 10489 | deschis |
 
 ## Găsite în V59

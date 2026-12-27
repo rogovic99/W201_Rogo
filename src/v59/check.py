@@ -113,7 +113,7 @@ def odd(atlas, p):
 
 
 # Ce era închis rămâne închis, iar piesele noi sunt închise. Excepție fac fețele tăiate acum și marginile de tablă mutate între noduri.
-CUT = set()
+CUT = {68, 73}                                               # gaura prezonului de jos al barei, în fața lonjeronului
 opened = {}
 for i in sorted(changed-CUT):
     n = sum(odd(new, p) for p in new.parts(i))
@@ -192,6 +192,11 @@ CLEAR = [t for t in CLEAR if not set(t[:2]) & set(GONE)]
 TOUCH += [(563, 564), (558, 559), (564, 65), (559, 70), (564, 1099), (559, 1099), (67, 68), (72, 73), (67, 43), (72, 33)]
 CLEAR += [(563, 14, 12.), (558, 13, 12.), (563, 77, 1.), (558, 76, 1.), (564, 77, .3), (559, 76, .3), (563, 150, .5), (558, 150, .5), (563, 1197, .5), (563, 474, 2.),
           (558, 1204, 1.), (67, 1474, 2.), (72, 1474, 2.), (67, 44, 2.), (72, 34, 2.), (67, 1055, .5), (67, 473, 2.), (67, 42, .5), (72, 32, .5)]
+# Tunelul, cardanul și toba; apoi bara, claxoanele și radiatorul.
+TOUCH += [(1146, 1147), (1146, 1236), (1120, 1121), (1120, 1122), (1120, 1124), (1122, 68), (1124, 73), (1123, 68), (1125, 73), (426, 1173), (426, 427),
+          (973, 971), (973, 974)]
+CLEAR += [(26, 1191, 4.), (21, 1191, 3.), (27, 1191, 8.), (1146, 1191, 5.), (1146, 667, 2.), (1236, 667, 1.), (426, 710, 4.), (426, 1120, 1.5), (426, 971, 8.), (1120, 971, 20.),
+          (1120, 149, 1.), (1120, 150, 1.), (973, 95, 1.), (427, 150, 3.)]
 gaps = {t[:2]: gap(*t[:2]) for t in TOUCH+CLEAR}
 wrong = [('nu se ating', p, gaps[p]) for p in TOUCH if gaps[p] >= 2.6]+[('se ating', (i, j), low, gaps[i, j]) for i, j, low in CLEAR if gaps[i, j] < low]
 assert not wrong, wrong
@@ -212,3 +217,21 @@ for i, side in ((67, 1), (72, -1)):
     r = np.hypot(q[:, 0]+1505, q[:, 2]*side-440)
     assert abs((q[:, 2]*side).max()-513) < 1 and ((r > 71) & (r < 73.2)).sum() > 200, (i, (q[:, 2]*side).max())
 print('OK • căptușeli continue, cupe pe axa arcului')
+
+# 6. Spinarea tunelului stă la înălțimea din fotografii, iar cardanul se termină unde se termina.
+def ridge(x):
+    q = points(new, 1191)
+    q = q[(abs(q[:, 0]-x) < 30) & (abs(q[:, 2]) < 40)]
+    return q[:, 1].max()
+
+
+for x, y in ((-200, 412), (0, 402), (150, 397)):
+    assert abs(ridge(x)-y) < 9, (x, ridge(x))
+a, b = (np.vstack([points(q, i) for i in (20, 21, 22, 23, 24, 25, 27)]) for q in (new, old))
+for f in (np.argmin, np.argmax):
+    assert np.linalg.norm(a[f(a[:, 0])]-b[f(b[:, 0])]) < 1.5
+# 7. Armătura barei: 114 mm înălțime, suporții în dreptul lonjeroanelor, stânga ca dreapta. Claxoanele stau numai în dreapta.
+q = points(new, 1120)
+assert 112 < np.ptp(q[abs(q[:, 0]-q[:, 0].min()) < 5][:, 1]) < 122 and apart(new, 1122, 1124) < .2 and apart(new, 1123, 1125) < .2
+assert points(new, 426)[:, 2].max() < -40 and len(new.parts(426)) == 2
+print('OK • tunel, cardan, armătură, claxoane')

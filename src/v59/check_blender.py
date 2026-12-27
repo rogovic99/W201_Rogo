@@ -88,7 +88,8 @@ def contacts(tris):
 # Contacte noi, cu motivul lor. Restul perechilor trebuie să existe și în V58.
 STUD = 'prezonul piuliței trece prin tablă'
 CLAMP = 'piulița-clemă și șurubul prind marginea pragului'
-NEW = {(559, 70): STUD, (564, 65): STUD, (559, 1099): CLAMP, (564, 1099): CLAMP}
+PLATE = 'placa din capătul lonjeronului este sudată de rama farului'
+NEW = {(559, 70): STUD, (564, 65): STUD, (559, 1099): CLAMP, (564, 1099): CLAMP, (68, 1171): PLATE, (73, 1171): PLATE}
 old = {frozenset(p) for p in contacts(before)}
 bad = {p: h for p, h in contacts(after).items() if frozenset(p) not in old and frozenset(p) not in {frozenset(q) for q in NEW}}
 assert not bad, '\n'.join(f'{i} {rows[i][2][:40]} – {j} {rows[j][2][:40]}: {h}' for (i, j), h in bad.items())

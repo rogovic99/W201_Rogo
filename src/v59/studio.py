@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V58 cu piesele V59 și adaugă scenele de control 454–459.
+"""Actualizează scena Blender V58 cu piesele V59 și adaugă scenele de control 454–465.
 
 blender -b src/v58/generated/W201_V58.blend --disable-autoexec --python-exit-code 1 -P src/v59/studio.py [-- --fara-randari]
 """
@@ -176,5 +176,13 @@ shot('456   Pasajul roții din stânga', WHEELHOUSE, (-.15, -.25, 1), 'Pasaj_sta
 shot('457   Căptușeala din dreapta', (558, 559), (-.6, -.35, -.5), 'Carenaj_dreapta.png', 1200)
 shot('458   Suportul arcului', (67,), (0, .75, -.7), 'Suport_arc.png', 1200)
 shot('459   Suportul arcului montat', (67, 68, 42, 43, 1474), (.3, .35, .8), 'Suport_arc_montat.png', 1200, (67,))
+UNDER = (1191, 20, 21, 22, 23, 24, 25, 26, 27, 1146, 1147, 1142, 1141, 1236, 663, 664, 667)
+FRONT = (1120, 1122, 1123, 1124, 1125, 1173, 426, 427, 68, 73, 971, 973, 974, 1170, 1171, 1101)
+shot('460   Tunelul, cu ce stă pe el', (1191, 771, 773, 1464, 486, 488, 660, 1041, 1042, 1043), (-.7, .6, .5), 'Tunel.png', 1000)
+shot('461   Cardanul și toba centrală, de dedesubt', UNDER, (-.4, -.8, .4), 'Cardan_toba.png', 900)
+shot('462   Armătura barei din față, dinspre motor', (1120, 1122, 1123, 1124, 1125, 149, 150), (1, .35, .1), 'Bara_fata.png', 800)
+shot('463   Claxoanele pe montant', FRONT, (-.8, .35, -.45), 'Claxoane.png', 1100, (426, 1173))
+shot('464   Clemele radiatorului', (971, 973, 974, 1170, 1101, 94), (-.35, 1, 0), 'Radiator_cleme.png', 800, (971,))
+shot('465   Partea din față, fără bară', FRONT, (-.8, .35, .45), 'Fata_structura.png', 1000, (1120, 1170))
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)

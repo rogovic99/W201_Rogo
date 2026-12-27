@@ -4,7 +4,7 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [Atlas interactiv V59](https://w201-atlas.vercel.app) · [Descrierea V59](docs/V59.md) · [Codul V59](src/v59) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
 
-**V59** este versiunea curentă și include 1.326 de poziții, 204 ansambluri și 8.860.850 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
+**V59** este versiunea curentă și include 1.326 de poziții, 204 ansambluri și 9.320.863 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
 
 De la V17 încoace, depozitul păstrează codul, nu și fișierele generate. Acestea se reconstruiesc local în `src/vN/generated`, exclus din Git ([comenzile](#colaborare)). Ultima versiune cu fișiere gata făcute în depozit este V16: [atlas](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [inventar](releases/v16/Geometrie_V16.csv). Descarcă-le înainte de a le deschide. Pe iPhone, USDZ se deschide din Fișiere.
 
@@ -93,7 +93,7 @@ Randări din livrările V13, V14 și V16:
 
 [V58 · Piesele vechi, refăcute](docs/V58.md) reface 59 de poziții rămase ca blocuri simple: izolația capotei, traversa bordului, coșurile scaunelor, armăturile barelor, flanșa rezervorului, priza de diagnoză, lampa portbagajului, conectoare și prinderi.
 
-[V59 · Pasajele roților din față și suporturile arcurilor](docs/V59.md) pune câte o căptușeală întreagă în fiecare pasaj, cu garnitura și piulițele ei, reface suportul arcului și scoate două poziții care arătau aceleași piese a doua oară.
+[V59 · Pasajele roților, tunelul, toba și partea din față](docs/V59.md) pune câte o căptușeală întreagă în fiecare pasaj, cu garnitura și piulițele ei, reface suportul arcului și scoate două poziții care arătau aceleași piese a doua oară. Coboară tunelul cu cardanul, urcă toba centrală și armătura barei din față, mută claxoanele lângă montantul din mijloc și prinde radiatorul cu cleme.
 
 ## Linkuri directe și motorul în mișcare
 
