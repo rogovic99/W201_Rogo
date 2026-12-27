@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V58 • piesele vechi, refăcute • 27 decembrie 2026
+
+Claude • claude/exciting-cerf-kagfew • bază V57. Numai ID-uri vechi, 59 schimbate: 22, 43, 82, 84, 85, 212–214, 274, 276, 278–282, 285, 350, 419, 547, 550, 551, 553, 554, 560, 561, 565, 566, 718, 723, 728, 733, 738, 973, 989, 990, 993–995, 998, 1018, 1030, 1109, 1120, 1122–1125, 1127, 1129–1132, 1174, 1176–1180, 1221. Din punctul 57 al listei din docs/GRESELI.md rămân 67, 559, 563, 564, 787, 791, 1104 și 1108; din punctul 58 rămâne 67–1474. Sursele sunt în docs/V58.md și docs/Surse.csv. Cod în src/v58. Inventar local Geometrie_V58.csv.
+
+Au trecut src/v58/check.py (1.328 de poziții, 8.681.122 de triunghiuri, 1.269 de noduri identice cu V57), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V58 se încarcă fără erori, iar izolația capotei se deschide din link direct. site/ are 58,6 MB din 100. Fișierele Blender și USDZ V57 nu existau în mediul de lucru: studio.py fără randări și check_blender.py (35 de contacte noi, fiecare cu motiv) au trecut pe o scenă echivalentă făcută din atlasul V57, iar usd.py nu a fost rulat. tests/mobile.py nu a fost rulat; verifică numai V12.
+
+Toate cotele sunt estimate, iar aproape jumătate din poziții au numai planșa, fără fotografie. Traversa bordului și armătura barei din față sunt adaptate la piesele vecine și diferă de fotografii (docs/V58.md). Fără test pe mașină sau pe iPhone. Dotările neconfirmate de proprietar nu au fost adăugate.
+
 ## V57 • traversa din spate, bancheta și stemele • 26 decembrie 2026
 
 Claude • claude/v57-traversa-piese-vechi • bază V56. Numai ID-uri vechi, 58 schimbate: 12, 23–26, 78, 131–134, 322, 324, 410, 418, 420, 421, 424, 663, 665–667, 709, 714, 771–773, 775, 777, 783, 785, 852–854, 856–858, 874, 958, 960, 961, 1003, 1004, 1103, 1185–1188, 1191, 1200, 1201, 1413, 1414, 1424–1426, 1464, 1472, 1481. Punctul 52 din docs/GRESELI.md este reparat. Proprietarul a cerut separat atenție la medalionul mic de pe grilă: are acum email albastru, text, lauri și mărgele, după piesa demontată A 201 880 00 88. Din cele 105 poziții neschimbate de la V12 sau mai devreme, 15 au fost refăcute, 31 lăsate așa și 59 rămân de refăcut (punctul 57). Sursele sunt în docs/V57.md și docs/Surse.csv. Cod în src/v57. Inventar local Geometrie_V57.csv.
