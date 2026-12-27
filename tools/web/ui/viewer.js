@@ -1,9 +1,10 @@
 // Singura legătură dintre interfață și codul 3D (window.__w201, vezi tools/ui.py).
 import { useSyncExternalStore } from 'react';
 import { clamp, decode, encode, numbers, slugs } from './link.js';
-import { mechanism, motor, onTick, play, setAngle, setup, setView, turnOn, visible } from './motion.js';
+import { mechanism, motor, onTick, play, setAngle, setup, setView, speed, turnOn, visible } from './motion.js';
 import { CYCLE, STROKES, stroke } from './motor.js';
-import { IDLE, sound, toggle } from './sound.js';
+import { IDLE } from './revs.js';
+import { sound, toggle } from './sound.js';
 
 const W = window.W201;
 export const $ = id => document.getElementById(id);
@@ -41,7 +42,7 @@ function read() {
     section: s.on, axis: s.axis, cut: s.t, flip: s.flip, cutAt: s.on && Math.round(s.s * 1000),
     fov: Math.round(cam.fov), light: w.lights.mode, studio: w.studio.on, quality: w.gfx.quality, photo: w.gfx.pt.on, samples: w.gfx.pt.max,
     paint: $('paint').value, notice,
-    motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, idle: motor.rpm === IDLE, sound: sound.on, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
+    motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, target: motor.target, fast: motor.target >= IDLE, sound: sound.on, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
   };
 }
 function emit() {
@@ -377,7 +378,7 @@ const mod = q => ((q % CYCLE) + CYCLE) % CYCLE;
 export { STROKES };
 export const canRun = () => motor.ready;
 export const canHear = sound.can;
-let slow = motor.rpm;
+let slow = motor.target;
 /** Arată mecanismul, transparent sau în mașină, și pune camera pe el. */
 export const run = {
   start: (view = 'mecanism') => own(() => {
@@ -392,8 +393,9 @@ export const run = {
   stop: () => own(() => { undoAuto(); turnOn(false); }),
   view: v => own(() => { const from = snap(); show(v); glide(from); }),
   play: v => own(() => play(v)),
-  speed: v => own(() => { motor.rpm = v; }),
-  idle: v => own(() => { if (v) { slow = motor.rpm; motor.rpm = IDLE; play(true); } else motor.rpm = slow; }),
+  speed: v => own(() => speed(v)),
+  /** O turație aleasă din butoane; 0 readuce mișcarea lentă, la viteza de dinainte. */
+  gear: v => own(() => { if (motor.target < IDLE) slow = motor.target; speed(v || slow); if (v) play(true); }),
   sound: v => own(() => { toggle(v); if (v) play(true); }),
   angle: v => own(() => { play(false); setAngle(v * Math.PI / 180); }),
 };

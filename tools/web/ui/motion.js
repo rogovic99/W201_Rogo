@@ -3,13 +3,14 @@ import {
   BORES, body, CAM, CAMSHAFT, CASES, CHAINS, chainShift, CLIPS, clipLift, COMPANIONS, CRANK, CYCLE, LATER, lift, LOBES, moved, PUMP, REST,
   RIGID, SPRINGS, springShare, UP, upright,
 } from './motor.js';
-import { hum, IDLE, knock, quiet } from './sound.js';
+import { IDLE, spin } from './revs.js';
+import { hum, knock, quiet } from './sound.js';
 
 const ENGINE = 'Motor OM602.911';
 const mm = 1000, rad = Math.PI / 180;
 let w, ui, parts, engine = -1, rigid = [], shown = new Set(), cases = new Set(), soft = null, faded = [];
 
-export const motor = { ready: false, on: false, playing: false, view: 'mecanism', rpm: 30, q: REST };
+export const motor = { ready: false, on: false, playing: false, view: 'mecanism', rpm: 30, target: 30, q: REST }; // `rpm` se duce treptat spre `target`
 
 /** Găsește piesele. Rămâne indisponibil dacă modelul nu are motorul înclinat din V45 sau dacă lipsește o piesă. */
 export function setup(w201) {
@@ -245,8 +246,11 @@ function step(now) {
   const dt = Math.min(.1, (now - last) / 1000);
   last = now;
   const fire = Math.floor(motor.q / FIRE);
-  motor.q += dt * motor.rpm * 6 * rad; // fără întoarcere la zero, ca fuliile curelei să nu sară
-  if (motor.rpm === IDLE) hum(motor.q / CYCLE % 1);
+  motor.rpm = spin(motor.rpm, motor.target, dt);
+  // peste ralanti, imaginea accelerează mai puțin decât sunetul: la turația adevărată, pistoanele ar părea că stau sau că merg invers
+  const seen = Math.min(motor.rpm, IDLE + (motor.rpm - IDLE) * .12);
+  motor.q += dt * seen * 6 * rad; // fără întoarcere la zero, ca fuliile curelei să nu sară
+  if (motor.rpm >= IDLE) hum(motor.q / CYCLE % 1, motor.rpm);
   else {
     quiet();
     const next = Math.floor(motor.q / FIRE);
@@ -260,6 +264,12 @@ export function play(on) {
   if (on === motor.playing || on && !motor.on) return;
   motor.playing = on;
   if (on) { last = performance.now(); requestAnimationFrame(step); } else quiet();
+}
+/** Alege turația. De la ralanti în sus, motorul se turează treptat; mișcarea lentă începe pe loc. */
+export function speed(rpm) {
+  motor.target = rpm;
+  if (!motor.playing || rpm < IDLE) motor.rpm = rpm;
+  else motor.rpm = Math.max(IDLE, motor.rpm);
 }
 /** Mută motorul la unghiul `q`, 0…720°, în ciclul curent. */
 export function setAngle(q) { motor.q = Math.floor(motor.q / CYCLE) * CYCLE + q; pose(); }

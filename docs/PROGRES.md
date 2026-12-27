@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## Viewer • sunetul motorului la mai multe turații • 27 decembrie 2026
+
+Claude • claude/admiring-thompson-ayajao • bază V57, fără ID-uri rezervate și fără modificări de geometrie. Proprietarul a cerut și alte turații în afară de ralanti și a acceptat să nu fie versiune nouă. Panoul Motor în mișcare are acum butoanele Lent, Ralanti, 1.500, 2.800 și 4.600, iar cursorul alege orice turație între 750 și 4.600. Motorul se turează treptat, iar sunetul îl urmează. Cod în tools/web/ui (revs.js nou, sound.js, motion.js, viewer.js, Toolbar.jsx, style.css) și tests/motor.mjs.
+
+Nu există o înregistrare a motorului la aceste turații, iar originalul ralantiului nu este în depozit. revs.js face în pagină șase bucle, din bătăile din ralanti.wav puse mai des, cu timbrul păstrat; ralantiul rămâne neschimbat. Puterea maximă la 4.600 rot/min și zona cuplului maxim (2.600–3.100 din martie 1989, 2.800 înainte) sunt din [arhiva Mercedes-Benz](https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/190-D-25.xhtml?oid=5517), citită prin rezultatul căutării. Turația la care taie regulatorul nu a fost găsită pentru OM602, deci cursorul se oprește la 4.600. Ritmul de turare, creșterea volumului și cât de mult se leagă bătăile sunt estimate. Peste ralanti, imaginea accelerează de circa opt ori mai puțin decât sunetul, altfel pistoanele ar părea că stau sau că merg invers.
+
+Au trecut tests/motor.mjs, tests/ui.py pe V16–V57, tests/publish.py, tests/current.py, src/v57/check.py și tools/publish.py local. În Chromium, pe pagina V57, la 1280 × 800 și 390 × 844, am înregistrat ieșirea audio: 31,2, 62,5, 116,7 și 191,7 aprinderi pe secundă la 750, 1.500, 2.800 și 4.600 rot/min, fără goluri, iar la pauză liniște. Desenarea 3D a fost oprită în timpul acestor probe, deci mișcarea la turații mari nu a fost privită. Autorul nu poate asculta: timbrul rămâne de judecat de proprietar. Fără test pe iPhone.
+
 ## V57 • traversa din spate, bancheta și stemele • 26 decembrie 2026
 
 Claude • claude/v57-traversa-piese-vechi • bază V56. Numai ID-uri vechi, 58 schimbate: 12, 23–26, 78, 131–134, 322, 324, 410, 418, 420, 421, 424, 663, 665–667, 709, 714, 771–773, 775, 777, 783, 785, 852–854, 856–858, 874, 958, 960, 961, 1003, 1004, 1103, 1185–1188, 1191, 1200, 1201, 1413, 1414, 1424–1426, 1464, 1472, 1481. Punctul 52 din docs/GRESELI.md este reparat. Proprietarul a cerut separat atenție la medalionul mic de pe grilă: are acum email albastru, text, lauri și mărgele, după piesa demontată A 201 880 00 88. Din cele 105 poziții neschimbate de la V12 sau mai devreme, 15 au fost refăcute, 31 lăsate așa și 59 rămân de refăcut (punctul 57). Sursele sunt în docs/V57.md și docs/Surse.csv. Cod în src/v57. Inventar local Geometrie_V57.csv.
