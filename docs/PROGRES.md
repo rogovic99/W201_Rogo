@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • cureaua, întinzătorul și lumina farurilor • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a noua parte din V59. ID-uri schimbate: 801, 808, 809, 967, 1343 și 1344. Fără ID-uri noi. Modul: curea.py din src/v59. Sursele sunt în docs/V59.md. Cureaua nu mai trece cu ambele fețe peste fulia pompei de apă. La punctul 46 din docs/GRESELI.md am exclus sticla și plasticul; cauza cea mai probabilă este lumina studioului. Piesele 619, 635 și 637 nu s-au schimbat. Proprietarul nu are fotografii de sub mașină, deci punctele 6 și 70 rămân neconfirmate.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.511.022 de triunghiuri, 1.217 noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina se încarcă fără erori, iar motorul se deschide din link direct, cu cureaua și rola văzute din față. site/ are 62,5 MB din 100. studio.py a salvat scena echivalentă, făcută din atlasul V58, și a randat numai scenele noi 494–497; randările mai vechi nu au fost refăcute. check_blender.py (cincisprezece contacte noi, fiecare cu motiv) a trecut pe aceeași scenă; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Întinzătorul a fost pus lângă desenul P13-2075 și lângă fotografiile brațului. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cureaua este cu 96 mm mai scurtă decât cea de catalog, iar brațul mai subțire decât cel real. Ambele țin de locul fuliilor și al capacului, estimate în V45.
+
 ## V59 • levierele și barele direcției, fundul băii de ulei • 28 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a opta parte din V59. ID-uri schimbate: 170–172, 174–183, 385, 794 și 1406. Fără ID-uri noi. Punctele 2 și 3 din docs/GRESELI.md sunt închise; punctul 6 rămâne deschis, cu 18 mm în loc de 25; punctul 70 este nou. Module: parghii.py și baie.py din src/v59. Sursele sunt în docs/V59.md.

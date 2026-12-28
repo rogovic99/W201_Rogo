@@ -66,6 +66,10 @@ TEXT = {
     554: 'Mutată în decupajul capacului, lângă tamponul din stânga; becul stă între cele două contacte'+EST,
     279: 'Trece pe brațul balamalei, prin ovalul tablei interioare, până la limba lămpii; traseul este estimat',
     324: 'Trei ovale în tabla interioară, lângă tampoane'+EST,
+    808: 'Trece pe sub fulia pompei de apă, apoi cu spatele peste rolă, ca în manual; cu 96 mm mai scurtă decât cea de catalog, fiindcă locul fuliilor este estimat',
+    809: 'Braț turnat cu rolă de 80 × 25 mm cu 16 spițe, articulație și furcă, după manual; mai subțire decât cel real',
+    1343: 'Prins în furca brațului, cu tija jos'+EST, 1344: 'Cârlige lungi, manșon și pârghia lui de tensionare'+EST,
+    801: 'Scaunul brațului întinzător mutat la noua articulație'+EST, 967: 'Un cap de șurub mai scund, sub brațul întinzător'+EST,
 }
 
 

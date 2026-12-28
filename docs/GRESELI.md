@@ -87,7 +87,7 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 43 | 499, 441, 500 | Panoul avea comutator de recirculare, pe care mașina proprietarului nu îl are | proprietarul | **reparat în V54**; 499 a fost scos |
 | 44 | 619, 635 | În modul Fotorealist, farurile păreau acoperite cu folie întunecată | captura proprietarului | **reparat în vizualizator** (tools/ui.py), 26 decembrie 2026 |
 | 45 | 619, 635 | În modul Fotorealist, striațiile sticlei aproape că nu se văd, iar farul pare mai limpede decât cel real | 53875, 190 E Evolution I | **reparat în V55** |
-| 46 | 619, 635, 637 | În Fotorealist, fundalul din jurul reflectoarelor este mai închis decât pe mașina fotografiată; cauza nu este stabilită | 190 E Evolution I, 10506 | deschis |
+| 46 | 619, 635, 637 | În Fotorealist, fundalul din jurul reflectoarelor este mai închis decât pe mașina fotografiată; cauza nu este stabilită | 190 E Evolution I, 10506, 53875 | cauza cea mai probabilă, după probele din V59: lumina studioului ajunge greu în carcasă; culoarea plasticului și sticla sunt excluse. Piesele nu s-au schimbat |
 
 ## Găsite în V56
 
@@ -146,5 +146,5 @@ Nu sunt neapărat greșite, dar nu au o măsurătoare sau o a doua sursă.
 - Lungimea de 510 mm a cutiei are o singură sursă.
 - Lățimea tunelului, raportul punții și grosimea de 22 mm a barei stabilizatoare nu sunt confirmate.
 - Camele din nodul 1272 au în model unghiuri întâmplătoare și nu ating tacheții (V13). Atlasul le rotește la fazele estimate numai cât merge motorul; în Blender și în USDZ au rămas ca înainte.
-- Traseul curelei din V45 trece de două ori peste fulia pompei de apă, o dată cu fiecare față. O fulie nu se poate roti în ambele sensuri, deci traseul trebuie recitit din desenul 13.10-342/6.
+- Cureaua urmează din V59 traseul din manual, dar pe fuliile din model are 1.934 mm, față de 2.030 mm în catalog. Cel mai probabil servopompa stă prea aproape de axa motorului.
 - Traseele ascunse ale conductelor și cablurilor sunt presupuse.

@@ -213,6 +213,9 @@ TOUCH += [(385, 171), (385, 176), (170, 171), (170, 182), (182, 183), (183, 1166
 CLEAR += [(170, 794, 20.), (170, 613, 3.), (170, 1164, 3.), (170, 515, 3.), (182, 794, 3.), (182, 613, 3.), (182, 515, 3.), (385, 613, .5), (385, 794, 3.), (174, 68, .5), (178, 73, .5)]
 TOUCH += [(658, 820), (658, 653), (64, 65), (69, 70), (64, 68), (69, 73), (69, 1006)]
 CLEAR += [(658, 1138, 1.), (658, 1139, 1.), (658, 284, .5), (658, 968, 20.), (658, 810, 20.), (658, 824, 20.), (64, 1192, 5.), (64, 563, .5), (69, 558, .5)]
+# Cureaua și întinzătorul.
+TOUCH += [(808, 809), (809, 801), (809, 1343), (809, 1344), (1343, 801)]
+CLEAR += [(808, 801, 2.), (808, 967, 1.5), (808, 1343, 2.), (808, 1344, 1.5), (809, 967, .2), (1344, 967, .2), (1343, 1344, .3), (801, 1207, .3)]
 gaps = {t[:2]: gap(*t[:2]) for t in TOUCH+CLEAR}
 wrong = [('nu se ating', p, gaps[p]) for p in TOUCH if gaps[p] >= 2.6]+[('se ating', (i, j), low, gaps[i, j]) for i, j, low in CLEAR if gaps[i, j] < low]
 assert not wrong, wrong
@@ -329,3 +332,18 @@ assert lo[2] > 20 and hi[2] < 330 and np.ptp([lo[0], hi[0]]) > 500, (lo, hi)
 lo, hi = box(512)
 assert abs((lo[2]+hi[2])/2-115) < 1 and 417 < hi[2]-lo[2] < 423 and lo[1] > 890, (lo, hi)
 print('OK • căptușeala portbagajului, podeaua, sculele, lampa în capac')
+
+# 10. Cureaua: fiecare fulie este atinsă cu o singură față, iar traseul nu se încrucișează.
+import curea
+sense = {}
+for name, way in curea.drive.ROUTE:
+    assert sense.setdefault(name, way) == way, name
+assert [n for n, w in sense.items() if w < 0] == ['idler']
+p = np.asarray(curea.drive.belt_path()[0], float)[:, :2]
+a, b = p, np.roll(p, -1, axis=0)
+turn = lambda o, q, r: (q[..., 0]-o[..., 0])*(r[..., 1]-o[..., 1])-(q[..., 1]-o[..., 1])*(r[..., 0]-o[..., 0])
+A, B, C, D = a[:, None], b[:, None], a[None], b[None]
+cross = (turn(A, B, C)*turn(A, B, D) < -1e-9) & (turn(C, D, A)*turn(C, D, B) < -1e-9)
+assert not cross.any(), np.argwhere(cross)[:3]
+assert abs(np.linalg.norm(curea.IDLER-curea.PIVOT)-49) < .5 and abs(np.linalg.norm(curea.FORK-curea.PIVOT)-61) < .01
+print('OK • cureaua și întinzătorul')

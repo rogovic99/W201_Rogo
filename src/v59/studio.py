@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V58 cu piesele V59 și adaugă scenele de control 454–465.
+"""Actualizează scena Blender V58 cu piesele V59 și adaugă scenele de control 454–497.
 
 blender -b src/v58/generated/W201_V58.blend --disable-autoexec --python-exit-code 1 -P src/v59/studio.py [-- --fara-randari]
 """
@@ -218,5 +218,10 @@ STEER = (170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 3
 shot('491   Levierele și barele direcției, de dedesubt', STEER, (-.12, -1, 0), 'Directie_jos.png', 700)
 shot('492   Direcția cu puntea față, de dedesubt', (*STEER, 1164, 1165, 1166, 153, 155, 156, 793, 794, 515, 613), (-.2, -1, 0), 'Directie_punte.png', 500, STEER)
 shot('493   Baia de ulei și bara centrală', (794, 1271, 1448, 1449, 170, 171), (-.25, -.35, 1), 'Baie_bara.png', 800, (794,))
+BELT = (808, 809, 1343, 1344, 801)
+shot('494   Cureaua și întinzătorul, din față', BELT, (-1, .02, 0), 'Curea_fata.png', 1000)
+shot('495   Întinzătorul, din față', (809, 1343, 1344), (-1, 0, 0), 'Intinzator_fata.png', 1200)
+shot('496   Întinzătorul, dintr-o parte', (809, 1343, 1344), (-.7, .35, .7), 'Intinzator.png', 1200)
+shot('497   Brațul și rola, din spate', (809,), (.8, .3, -.5), 'Intinzator_spate.png', 1200)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)
