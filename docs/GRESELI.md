@@ -11,11 +11,11 @@ După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două 
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
 | 1 | 68, 73 | Lonjeroanele din față stau cu 40–90 mm prea în exterior, iar fața de jos este cu circa 100 mm prea jos | V48 | **reparat în V49**; cotele rămân estimate |
-| 2 | 385–394, 168, 169 | Caseta de direcție stă prea în exterior, odată cu levierul ei | V48 | **reparat parțial în V49**: mutată cu 70 mm; ochii stau încă cu 22–36 mm mai în exterior decât în fotografie, din cauza electromotorului |
-| 3 | 170–183, 1405, 1406 | Bara centrală și amortizorul de direcție sunt prea lungi, fiindcă pârghiile stau cu 70–80 mm prea în exterior | V48 | **reparat parțial în V49**: bara centrală este mai scurtă cu 140 mm; ultimii 22–36 mm depind de punctul 2 |
+| 2 | 385–394, 168, 169 | Caseta de direcție stă prea în exterior, odată cu levierul ei | V48 | **reparat în V59**: caseta stătea bine după V49; greșit era levierul, care bătea spre exterior |
+| 3 | 170–183, 1405, 1406 | Bara centrală și amortizorul de direcție sunt prea lungi, fiindcă pârghiile stau cu 70–80 mm prea în exterior | V48 | **reparat în V59**, odată cu levierele; amortizorul este și mai subțire, ca în fotografie |
 | 4 | 1164–1166 | Urechile traversei și ale suporturilor din spate sunt lungite până la lonjeroanele greșite | V48 | **reparat în V49** |
 | 5 | 156 | Banda suportului barei stabilizatoare coboară pieziș; pe mașină este aproape verticală | V48 | **reparat în V49** |
-| 6 | 155 | Mijlocul barei stabilizatoare stă cu circa 40 mm prea în față, ca să ocolească baia de ulei | V48 | **reparat parțial în V49**: mutat cu 15 mm; rămân circa 25 mm, cât cere baia de ulei a dieselului |
+| 6 | 155 | Mijlocul barei stabilizatoare stă cu circa 40 mm prea în față, ca să ocolească baia de ulei | V48 | **reparat parțial în V49**; după măsurarea din V59 rămân 18 mm, care depind de punctul 70 |
 | 7 | 836–850 | Mânerele ușilor și locașurile lor stau cu 13–19 mm prea sus | V42 | **infirmat**: într-o fotografie laterală mânerele stau la ±8 mm de model, deci nu le-am mutat |
 
 ## Formă sau mărime greșită
@@ -136,6 +136,7 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 67 | 1421, 1422 | Notat greșit: piesa din stânga broaștei de pe capacele fotografiate este clema triunghiului (58/015:20), nu elementul de închidere. Partea elementului rămâne neconfirmată | 54186, 25230, 190 D 2.5 din 1986 | **retras**; caut o fotografie cu elementul montat |
 | 68 | 658 | Suporții filtrului de aer sunt două bare simple cu câte un tampon. Piesa 25376 (A 601 094 13 41, de pe un 190 D din 1991), citată în V45 drept suport de motor, are cod din grupa filtrului de aer și este probabil unul dintre ei | 25376 | **reparat în V59**, după 25283; montajul este dedus, iar locul lui 25376 rămâne neconfirmat |
 | 69 | 64, 65, 69, 70 | La îmbinarea celor două table ale pasajului, în dreptul x −1700, rămâne o fantă, iar pragul de la y 600 al tablei din față are margini rupte | randarea cablului 1197, la fel în V58 | **reparat în V59**; forma rămâne cea veche, estimată |
+| 70 | 794 | Partea din față a cuvei: treapta de peste bara stabilizatoare nu se potrivește cu desenul 01.10-315/5, unde partea joasă din față este mai adâncă | V59 | lipsește o fotografie laterală a băii 602.911 |
 
 ## Nesigure
 

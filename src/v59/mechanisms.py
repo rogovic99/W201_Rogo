@@ -21,7 +21,13 @@ SHELF = 'Raftul din dreptul amortizorului coborât cu 22 mm, ca urechea căptuș
 
 APRON = 'O singură foaie continuă, fără triunghiuri rupte și fără fantă la îmbinarea cu tabla din spate'+EST
 
+LINK = 'Mutată odată cu levierul: ochii barei centrale la 221 mm de axă, ai bieletelor la 255 mm'+EST
+
 TEXT = {
+    385: 'Levierul bate spre interior, ca în fotografia de dedesubt; caseta a rămas la locul ei'+EST, 172: 'Oglinda levierului casetei, cu ochii mai spre interior'+EST,
+    **dict.fromkeys((170, 171, 174, 175, 176, 177, 178, 179, 180, 181), LINK),
+    182: 'Tub de 24 mm și cilindru de 26 mm, la 42 mm de bara centrală; cilindrul se oprește înaintea ochiului'+EST, 183: 'Urechea vine cu amortizorul, talpa rămâne pe loc'+EST, 1406: 'Pe axa nouă a amortizorului'+EST,
+    794: 'Fundul din spatele cuvei urcă spre volantă, ca în desenele manualului; lasă loc barei de direcție la bracaj'+EST,
     64: APRON, 69: APRON,
     658: 'Două table presate sub galeria de admisie, cu câte două inele de cauciuc și patru piulițe; montajul este dedus'+EST,
     65: SHELF, 70: SHELF, 1197: 'Prins pe peretele dinspre motor, sub motorul pompei; nu mai trece prin tablă spre roată. Locul prinderii este estimat',

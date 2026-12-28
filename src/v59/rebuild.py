@@ -15,6 +15,8 @@ GROUPS = [
     ('Raftul pasajului față și masa unității ABS', (65, 70, 1197), f'Dedus din {CMP} 54218 și 54217; fără fotografie a tablei goale'),
     ('Pasajele roților, partea din față', (64, 69), 'Forma din V45, refăcută într-o singură foaie; fără fotografie a tablei goale'),
     ('Suporții filtrului de aer', (658,), f'{CMP} 25283 și 25388; ghid PeachParts pentru OM601; montaj dedus'),
+    ('Levierele și barele direcției', (170, 171, 172, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 385, 1406), f'EPC 46/030 și 46/120; {EVO}, fotografia de dedesubt cu camera reconstituită'),
+    ('Baia de ulei', (794,), 'Manualul de atelier OM602/603, lucrarea 01.10-315, paginile 4 și 5'),
     ('Căptușelile pasajelor față', (558, 559, 563, 564), f'EPC 88/015; {CMP} 54218, 54217 și 14716; {EVO}'),
     ('Suporturile arcurilor față', (67, 72), f'EPC 62/030; TrabHan 22371, rpm-depot ART-000456; {EVO}'),
     ('Tunelul din față', (407, 415, 486, 488, 660, 663, 664, 771, 772, 773, 1041, 1042, 1043, 1191, 1464), f'EPC 61/015; {MB87}'),

@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • levierele și barele direcției, fundul băii de ulei • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a opta parte din V59. ID-uri schimbate: 170–172, 174–183, 385, 794 și 1406. Fără ID-uri noi. Punctele 2 și 3 din docs/GRESELI.md sunt închise; punctul 6 rămâne deschis, cu 18 mm în loc de 25; punctul 70 este nou. Module: parghii.py și baie.py din src/v59. Sursele sunt în docs/V59.md.
+
+Camera fotografiei 04_1 a fost reconstituită din nou și arată că levierele erau greșite, nu locul casetei. Explicația veche, că electromotorul dieselului ocupă locul, nu se susține: manualul dă același loc pentru motoarele 102 și 602.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.505.552 de triunghiuri, 1.223 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina se încarcă fără erori, iar caseta se deschide din link direct. site/ are 62,4 MB din 100. studio.py a salvat scena echivalentă, făcută din atlasul V58, și a randat numai scenele noi 491–493; randările mai vechi în care apare baia nu au fost refăcute. check_blender.py a trecut pe aceeași scenă; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Modelul a fost suprapus peste fotografia 04_1. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
 ## V59 • suporții filtrului de aer și foaia din față a pasajelor • 28 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a șaptea parte din V59. ID-uri schimbate: 64, 69 și 658. Fără ID-uri noi. Punctele 68 și 69 din docs/GRESELI.md sunt închise. Module: suport_filtru.py și prag.py din src/v59. Sursele sunt în docs/V59.md.

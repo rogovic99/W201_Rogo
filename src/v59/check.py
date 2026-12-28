@@ -209,6 +209,8 @@ CLEAR += [(549, 550, 1.), (549, 552, 1.), (550, 275, 1.), (550, 281, 1.), (550, 
           (549, 1114, .3), (549, 507, 5.), (549, 510, 5.), (549, 1013, 15.), (507, 1013, 3.), (507, 1114, .5), (509, 1114, .3), (509, 507, 2.), (510, 1013, .5), (510, 1114, .3), (511, 1013, 5.),
           (511, 1114, .1), (1114, 550, .5), (1114, 552, .5), (1114, 1130, .5), (1114, 1132, .5), (1114, 1109, .3), (512, 324, .3), (512, 1422, 20.), (512, 554, 15.), (512, 555, 20.)]
 # Filtrul de aer pe galerie; foile din față ale pasajelor.
+TOUCH += [(385, 171), (385, 176), (170, 171), (170, 182), (182, 183), (183, 1166)]
+CLEAR += [(170, 794, 20.), (170, 613, 3.), (170, 1164, 3.), (170, 515, 3.), (182, 794, 3.), (182, 613, 3.), (182, 515, 3.), (385, 613, .5), (385, 794, 3.), (174, 68, .5), (178, 73, .5)]
 TOUCH += [(658, 820), (658, 653), (64, 65), (69, 70), (64, 68), (69, 73), (69, 1006)]
 CLEAR += [(658, 1138, 1.), (658, 1139, 1.), (658, 284, .5), (658, 968, 20.), (658, 810, 20.), (658, 824, 20.), (64, 1192, 5.), (64, 563, .5), (69, 558, .5)]
 gaps = {t[:2]: gap(*t[:2]) for t in TOUCH+CLEAR}
@@ -264,6 +266,20 @@ for front, back in ((64, 65), (69, 70)):
             p = c.all(x+.11, y+.17)
             assert len(p) == 2 and 1.4 < p[1]-p[0] < 2.6, (front, x, y, p)
 print('OK • pasajele din față, continue până la tabla din spate')
+
+# 5b. Levierele direcției bat spre interior, ca în fotografie, iar amortizorul încape între ochii lui.
+for i, half in ((170, 199.), (171, 238.)):                   # bara centrală se termină la 22 mm de ochi, articulația la 17
+    z = points(new, i)[:, 2]
+    assert abs(z.max()-half) < 1.5 and abs(z.min()+half) < 1.5, (i, z.min(), z.max())
+z = points(new, 182)[:, 2]
+assert abs(z.max()-177.5) < 1.5 and abs(z.min()+272.5) < 1.5, ('amortizorul de direcție', z.min(), z.max())
+for a, b in ((174, 178), (175, 179), (176, 180), (177, 181)):
+    p, q = points(new, a), points(new, b)*[1, 1, -1]
+    assert np.abs(p.min(0)-q.min(0)).max() < .1 and np.abs(p.max(0)-q.max(0)).max() < .1, ('bieletele', a, b)
+q, e = points(new, 794), points(old, 794)                    # baia: fundul din spate urcă, flanșa și cuva rămân
+low = lambda p, x: p[(abs(p[:, 0]-x) < 12) & (p[:, 1] < 330), 1].min()
+assert 13 < low(q, -1300)-low(e, -1300) < 18 and np.abs(q.min(0)-e.min(0)).max() < .1 and np.abs(q.max(0)-e.max(0)).max() < .1, 'baia'
+print('OK • levierele, barele și amortizorul direcției')
 
 # 6. Spinarea tunelului stă la înălțimea din fotografii, iar cardanul se termină unde se termina.
 def ridge(x):
