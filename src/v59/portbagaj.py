@@ -21,7 +21,7 @@ from traversa import prim
 croi = module('croi', 'v57')
 PP = 82
 D, E = A(0, .5, -.75**.5), A(0, .75**.5, .5)                 # spre ochi; în sus pe imagine
-T, STEP = 2.4, 2.5
+T, STEP, DRAFT = 2.4, 2., 2.6                              # DRAFT: panta maximă a pereților față de direcția de citire, ca să nu iasă muchii în fierăstrău
 sm = lambda a, b, x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a), 0, 1))
 line = lambda x, pts: np.interp(x, *zip(*pts))
 
@@ -60,11 +60,10 @@ def dome(x, y, z, grow=0.):
 
 
 def bulge(x, y, z):
-    """Cutia ambutisată de lângă buza din față, mai lată sus, cu fața spre interior și spate."""
-    n, t = A(.5, 0, -.75**.5), A(-.75**.5, 0, -.5)
-    dx, dz = x-1630, z-534
-    out, side, up = dx*n[0]+dz*n[2], dx*t[0]+dz*t[2], y-632
-    return cut(out-23+.1*up, np.abs(side)-31-.14*up+.6*out, np.abs(up)-48+.55*out, k=8)
+    """Cutia ambutisată de lângă buza din față: iese cel mai mult sus și se pierde jos, la nervură; peretele din spate se vede din portbagaj (36559)."""
+    face = 501+.3*(x-1592)
+    rear = .95*(x-1640-.1*(y-600))-.2*(z-face)
+    return cut(face-z, rear, y-694-.15*(z-face), k=8)
 
 
 def solid(x, y, z):
@@ -78,7 +77,7 @@ def solid(x, y, z):
     low = cut(face-z, y-(crease+9*sm(-4, 4, x-back)), k=4)
     knob = cut(np.abs(x-1941-.1*(y-440))-22, np.abs(y-441)-24, 622-z, k=9)
     floor = y-(308+21*sm(1804, 1842, x))
-    rear = cut(1970-.12*(z-556)-x, y-499, k=4)
+    rear = cut(1964-.12*(z-556)-x, y-499, 551-z, k=4)          # nu trece de marginea podelei 1114
     # Panoul din față (stânga: în fața antenei 1186), cu marginea în două trepte.
     edge = line(y, [(290, 1792), (490, 1764), (590, 1766), (830, 1868), (900, 1897)])
     front = join(cut(x-edge-.6*(z-655), 661-z), cut(x-edge+30-.6*(z-650), 640-z), k=3)
@@ -102,10 +101,24 @@ def height(u, v, level):
     return (lo+hi)/2
 
 
+def drafted(h, r=6):
+    """Pereții aproape paraleli cu direcția de citire primesc panta DRAFT, trasă spre caroserie, ca să nu intre în podea."""
+    g = np.pad(h, r, mode='edge')
+    down = h.copy()
+    n, m = h.shape
+    for i in range(-r, r+1):
+        for j in range(-r, r+1):
+            q = g[r+i:r+i+n, r+j:r+j+m]
+            down = np.minimum(down, q+DRAFT*STEP*np.hypot(i, j))
+    s = np.pad(down, 1, mode='edge')                  # treptele rămase din grilă
+    return (4*s[1:-1, 1:-1]+2*(s[:-2, 1:-1]+s[2:, 1:-1]+s[1:-1, :-2]+s[1:-1, 2:])+s[:-2, :-2]+s[:-2, 2:]+s[2:, :-2]+s[2:, 2:])/16
+
+
 def shell(x0, x1, v0, v1):
     n, m = round((x1-x0)/STEP), round((v1-v0)/STEP)
     u, v = np.meshgrid(np.linspace(x0, x1, n+1), np.linspace(v0, v1, m+1), indexing='ij')
     top, bottom = height(u, v, 0.), height(u, v, -T)
+    top, bottom = drafted(top), drafted(bottom)
     bottom = np.minimum(bottom, top-T)
     k = u.size
     p = np.vstack([np.c_[u.ravel(), v.ravel(), h.ravel()] for h in (bottom, top)])

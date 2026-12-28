@@ -70,11 +70,13 @@ def bracket():
     k = np.radians(97)
     o = np.array([X+(R-17)*np.cos(k), y+22, Z+(R-17)*np.sin(k)])
     lug = CrossSection.circle(17, 48)+CrossSection([(-15, -23), (15, -23), (16.4, -4), (-16.4, -4)])
-    star = CrossSection.circle(10.6, 48)
+    # gaura este rotundă; cele 12 colțuri intră numai în jumătate din grosime (22371, vederea 3)
+    hole = CrossSection.circle(12.1, 64)
+    star = hole
     for q in range(3):
-        w = CrossSection.square((18.6, 18.6), True).rotate(30*q)
-        star += w
-    s += plate(lug-star, t, o, (0, 0, 1), (0, 1, 0))
+        star += CrossSection.square((19.6, 19.6), True).rotate(30*q)
+    s += plate(lug-hole, t, o, (0, 0, 1), (0, 1, 0))
+    s -= plate(star, t, o-np.array([.55*t, 0, 0]), (0, 0, 1), (0, 1, 0))
     return s
 
 
