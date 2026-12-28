@@ -17,7 +17,12 @@ LONG = 'Placa din capăt, în dreptul talpei barei, ridicată până la prezonul
 BOOT = 'Pasajul roții, buzunarul și peretele turnate într-o singură piesă, continuată de colțul din spate'+EST
 CORNER = 'Colțul din spate al căptușelii: treapta, cutia mică și clapeta în D; stopul rămâne descoperit'+EST
 
+SHELF = 'Raftul din dreptul amortizorului coborât cu 22 mm, ca urechea căptușelii să aibă perete în spate'+EST
+
 TEXT = {
+    65: SHELF, 70: SHELF, 1197: 'Prins pe peretele dinspre motor, sub motorul pompei; nu mai trece prin tablă spre roată. Locul prinderii este estimat',
+    1116: 'Brațe turnate goale, cu talpă în patru șuruburi, inel cu pană și locaș frezat; cel din stânga nu are fotografie'+EST,
+    1117: 'Umbrelă ambutisată între braț și tampon, cu pereții în jos peste cauciuc'+EST,
     558: LINER, 563: LINER, 559: FIX, 564: FIX, 67: CUP, 72: CUP,
     1191: 'Spinarea coborâtă la 390-420 mm în față, cu platformă lată de circa 120 mm'+EST,
     **{i: SHAFT for i in (20, 21, 22, 23, 24, 25, 27)}, 26: 'Suportul lagărului coboară cu tunelul'+EST,

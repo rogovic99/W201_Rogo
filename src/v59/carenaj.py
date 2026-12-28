@@ -28,7 +28,7 @@ _t /= np.linalg.norm(_t, axis=1)[:, None]
 END = arc[-1]
 
 # urechile: poziția pe arc, cât urcă gaura față de bandă, jumătatea lățimii
-TABS = {'A': (418, 29, 40), 'B': (548, 32, 38), 'C': (648, 52, 36), 'D': (921, 24, 34), 'E': (1032, 15, 36)}
+TABS = {'A': (418, 29, 40), 'B': (548, 32, 38), 'C': (698, 52, 36), 'D': (921, 24, 34), 'E': (1032, 15, 36)}
 STEP, NECK = 163., 92.                                       # treapta de la spoiler și gâtul limbii
 POCKET = (782., 893.)
 SCREW = (1222., 784.)
@@ -76,7 +76,7 @@ class Side:
 
     def __init__(self, atlas, side):
         self.side = side
-        rays = Rays(atlas, (64, 65, 66, 1197) if side > 0 else (69, 70, 71), 2)      # 1197, cablul de masă, iese prin tablă în stânga
+        rays = Rays(atlas, (64, 65, 66) if side > 0 else (69, 70, 71), 2)
         s = np.arange(0, END, 8.)
         floor = np.where(s < 380, 595.4, 664.4)*(1-ease(728, 786, s))+594.6*ease(728, 786, s)
         low = np.array([np.asarray(floor)]*1)[0].copy()

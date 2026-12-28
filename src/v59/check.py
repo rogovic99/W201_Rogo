@@ -165,11 +165,12 @@ def apart(atlas, l, r):
 
 
 assert apart(new, 67, 72) < .2, apart(new, 67, 72)
-# Căptușelile diferă lângă locașul bateriei (sub 45 mm) și puțin la ieșirea cablului de masă 1197, care există numai în stânga; codul este altul pe fiecare parte.
+# Căptușelile diferă lângă locașul bateriei (sub 45 mm); codul este altul pe fiecare parte.
 a, b = (points(new, i) for i in (563, 558))
 b = b*[1, 1, -1]
 far = cKDTree(a).query(b)[0]
 battery = (b[:, 0] > -1300) & (b[:, 0] < -1120)
+print('căptușeli, abatere stânga–dreapta', far[~battery].max().round(2), far.max().round(2))
 assert far[~battery].max() < 13 and far.max() < 45, (far[~battery].max(), far.max())
 print('OK • materiale, suprafețe închise, stânga și dreapta')
 
@@ -189,8 +190,8 @@ for v in ('v48', 'v49', 'v50', 'v51'):
                     (TOUCH if target.id == 'TOUCH' else CLEAR).append(t)
 TOUCH = [t for t in TOUCH if not set(t[:2]) & set(GONE)]
 CLEAR = [t for t in CLEAR if not set(t[:2]) & set(GONE)]
-TOUCH += [(563, 564), (558, 559), (564, 65), (559, 70), (564, 1099), (559, 1099), (67, 68), (72, 73), (67, 43), (72, 33)]
-CLEAR += [(563, 14, 12.), (558, 13, 12.), (563, 77, 1.), (558, 76, 1.), (564, 77, .3), (559, 76, .3), (563, 150, .5), (558, 150, .5), (563, 1197, .5), (563, 474, 2.),
+TOUCH += [(1116, 793), (1116, 1117), (1197, 64), (1197, 1192), (563, 564), (558, 559), (564, 65), (559, 70), (564, 1099), (559, 1099), (67, 68), (72, 73), (67, 43), (72, 33)]
+CLEAR += [(1117, 290, 3.), (1117, 1164, 5.), (1116, 794, 1.), (1116, 1271, 1.), (1116, 385, 5.), (65, 46, 3.), (65, 47, 3.), (70, 36, 3.), (70, 37, 3.), (563, 14, 12.), (558, 13, 12.), (563, 77, 1.), (558, 76, 1.), (564, 77, .3), (559, 76, .3), (563, 150, .5), (558, 150, .5), (563, 1197, .5), (563, 474, 2.),
           (558, 1204, 1.), (67, 1474, 2.), (72, 1474, 2.), (67, 44, 2.), (72, 34, 2.), (67, 1055, .5), (67, 473, 2.), (67, 42, .5), (72, 32, .5)]
 # Tunelul, cardanul și toba; apoi bara, claxoanele și radiatorul.
 TOUCH += [(1146, 1147), (1146, 1236), (1120, 1121), (1120, 1122), (1120, 1124), (1122, 68), (1124, 73), (1123, 68), (1125, 73), (426, 1173), (426, 427),
@@ -227,6 +228,22 @@ for i, side in ((67, 1), (72, -1)):
     r = np.hypot(q[:, 0]+1505, q[:, 2]*side-440)
     assert abs((q[:, 2]*side).max()-513) < 1 and ((r > 71) & (r < 73.2)).sum() > 200, (i, (q[:, 2]*side).max())
 print('OK • căptușeli continue, cupe pe axa arcului')
+
+# Suporții motorului: talpa cu patru șuruburi pe bloc, tampoanele neschimbate, scutul sub braț. Urechea a treia are perete în spate.
+from raza import Rays
+l, r_ = (Rays(new, (i,), 2) for i in (65, 70))                # zona coborâtă, cu raze pe z; restul tablei diferă la locașul bateriei
+for x in range(-1490, -1295, 15):
+    for y in range(690, 780, 12):
+        p, q = l.all(x+.13, y+.17), -r_.all(x+.13, y+.17)[::-1]
+        assert len(p) == len(q) and np.allclose(p, q, atol=.05), (x, y, p, q)
+for i in (65, 70):
+    assert np.allclose(box(i)[0], np.r_[points(old, i).min(0)], atol=.01) and np.allclose(box(i)[1], points(old, i).max(0), atol=.01), i
+a, b = (np.vstack([q.data_of(p)[0] for p in q.parts(1116) if p['material'] == 14]) for q in (new, old))
+assert np.allclose(a.min(0), b.min(0), atol=.05) and np.allclose(a.max(0), b.max(0), atol=.05)
+q, c = points(new, 1117), points(new, 1116)
+assert q[:, 1].max() < 308 and q[:, 1].min() < 275 and np.ptp(q[:, 0]) > 105, (q.min(0), q.max(0))
+assert (c[:, 2] > 0).any() and c[:, 0].min() > -1566 and c[:, 0].max() < -1434, (c.min(0), c.max(0))
+print('OK • suporții motorului, scutul, raftul pasajului')
 
 # 6. Spinarea tunelului stă la înălțimea din fotografii, iar cardanul se termină unde se termina.
 def ridge(x):

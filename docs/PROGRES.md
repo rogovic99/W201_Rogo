@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • suporții motorului, raftul pasajului și masa ABS • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a șasea parte din V59. ID-uri schimbate: 65, 70, 1116, 1117, 1197, apoi 558, 559, 563 și 564, din aceeași versiune. Fără ID-uri noi. Punctele 8, 63 și 64 din docs/GRESELI.md sunt închise; punctele 68, suporții filtrului de aer, și 69, îmbinarea tablelor pasajului, sunt noi și deschise. Module: suport_motor.py și raft.py din src/v59. Sursele sunt în docs/V59.md. Corectură față de V45: 25376 nu este suportul motorului, ci o piesă din grupa filtrului de aer.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.469.832 de triunghiuri, 1.242 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar suporții, scutul și masa ABS se deschid din link direct. site/ are 62,4 MB din 100. studio.py, cu cele treizeci și patru de randări, și check_blender.py (treisprezece contacte noi, fiecare cu motiv) au trecut pe scena echivalentă făcută din atlasul V58; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Brațul din dreapta și scutul au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii. Brațul din stânga și locul prinderii masei ABS nu au fotografie. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
 ## V59 • podeaua portbagajului, cricul și triunghiul • 27 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a cincea parte din V59. ID-uri schimbate: 507–513, 549, 552, 553, 1114. Fără ID-uri noi. Punctul 66 din docs/GRESELI.md este închis. Punctul 67 este retras: piesa din stânga broaștei, luată drept element de închidere, este clema triunghiului 513. Modul: podea59.py din src/v59. Sursele sunt în docs/V59.md.

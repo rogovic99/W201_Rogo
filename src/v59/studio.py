@@ -148,8 +148,8 @@ def select(*ids):
 def find(i):
     """Obiectul unui nod, după numele din inventar."""
     row = rows[i][2]
-    first = min(k for k in rows if rows[k][2] == row)
-    found = [o for o in scene.objects if o.type == 'MESH' and (o.name == row or o.name.startswith(f'{row} · {i-first:02} '))]
+    order = sorted(k for k in rows if rows[k][2] == row).index(i)      # ID-urile unui ansamblu nu sunt mereu consecutive
+    found = [o for o in scene.objects if o.type == 'MESH' and (o.name == row or o.name.startswith(f'{row} · {order:02} '))]
     assert len(found) == 1, (i, row, [o.name for o in found])
     return found[0]
 
@@ -204,5 +204,11 @@ shot('479   Platforma din stânga', (1114, 507, 508, 550, 551), (.1, .9, -.6), '
 shot('480   Cricul', (507, 508), (.3, 1, -.3), 'Cric.png', 1000)
 shot('481   Triunghiul pe capacul portbagajului', (324, 512, 513, 554, 99, 103, 1421, 1422), (.15, -1, 0), 'Triunghi_capac.png', 1000)
 shot('482   Clema triunghiului', (513, 512), (.35, -1, -.2), 'Triunghi_clema.png', 1000, (513,))
+MOUNT = (1116, 1117)
+shot('483   Suporții motorului și scutul termic', MOUNT, (-.25, .35, -1), 'Suport_motor.png', 1000)
+shot('484   Suporții motorului, de dedesubt', MOUNT, (-.4, -.9, -.4), 'Suport_motor_jos.png', 1000)
+shot('485   Suportul din stânga, pe bloc', (*MOUNT, 793, 794, 1271, 613, 1164), (.4, .3, .8), 'Suport_motor_bloc.png', 1000, MOUNT)
+shot('486   Suportul din dreapta, pe bloc', (*MOUNT, 793, 794, 1271, 1164, 290), (-.3, .3, -.9), 'Suport_motor_dreapta.png', 1000, MOUNT)
+shot('487   Masa unității ABS', (1197, 1192, 64, 65), (-.3, .8, -.8), 'Masa_ABS.png', 1000, (1197,))
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)

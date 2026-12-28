@@ -22,7 +22,7 @@ După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două 
 
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
-| 8 | 1116 | Suportul motorului are forma veche și trece la circa 1 mm de electromotor | V48 | **reparat parțial în V49**: 10 mm până la electromotor; forma rămâne estimată, fiindcă nu există fotografie cu piesa dieselului |
+| 8 | 1116 | Suportul motorului are forma veche și trece la circa 1 mm de electromotor | V48 | **reparat în V59**, după brațul 601 223 30 04 (53447); cel din stânga nu are fotografie |
 | 9 | 651, 384 | Filtrul de motorină și rezervorul servodirecției sunt prea mici | V45 | **reparat în V49** |
 | 10 | 383, 1354 | Fulia pompei de servodirecție nu este destul de adâncă, iar gâtul pompei este prea scurt | V45 | **reparat în V49** |
 | 11 | 1134–1139 | Mecanismul accelerației este prea mic, iar placa lui stă pe tubul 4 | V45 | **reparat în V49** |
@@ -129,11 +129,13 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
 | 62 | 1098, 1167 | Arătau a doua oară căptușeala (558, 563) și suportul arcului (67, 72) | codurile EPC 88/015:41 și 62/030:44 | **scoase în V59** |
-| 63 | 65, 70, 558, 563 | Deschiderea pentru amortizor din pasajul de tablă urcă prea aproape de căptușeală, iar urechea a treia a ei stă cu circa 50 mm mai în față decât pe piesa reală | 54218 | deschis |
-| 64 | 1197 | Cablul de masă al unității ABS iese prin tabla pasajului din stânga, spre roată | comparația din V59 | deschis; căptușeala îl ocolește |
+| 63 | 65, 70, 558, 563 | Deschiderea pentru amortizor din pasajul de tablă urcă prea aproape de căptușeală, iar urechea a treia a ei stă cu circa 50 mm mai în față decât pe piesa reală | 54218 | **reparat în V59**; coborârea raftului cu 22 mm este dedusă din locul urechii |
+| 64 | 1197 | Cablul de masă al unității ABS iese prin tabla pasajului din stânga, spre roată | comparația din V59 | **reparat în V59**; locul prinderii este estimat |
 | 65 | 550–554 | Căptușeala portbagajului este din plăci și cutii separate, iar pe mașină pasajul roții, peretele și capacul stopului sunt turnate împreună; lampa 554 nu se vede în fotografii pe peretele lateral | 36559, 33752, 53832, 25243, 54186 și fotografiile unui 190 D 2.5 din 1986 | **reparat în V59**; lampa stă în capac |
 | 66 | 507–513, 549, 1114 | Capacul roții de rezervă stă cu circa 12 cm peste platforma de tablă și ține toată lățimea; pe mașină acoperă numai locașul roții, aproape la nivelul platformei | fotografiile unui 190 D 2.5 din 1986; 38787 | **reparat în V59**; platforma era prea joasă, iar cricul și triunghiul stăteau în alt loc |
 | 67 | 1421, 1422 | Notat greșit: piesa din stânga broaștei de pe capacele fotografiate este clema triunghiului (58/015:20), nu elementul de închidere. Partea elementului rămâne neconfirmată | 54186, 25230, 190 D 2.5 din 1986 | **retras**; caut o fotografie cu elementul montat |
+| 68 | 658 | Suporții filtrului de aer sunt două bare simple cu câte un tampon. Piesa 25376 (A 601 094 13 41, de pe un 190 D din 1991), citată în V45 drept suport de motor, are cod din grupa filtrului de aer și este probabil unul dintre ei | 25376 | deschis; locul ei pe motor nu este confirmat |
+| 69 | 64, 65, 69, 70 | La îmbinarea celor două table ale pasajului, în dreptul x −1700, rămâne o fantă, iar pragul de la y 600 al tablei din față are margini rupte | randarea cablului 1197, la fel în V58 | deschis |
 
 ## Nesigure
 

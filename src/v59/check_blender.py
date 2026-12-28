@@ -91,6 +91,7 @@ CLAMP = 'piulița-clemă și șurubul prind marginea pragului'
 PLATE = 'placa din capătul lonjeronului este sudată de rama farului'
 COLUMN = 'suportul 20 și tijele 26 stau pe flanșa și pe urechile mantalei, sub aceleași piulițe'
 NEW = {(559, 70): STUD, (564, 65): STUD, (559, 1099): CLAMP, (564, 1099): CLAMP, (68, 1171): PLATE, (73, 1171): PLATE, (429, 1181): COLUMN, (430, 1181): COLUMN,
+       (1117, 1116): 'scutul stă între braț și tampon', (1197, 64): 'papucul stă pe tablă',
        (512, 513): 'clema ține triunghiul', (324, 513): 'distanțierele clemei stau pe tabla capacului', (507, 508): 'arcul strânge tubul cricului'}
 old = {frozenset(p) for p in contacts(before)}
 bad = {p: h for p, h in contacts(after).items() if frozenset(p) not in old and frozenset(p) not in {frozenset(q) for q in NEW}}
