@@ -1,6 +1,7 @@
 // Singura legătură dintre interfață și codul 3D (window.__w201, vezi tools/ui.py).
 import { useSyncExternalStore } from 'react';
 import { clamp, decode, encode, numbers, slugs } from './link.js';
+import { setup as frontLight } from './lumina.js';
 import { mechanism, motor, onTick, play, setAngle, setup, setView, speed, turnOn, visible } from './motion.js';
 import { CYCLE, STROKES, stroke } from './motor.js';
 import { IDLE } from './revs.js';
@@ -87,7 +88,13 @@ export function connect() {
   $('car').addEventListener('pointerdown', stop);
   $('car').addEventListener('wheel', stop, { passive: true });
   document.addEventListener('visibilitychange', () => w.gfx.invalidate(0));
-  w.gfx.envReady.finally(() => w.gfx.invalidate(0));
+  w.gfx.envReady.finally(() => {
+    const light = frontLight(w); // lumina din față, numai în Fotorealist
+    // codul compilat schimbă clasa butonului #pt la orice pornire sau oprire, și când placa grafică renunță singură
+    new MutationObserver(light).observe($('pt'), { attributes: true, attributeFilter: ['class'] });
+    light();
+    w.gfx.invalidate(0);
+  });
   state = read();
   addEventListener('hashchange', open);
   open();

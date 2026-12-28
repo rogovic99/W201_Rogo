@@ -8,6 +8,8 @@ Viewerul (motor.js, motion.js) citește din model unghiul fiecărei came și ord
 
 Au trecut src/v59/check.py (1.326 de poziții, 9.734.524 de triunghiuri, 1.173 de noduri identice cu V58), check_blender.py pe scena echivalentă, tools/publish.py local și testele current, publish, ui, check și motor. site/ are 65,7 MB din 100. studio.py a randat numai scenele noi 498–505. usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Pagina a fost deschisă în Chromium, cu motorul pornit.
 
+Punctul 46: în Fotorealist, o lumină în fața mașinii (tools/web/ui/lumina.js), pusă într-un commit separat. Schimbă toate imaginile din acest mod; proprietarul nu a confirmat încă dacă o vrea.
+
 Căutate din nou, fără o sursă bună: consola servopompei, baia OM602.911 din lateral, elementul 1421 montat, locul piesei 25376 și caroseria goală pentru 787, 791, 1104 și 1108.
 
 ## V59 • cureaua, întinzătorul și lumina farurilor • 28 decembrie 2026
