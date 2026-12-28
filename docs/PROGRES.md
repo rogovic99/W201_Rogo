@@ -1,5 +1,95 @@
 # Jurnal de predare
 
+## V59 • verificarea piesă cu piesă • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a unsprezecea parte din V59. ID-uri schimbate: 67, 72 și 550–553. Fără ID-uri noi. Module: portbagaj.py și suport_arc.py. Scenele 454–505 au fost randate din nou și comparate cu fotografiile; rezultatul pe puncte este în docs/V59.md. Cutia de pe pasajul roții din portbagaj și urechea suportului de arc au fost refăcute, iar punctele 8, 63, 64, 65, 68 și 69 au trecut de la „reparat” la „reparat parțial”.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.762.108 de triunghiuri), check_blender.py pe scena echivalentă, tools/publish.py local și testele current, publish, ui, check și motor. În Chromium am deschis izolat câte o piesă din grupurile schimbate și motorul în mișcare. usd.py nu a rulat, fiindcă lipsește USDZ V58. Netestat: iPhone și mașina.
+
+## V59 • camele, jantele și capacele de roată • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a zecea parte din V59, după unirea cu main (PR 37, sunetul motorului). ID-uri schimbate: 13–16, 327, 328, 331, 332, 335, 336, 339, 340, 720, 723, 725, 728, 730, 733, 735, 738, 1013–1015, 1272 și 1276–1295. Fără ID-uri noi. Module: came.py, janta.py și capac.py din src/v59. Sursele sunt în docs/V59.md. Punctele 71 și 72 din docs/GRESELI.md sunt noi și închise.
+
+Viewerul (motor.js, motion.js) citește din model unghiul fiecărei came și ordinea supapelor. La V59 nu mai rotește camele la încărcare; la modelele vechi le rotește ca înainte. Fazele din viewer sunt acum cele din manual.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.734.524 de triunghiuri, 1.173 de noduri identice cu V58), check_blender.py pe scena echivalentă, tools/publish.py local și testele current, publish, ui, check și motor. site/ are 65,7 MB din 100. studio.py a randat numai scenele noi 498–505. usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Pagina a fost deschisă în Chromium, cu motorul pornit.
+
+Punctul 46: în Fotorealist, o lumină în fața mașinii (tools/web/ui/lumina.js), pusă într-un commit separat. Schimbă toate imaginile din acest mod; proprietarul nu a confirmat încă dacă o vrea.
+
+Căutate din nou, fără o sursă bună: consola servopompei, baia OM602.911 din lateral, elementul 1421 montat, locul piesei 25376 și caroseria goală pentru 787, 791, 1104 și 1108.
+
+## V59 • cureaua, întinzătorul și lumina farurilor • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a noua parte din V59. ID-uri schimbate: 801, 808, 809, 967, 1343 și 1344. Fără ID-uri noi. Modul: curea.py din src/v59. Sursele sunt în docs/V59.md. Cureaua nu mai trece cu ambele fețe peste fulia pompei de apă. La punctul 46 din docs/GRESELI.md am exclus sticla și plasticul; cauza cea mai probabilă este lumina studioului. Piesele 619, 635 și 637 nu s-au schimbat. Proprietarul nu are fotografii de sub mașină, deci punctele 6 și 70 rămân neconfirmate.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.511.022 de triunghiuri, 1.217 noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina se încarcă fără erori, iar motorul se deschide din link direct, cu cureaua și rola văzute din față. site/ are 62,5 MB din 100. studio.py a salvat scena echivalentă, făcută din atlasul V58, și a randat numai scenele noi 494–497; randările mai vechi nu au fost refăcute. check_blender.py (cincisprezece contacte noi, fiecare cu motiv) a trecut pe aceeași scenă; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Întinzătorul a fost pus lângă desenul P13-2075 și lângă fotografiile brațului. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cureaua este cu 96 mm mai scurtă decât cea de catalog, iar brațul mai subțire decât cel real. Ambele țin de locul fuliilor și al capacului, estimate în V45.
+
+## V59 • levierele și barele direcției, fundul băii de ulei • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a opta parte din V59. ID-uri schimbate: 170–172, 174–183, 385, 794 și 1406. Fără ID-uri noi. Punctele 2 și 3 din docs/GRESELI.md sunt închise; punctul 6 rămâne deschis, cu 18 mm în loc de 25; punctul 70 este nou. Module: parghii.py și baie.py din src/v59. Sursele sunt în docs/V59.md.
+
+Camera fotografiei 04_1 a fost reconstituită din nou și arată că levierele erau greșite, nu locul casetei. Explicația veche, că electromotorul dieselului ocupă locul, nu se susține: manualul dă același loc pentru motoarele 102 și 602.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.505.552 de triunghiuri, 1.223 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina se încarcă fără erori, iar caseta se deschide din link direct. site/ are 62,4 MB din 100. studio.py a salvat scena echivalentă, făcută din atlasul V58, și a randat numai scenele noi 491–493; randările mai vechi în care apare baia nu au fost refăcute. check_blender.py a trecut pe aceeași scenă; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Modelul a fost suprapus peste fotografia 04_1. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+## V59 • suporții filtrului de aer și foaia din față a pasajelor • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a șaptea parte din V59. ID-uri schimbate: 64, 69 și 658. Fără ID-uri noi. Punctele 68 și 69 din docs/GRESELI.md sunt închise. Module: suport_filtru.py și prag.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.506.126 de triunghiuri, 1.239 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar suporții și pasajul se deschid din link direct. site/ are 62,4 MB din 100. studio.py a salvat scena echivalentă, făcută din atlasul V58, și a randat numai cele cinci imagini în care apar piesele schimbate; celelalte 32 sunt cele din partea anterioară. check_blender.py (paisprezece contacte noi, fiecare cu motiv) a trecut pe aceeași scenă; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Suporții au fost puși lângă fotografiile 25283 din unghiuri apropiate. Pentru 64 și 69 nu există fotografie a locului gol. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Montajul suporților este dedus, iar cotele sunt estimate. Piesa 25376 nu este modelată, fiindcă locul ei nu este confirmat.
+
+## V59 • suporții motorului, raftul pasajului și masa ABS • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a șasea parte din V59. ID-uri schimbate: 65, 70, 1116, 1117, 1197, apoi 558, 559, 563 și 564, din aceeași versiune. Fără ID-uri noi. Punctele 8, 63 și 64 din docs/GRESELI.md sunt închise; punctele 68, suporții filtrului de aer, și 69, îmbinarea tablelor pasajului, sunt noi și deschise. Module: suport_motor.py și raft.py din src/v59. Sursele sunt în docs/V59.md. Corectură față de V45: 25376 nu este suportul motorului, ci o piesă din grupa filtrului de aer.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.469.832 de triunghiuri, 1.242 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar suporții, scutul și masa ABS se deschid din link direct. site/ are 62,4 MB din 100. studio.py, cu cele treizeci și patru de randări, și check_blender.py (treisprezece contacte noi, fiecare cu motiv) au trecut pe scena echivalentă făcută din atlasul V58; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Brațul din dreapta și scutul au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii. Brațul din stânga și locul prinderii masei ABS nu au fotografie. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
+## V59 • podeaua portbagajului, cricul și triunghiul • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a cincea parte din V59. ID-uri schimbate: 507–513, 549, 552, 553, 1114. Fără ID-uri noi. Punctul 66 din docs/GRESELI.md este închis. Punctul 67 este retras: piesa din stânga broaștei, luată drept element de închidere, este clema triunghiului 513. Modul: podea59.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.457.424 de triunghiuri, 1.247 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar podeaua, cricul și triunghiul se deschid din link direct. site/ are 62,3 MB din 100. studio.py, cu cele douăzeci și nouă de randări, și check_blender.py (unsprezece contacte noi, fiecare cu motiv) au trecut pe scena echivalentă făcută din atlasul V58; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Podeaua, cricul și triunghiul au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii, iar locul cheii, al husei și al sculelor mici este ales unde au loc. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
+## V59 • căptușeala și lampa portbagajului • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a patra parte din V59. ID-uri schimbate: 279, 324, 549–554. Fără ID-uri noi. Punctul 65 din docs/GRESELI.md este închis; punctele 66 (înălțimea capacului roții de rezervă) și 67 (partea elementului de închidere) sunt noi și deschise. Module: portbagaj.py și lampa.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.431.066 de triunghiuri, 1.255 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar căptușeala și lampa se deschid din link direct. site/ are 62,2 MB din 100. studio.py, cu cele douăzeci și trei de randări, și check_blender.py au trecut pe scena echivalentă făcută din atlasul V58; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Căptușeala și lampa au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii, iar căptușeala este comprimată pe lungime după caroseria din model. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
+## V59 • traversa bordului și prinderea coloanei • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a treia parte din V59. ID-uri schimbate: 270, 363, 429, 430, 449, 451, 1176–1182. Fără ID-uri noi. Punctul 61 din docs/GRESELI.md este închis; punctul 65, căptușeala portbagajului, este nou și deschis. Modul: bord.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.327.524 de triunghiuri, 1.263 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar suportul coloanei se deschide din link direct. site/ are 61,5 MB din 100. studio.py, cu cele șaptesprezece randări, și check_blender.py (opt contacte noi, fiecare cu motiv) au trecut pe scena echivalentă făcută din atlasul V58; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Traversa, șaua, suportul și contrafișa au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii. Suportul coloanei nu are fotografie montat, iar tijele 26 au numai planșa. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
+## V59 • tunelul, toba, armătura barei, claxoanele și radiatorul • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a doua parte din V59, peste cea de mai jos. ID-uri schimbate: 20–27, 68, 73, 407, 415, 426, 427, 486, 488, 660, 663, 664, 667, 771–773, 973, 974, 1041–1043, 1101, 1120–1125, 1141, 1142, 1146, 1147, 1170, 1173, 1191, 1236, 1464. Fără ID-uri noi. Punctele 55, 56, 59 și 60 din docs/GRESELI.md sunt închise. Module: tunel.py, toba.py și fata.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.320.863 de triunghiuri, 1.276 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar claxoanele și clemele radiatorului se deschid din link direct. site/ are 61,4 MB din 100. studio.py, cu cele douăsprezece randări, și check_blender.py (șase contacte noi, fiecare cu motiv) au trecut pe scena echivalentă făcută din atlasul V58, fiindcă fișierele Blender și USDZ V58 nu existau în mediul de lucru; usd.py nu a fost rulat. Armătura și clemele au fost puse lângă fotografii din unghiuri apropiate. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Cotele sunt estimate din fotografii. Ce a rămas din listă este la sfârșitul documentului versiunii.
+
+## V59 • pasajele roților din față și suporturile arcurilor • 27 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • bază V58. ID-uri schimbate: 67, 72, 558, 559, 563, 564. Scoase: 1098 și 1167, care arătau aceleași piese a doua oară. Fără ID-uri noi; numerele libere continuă de la 1501. Din punctul 57 al listei din docs/GRESELI.md rămân 787, 791, 1104 și 1108; punctul 58 este închis. Sursele sunt în docs/V59.md și docs/Surse.csv. Cod în src/v59. Inventar local Geometrie_V59.csv.
+
+Au trecut src/v59/check.py (1.326 de poziții, 8.860.850 de triunghiuri, 1.320 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar căptușeala și suportul arcului se deschid din link direct. site/ are 59,5 MB din 100. Fișierele Blender și USDZ V58 nu existau în mediul de lucru: studio.py, cu cele șase randări, și check_blender.py (patru contacte noi, fiecare cu motiv) au trecut pe o scenă echivalentă făcută din atlasul V58, iar usd.py nu a fost rulat. tests/mobile.py nu a fost rulat; verifică numai V12.
+
+Toate cotele sunt estimate din fotografii; diferențele față de ele sunt în docs/V59.md. Fără test pe mașină sau pe iPhone. Ce a rămas din lista pentru V59 este la sfârșitul documentului versiunii.
+
 ## Viewer • sunetul motorului la mai multe turații și din habitaclu • 27 decembrie 2026
 
 Claude • claude/admiring-thompson-ayajao • bază V57, fără ID-uri rezervate și fără modificări de geometrie. Proprietarul a cerut și alte turații în afară de ralanti și a acceptat să nu fie versiune nouă. Panoul Motor în mișcare are butoanele Lent, Ralanti, 1.500, 2.800 și 4.600, iar cursorul alege orice turație între 750 și 4.600. Motorul se turează treptat, iar sunetul îl urmează. Cu sunetul pornit se alege Din habitaclu (implicit) sau De lângă motor. Cod în tools/turatii.py, tools/web/ui (revs.js și turatii.wav noi, sound.js, motion.js, viewer.js, Toolbar.jsx, style.css) și tests/motor.mjs.

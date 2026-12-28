@@ -11,18 +11,18 @@ După V49, din primele 23 de puncte: 17 reparate, 4 reparate parțial și două 
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
 | 1 | 68, 73 | Lonjeroanele din față stau cu 40–90 mm prea în exterior, iar fața de jos este cu circa 100 mm prea jos | V48 | **reparat în V49**; cotele rămân estimate |
-| 2 | 385–394, 168, 169 | Caseta de direcție stă prea în exterior, odată cu levierul ei | V48 | **reparat parțial în V49**: mutată cu 70 mm; ochii stau încă cu 22–36 mm mai în exterior decât în fotografie, din cauza electromotorului |
-| 3 | 170–183, 1405, 1406 | Bara centrală și amortizorul de direcție sunt prea lungi, fiindcă pârghiile stau cu 70–80 mm prea în exterior | V48 | **reparat parțial în V49**: bara centrală este mai scurtă cu 140 mm; ultimii 22–36 mm depind de punctul 2 |
+| 2 | 385–394, 168, 169 | Caseta de direcție stă prea în exterior, odată cu levierul ei | V48 | **reparat în V59**: caseta stătea bine după V49; greșit era levierul, care bătea spre exterior |
+| 3 | 170–183, 1405, 1406 | Bara centrală și amortizorul de direcție sunt prea lungi, fiindcă pârghiile stau cu 70–80 mm prea în exterior | V48 | **reparat în V59**, odată cu levierele; amortizorul este și mai subțire, ca în fotografie |
 | 4 | 1164–1166 | Urechile traversei și ale suporturilor din spate sunt lungite până la lonjeroanele greșite | V48 | **reparat în V49** |
 | 5 | 156 | Banda suportului barei stabilizatoare coboară pieziș; pe mașină este aproape verticală | V48 | **reparat în V49** |
-| 6 | 155 | Mijlocul barei stabilizatoare stă cu circa 40 mm prea în față, ca să ocolească baia de ulei | V48 | **reparat parțial în V49**: mutat cu 15 mm; rămân circa 25 mm, cât cere baia de ulei a dieselului |
+| 6 | 155 | Mijlocul barei stabilizatoare stă cu circa 40 mm prea în față, ca să ocolească baia de ulei | V48 | **reparat parțial în V49**; după măsurarea din V59 rămân 18 mm, care depind de punctul 70 |
 | 7 | 836–850 | Mânerele ușilor și locașurile lor stau cu 13–19 mm prea sus | V42 | **infirmat**: într-o fotografie laterală mânerele stau la ±8 mm de model, deci nu le-am mutat |
 
 ## Formă sau mărime greșită
 
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
-| 8 | 1116 | Suportul motorului are forma veche și trece la circa 1 mm de electromotor | V48 | **reparat parțial în V49**: 10 mm până la electromotor; forma rămâne estimată, fiindcă nu există fotografie cu piesa dieselului |
+| 8 | 1116 | Suportul motorului are forma veche și trece la circa 1 mm de electromotor | V48 | **reparat parțial în V59**: dreapta se confirmă cu 53447, stânga nu are fotografie |
 | 9 | 651, 384 | Filtrul de motorină și rezervorul servodirecției sunt prea mici | V45 | **reparat în V49** |
 | 10 | 383, 1354 | Fulia pompei de servodirecție nu este destul de adâncă, iar gâtul pompei este prea scurt | V45 | **reparat în V49** |
 | 11 | 1134–1139 | Mecanismul accelerației este prea mic, iar placa lui stă pe tubul 4 | V45 | **reparat în V49** |
@@ -87,7 +87,7 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 43 | 499, 441, 500 | Panoul avea comutator de recirculare, pe care mașina proprietarului nu îl are | proprietarul | **reparat în V54**; 499 a fost scos |
 | 44 | 619, 635 | În modul Fotorealist, farurile păreau acoperite cu folie întunecată | captura proprietarului | **reparat în vizualizator** (tools/ui.py), 26 decembrie 2026 |
 | 45 | 619, 635 | În modul Fotorealist, striațiile sticlei aproape că nu se văd, iar farul pare mai limpede decât cel real | 53875, 190 E Evolution I | **reparat în V55** |
-| 46 | 619, 635, 637 | În Fotorealist, fundalul din jurul reflectoarelor este mai închis decât pe mașina fotografiată; cauza nu este stabilită | 190 E Evolution I, 10506 | deschis |
+| 46 | 619, 635, 637 | În Fotorealist, fundalul din jurul reflectoarelor este mai închis decât pe mașina fotografiată; cauza nu este stabilită | 190 E Evolution I, 10506, 53875 | cauza cea mai probabilă, după probele din V59: lumina studioului ajunge greu în carcasă; culoarea plasticului și sticla sunt excluse. **Reparat în V59** printr-o lumină în fața mașinii, numai în Fotorealist; piesele nu s-au schimbat |
 
 ## Găsite în V56
 
@@ -111,18 +111,34 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
 | 54 | 322, 324, 874 | Jumătatea de jos a stelei de pe capac era vopsită albastru și ținea de panoul spate, împreună cu tabla capacului | 33628, 190 D 2.5 din 1986 | **reparat în V57** |
-| 55 | 1191, 27 | În față (X sub 200), tunelul stă cu circa 50–70 mm prea sus, iar cardanul trece aproape de el | 190 E din 1987 cu interiorul scos | deschis; cardanul și consola trebuie coborâte împreună |
-| 56 | 1146 | Toba centrală lasă prea mult loc sub cupola podelei | 190 E din 1987 cu interiorul scos | deschis |
-| 57 | 67, 559, 563, 564, 787, 791, 1104, 1108 | Poziții cu forma neschimbată de la V12 sau mai devreme, simplificate. Din lista de 59, 50 au fost refăcute în V58, iar arcul 42 a rămas așa fiindcă forma lui este bună | comparația din V57 | parțial reparat; 559, 563 și 564 se refac împreună cu 558 și 1098, 67 împreună cu 72, iar pentru 787, 791, 1104 și 1108 lipsesc fotografii |
-| 58 | 718–1468, 213–1478, 67–1474 | Piese care se întrepătrundeau, din V56: izolația capotei cu scurgerea din stânga, panoul lateral al bordului cu izolația stâlpului A și suportul arcului stânga cu dopul lonjeronului | comparația tuturor nodurilor | primele două **reparate în V58**; 67–1474 este deschis |
+| 55 | 1191, 27 | În față (X sub 200), tunelul stă cu circa 50–70 mm prea sus, iar cardanul trece aproape de el | 190 E din 1987 cu interiorul scos | **reparat în V59**, cu ±15 mm; diferența măsurată a fost de 25–50 mm |
+| 56 | 1146 | Toba centrală lasă prea mult loc sub cupola podelei | 190 E din 1987 cu interiorul scos | **reparat în V59**, după un 190 E Evolution I văzut de dedesubt |
+| 57 | 787, 791, 1104, 1108 | Poziții cu forma neschimbată de la V12 sau mai devreme, simplificate. Din lista de 59, 50 au fost refăcute în V58, iar arcul 42 a rămas așa fiindcă forma lui este bună | comparația din V57 | parțial reparat; 67, 72, 558, 559, 563 și 564 au fost **refăcute în V59**, iar pentru cele patru rămase lipsesc fotografii |
+| 58 | 718–1468, 213–1478, 67–1474 | Piese care se întrepătrundeau, din V56: izolația capotei cu scurgerea din stânga, panoul lateral al bordului cu izolația stâlpului A și suportul arcului stânga cu dopul lonjeronului | comparația tuturor nodurilor | primele două **reparate în V58**, 67–1474 **reparat în V59** |
 
 ## Găsite în V58
 
 | Nr. | ID | Problema | Sursa | Stare |
 | --- | --- | --- | --- | --- |
-| 59 | 1120, 426 | Armătura barei din față are 68 mm înălțime, față de vreo 112 mm pe piesa reală; claxonul și învelișul îi ocupă locul | 42976 | deschis |
-| 60 | 971, 973, 1170 | Știfturile de sus ale radiatorului sunt cu circa 50 mm alături de tampoanele de pe traversă | planșa 50/015, seturile The MB Market | deschis |
-| 61 | 1176, 363, 449–451, 429 | Traversa bordului este coborâtă și îndreptată față de piesa reală, ca să treacă de carcasa încălzirii, conducte și coloană | 53956, 10489 | deschis |
+| 59 | 1120, 426 | Armătura barei din față are 68 mm înălțime, față de vreo 112 mm pe piesa reală; claxonul și învelișul îi ocupă locul | 42976 | **reparat în V59**; claxoanele stăteau și în alt loc decât pe mașină |
+| 60 | 971, 973, 1170 | Știfturile de sus ale radiatorului sunt cu circa 50 mm alături de tampoanele de pe traversă | planșa 50/015, seturile The MB Market | **reparat în V59**; pe un 190 D 2.5 din 1986 radiatorul nu are știfturi, ci patru cleme de arc |
+| 61 | 1176, 363, 449–451, 429 | Traversa bordului este coborâtă și îndreptată față de piesa reală, ca să treacă de carcasa încălzirii, conducte și coloană | 53956, 10489 | **reparat în V59**; placa 1181 dintre traversă și coloană era tot o improvizație și are acum piesele din planșă |
+
+## Găsite în V59
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 62 | 1098, 1167 | Arătau a doua oară căptușeala (558, 563) și suportul arcului (67, 72) | codurile EPC 88/015:41 și 62/030:44 | **scoase în V59** |
+| 63 | 65, 70, 558, 563 | Deschiderea pentru amortizor din pasajul de tablă urcă prea aproape de căptușeală, iar urechea a treia a ei stă cu circa 50 mm mai în față decât pe piesa reală | 54218 | **reparat parțial în V59**: piesele nu se mai ating, dar forma tablei nu are fotografie; coborârea raftului cu 22 mm este dedusă din locul urechii |
+| 64 | 1197 | Cablul de masă al unității ABS iese prin tabla pasajului din stânga, spre roată | comparația din V59 | **reparat parțial în V59**: cablul nu mai iese spre roată; locul prinderii este estimat, fără fotografie |
+| 65 | 550–554 | Căptușeala portbagajului este din plăci și cutii separate, iar pe mașină pasajul roții, peretele și capacul stopului sunt turnate împreună; lampa 554 nu se vede în fotografii pe peretele lateral | 36559, 33752, 53832, 25243, 54186 și fotografiile unui 190 D 2.5 din 1986 | **reparat parțial în V59**: piesa este una singură, cu toate formele din fotografii, iar lampa stă în capac. Rămâne prea scurtă față de fotografii, fiindcă nu lasă loc podeaua 1114 și peretele 555 |
+| 66 | 507–513, 549, 1114 | Capacul roții de rezervă stă cu circa 12 cm peste platforma de tablă și ține toată lățimea; pe mașină acoperă numai locașul roții, aproape la nivelul platformei | fotografiile unui 190 D 2.5 din 1986; 38787 | **reparat în V59**; platforma era prea joasă, iar cricul și triunghiul stăteau în alt loc |
+| 67 | 1421, 1422 | Notat greșit: piesa din stânga broaștei de pe capacele fotografiate este clema triunghiului (58/015:20), nu elementul de închidere. Partea elementului rămâne neconfirmată | 54186, 25230, 190 D 2.5 din 1986 | **retras**; caut o fotografie cu elementul montat |
+| 68 | 658 | Suporții filtrului de aer sunt două bare simple cu câte un tampon. Piesa 25376 (A 601 094 13 41, de pe un 190 D din 1991), citată în V45 drept suport de motor, are cod din grupa filtrului de aer și este probabil unul dintre ei | 25376 | **reparat parțial în V59**, după 25283: gâturile sunt mai lungi și mijlocul mai coborât decât pe piesa reală, montajul este dedus, iar locul lui 25376 rămâne neconfirmat |
+| 69 | 64, 65, 69, 70 | La îmbinarea celor două table ale pasajului, în dreptul x −1700, rămâne o fantă, iar pragul de la y 600 al tablei din față are margini rupte | randarea cablului 1197, la fel în V58 | **reparat parțial în V59**: tabla este închisă, dar forma rămâne cea veche, estimată, fără fotografie |
+| 70 | 794 | Partea din față a cuvei: treapta de peste bara stabilizatoare nu se potrivește cu desenul 01.10-315/5, unde partea joasă din față este mai adâncă | V59 | lipsește o fotografie laterală a băii 602.911 |
+| 71 | 720, 725, 730, 735, 1014 | Jantele nu aveau găuri de ventilație și aveau marginea la Ø 404 mm, față de 415 mm la o jantă de 15 inch cu flanșă J | 54225 | **reparat în V59** |
+| 72 | 1276–1295 | Supapele de admisie erau în fața fiecărui cilindru; după manual sunt în spate, iar canalele chiulasei din V45 erau deja așa | lucrarea 05.10-215, figura P05-2268-13 | **reparat în V59** |
 
 ## Nesigure
 
@@ -131,6 +147,6 @@ Nu sunt neapărat greșite, dar nu au o măsurătoare sau o a doua sursă.
 - Aproape toate cotele sunt estimate din fotografii. Puntea față are ±20 mm.
 - Lungimea de 510 mm a cutiei are o singură sursă.
 - Lățimea tunelului, raportul punții și grosimea de 22 mm a barei stabilizatoare nu sunt confirmate.
-- Camele din nodul 1272 au în model unghiuri întâmplătoare și nu ating tacheții (V13). Atlasul le rotește la fazele estimate numai cât merge motorul; în Blender și în USDZ au rămas ca înainte.
-- Traseul curelei din V45 trece de două ori peste fulia pompei de apă, o dată cu fiecare față. O fulie nu se poate roti în ambele sensuri, deci traseul trebuie recitit din desenul 13.10-342/6.
+- Camele 1272 stau din V59 la fazele din manual (05.10-215) și ating tacheții; cursa maximă de 6,7 mm rămâne estimată.
+- Cureaua urmează din V59 traseul din manual, dar pe fuliile din model are 1.934 mm, față de 2.030 mm în catalog. Cel mai probabil servopompa stă prea aproape de axa motorului.
 - Traseele ascunse ale conductelor și cablurilor sunt presupuse.
