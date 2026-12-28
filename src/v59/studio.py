@@ -210,5 +210,9 @@ shot('484   Suporții motorului, de dedesubt', MOUNT, (-.4, -.9, -.4), 'Suport_m
 shot('485   Suportul din stânga, pe bloc', (*MOUNT, 793, 794, 1271, 613, 1164), (.4, .3, .8), 'Suport_motor_bloc.png', 1000, MOUNT)
 shot('486   Suportul din dreapta, pe bloc', (*MOUNT, 793, 794, 1271, 1164, 290), (-.3, .3, -.9), 'Suport_motor_dreapta.png', 1000, MOUNT)
 shot('487   Masa unității ABS', (1197, 1192, 64, 65), (-.3, .8, -.8), 'Masa_ABS.png', 1000, (1197,))
+AIR = (658, 820, 653, 655)
+shot('488   Suporții filtrului de aer', (658,), (.3, .35, -1), 'Suport_filtru.png', 1000)
+shot('489   Suporții sub galeria de admisie', AIR, (-.2, -.55, -1), 'Suport_filtru_montat.png', 1000, (658,))
+shot('490   Pasajul din stânga, partea din față', (64, 65), (-.2, .5, -1), 'Pasaj_fata.png', 1000, (64,))
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)

@@ -19,7 +19,11 @@ CORNER = 'Colțul din spate al căptușelii: treapta, cutia mică și clapeta î
 
 SHELF = 'Raftul din dreptul amortizorului coborât cu 22 mm, ca urechea căptușelii să aibă perete în spate'+EST
 
+APRON = 'O singură foaie continuă, fără triunghiuri rupte și fără fantă la îmbinarea cu tabla din spate'+EST
+
 TEXT = {
+    64: APRON, 69: APRON,
+    658: 'Două table presate sub galeria de admisie, cu câte două inele de cauciuc și patru piulițe; montajul este dedus'+EST,
     65: SHELF, 70: SHELF, 1197: 'Prins pe peretele dinspre motor, sub motorul pompei; nu mai trece prin tablă spre roată. Locul prinderii este estimat',
     1116: 'Brațe turnate goale, cu talpă în patru șuruburi, inel cu pană și locaș frezat; cel din stânga nu are fotografie'+EST,
     1117: 'Umbrelă ambutisată între braț și tampon, cu pereții în jos peste cauciuc'+EST,

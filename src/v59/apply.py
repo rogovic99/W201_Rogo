@@ -1,7 +1,7 @@
 """Pune modulele peste model, în ordinea dependențelor dintre ele."""
 from base import module
 
-MODULES = ('raft', 'suport_motor', 'carenaj', 'suport_arc', 'tunel', 'toba', 'fata', 'bord', 'portbagaj', 'lampa', 'podea59')
+MODULES = ('raft', 'prag', 'suport_filtru', 'suport_motor', 'carenaj', 'suport_arc', 'tunel', 'toba', 'fata', 'bord', 'portbagaj', 'lampa', 'podea59')
 _apply = module('apply', 'v50', 'apply_v50')
 
 

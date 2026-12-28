@@ -208,6 +208,9 @@ CLEAR += [(549, 550, 1.), (549, 552, 1.), (550, 275, 1.), (550, 281, 1.), (550, 
           (550, 79, 3.), (552, 80, 3.), (550, 97, 2.), (549, 1013, 15.), (279, 97, .3), (279, 98, 2.), (279, 324, .3), (279, 99, .5), (279, 103, 2.), (554, 99, 5.),
           (549, 1114, .3), (549, 507, 5.), (549, 510, 5.), (549, 1013, 15.), (507, 1013, 3.), (507, 1114, .5), (509, 1114, .3), (509, 507, 2.), (510, 1013, .5), (510, 1114, .3), (511, 1013, 5.),
           (511, 1114, .1), (1114, 550, .5), (1114, 552, .5), (1114, 1130, .5), (1114, 1132, .5), (1114, 1109, .3), (512, 324, .3), (512, 1422, 20.), (512, 554, 15.), (512, 555, 20.)]
+# Filtrul de aer pe galerie; foile din față ale pasajelor.
+TOUCH += [(658, 820), (658, 653), (64, 65), (69, 70), (64, 68), (69, 73), (69, 1006)]
+CLEAR += [(658, 1138, 1.), (658, 1139, 1.), (658, 284, .5), (658, 968, 20.), (658, 810, 20.), (658, 824, 20.), (64, 1192, 5.), (64, 563, .5), (69, 558, .5)]
 gaps = {t[:2]: gap(*t[:2]) for t in TOUCH+CLEAR}
 wrong = [('nu se ating', p, gaps[p]) for p in TOUCH if gaps[p] >= 2.6]+[('se ating', (i, j), low, gaps[i, j]) for i, j, low in CLEAR if gaps[i, j] < low]
 assert not wrong, wrong
@@ -244,6 +247,23 @@ q, c = points(new, 1117), points(new, 1116)
 assert q[:, 1].max() < 308 and q[:, 1].min() < 275 and np.ptp(q[:, 0]) > 105, (q.min(0), q.max(0))
 assert (c[:, 2] > 0).any() and c[:, 0].min() > -1566 and c[:, 0].max() < -1434, (c.min(0), c.max(0))
 print('OK • suporții motorului, scutul, raftul pasajului')
+# Foaia din față a pasajului: aceeași secțiune ca tabla din spate la îmbinare, grosime păstrată, stânga ca dreapta.
+assert apart(new, 64, 69) < .05
+for front, back in ((64, 65), (69, 70)):
+    a, b = (Rays(new, (i,), 1) for i in (front, back))
+    c, d = (Rays(new, (i,), 2, 235) for i in (front, back))          # fără șuruburi
+    s = 1 if front == 64 else -1
+    for z in range(606, 648, 4):                             # raftul
+        p, q = a.all(-1699.7, s*(z+.13)), b.all(-1699.2, s*(z+.13))
+        assert len(p) == len(q) == 2 and np.abs(p-q).max() < 1.6, (front, z, p, q)
+    for y in range(640, 750, 10):                            # peretele
+        p, q = c.all(-1699.7, y+.17), d.all(-1699.2, y+.17)
+        assert len(p) == len(q) == 2 and np.abs(p-q).max() < .5, (front, y, p, q)
+    for x in range(-1840, -1700, 7):                         # nicio crăpătură: fiecare rază trece prin două fețe, la o grosime de tablă
+        for y in [*range(320, 580, 20), *range(645, 730, 6)]:
+            p = c.all(x+.11, y+.17)
+            assert len(p) == 2 and 1.4 < p[1]-p[0] < 2.6, (front, x, y, p)
+print('OK • pasajele din față, continue până la tabla din spate')
 
 # 6. Spinarea tunelului stă la înălțimea din fotografii, iar cardanul se termină unde se termina.
 def ridge(x):

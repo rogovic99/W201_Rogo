@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V59 • suporții filtrului de aer și foaia din față a pasajelor • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a șaptea parte din V59. ID-uri schimbate: 64, 69 și 658. Fără ID-uri noi. Punctele 68 și 69 din docs/GRESELI.md sunt închise. Module: suport_filtru.py și prag.py din src/v59. Sursele sunt în docs/V59.md.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.506.126 de triunghiuri, 1.239 de noduri identice cu V58), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium, pagina V59 se încarcă fără erori, iar suporții și pasajul se deschid din link direct. site/ are 62,4 MB din 100. studio.py a salvat scena echivalentă, făcută din atlasul V58, și a randat numai cele cinci imagini în care apar piesele schimbate; celelalte 32 sunt cele din partea anterioară. check_blender.py (paisprezece contacte noi, fiecare cu motiv) a trecut pe aceeași scenă; usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Suporții au fost puși lângă fotografiile 25283 din unghiuri apropiate. Pentru 64 și 69 nu există fotografie a locului gol. Fără test pe mașină sau pe iPhone; tests/mobile.py verifică numai V12 și nu a fost rulat.
+
+Montajul suporților este dedus, iar cotele sunt estimate. Piesa 25376 nu este modelată, fiindcă locul ei nu este confirmat.
+
 ## V59 • suporții motorului, raftul pasajului și masa ABS • 28 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a șasea parte din V59. ID-uri schimbate: 65, 70, 1116, 1117, 1197, apoi 558, 559, 563 și 564, din aceeași versiune. Fără ID-uri noi. Punctele 8, 63 și 64 din docs/GRESELI.md sunt închise; punctele 68, suporții filtrului de aer, și 69, îmbinarea tablelor pasajului, sunt noi și deschise. Module: suport_motor.py și raft.py din src/v59. Sursele sunt în docs/V59.md. Corectură față de V45: 25376 nu este suportul motorului, ci o piesă din grupa filtrului de aer.
