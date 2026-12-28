@@ -1,7 +1,7 @@
 // Leagă calculul din motor.js de piesele modelului: poziții, arcuri, came, lanț și ce se vede în fiecare vedere.
 import {
-  BORES, body, CAM, CAMSHAFT, CASES, CHAINS, chainShift, CLIPS, clipLift, COMPANIONS, CRANK, CYCLE, LATER, lift, LOBES, moved, PUMP, REST,
-  RIGID, SPRINGS, springShare, UP, upright,
+  BORES, body, CAM, CAMSHAFT, CASES, CHAINS, chainShift, CLIPS, clipLift, COMPANIONS, CRANK, CYCLE, FIT, fit, LATER, lift, lobes, moved, PUMP, REST,
+  RIGID, seat, SPRINGS, springShare, travel, UP, upright,
 } from './motor.js';
 import { IDLE, spin } from './revs.js';
 import { hum, knock, quiet } from './sound.js';
@@ -45,10 +45,36 @@ export function setup(w201) {
       if (Math.hypot(p.y * mm - y, p.z * mm - z) > 3) lost.push(name + ': altă axă');
     }
   }
+  if (!lost.length) {
+    const tips = lobeTips(parts[engine].subs[find(engine, CAMSHAFT)]);
+    fit(ui.box(engine, find(engine, 'Supapă admisie 1')).getCenter(w.camera.position.clone()).x * mm, x => tips.get(Math.round(x)) ?? 1e3);
+  }
   motor.ready = !lost.length;
   if (lost.length) console.info('Motorul nu poate fi pus în mișcare:', lost.join(', '));
   Object.defineProperty(ui, 'posed', { value: n => motor.on && place(parts.indexOf(n)) });
   Object.defineProperty(ui, 'veil', { value: veil });
+}
+
+/** Unghiul vârfului fiecărei came, în reperul motorului drept, după x-ul ei. Vârful este mijlocul punctelor celor mai depărtate de ax. */
+function lobeTips(s) {
+  const o = s.obj, all = [];
+  o.updateWorldMatrix(true, true);
+  for (const m of meshes(o)) {
+    const pos = m.geometry.attributes.position, v = m.position.clone();
+    for (let j = 0; j < pos.count; j++) {
+      v.fromBufferAttribute(pos, j).applyMatrix4(m.matrixWorld);
+      const [y, z] = upright([v.y * mm, v.z * mm]), r = Math.hypot(y - CAM[0], z - CAM[1]);
+      if (r > 17) all.push([v.x * mm, y - CAM[0], z - CAM[1], r]);
+    }
+  }
+  const out = new Map();
+  for (const x of BORES.flatMap(x => [x - 20, x + 20])) {
+    const own = all.filter(p => Math.abs(p[0] - x) < 10), top = Math.max(...own.map(p => p[3]));
+    let a = 0, b = 0;
+    for (const p of own) if (p[3] > top - .3) { a += p[1] / p[3]; b += p[2] / p[3]; }
+    if (own.length) out.set(x, Math.atan2(b, a));
+  }
+  return out;
 }
 
 // ——— forme care se schimbă ———
@@ -87,29 +113,30 @@ function soften() {
   const subs = parts[engine].subs, sub = (name, part = ENGINE) => parts.find(p => p.name === part)?.subs.find(s => s.name === name && !s.whole);
   soft = { lobes: [], springs: [], clips: [], chains: [] };
   // camele: cât merge motorul, fiecare este rotită pe loc, ca să apese supapa la momentul ei
+  const tips = lobeTips(sub(CAMSHAFT)), places = lobes().map(l => ({ ...l, a: l.turn(tips.get(l.x)) }));
   for (const { m, p, n } of bake(sub(CAMSHAFT))) {
     const N = m.geometry.attributes.normal, c = body(CAM);
     let far = 0;
     for (let j = 0; j < n; j++) far = Math.max(far, Math.hypot(p[j * 3 + 1] * mm - c[0], p[j * 3 + 2] * mm - c[1]));
-    if (far < 17) continue;
+    if (far < 17 || FIT.phased) continue; // din V59, camele sunt desenate la faza lor
     const rest = [p.slice(), N.array.slice()];
     for (let j = 0; j < n; j++) {
-      const x = p[j * 3] * mm, e = LOBES.find(l => Math.abs(l.x - x) < 10);
+      const x = p[j * 3] * mm, e = places.find(l => Math.abs(l.x - x) < 10);
       if (!e) continue;
-      const [y, z] = moved({ a: e.turn, from: c, to: c }, [p[j * 3 + 1] * mm, p[j * 3 + 2] * mm]);
+      const [y, z] = moved({ a: e.a, from: c, to: c }, [p[j * 3 + 1] * mm, p[j * 3 + 2] * mm]);
       p[j * 3 + 1] = y / mm; p[j * 3 + 2] = z / mm;
-      const [a, b] = moved({ a: e.turn, from: [0, 0], to: [0, 0] }, [N.getY(j), N.getZ(j)]);
+      const [a, b] = moved({ a: e.a, from: [0, 0], to: [0, 0] }, [N.getY(j), N.getZ(j)]);
       N.setY(j, a); N.setZ(j, b);
     }
     soft.lobes.push({ g: m.geometry, rest, run: [p.slice(), N.array.slice()] });
   }
   for (const s of SPRINGS) {
-    const x = (s.kind === 'admisie' ? -20 : 20) + BORES[s.k];
+    const x = seat(s.k, s.kind);
     for (const e of bake(subs[s.sub])) {
       const move = [];
       for (let j = 0; j < e.n; j++) {
         const [y, z] = upright([e.p[j * 3 + 1] * mm, e.p[j * 3 + 2] * mm]);
-        const share = springShare(y, Math.hypot(e.p[j * 3] * mm - x, z - CAM[1]));
+        const share = springShare(y, Math.hypot(e.p[j * 3] * mm - x, z - CAM[1]), FIT.phased ? lift(s.k, s.kind, REST) : 0);
         if (share) move.push([j * 3, share]);
       }
       if (move.length) soft.springs.push({ ...e, ...s, move });
@@ -158,7 +185,7 @@ function flex() {
     });
   }
   for (const s of soft.springs) {
-    const h = motor.on ? lift(s.k, s.kind, motor.q) / mm : 0;
+    const h = motor.on ? travel(s.k, s.kind, motor.q) / mm : 0;
     if (s.h === h) continue;
     s.h = h;
     for (const [j, share] of s.move) {

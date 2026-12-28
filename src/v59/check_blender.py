@@ -94,6 +94,11 @@ NEW = {(801, 809): 'brațul întinzător stă pe scaunul de pe capac', (559, 70)
        (1117, 1116): 'scutul stă între braț și tampon', (1197, 64): 'papucul stă pe tablă',
        (658, 820): 'urechile stau sub puntea galeriei, iar șuruburile intră în ea',
        (512, 513): 'clema ține triunghiul', (324, 513): 'distanțierele clemei stau pe tabla capacului', (507, 508): 'arcul strânge tubul cricului'}
+# Janta are din V59 diametrul real, deci atinge piesele de care se prinde.
+for rim, tyre, hub, valve, weight in ((720, 13, 681, 722, 723), (725, 14, 693, 727, 728), (730, 15, 217, 732, 733), (735, 16, 233, 737, 738)):
+    NEW |= {(rim, tyre): 'talonul stă pe scaunul jantei', (weight, tyre): 'clema greutății stă între buză și talon', (rim, hub): 'janta stă pe umărul butucului',
+            (rim, valve): 'supapa trece prin peretele canalului'}
+NEW |= {(1014, 1013): 'flancul stă pe buza jantei', (1014, 1015): 'șurubul apasă pe disc'}
 old = {frozenset(p) for p in contacts(before)}
 bad = {p: h for p, h in contacts(after).items() if frozenset(p) not in old and frozenset(p) not in {frozenset(q) for q in NEW}}
 assert not bad, '\n'.join(f'{i} {rows[i][2][:40]} – {j} {rows[j][2][:40]}: {h}' for (i, j), h in bad.items())

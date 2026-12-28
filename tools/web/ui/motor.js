@@ -36,17 +36,38 @@ export function slider(k, q) {
 }
 
 // ——— supape ———
-// Vârfurile camelor sunt puse la 104° după PMS (admisie) și 111,5° înainte de PMS (evacuare). Valorile sunt estimate, nu dintr-un manual.
-const PEAK = { admisie: (360 + 104) / 2 * rad, evacuare: (360 - 111.5) / 2 * rad };
-const LOBE = { base: 15.3, far: 13, nose: 9 }; // cama din V13: cerc de 15 mm, vârf de 9 mm la 13 mm, plus jocul de 0,3 mm
+// Fazele sunt din manualul 602, lucrarea 05.10-215, la cursa de 2 mm: admisia 11° după PMS – 17° după PMI, evacuarea 28° înainte de PMI – 15° înainte
+// de PMS. Cursa de 6,7 mm este estimată. Aceleași formule sunt în src/v59/came.py.
+const BASE = 15.3, LIFT = 6.7, OPEN = { admisie: [360 + 11, 540 + 17], evacuare: [180 - 28, 360 - 15] };
+const PEAK = {}, LOBE = {};
+for (const [kind, [a, b]] of Object.entries(OPEN)) {
+  const far = (LIFT - 2) / (1 - cos((b - a) / 4 * rad));
+  PEAK[kind] = (a + b) / 4 * rad;
+  LOBE[kind] = { far, nose: BASE + LIFT - far };
+}
+/** Ce arată modelul încărcat: până la V58 admisia era în față, camele stăteau la întâmplare și toate supapele erau închise. */
+export const FIT = { front: false, phased: true };
+const OLD = { far: 13, nose: 9 }; // cama desenată în V13, pentru modelele de până la V58
 /** Unghiul camei față de axa cilindrilor, spre stânga; la 180° apasă tachetul. */
 const lobe = (k, kind, q) => PI + (q - ORDER.indexOf(k + 1) * 144 * rad) / 2 - PEAK[kind];
-export const lift = (k, kind, q) => max(0, -LOBE.far * cos(lobe(k, kind, q)) + LOBE.nose - LOBE.base);
-/** Cu cât se rotește fiecare camă: în V13 au fost puse la întâmplare, ridicate de pe tacheți. */
-export const LOBES = BORES.flatMap((x, k) => ['admisie', 'evacuare'].map((kind, n) => {
-  const s = n ? -1 : 1, drawn = (mod(k * 72 + s * 49, 160) - 80) * rad;
-  return { x: x - 20 * s, turn: lobe(k, kind, REST) - drawn };
+export function lift(k, kind, q) {
+  const { far, nose } = FIT.phased ? LOBE[kind] : OLD;
+  return max(0, -far * cos(lobe(k, kind, q)) + nose - BASE);
+}
+/** Cât coboară supapa și arcul față de poziția din model. */
+export const travel = (k, kind, q) => lift(k, kind, q) - (FIT.phased ? lift(k, kind, REST) : 0);
+/** Locul supapei de-a lungul motorului. */
+export const seat = (k, kind) => BORES[k] + ((kind === 'admisie') === FIT.front ? -20 : 20);
+/** Unde trebuie să fie vârful fiecărei came în poziția din model; `turn` primește vârful desenat și dă rotirea care lipsește. */
+export const lobes = () => BORES.flatMap((_, k) => ['admisie', 'evacuare'].map(kind => {
+  const at = lobe(k, kind, REST);
+  return { k, kind, x: seat(k, kind), at, turn: drawn => mod(at - drawn + PI, TAU) - PI };
 }));
+/** Citește din model ordinea supapelor și dacă toate camele sunt deja la faza lor. `intake` este x-ul supapei de admisie 1, `tip(x)` unghiul vârfului. */
+export function fit(intake, tip) {
+  FIT.front = intake < BORES[0];
+  FIT.phased = lobes().every(e => Math.abs(e.turn(tip(e.x))) < 3 * rad);
+}
 
 // ——— lanț ———
 export const TEETH = [19, 38, 38], LINKS = 126;
@@ -124,8 +145,7 @@ export const RIGID = {
       const rest = slider(k, REST), n = ` ${k + 1}`;
       const piston = dq => ({ a: 0, from: body([rest.wrist, 0]), to: body([slider(k, REST + dq).wrist, 0]) });
       const rod = dq => { const s = slider(k, REST + dq); return { a: s.lean - rest.lean, from: body(rest.pin), to: body(s.pin) }; };
-      // în model toate supapele sunt închise, deci ridicarea se măsoară de la zero
-      const valve = kind => dq => { const h = lift(k, kind, REST + dq); return { a: 0, from: [0, 0], to: [-h * UP[0], -h * UP[1]] }; };
+      const valve = kind => dq => { const h = travel(k, kind, REST + dq); return { a: 0, from: [0, 0], to: [-h * UP[0], -h * UP[1]] }; };
       return [
         ...['Piston', 'Segmenți', 'Bolț piston'].map(t => ({ name: t + n, move: piston })),
         ...['Bielă', 'Capac bielă', 'Cuzineți bielă'].map(t => ({ name: t + n, move: rod })),
@@ -154,9 +174,9 @@ export const clipLift = (x, q) => {
 /** Ansambluri care există de la V56 încoace. La un atlas mai vechi, mișcarea merge fără ele. */
 export const LATER = ['Ungerea motorului', 'Piese mici ale mecanismului motor', 'Șinele lanțului de distribuție'];
 /** Cât din ridicarea supapei face un punct din nodul arcului: ghidul stă, talerul și tachetul merg cu supapa. */
-export function springShare(y, r) {
+export function springShare(y, r, down = 0) {
   if (r > 16) return 1; // tachetul, singurul cu raza peste 16 mm
-  return Math.min(1, max(0, (y - 720.5) / (742.9 - 720.5)));
+  return Math.min(1, max(0, (y - 720.5) / (742.9 - 720.5 - down)));
 }
 /** Piese fixe care rămân vizibile lângă mecanism. */
 export const COMPANIONS = [

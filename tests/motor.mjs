@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import {
-  BORES, clipLift, CRANK, CYCLE, lift, LINKS, LOBES, moved, OILING, ORDER, phase, REST, RIGID, slider, stroke, TEETH, TIMING,
+  BORES, clipLift, CRANK, CYCLE, lift, LINKS, FIT, fit, lobes, moved, OILING, ORDER, phase, REST, RIGID, slider, stroke, TEETH, TIMING, travel,
 } from '../tools/web/ui/motor.js';
 import { CYCLES, FIRES, IDLE, COUNTS, LEVELS, mix, RATE, spin, split, STEPS, TOP } from '../tools/web/ui/revs.js';
 import { decode, encode, numbers, slugs } from '../tools/web/ui/link.js';
@@ -39,7 +39,16 @@ for (let k = 0; k < 5; k++) for (const kind of ['admisie', 'evacuare']) {
   near(at, kind === 'admisie' ? 464 : 248.5, 1, 'vârful camei');
 }
 assert(gap > 0, `supapa atinge pistonul: ${gap}`);
-assert.equal(new Set(LOBES.map(l => l.x)).size, 10);
+// fazele din manualul 602, lucrarea 05.10-215, la cursa de 2 mm
+for (const [kind, a, b] of [['admisie', 371, 557], ['evacuare', 152, 345]]) for (const d of [a, b]) near(lift(0, kind, d * deg), 2, .01, `${kind} la ${d}°`);
+// modelele vechi: admisia în față, came la întâmplare; din V59: admisia în spate, came la faza lor, supape deja deschise
+fit(BORES[0] - 20, () => 1);
+assert.deepEqual([FIT.front, FIT.phased, lobes()[0].x, new Set(lobes().map(l => l.x)).size], [true, false, BORES[0] - 20, 10]);
+near(travel(3, 'admisie', REST), lift(3, 'admisie', REST), 1e-9, 'supapa din modelele vechi pleacă închisă');
+for (const e of lobes()) near(Math.cos(1 + e.turn(1)), Math.cos(e.at), 1e-9, 'rotirea camei');
+fit(BORES[0] + 20, x => { FIT.front = false; return lobes().find(e => e.x === x).at; });
+assert.deepEqual([FIT.front, FIT.phased, lobes()[0].x], [false, true, BORES[0] + 20]);
+near(travel(3, 'admisie', REST), 0, 1e-9, 'supapa din V59 este deja deschisă');
 
 // lanțurile: se închid, au pas egal și merg odată cu pinioanele
 assert.deepEqual([TIMING.links, OILING.links], [LINKS, 52]);

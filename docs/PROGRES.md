@@ -1,5 +1,15 @@
 # Jurnal de predare
 
+## V59 • camele, jantele și capacele de roată • 28 decembrie 2026
+
+Claude • claude/v59-pasaje-tunel • a zecea parte din V59, după unirea cu main (PR 37, sunetul motorului). ID-uri schimbate: 13–16, 327, 328, 331, 332, 335, 336, 339, 340, 720, 723, 725, 728, 730, 733, 735, 738, 1013–1015, 1272 și 1276–1295. Fără ID-uri noi. Module: came.py, janta.py și capac.py din src/v59. Sursele sunt în docs/V59.md. Punctele 71 și 72 din docs/GRESELI.md sunt noi și închise.
+
+Viewerul (motor.js, motion.js) citește din model unghiul fiecărei came și ordinea supapelor. La V59 nu mai rotește camele la încărcare; la modelele vechi le rotește ca înainte. Fazele din viewer sunt acum cele din manual.
+
+Au trecut src/v59/check.py (1.326 de poziții, 9.734.524 de triunghiuri, 1.173 de noduri identice cu V58), check_blender.py pe scena echivalentă, tools/publish.py local și testele current, publish, ui, check și motor. site/ are 65,7 MB din 100. studio.py a randat numai scenele noi 498–505. usd.py nu a fost rulat, fiindcă USDZ V58 nu există în mediul de lucru. Pagina a fost deschisă în Chromium, cu motorul pornit.
+
+Căutate din nou, fără o sursă bună: consola servopompei, baia OM602.911 din lateral, elementul 1421 montat, locul piesei 25376 și caroseria goală pentru 787, 791, 1104 și 1108.
+
 ## V59 • cureaua, întinzătorul și lumina farurilor • 28 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a noua parte din V59. ID-uri schimbate: 801, 808, 809, 967, 1343 și 1344. Fără ID-uri noi. Modul: curea.py din src/v59. Sursele sunt în docs/V59.md. Cureaua nu mai trece cu ambele fețe peste fulia pompei de apă. La punctul 46 din docs/GRESELI.md am exclus sticla și plasticul; cauza cea mai probabilă este lumina studioului. Piesele 619, 635 și 637 nu s-au schimbat. Proprietarul nu are fotografii de sub mașină, deci punctele 6 și 70 rămân neconfirmate.

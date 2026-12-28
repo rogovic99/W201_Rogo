@@ -1,4 +1,4 @@
-"""Actualizează scena Blender V58 cu piesele V59 și adaugă scenele de control 454–497.
+"""Actualizează scena Blender V58 cu piesele V59 și adaugă scenele de control 454–505.
 
 blender -b src/v58/generated/W201_V58.blend --disable-autoexec --python-exit-code 1 -P src/v59/studio.py [-- --fara-randari]
 """
@@ -223,5 +223,13 @@ shot('494   Cureaua și întinzătorul, din față', BELT, (-1, .02, 0), 'Curea_
 shot('495   Întinzătorul, din față', (809, 1343, 1344), (-1, 0, 0), 'Intinzator_fata.png', 1200)
 shot('496   Întinzătorul, dintr-o parte', (809, 1343, 1344), (-.7, .35, .7), 'Intinzator.png', 1200)
 shot('497   Brațul și rola, din spate', (809,), (.8, .3, -.5), 'Intinzator_spate.png', 1200)
+shot('498   Axul cu came și supapele', (1272, 1298, *range(1276, 1296)), (-.45, .3, 1), 'Came.png', 900)
+shot('499   Cilindrul 1, din față', (1272, 1276, 1277, 1278, 1279, 1298), (-1, .1, .35), 'Came_fata.png', 1100, (1272, 1276, 1278))
+shot('500   Spatele capacului de roată', (330, 331, 332), (.12, .1, -1), 'Capac_spate.png', 1000)
+shot('501   Spatele capacului, de aproape', (330, 331, 332), (.5, .75, -.9), 'Capac_cleme.png', 1000)
+shot('502   Capacul pe jantă, din față', (330, 331, 332, 725, 727, 14), (-.25, .2, 1), 'Capac_fata.png', 1000)
+shot('503   Janta, din față', (725,), (-.12, .22, 1), 'Janta_fata.png', 1000)
+shot('504   Janta, din spate', (725,), (.1, .22, -1), 'Janta_spate.png', 1000)
+shot('505   Janta, din profil', (725,), (.12, 1, .12), 'Janta_profil.png', 1000)
 if not only:                                    # o randare parțială nu rescrie scena
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'W201_V59.blend'),compress=True)

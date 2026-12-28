@@ -4,7 +4,7 @@ Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga 
 
 [Atlas interactiv V59](https://w201-atlas.vercel.app) · [Descrierea V59](docs/V59.md) · [Codul V59](src/v59) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
 
-**V59** este versiunea curentă și include 1.326 de poziții, 204 ansambluri și 9.511.022 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
+**V59** este versiunea curentă și include 1.326 de poziții, 204 ansambluri și 9.734.524 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
 
 De la V17 încoace, depozitul păstrează codul, nu și fișierele generate. Acestea se reconstruiesc local în `src/vN/generated`, exclus din Git ([comenzile](#colaborare)). Ultima versiune cu fișiere gata făcute în depozit este V16: [atlas](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [inventar](releases/v16/Geometrie_V16.csv). Descarcă-le înainte de a le deschide. Pe iPhone, USDZ se deschide din Fișiere.
 
@@ -99,7 +99,7 @@ Randări din livrările V13, V14 și V16:
 
 Bara de adrese urmează piesa aleasă, de exemplu `#piesa=motor-om602-911/piston-1`. În fișa piesei, butonul cu lanț copiază linkul ei; Mai mult → Copiază linkul vederii păstrează și camera, secțiunea, piesele ascunse și restul stării. Numele din link vin din numele pieselor, deci o redenumire strică linkurile vechi.
 
-Afișare → Motor în mișcare rotește mecanismul OM602.911 după cotele din model: cursă de 84 mm, biele de 149 mm, ordinea 1-2-4-5-3 și lanțul de 126 de zale. Fazele supapelor sunt estimate. Calculul este în [motor.js](tools/web/ui/motor.js), legătura cu modelul în [motion.js](tools/web/ui/motion.js), iar verificarea în [tests/motor.mjs](tests/motor.mjs).
+Afișare → Motor în mișcare rotește mecanismul OM602.911 după cotele din model: cursă de 84 mm, biele de 149 mm, ordinea 1-2-4-5-3 și lanțul de 126 de zale. Fazele supapelor sunt cele din manualul 602 (05.10-215); cursa lor este estimată. Calculul este în [motor.js](tools/web/ui/motor.js), legătura cu modelul în [motion.js](tools/web/ui/motion.js), iar verificarea în [tests/motor.mjs](tests/motor.mjs).
 
 Butoanele de turație sunt Lent, Ralanti (750 rot/min, valoare aproximativă), 1.500, 2.800 (cuplul maxim) și 4.600 (puterea maximă, după [arhiva Mercedes-Benz](https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/190-D-25.xhtml?oid=5517)). Între ralanti și 4.600, cursorul alege orice turație, iar motorul se turează treptat. Sunet, oprit la început, dă drumul la bătăi: câte una la fiecare aprindere în mișcarea lentă și sunet continuu de la ralanti în sus. Peste ralanti, imaginea accelerează mai puțin decât sunetul, altfel pistoanele ar părea că stau. Se poate asculta din habitaclu sau de lângă motor. Sunetul este prelucrat din [diesel mercedes 190 D](https://freesound.org/people/ninebilly/sounds/173011/) (ninebilly, Freesound, CC0), un motor cu patru cilindri: ralantiul de [sunet.py](tools/sunet.py), rearanjat la cinci, iar turațiile de [turatii.py](tools/turatii.py), din turările reale. Nu este o înregistrare a unui OM602, iar habitaclul este un filtru făcut după înregistrări din alte mașini. Redarea este în [sound.js](tools/web/ui/sound.js).
 

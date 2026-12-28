@@ -216,6 +216,10 @@ CLEAR += [(658, 1138, 1.), (658, 1139, 1.), (658, 284, .5), (658, 968, 20.), (65
 # Cureaua și întinzătorul.
 TOUCH += [(808, 809), (809, 801), (809, 1343), (809, 1344), (1343, 801)]
 CLEAR += [(808, 801, 2.), (808, 967, 1.5), (808, 1343, 2.), (808, 1344, 1.5), (809, 967, .2), (1344, 967, .2), (1343, 1344, .3), (801, 1207, .3)]
+# Capacele de roată.
+TOUCH += [(327, 328), (331, 332), (335, 336), (339, 340), (1014, 1015), (1014, 1013)]
+TOUCH += [(r, i) for r, t, k, b, v, w, d, h in ((720, 13, 327, 721, 722, 723, 583, 0), (725, 14, 331, 726, 727, 728, 592, 693), (730, 15, 335, 731, 732, 733, 0, 0), (735, 16, 339, 736, 737, 738, 0, 233)) for i in (t, k, b, v, w, d, h) if i]
+CLEAR += [(a, b, .3) for a, b in ((328, 720), (332, 725), (336, 730), (340, 735), (328, 722), (332, 727), (336, 732), (340, 737))]
 gaps = {t[:2]: gap(*t[:2]) for t in TOUCH+CLEAR}
 wrong = [('nu se ating', p, gaps[p]) for p in TOUCH if gaps[p] >= 2.6]+[('se ating', (i, j), low, gaps[i, j]) for i, j, low in CLEAR if gaps[i, j] < low]
 assert not wrong, wrong
@@ -347,3 +351,40 @@ cross = (turn(A, B, C)*turn(A, B, D) < -1e-9) & (turn(C, D, A)*turn(C, D, B) < -
 assert not cross.any(), np.argwhere(cross)[:3]
 assert abs(np.linalg.norm(curea.IDLER-curea.PIVOT)-49) < .5 and abs(np.linalg.norm(curea.FORK-curea.PIVOT)-61) < .01
 print('OK • cureaua și întinzătorul')
+
+# 11. Camele: fiecare vârf stă la unghiul din manual, iar tachetul atinge cama la cursa cerută. Admisia este în spate.
+import came
+shaft = came.engine.engine(points(new, 1272))
+heads = []
+for (k, kind), i in came.VALVES.items():
+    x = came.BORES[k]+came.SIDE[kind]
+    q = shaft[abs(shaft[:, 0]-x) < 9][:, 1:]-came.engine.CAM
+    r = np.hypot(*q.T)
+    tip = q[r > r.max()-.3].mean(0)
+    off = (np.degrees(np.arctan2(tip[1], tip[0]))-came.angle(k, kind)+180) % 360-180
+    e = came.engine.engine(points(new, i+1))
+    top = e[np.hypot(e[:, 0]-x, e[:, 2]-came.engine.CAM[1]) > 16, 1].max()
+    low = came.engine.CAM[0]+q[:, 0].min()
+    assert abs(off) < 1.5 and -.02 < low-top < .15, (k+1, kind, off, low-top)
+    v = came.engine.engine(points(new, i))
+    assert abs(v[:, 0].mean()-x) < 4, (i, v[:, 0].mean())
+    heads.append(621.8-v[:, 1].min())
+assert sorted(np.round(heads, 1))[-3:] == [2.8, 5., 6.6] and sum(h > .3 for h in heads) == 3, heads
+assert np.allclose([came.lift(0, k, c) for k, o in came.OPEN.items() for c in o], 2)
+print('OK • camele, tacheții și supapele')
+
+# 12. Jantele: 6J×15 H2 ET 49, cu 18 găuri; capacul lasă liberă buza.
+import janta
+for i, (c, side, lip, *_) in janta.WHEELS.items():
+    p = points(new, i)
+    r, w = np.hypot(p[:, 0]-c, p[:, 1]-305), lip-side*p[:, 2]
+    seat = r[(w > 14) & (w < 24)].max()
+    assert abs(r.max()-207.4) < .4 and abs(seat-190.1) < .6 and 170.5 < np.ptp(w) < 172, (i, r.max(), seat, np.ptp(w))
+    hub = w[r < 73].max()
+    assert abs((w.min()+w.max())/2-hub-49) < 1.5, (i, 'ET', hub)
+    a = np.degrees(np.arctan2(p[:, 1]-305, p[:, 0]-c))[(abs(r-144) < .5) & (w > 5) & (w < 50)]
+    a = np.sort(a % 360)
+    assert (np.diff(np.r_[a, a[0]+360]) > 9).sum() == 18, (i, 'găuri')
+    q = points(new, {720: 327, 725: 331, 730: 335, 735: 339}[i])
+    assert 201 < np.hypot(q[:, 0]-c, q[:, 1]-305).max() < 203.5, i
+print('OK • jantele și marginea capacelor')

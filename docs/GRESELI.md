@@ -137,6 +137,8 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 68 | 658 | Suporții filtrului de aer sunt două bare simple cu câte un tampon. Piesa 25376 (A 601 094 13 41, de pe un 190 D din 1991), citată în V45 drept suport de motor, are cod din grupa filtrului de aer și este probabil unul dintre ei | 25376 | **reparat în V59**, după 25283; montajul este dedus, iar locul lui 25376 rămâne neconfirmat |
 | 69 | 64, 65, 69, 70 | La îmbinarea celor două table ale pasajului, în dreptul x −1700, rămâne o fantă, iar pragul de la y 600 al tablei din față are margini rupte | randarea cablului 1197, la fel în V58 | **reparat în V59**; forma rămâne cea veche, estimată |
 | 70 | 794 | Partea din față a cuvei: treapta de peste bara stabilizatoare nu se potrivește cu desenul 01.10-315/5, unde partea joasă din față este mai adâncă | V59 | lipsește o fotografie laterală a băii 602.911 |
+| 71 | 720, 725, 730, 735, 1014 | Jantele nu aveau găuri de ventilație și aveau marginea la Ø 404 mm, față de 415 mm la o jantă de 15 inch cu flanșă J | 54225 | **reparat în V59** |
+| 72 | 1276–1295 | Supapele de admisie erau în fața fiecărui cilindru; după manual sunt în spate, iar canalele chiulasei din V45 erau deja așa | lucrarea 05.10-215, figura P05-2268-13 | **reparat în V59** |
 
 ## Nesigure
 
@@ -145,6 +147,6 @@ Nu sunt neapărat greșite, dar nu au o măsurătoare sau o a doua sursă.
 - Aproape toate cotele sunt estimate din fotografii. Puntea față are ±20 mm.
 - Lungimea de 510 mm a cutiei are o singură sursă.
 - Lățimea tunelului, raportul punții și grosimea de 22 mm a barei stabilizatoare nu sunt confirmate.
-- Camele din nodul 1272 au în model unghiuri întâmplătoare și nu ating tacheții (V13). Atlasul le rotește la fazele estimate numai cât merge motorul; în Blender și în USDZ au rămas ca înainte.
+- Camele 1272 stau din V59 la fazele din manual (05.10-215) și ating tacheții; cursa maximă de 6,7 mm rămâne estimată.
 - Cureaua urmează din V59 traseul din manual, dar pe fuliile din model are 1.934 mm, față de 2.030 mm în catalog. Cel mai probabil servopompa stă prea aproape de axa motorului.
 - Traseele ascunse ale conductelor și cablurilor sunt presupuse.
