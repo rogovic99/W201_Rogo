@@ -12,6 +12,7 @@ import {
   ANGLES, FOV, LIGHTS, PLACES, angle, canHear, canPhoto, canRun, catalog, copyView, detail, details, openEPC, openRenders, parts, renders, reset, run, saveGLB,
   savePNG, set, useViewer, vehicle,
 } from './viewer.js';
+import { IDLE, TOP } from './revs.js';
 
 function Menu({ id, icon: Icon, label, menu, setMenu, children }) {
   return (
@@ -33,9 +34,9 @@ const Row = ({ label, note, ...rest }) => (
   </label>
 );
 
-function Range({ label, value, text, onChange, min = 0, max = 100 }) {
+function Range({ label, value, text, onChange, min = 0, max = 100, step = 1 }) {
   return (
-    <Slider.Root className="range" value={value} min={min} max={max} onValueChange={onChange}>
+    <Slider.Root className="range" value={value} min={min} max={max} step={step} onValueChange={onChange}>
       <div className="range-top"><span>{label}</span><output>{text}</output></div>
       <Slider.Control className="range-hit">
         <Slider.Track className="track"><Slider.Indicator className="fill" /><Slider.Thumb className="knob" aria-label={label} /></Slider.Track>
@@ -136,10 +137,15 @@ export function Section() {
 
 const VIEWS = [['mecanism', 'Mecanism'], ['transparent', 'Transparent'], ['masina', 'În mașină']];
 
+// ralanti, la mijloc, zona cuplului maxim (2.600–3.100) și puterea maximă (4.600), după arhiva Mercedes-Benz
+const GEARS = [[0, 'Lent'], [IDLE, 'Ralanti'], [1500, '1.500'], [2800, '2.800'], [TOP, '4.600']];
+const EARS = [['habitaclu', 'Din habitaclu'], ['motor', 'De lângă motor']];
+const rev = v => v.toLocaleString('ro-RO', { useGrouping: 'always' }) + ' rot/min';
+
 export function Motor() {
   const s = useViewer(), m = s.motor;
   if (!m) return null;
-  const blur = m.idle && m.playing; // la ralanti, timpii se schimbă prea repede ca să fie citiți
+  const blur = m.fast && m.playing; // de la ralanti în sus, timpii se schimbă prea repede ca să fie citiți
   return (
     <div className="pop section motor" role="group" aria-label="Motor în mișcare">
       <div className="section-top">
@@ -151,13 +157,16 @@ export function Motor() {
         {m.strokes.map((t, k) => <li key={k} data-t={blur ? undefined : t}><b>{k + 1}</b>{blur ? '–' : t}</li>)}
       </ol>
       <div className="pair">
-        <Range label="Turație" value={Math.min(120, m.rpm)} min={5} max={120} text={m.rpm + ' rot/min'} onChange={run.speed} />
+        {m.fast
+          ? <Range label="Turație" value={m.target} min={IDLE} max={TOP} step={50} text={rev(Math.round(m.rpm / 10) * 10)} onChange={run.speed} />
+          : <Range label="Turație" value={m.rpm} min={5} max={120} text={rev(m.rpm)} onChange={run.speed} />}
         <Range label="Arbore cotit" value={blur ? 0 : m.angle} max={719} text={blur ? '–' : m.angle + '°'} onChange={run.angle} />
       </div>
-      <div className="pair modes">
-        <Toggle pressed={m.idle} onPressedChange={run.idle}>Ralanti</Toggle>
+      <div className="modes">
+        <Pick label="Turația motorului" className="gears" value={m.fast ? m.target : 0} options={GEARS} onChange={v => run.gear(+v)} />
         {canHear && <Toggle pressed={m.sound} onPressedChange={run.sound}>{m.sound ? <Volume2 /> : <VolumeX />}Sunet</Toggle>}
       </div>
+      {m.sound && <Pick label="De unde se aude" className="ear" value={m.cabin ? 'habitaclu' : 'motor'} options={EARS} onChange={run.listen} />}
     </div>
   );
 }

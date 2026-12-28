@@ -148,9 +148,11 @@ label.row { cursor: pointer; }
 .strokes b { color: var(--ink); font-size: 13px; }
 .strokes [data-t=Ardere] { background: var(--acc-bg); color: var(--acc-ink); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.modes { gap: 8px; margin: 2px 0 8px; }
-.modes button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border-radius: 8px; background: var(--raise); }
-.modes button[data-pressed] { background: var(--acc-bg); color: var(--acc-ink); }
+.modes { display: flex; gap: 8px; margin: 2px 0 8px; }
+.modes > button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: var(--raise); }
+.ear { margin: 0 0 8px; }
+.gears button { padding: 2px 4px; font-variant-numeric: tabular-nums; }
+.modes > button[data-pressed] { background: var(--acc-bg); color: var(--acc-ink); }
 .toast { position: absolute; left: 50%; bottom: calc(var(--bar) + 72px); translate: -50%; z-index: 60; padding: 8px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: 0 6px 20px #0006; pointer-events: none !important; }
 .toast:empty { display: none; }
 
