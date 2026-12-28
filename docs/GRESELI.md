@@ -140,6 +140,15 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 71 | 720, 725, 730, 735, 1014 | Jantele nu aveau găuri de ventilație și aveau marginea la Ø 404 mm, față de 415 mm la o jantă de 15 inch cu flanșă J | 54225 | **reparat în V59** |
 | 72 | 1276–1295 | Supapele de admisie erau în fața fiecărui cilindru; după manual sunt în spate, iar canalele chiulasei din V45 erau deja așa | lucrarea 05.10-215, figura P05-2268-13 | **reparat în V59** |
 
+## Găsite în V60
+
+| Nr. | ID-uri | Ce nu se potrivește | Față de ce | Stare |
+| --- | --- | --- | --- | --- |
+| 73 | 914 | Sub parbriz era o rampă netedă care nu există pe mașină | 25164, 14620, 190 D din 1986 | **reparat în V60** |
+| 74 | 147 | Panoul de sub far era o fâșie simplă, cu codul învelișului de bară (88/030:29) | 36519, 54093, planșa 88/015 | **reparat în V60** |
+| 75 | 105, 112, 1520 | Balamalele și opritorul ușilor din față sunt prea apropiate, așa că burduful cablurilor a rămas mai mic (circa 58 × 30 mm, față de vreo 75 × 52) și stă sub opritor, nu deasupra | 54095, planșa 82/075 | deschis |
+| 76 | 1505 | Schimbătorul de căldură pentru motorină are o formă presupusă | – | lipsește o fotografie sau o planșă |
+
 ## Nesigure
 
 Nu sunt neapărat greșite, dar nu au o măsurătoare sau o a doua sursă.
