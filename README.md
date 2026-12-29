@@ -122,6 +122,7 @@ Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiec
 
 ```sh
 python src/v60/usd.py
+python tools/iphone.py   # varianta ușoară, pentru telefon
 blender -b src/v59/generated/W201_V59.blend --disable-autoexec --python-exit-code 1 -P src/v60/studio.py
 blender -b src/v60/generated/W201_V60.blend --disable-autoexec --python-exit-code 1 -P src/v60/check_blender.py
 ```

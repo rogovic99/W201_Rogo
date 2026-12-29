@@ -1,8 +1,10 @@
-"""Pachetul USDZ V60: reface toate grupurile de materiale atinse de V60 în pachetul V59."""
+"""Pachetul USDZ V60: reface toate grupurile de materiale în pachetul V59.
+
+Centrul mașinii s-a mutat în V20, V42 și V57, dar pachetele refăceau numai grupurile schimbate, așa că 13 grupuri rămăseseră cu 13–23 mm alături.
+"""
 import os
 import shutil
 import zipfile
-from zlib import crc32
 
 import numpy as np
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade, UsdUtils, Vt
@@ -37,12 +39,10 @@ def corner(atlas):
     return center
 
 
-# Reperul pachetului rămâne cel din V59, calculat din toate componentele.
-center = corner(old)
+# Un singur reper pentru toate grupurile, calculat din toate componentele.
+center = corner(new)
 after, before = groups(new), groups(old)
-# Numerele accesoriilor s-au schimbat la compactare, deci comparăm conținutul.
-key = lambda atlas, ps: [crc32(a.tobytes()) for p in ps for a in (atlas.read(p['indices']).astype('u4'), *(atlas.read(p['attributes'][n]) for n in sorted(p['attributes'])))]
-touched = {m for m in after if key(new, after[m]) != key(old, before.get(m, []))}
+touched = set(after)
 
 
 def write(mesh, parts, atlas):
@@ -120,7 +120,10 @@ for prim in stage.Traverse():
         mesh = UsdGeom.Mesh(prim)
         count += len(mesh.GetFaceVertexCountsAttr().Get())
         assert prim.GetRelationship('material:binding').GetTargets() or prim.GetParent().GetRelationship('material:binding').GetTargets()
-        assert np.isfinite(np.array(mesh.GetPointsAttr().Get())).all()
+        points = np.array(mesh.GetPointsAttr().Get())
+        parts = after[int(prim.GetName()[4:])] if prim.GetName().startswith('Part') else new.parts(int(prim.GetName()[5:]))
+        # fiecare piesă stă în pachet exact unde stă în atlas
+        assert np.abs(points-(np.vstack([new.data_of(p)[0] for p in parts])/1000-center)).max() < 1e-5, prim.GetName()
 assert count == total, (count, total)
 assert not UsdUtils.ComputeAllDependencies(name)[2]
 print(name, total, 'triunghiuri •', len(touched), 'grupuri de materiale refăcute')

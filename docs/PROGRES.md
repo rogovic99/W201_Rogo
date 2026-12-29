@@ -6,7 +6,9 @@ Claude • claude/exciting-cerf-kagfew • pornită din V59 unită în main. ID-
 
 Proprietarul a păstrat lumina din fața mașinii în Fotorealist (punctul 46).
 
-Au trecut src/v60/check.py (1.355 de poziții, 9.912.146 de triunghiuri, 1.317 noduri identice cu V59), check_blender.py pe scena echivalentă, făcută din atlasul V59 (66 de contacte noi, fiecare cu motiv), tools/publish.py local și testele current, publish, ui, check și motor. Scenele 506–522 au fost randate. site/ are 66,5 MB din 100. În Chromium am deschis din link direct termostatul de motorină și ornamentul de sub parbriz, fără erori de pagină. usd.py nu a rulat, fiindcă lipsește USDZ V59. Netestat: iPhone și mașina.
+Au trecut src/v60/check.py (1.355 de poziții, 9.912.146 de triunghiuri, 1.317 noduri identice cu V59), check_blender.py pe scena echivalentă, făcută din atlasul V59 (66 de contacte noi, fiecare cu motiv), tools/publish.py local și testele current, publish, ui, check și motor. Scenele 506–522 au fost randate. site/ are 66,5 MB din 100. În Chromium am deschis din link direct termostatul de motorină și ornamentul de sub parbriz, fără erori de pagină. Netestat: iPhone și mașina.
+
+La cererea proprietarului am refăcut lanțul USDZ de la V16 la V60 și am adăugat tools/iphone.py, care face varianta ușoară pentru telefon (2.813.232 de triunghiuri, 87 MB, față de 9.912.146 și 231 MB). usd.py din V60 scrie acum toate grupurile pe un singur reper; 13 grupuri rămăseseră alături din versiunile vechi (punctul 77 din docs/GRESELI.md). Fișierele USDZ nu intră în Git.
 
 ## V59 • verificarea piesă cu piesă • 28 decembrie 2026
 
