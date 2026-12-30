@@ -1,11 +1,11 @@
 // Sunetul motorului. Bucla din ralanti.wav, scrisă de tools/sunet.py, are 24 de cicluri a câte cinci aprinderi, la 750 rot/min.
 // La ralanti se aude bucla întreagă, peste el buclele din turatii.wav, din turări reale; la mișcarea lentă, fiecare aprindere aude câte o bătaie tăiată din ea.
-import wav from './ralanti.wav';
-import revs from './turatii.wav';
+import idleURL from './ralanti.wav';
+import revsURL from './turatii.wav';
 import { CYCLES, FIRES, LEVELS, mix, split } from './revs.js';
 
-export const sound = { on: false, cabin: true, can: typeof AudioContext === 'function' };
-let ctx, out, melt, inside, outside, buffer, levels, loop = null;
+export const sound = { on: false, failed() {}, cabin: true, can: typeof AudioContext === 'function' };
+let ctx, out, melt, inside, outside, buffer, levels, loading, loop = null;
 // în habitaclu, cu cât motorul e mai turat, cu atât bătăile se topesc într-un sunet neted (proprietarul, despre mașina lui); cotele sunt estimate
 const smooth = rpm => Math.max(600, 5000 * (750 / Math.max(750, rpm)) ** 1.3);
 const LOAD = 1.3; // cât se aude mai tare motorul cât urcă în turație; estimat
@@ -20,8 +20,16 @@ function setup() {
   outside.gain.value = +!sound.cabin;
   out.connect(outside).connect(ctx.destination);
   cabin(out).connect(inside).connect(ctx.destination);
+}
+/** Buclele se aduc la prima pornire a sunetului; dacă nu se poate, la următoarea apăsare se încearcă din nou. */
+async function load() {
+  const [wav, revs] = await Promise.all([idleURL, revsURL].map(async url => {
+    const r = await fetch(url);
+    if (!r.ok) throw Error('sunet: ' + r.status);
+    return new Uint8Array(await r.arrayBuffer());
+  }));
   // antetul WAV scris de tools/sunet.py are 44 de octeți; decodarea aici păstrează lungimea exactă a buclei
-  const pcm = f => Float32Array.from(new Int16Array(f.slice(44).buffer), v => v / 32768), rate = new DataView(wav.buffer, wav.byteOffset).getUint32(24, true);
+  const pcm = f => Float32Array.from(new Int16Array(f.slice(44).buffer), v => v / 32768), rate = new DataView(wav.buffer).getUint32(24, true);
   levels = split(pcm(wav), pcm(revs)).map(data => {
     const b = ctx.createBuffer(1, data.length, rate);
     b.getChannelData(0).set(data);
@@ -69,12 +77,15 @@ export function listen(v) {
 export function toggle(on) {
   if (on && !ctx) setup();
   sound.on = on;
-  if (on) ctx.resume();
+  if (on) {
+    ctx.resume();
+    loading ||= load().catch(e => { console.warn(e); loading = null; if (sound.on) { sound.on = false; sound.failed(); } });
+  }
   else quiet();
 }
 /** O bătaie pentru aprinderea cu numărul `n` în ordinea 1-2-4-5-3. */
 export function knock(n) {
-  if (!sound.on) return;
+  if (!sound.on || !levels) return;
   const slot = buffer.duration / FIRES / CYCLES, t = ctx.currentTime, src = ctx.createBufferSource(), g = ctx.createGain();
   src.buffer = buffer;
   g.gain.setValueAtTime(0, t);
@@ -85,7 +96,7 @@ export function knock(n) {
 }
 /** Sunetul continuu la `rpm`, de la ralanti în sus; `pull` cât motorul urcă în turație. Pornește de la partea `at` (0…1) a unui ciclu, ca bătăile să cadă pe aprinderi. */
 export function hum(at, rpm, pull) {
-  if (!sound.on) return;
+  if (!sound.on || !levels) return;
   const t = ctx.currentTime;
   if (loop && loop.pull !== pull) { loop.pull = pull; loop.load.gain.setTargetAtTime(pull ? LOAD : 1, t, .12); }
   if (loop?.rpm === rpm) return;
