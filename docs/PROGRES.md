@@ -1,5 +1,15 @@
 # Jurnal de predare
 
+## V60 • piesele care mai lipseau • 28 decembrie 2026
+
+Claude • claude/exciting-cerf-kagfew • pornită din V59 unită în main. ID-uri noi: 1501–1505, 1507–1509, 1511, 1512, 1514–1518, 1520, 1521, 1523, 1524, 1526–1530 și 1532–1536; numerele sărite între 1506 și 1537 sunt nodurile de ansamblu. ID-uri schimbate: 147, 468, 670, 751, 757, 763, 769, 914 și 1424; la 773 s-au completat numai reperele EPC. Module: termostat.py, capota.py, fata60.py, usi60.py, luneta.py, parbriz.py și marunte60.py din src/v60. Sursele și estimările sunt în docs/V60.md. Punctele 73–76 din docs/GRESELI.md sunt noi; 75 și 76 rămân deschise. Următorul ID liber este 1538.
+
+Proprietarul a păstrat lumina din fața mașinii în Fotorealist (punctul 46).
+
+Au trecut src/v60/check.py (1.355 de poziții, 9.912.146 de triunghiuri, 1.317 noduri identice cu V59), check_blender.py pe scena echivalentă, făcută din atlasul V59 (66 de contacte noi, fiecare cu motiv), tools/publish.py local și testele current, publish, ui, check și motor. Scenele 506–522 au fost randate. site/ are 66,5 MB din 100. În Chromium am deschis din link direct termostatul de motorină și ornamentul de sub parbriz, fără erori de pagină. Netestat: iPhone și mașina.
+
+La cererea proprietarului am refăcut lanțul USDZ de la V16 la V60 și am adăugat tools/iphone.py, care face varianta ușoară pentru telefon (2.813.232 de triunghiuri, 87 MB, față de 9.912.146 și 231 MB). usd.py din V60 scrie acum toate grupurile pe un singur reper; 13 grupuri rămăseseră alături din versiunile vechi (punctul 77 din docs/GRESELI.md). Fișierele USDZ nu intră în Git.
+
 ## V59 • verificarea piesă cu piesă • 28 decembrie 2026
 
 Claude • claude/v59-pasaje-tunel • a unsprezecea parte din V59. ID-uri schimbate: 67, 72 și 550–553. Fără ID-uri noi. Module: portbagaj.py și suport_arc.py. Scenele 454–505 au fost randate din nou și comparate cu fotografiile; rezultatul pe puncte este în docs/V59.md. Cutia de pe pasajul roții din portbagaj și urechea suportului de arc au fost refăcute, iar punctele 8, 63, 64, 65, 68 și 69 au trecut de la „reparat” la „reparat parțial”.
