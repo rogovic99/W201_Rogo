@@ -44,7 +44,53 @@ get hoodOpen(){return Ms>0},get hoodAngle(){return bs},set hoodAngle(v){bs=v;Ce.
 box(i,k){const n=Ce[i],s=k===void 0?null:n.subs[k],b=new rt;Ru.updateMatrixWorld(!0);
 (s&&!s.whole?s.obj:n.obj).traverse(m=>{m.isMesh&&b.expandByObject(m,!0)});return b}},'''
 
+# Mesajul de după 60 s fără niciun progres; vechiul cronometru anunța o eroare și când descărcarea încă mergea.
+TIMER = ("setTimeout(function(){var l=document.getElementById('loading');if(l&&!l.classList.contains('err'))"
+         "window.__w201fail('timp de încărcare depășit (60 s)')},60000);")
+STEP = ("window.__w201step=function(){clearTimeout(window.__w201t);window.__w201t=setTimeout(function(){"
+        "var l=document.getElementById('loading');if(l&&!l.classList.contains('err'))"
+        "l.textContent='Durează mai mult decât de obicei. Dacă nu se schimbă nimic, reîncarcă pagina.'},60000)};window.__w201step();")
+
+# Normalele și coordonatele de textură rămân în forma compactă din fișier; placa grafică le citește la fel.
+# Fotorealist și exportul GLB au nevoie de numere cu virgulă pe 32 de biți, deci se convertesc abia acolo.
+FLOAT = '''function w201float(root){const seen=new Set;root.traverse(m=>{if(!m.isMesh||seen.has(m.geometry))return;const g=m.geometry;seen.add(g);
+for(const k of["normal","uv","uv1"]){const a=g.attributes[k];if(!a||a.array instanceof Float32Array&&!a.normalized)continue;
+const c=a.itemSize,h=new Float32Array(a.count*c);for(let i=0;i<a.count;i++)for(let j=0;j<c;j++)h[i*c+j]=a.getComponent(i,j);g.setAttribute(k,new Ne(h,c))}});return root}'''
+
+# Înainte de prima imagine: materialele se compilează în fundal, apoi piesele ajung pe rând pe placa grafică,
+# cu pauze între ele și fără să se deseneze pixeli. Altfel totul se face într-un singur cadru, iar pagina îngheață câteva secunde.
+WARM = '''async function w201warm(){const T=Cn==="high"?nr.renderTarget1:null,wait=()=>new Promise(f=>setTimeout(f)),list=[];
+const on=f=>{Lt.setRenderTarget(T);try{return f()}finally{Lt.setRenderTarget(null)}};
+try{await X1;G1("Se pregătesc materialele…");await wait();
+await Promise.race([on(()=>Lt.compileAsync(Ru,wt,Ht)),new Promise(f=>setTimeout(f,20000))]);
+Ru.traverse(m=>{m.isMesh&&m.visible&&list.push([m,m.frustumCulled])});for(const[m]of list)m.visible=!1;
+T?(T.scissor.set(0,0,1,1),T.scissorTest=!0):(Lt.setScissor(0,0,1,1),Lt.setScissorTest(!0));
+for(let i=0;i<list.length;){const from=i;let n=0;for(;i<list.length&&n<2e5&&i-from<150;i++){const m=list[i][0];m.visible=!0;m.frustumCulled=!1;n+=m.geometry.attributes.position.count}
+Lt.shadowMap.needsUpdate=!from;on(()=>Lt.render(Ht,wt));for(let k=from;k<i;k++)list[k][0].visible=!1;
+G1("Se pregătește imaginea… "+Math.round(i/list.length*100)+"%");await wait()}}
+catch(e){console.warn("pregătirea imaginii:",e)}
+T?(T.scissor.set(0,0,T.width,T.height),T.scissorTest=!1):(Lt.setScissorTest(!1),Lt.setScissor(0,0,en.clientWidth,en.clientHeight));for(const[m,c]of list){m.visible=!0;m.frustumCulled=c}Fa();rr();Op();await wait();w201warm.done=!0}'''
+
+# Planul apropiat al camerei era mereu la 6 mm. De la 18 m, cât stă camera pe telefon, adâncimea se rotunjea la
+# circa 3,4 mm, iar plăcile lipite pe dosul ușilor apăreau ca pete negre prin tablă. Acum planul se depărtează
+# odată cu camera, până la 30 cm; rotunjirea rămâne sub 0,1 mm. Lângă mașină și înăuntru rămâne la 6 mm.
+NEAR = '''function w201near(){const d=zo.isEmpty()?0:zo.distanceToPoint(wt.position),n=Math.min(.3,Math.max(.006,d*.05));
+if(Math.abs(n-wt.near)>wt.near*.1||n===.006&&wt.near!==n){wt.near=n;wt.updateProjectionMatrix()}}'''
+
 PATCHES = [
+    # încărcarea: modelul vine din fișierul separat, dacă pagina are unul (tools/web/incarcare.js)
+    ('G1("Se decodeaz', 'window.__w201model||G1("Se decodeaz'),
+    ('function fA(){return Rt.glbz?',
+     FLOAT + WARM + 'function fA(){const f=window.__w201model;if(f)return delete window.__w201model,f.then(b=>{'
+     '$("loading").classList.remove("bar");G1("Se decodează modelul…");'
+     'return new Response(b.stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()});return Rt.glbz?'),
+    ('e&&(e.textContent=n)}', 'e&&(e.textContent=n,window.__w201step())}'),
+    ('for(let o of["normal","color","uv","uv1"])', 'for(let o of["color"])'),
+    ('async function eA(){let n=$1(),e=ae.dirty>=2;', 'async function eA(){let n=$1(),e=ae.dirty>=2;e&&w201float(Ru);'),
+    ('let t=BA(n),i=await', 'let t=w201float(BA(n)),i=await'),
+    ('Du(!1),yx()', 'w201near(),Du(!1),yx()'),
+    ('function Op(){', NEAR + 'function Op(){'),
+    ('zt.update(),tA()})()', 'zt.update(),w201warm.done&&tA()})()'),
     ('window.__w201={parts:Ce,', 'window.__w201={' + BRIDGE + 'parts:Ce,'),
     # motorul în mișcare: piesele se așază după fiecare revenire la locul de repaus, iar carcasele se ascund la urmă
     ('function jo(n){n.obj.position.copy', 'function jo(n){w201rest(n);window.__w201&&__w201.ui.posed(n)}function w201rest(n){n.obj.position.copy'),
@@ -75,7 +121,7 @@ PATCHES = [
     # Escape și dublu clic sunt tratate de interfața nouă
     ('addEventListener("keydown",n=>{n.key==="Escape"&&!$("epc").open&&$("reset").click()});', ''),
     ('en.addEventListener("dblclick",Cx)', 'en.addEventListener("dblclick",()=>__w201.ui.dblclick())'),
-    ('$("loading").remove(),Px()', '$("loading").remove(),Px(),setTimeout(()=>dispatchEvent(new Event("w201:gata")))'),
+    ('$("loading").remove(),Px()', 'w201warm().then(()=>{$("loading").remove();Px();setTimeout(()=>dispatchEvent(new Event("w201:gata")))})'),
 ]
 
 
@@ -120,6 +166,7 @@ def dress(head, tail, css, js):
              f'<div id="vechi" hidden>{body.strip()}</div>')
     for old, new in PATCHES:
         tail = swap(tail, old, new)
+    top = swap(top, TIMER, STEP)
     end = tail.rindex('</body>')
     tail = f'{tail[:end]}<script>{js}</script>\n{tail[end:]}'
     top = swap(top, 'content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"')

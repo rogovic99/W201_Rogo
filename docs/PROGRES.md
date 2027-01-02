@@ -1,5 +1,23 @@
 # Jurnal de predare
 
+## Încărcarea pe telefon, etapa 1 • 30 decembrie 2026
+
+Claude • claude/elegant-pascal-gchh8n • de la eb2e0a6 (V60 în main). Fără ID-uri rezervate, geometria nu se schimbă. La cererea proprietarului: pagina se încărca greu pe telefon. S-au schimbat tools/publish.py, tools/ui.py, tools/web/incarcare.js (nou), sound.js, viewer.js, style.css și build.mjs din tools/web/ui, tests/publish.py și publicare.yml.
+
+- Modelul este un fișier separat, păstrat în browser până la versiunea următoare. Descărcarea arată progresul și continuă de unde s-a întrerupt. Pagina în sine are circa 4 MB comprimată.
+- Sunetele motorului se descarcă la prima pornire a sunetului.
+- După 60 s fără progres apare un mesaj, nu o eroare falsă.
+- Normalele și coordonatele de textură rămân compacte. Se convertesc numai pentru Fotorealist și exportul GLB.
+- Materialele se compilează și piesele ajung pe placa grafică pe rând, înainte de prima imagine.
+
+V60, veche față de nouă, în Chromium la 430 × 932, cu randare software: cel mai lung blocaj până la prima imagine 8,2 → 2,4 s, date trimise plăcii grafice 260 → 229 MB. Timpul total de pornire nu a scăzut (10,7 și 11,5 s). Cinci vederi diferă cu cel mult 1 din 255 pe canal. Pe V16, exportul GLB al volanului este identic la octet, iar Fotorealist pornește ca înainte. Au fost probate și trei întreruperi ale descărcării, a doua vizită (modelul nu se mai descarcă) și sunetul. site/ are 54,5 MB din 100, față de 66,5.
+
+Au trecut testele current, publish, ui, motor și check, src/v60/check.py și tools/publish.py local. Netestat: telefon real, iPhone și placă grafică reală.
+
+Petele negre de pe uși, văzute la probă de la distanța de pornire pe telefon, sunt reparate la cererea proprietarului (punctul 78 din docs/GRESELI.md). Plăcile amortizoare (1518) stau corect, la circa 2 mm în spatele tablei. Planul apropiat al camerei era însă fix la 6 mm, iar de la 18,5 m adâncimea se rotunjea la circa 3,4 mm. În tools/ui.py, planul se depărtează acum odată cu camera, până la 30 cm. Geometria nu s-a schimbat. Opt vederi au fost comparate înainte și după: petele lipsesc pe toate patru ușile, iar de aproape și din interior imaginea este aceeași.
+
+Rămân etapa 2 (model mai ușor pe telefon, abatere de cel mult 0,1 mm, cu piesa aleasă la detaliul complet) și etapa 3 (încărcare pe rând: exterior, interior, motor). Greutatea normalelor din tools/iphone.mjs (0,0015) este prea mică față de cea recomandată de meshoptimizer (circa 1), deci varianta USDZ ușoară poate avea reflexii deformate; nu a fost schimbată.
+
 ## V60 • piesele care mai lipseau • 28 decembrie 2026
 
 Claude • claude/exciting-cerf-kagfew • pornită din V59 unită în main. ID-uri noi: 1501–1505, 1507–1509, 1511, 1512, 1514–1518, 1520, 1521, 1523, 1524, 1526–1530 și 1532–1536; numerele sărite între 1506 și 1537 sunt nodurile de ansamblu. ID-uri schimbate: 147, 468, 670, 751, 757, 763, 769, 914 și 1424; la 773 s-au completat numai reperele EPC. Module: termostat.py, capota.py, fata60.py, usi60.py, luneta.py, parbriz.py și marunte60.py din src/v60. Sursele și estimările sunt în docs/V60.md. Punctele 73–76 din docs/GRESELI.md sunt noi; 75 și 76 rămân deschise. Următorul ID liber este 1538.

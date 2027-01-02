@@ -1,6 +1,7 @@
 # GitHub main este sursa site-ului https://w201-atlas.vercel.app.
 # Pull request: construiește și verifică atlasul, fără publicare.
 # Push pe main: face același lucru, apoi trimite la Vercel doar folderul site/.
+# Pornit manual pe altă ramură: publică o previzualizare, separat de site.
 # Nu conecta depozitul din Vercel („Connect Git Repository”): ar publica toate fișierele lui.
 name: Publicare atlas
 
@@ -126,12 +127,26 @@ jobs:
           cd "$RUNNER_TEMP"
           npx --yes vercel@69.5.1 deploy site --project w201-atlas --scope rogovic99s-projects --prod --yes --token "$VERCEL_TOKEN"
 
+      # Actions → Publicare atlas → Run workflow, cu altă ramură aleasă: o adresă de probă, fără să schimbe site-ul
+      - name: Publică o previzualizare
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          cp -r site "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP"
+          url=$(npx --yes vercel@69.5.1 deploy site --project w201-atlas --scope rogovic99s-projects --yes --token "$VERCEL_TOKEN")
+          echo "Previzualizare: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Verifică pagina publicată
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           for i in 1 2 3 4 5 6; do
             if curl -fsS --compressed "https://w201-atlas.vercel.app/?v=$GITHUB_SHA" | cmp - site/index.html; then
-              echo 'Pagina online este identică cu site/index.html'
+              for f in $(cd site && ls model/* sunet/*); do
+                curl -fsS "https://w201-atlas.vercel.app/$f" | cmp - "site/$f" || { echo "::error::$f nu corespunde"; exit 1; }
+              done
+              echo 'Pagina online, modelul și sunetele sunt identice cu site/'
               exit 0
             fi
             sleep 10

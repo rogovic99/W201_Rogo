@@ -13,10 +13,11 @@ corespunde, versiunile dinaintea lui nu mai sunt necesare. Așa păstrează GitH
 numai ultimele două versiuni între publicări. Un atlas făcut direct cu
 rebuild.py nu are amprentă; la el contează data fișierelor.
 
-site/ conține index.html, vercel.json, robots.txt și imaginile din atlas:
+site/ conține index.html, vercel.json, robots.txt, modelul (model/), sunetele
+motorului (sunet/, descărcate la prima pornire) și imaginile din atlas:
 galerie/ (randările, WebP, plus miniaturi) și epc/ (planșele PNG, neschimbate),
 descărcate doar când sunt deschise. Interfața din tools/web/ui se pune acum,
-prin tools/ui.py. Modelul din index.html este comprimat cu
+prin tools/ui.py. Modelul este comprimat cu
 meshopt și verificat vârf cu vârf de tools/web/optimize.mjs. Limita Vercel se
 aplică pe totalul din site/, nu pe atlasul necomprimat. Atlasul din
 releases/ sau generated rămâne neatins. Nu copiază Blender, USDZ, EPC brut,
@@ -64,7 +65,7 @@ VERCEL = {
             {'key': 'Referrer-Policy', 'value': 'no-referrer'},
         ]},
         # numele conține amprenta fișierului, deci conținutul nu se schimbă niciodată
-        {'source': '/(galerie|epc)/(.*)', 'headers': [
+        {'source': '/(galerie|epc|model|sunet)/(.*)', 'headers': [
             {'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'},
         ]},
     ],
@@ -234,6 +235,30 @@ def split(text):
     return head, data, tail, files
 
 
+def sounds(js):
+    """Scoate sunetele din interfață. Întoarce codul și fișierele."""
+    files = {}
+
+    def out(found):
+        raw = base64.b64decode(found[1])
+        name = f'sunet/{hashlib.sha256(raw).hexdigest()[:16]}.wav'
+        files[name] = raw
+        return name
+
+    js = re.sub(r'data:audio/[\w-]+;base64,([A-Za-z0-9+/=]+)', out, js)
+    assert len(files) == 2, f'interfață schimbată: {len(files)} sunete, așteptat 2'
+    return js, files
+
+
+def separate(head, data):
+    """Scoate modelul din pagină. Întoarce începutul paginii, care îl descarcă, și fișierul."""
+    raw = base64.b64decode(data.pop('glbz'))
+    name = f'model/{hashlib.sha256(raw).hexdigest()[:16]}.bin'
+    code = (WEB / 'incarcare.js').read_text(encoding='utf8')
+    code = swap(swap(code, "'__ADRESA__'", json.dumps(name)), '__OCTETI__);', f'{len(raw)});')
+    return swap(head, '<style>', f'<script>\n{code}</script>\n<style>'), {name: raw}
+
+
 def compress(data):
     """Comprimă modelul; optimize.mjs oprește publicarea dacă forma se abate."""
     ui.install()
@@ -268,8 +293,13 @@ def main():
     check(path, version)
     size = path.stat().st_size
     head, data, tail, files = split(path.read_text(encoding='utf8'))
-    head, tail = ui.dress(head, tail, *ui.build())
+    css, js = ui.build()
+    js, wavs = sounds(js)
+    head, tail = ui.dress(head, tail, css, js)
     report = compress(data)
+    head, model = separate(head, data)
+    pictures = len(files)
+    files |= wavs | model
     page = head + MARK + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + tail
     clean(SITE)
     (SITE / 'index.html').write_text(page, encoding='utf8', newline='')
@@ -283,7 +313,8 @@ def main():
     total = weigh(SITE)
     print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html '
           f'{size/1e6:.1f} → {(SITE / "index.html").stat().st_size/1e6:.1f} MB • '
-          f'{len(files)} imagini separate, {sum(map(len, files.values()))/1e6:.1f} MB')
+          f'model {sum(map(len, model.values()))/1e6:.1f} MB • sunete {sum(map(len, wavs.values()))/1e6:.1f} MB • '
+          f'{pictures} imagini separate')
     print(f'Model verificat: {report["piese"]} piese, {report["triunghiuri"]} triunghiuri, '
           f'abatere maximă {report["abatere_mm"]} mm și {report["normala_grade"]}° la normale')
     print(f'Total de încărcat: {total/1e6:.1f} din {LIMIT/1e6:.0f} MB')

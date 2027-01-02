@@ -73,6 +73,7 @@ export function connect() {
   Object.defineProperty(ui, 'changed', { value: emit });
   setup(w);
   onTick(emit);
+  sound.failed = () => say('Sunetul nu s-a putut descărca');
   ui.dblclick = () => isolate(!state.isolated);
   $('reset').addEventListener('click', () => { auto.hood = auto.xray = false; before = null; shift(0, 0); turnOn(false); emit(); });
 

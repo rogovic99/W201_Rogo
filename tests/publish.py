@@ -125,7 +125,7 @@ assert 'X-Robots-Tag' in keys(publish.config()) and 'X-Robots-Tag' not in keys(p
 assert 'X-Robots-Tag' not in keys(publish.VERCEL), 'config nu trebuie să modifice VERCEL'
 # numai imaginile cu amprentă în nume se păstrează în cache
 cache = {r['source']: h['value'] for r in publish.config()['headers'] for h in r['headers'] if h['key'] == 'Cache-Control'}
-assert 'immutable' in cache['/(galerie|epc)/(.*)'] and 'must-revalidate' in cache['/(.*)']
+assert 'immutable' in cache['/(galerie|epc|model|sunet)/(.*)'] and 'must-revalidate' in cache['/(.*)']
 
 # galeria și planșele ies din pagină, iar planșele rămân identice
 from PIL import Image
@@ -177,4 +177,17 @@ with tempfile.TemporaryDirectory() as work:
     assert run('c.glb').returncode == 0, run('c.glb').stderr
     bad = run('b.glb')
     assert bad.returncode and 'un vârf s-a mutat' in bad.stderr, bad.stderr
-print('publish.py OK •', len(cases), 'controale • versiuni și amprente • imagini separate • model comprimat și verificat')
+# modelul și sunetele ies din pagină, cu numele legat de conținut
+raw = base64.b64decode(data['glbz'])
+head, model = publish.separate('<title>W201</title><style></style>', data)
+(name, kept), = model.items()
+assert kept == raw and 'glbz' not in data and name in head and f', {len(raw)});' in head and '__' + 'OCTETI' not in head
+assert head.index(name) < head.index('<style>'), 'descărcarea pornește înaintea stilului'
+js, files = publish.sounds('a="data:audio/wav;base64,UklGRg==";b="data:audio/x-wav;base64,UklGRgA="')
+assert sorted(files.values()) == [b'RIFF', b'RIFF\0'] and 'base64' not in js and all(n in js for n in files)
+try:
+    publish.sounds('fără sunete')
+    raise SystemExit('o interfață fără sunete trebuia respinsă')
+except AssertionError as e:
+    assert 'interfață schimbată' in str(e)
+print('publish.py OK •', len(cases), 'controale • versiuni și amprente • imagini separate • model comprimat, verificat și separat, ca sunetele')
