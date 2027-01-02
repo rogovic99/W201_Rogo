@@ -14,7 +14,7 @@ V60, veche față de nouă, în Chromium la 430 × 932, cu randare software: cel
 
 Au trecut testele current, publish, ui, motor și check, src/v60/check.py și tools/publish.py local. Netestat: telefon real, iPhone și placă grafică reală.
 
-Descoperit la probă: în V60, de la distanța de pornire pe telefon, pe ușile din stânga apar pete negre. Pagina veche le are identic. Cauza probabilă, neconfirmată, sunt plăcile amortizoare noi din uși (usi60.py), prea aproape de tablă pentru precizia adâncimii. Nereparat.
+Petele negre de pe uși, văzute la probă de la distanța de pornire pe telefon, sunt reparate la cererea proprietarului (punctul 78 din docs/GRESELI.md). Plăcile amortizoare (1518) stau corect, la circa 2 mm în spatele tablei. Planul apropiat al camerei era însă fix la 6 mm, iar de la 18,5 m adâncimea se rotunjea la circa 3,4 mm. În tools/ui.py, planul se depărtează acum odată cu camera, până la 30 cm. Geometria nu s-a schimbat. Opt vederi au fost comparate înainte și după: petele lipsesc pe toate patru ușile, iar de aproape și din interior imaginea este aceeași.
 
 Rămân etapa 2 (model mai ușor pe telefon, abatere de cel mult 0,1 mm, cu piesa aleasă la detaliul complet) și etapa 3 (încărcare pe rând: exterior, interior, motor). Greutatea normalelor din tools/iphone.mjs (0,0015) este prea mică față de cea recomandată de meshoptimizer (circa 1), deci varianta USDZ ușoară poate avea reflexii deformate; nu a fost schimbată.
 

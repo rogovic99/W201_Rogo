@@ -71,6 +71,12 @@ G1("Se pregătește imaginea… "+Math.round(i/list.length*100)+"%");await wait(
 catch(e){console.warn("pregătirea imaginii:",e)}
 T?(T.scissor.set(0,0,T.width,T.height),T.scissorTest=!1):(Lt.setScissorTest(!1),Lt.setScissor(0,0,en.clientWidth,en.clientHeight));for(const[m,c]of list){m.visible=!0;m.frustumCulled=c}Fa();rr();Op();await wait();w201warm.done=!0}'''
 
+# Planul apropiat al camerei era mereu la 6 mm. De la 18 m, cât stă camera pe telefon, adâncimea se rotunjea la
+# circa 3,4 mm, iar plăcile lipite pe dosul ușilor apăreau ca pete negre prin tablă. Acum planul se depărtează
+# odată cu camera, până la 30 cm; rotunjirea rămâne sub 0,1 mm. Lângă mașină și înăuntru rămâne la 6 mm.
+NEAR = '''function w201near(){const d=zo.isEmpty()?0:zo.distanceToPoint(wt.position),n=Math.min(.3,Math.max(.006,d*.05));
+if(Math.abs(n-wt.near)>wt.near*.1||n===.006&&wt.near!==n){wt.near=n;wt.updateProjectionMatrix()}}'''
+
 PATCHES = [
     # încărcarea: modelul vine din fișierul separat, dacă pagina are unul (tools/web/incarcare.js)
     ('G1("Se decodeaz', 'window.__w201model||G1("Se decodeaz'),
@@ -82,6 +88,8 @@ PATCHES = [
     ('for(let o of["normal","color","uv","uv1"])', 'for(let o of["color"])'),
     ('async function eA(){let n=$1(),e=ae.dirty>=2;', 'async function eA(){let n=$1(),e=ae.dirty>=2;e&&w201float(Ru);'),
     ('let t=BA(n),i=await', 'let t=w201float(BA(n)),i=await'),
+    ('Du(!1),yx()', 'w201near(),Du(!1),yx()'),
+    ('function Op(){', NEAR + 'function Op(){'),
     ('zt.update(),tA()})()', 'zt.update(),w201warm.done&&tA()})()'),
     ('window.__w201={parts:Ce,', 'window.__w201={' + BRIDGE + 'parts:Ce,'),
     # motorul în mișcare: piesele se așază după fiecare revenire la locul de repaus, iar carcasele se ascund la urmă

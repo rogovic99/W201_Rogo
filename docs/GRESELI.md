@@ -149,6 +149,7 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 75 | 105, 112, 1520 | Balamalele și opritorul ușilor din față sunt prea apropiate, așa că burduful cablurilor a rămas mai mic (circa 58 × 30 mm, față de vreo 75 × 52) și stă sub opritor, nu deasupra | 54095, planșa 82/075 | deschis |
 | 76 | 1505 | Schimbătorul de căldură pentru motorină are o formă presupusă | – | lipsește o fotografie sau o planșă |
 | 77 | 13 grupuri de materiale, numai în USDZ | Din V20 și V42, în fișierele pentru iPhone aceste grupuri stau cu 13–23 mm alături de restul mașinii | atlasul web | **reparat în V60**; pachetele vechi au rămas neschimbate |
+| 78 | 1518, 1200–1203 (numai afișarea) | De departe, plăcile amortizoare apăreau ca pete negre prin tabla ușilor, fiindcă planul apropiat al camerei era fix la 6 mm și adâncimea nu era destul de precisă | randări înainte și după, opt vederi | **reparat** în vizualizator (tools/ui.py); geometria era bună |
 
 ## Nesigure
 
