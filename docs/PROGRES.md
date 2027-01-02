@@ -1,5 +1,20 @@
 # Jurnal de predare
 
+## Încărcarea pe telefon, etapa 3 • 2 ianuarie 2027
+
+Claude • claude/elegant-pascal-gchh8n • de la da43182 (main după PR 41). Fără ID-uri rezervate, geometria nu se schimbă. Proprietarul a confirmat că etapa 1 se încarcă mai repede pe telefon și a cerut etapa 3 înaintea etapei 2. S-au schimbat tools/web/etape.mjs (nou), optimize.mjs, incarcare.js, tools/ui.py, tools/publish.py, viewer.js, StateChips.jsx, Toolbar.jsx și style.css din tools/web/ui, plus tests/publish.py.
+
+- Modelul vine în șase fișiere: 15,2 + 4,6 + 4,6 + 3,5 + 3,9 + 2,7 MB. Primul ajunge pentru prima imagine, deci prima vizită așteaptă circa 19 MB în loc de 38.
+- etape.mjs privește mașina din 17 direcții și alege ce acoperă 99,8% din imagine, și prin geamuri. Nu ține cont de numele grupelor.
+- Primul fișier are toate piesele, cu nume, materiale și gabarit exact; celor ascunse le lipsește numai forma. Lista, căutarea și catalogul merg de la început.
+- Restul vine în fundal, motorul primul, cu procentul afișat sus. O piesă cerută prea devreme, un link direct, Fotorealist, exportul GLB și motorul în mișcare așteaptă modelul întreg. Dacă descărcarea se oprește, apare un buton de reîncercare.
+- Reparată o scăpare din etapa 1: pe telefon, ecranul de încărcare prelua stilul barei de jos (aceeași clasă, `bar`).
+- Verificarea vârf cu vârf din optimize.mjs durează 25 s în loc de peste 100, cu aceleași rezultate.
+
+V60 în Chromium la 430 × 932, cu randare software, față de site-ul publicat: cu primul fișier singur, patru vederi exterioare diferă vizibil în cel mult 0,2% din pixeli (0,01% în vederea de pornire); cu modelul întreg, șase vederi sunt identice la pixel. Exportul GLB al motorului este identic la octet. Au mai fost probate descărcarea oprită și reluată, a doua vizită, căutarea unei piese ascunse, linkul direct, motorul în mișcare și Fotorealist. Au trecut testele current, publish, ui și motor și tools/publish.py local. Netestat: telefon real și placă grafică reală.
+
+Până sosește restul, cu capota ridicată sau de dedesubt se văd goluri. Rămâne etapa 2.
+
 ## Încărcarea pe telefon, etapa 1 • 30 decembrie 2026
 
 Claude • claude/elegant-pascal-gchh8n • de la eb2e0a6 (V60 în main). Fără ID-uri rezervate, geometria nu se schimbă. La cererea proprietarului: pagina se încărca greu pe telefon. S-au schimbat tools/publish.py, tools/ui.py, tools/web/incarcare.js (nou), sound.js, viewer.js, style.css și build.mjs din tools/web/ui, tests/publish.py și publicare.yml.

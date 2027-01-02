@@ -166,23 +166,23 @@ def glb(shift=0):
 
 # compresia păstrează piesa, iar verificarea respinge un model modificat
 data = {'glbz': base64.b64encode(zlib.compress(glb())).decode()}
-report = publish.compress(data)
+report, stages = publish.compress(data)
+assert 'glbz' not in data and len(stages) == 1, 'un model care se vede tot are o singură etapă'
 assert (report['piese'], report['triunghiuri']) == (1, 1) and report['abatere_mm'] < .05
 with tempfile.TemporaryDirectory() as work:
-    (Path(work)/'a.glb').write_bytes(glb())
-    (Path(work)/'b.glb').write_bytes(glb(.001))
+    for name, text in (('a.glb', glb()), ('mutat/0.glb', glb(.001)), ('bun/0.glb', zlib.decompress(stages[0]))):
+        (Path(work)/name).parent.mkdir(exist_ok=True)
+        (Path(work)/name).write_bytes(text)
     run = lambda b: subprocess.run([shutil.which('node'), publish.WEB/'optimize.mjs', Path(work)/'a.glb', Path(work)/b, '--verifica'],
                                    capture_output=True, encoding='utf8')
-    (Path(work)/'c.glb').write_bytes(zlib.decompress(base64.b64decode(data['glbz'])))
-    assert run('c.glb').returncode == 0, run('c.glb').stderr
-    bad = run('b.glb')
+    assert run('bun').returncode == 0, run('bun').stderr
+    bad = run('mutat')
     assert bad.returncode and 'un vârf s-a mutat' in bad.stderr, bad.stderr
-# modelul și sunetele ies din pagină, cu numele legat de conținut
-raw = base64.b64decode(data['glbz'])
-head, model = publish.separate('<title>W201</title><style></style>', data)
-(name, kept), = model.items()
-assert kept == raw and 'glbz' not in data and name in head and f', {len(raw)});' in head and '__' + 'OCTETI' not in head
-assert head.index(name) < head.index('<style>'), 'descărcarea pornește înaintea stilului'
+# modelul și sunetele ies din pagină, cu numele legat de conținut; etapele rămân în ordine
+head, model = publish.separate('<title>W201</title><style></style>', [b'masina', b'motor'])
+assert list(model.values()) == [b'masina', b'motor'] and '__FISIERE__' not in head
+assert json.dumps([[name, len(raw)] for name, raw in model.items()]) in head
+assert head.index(next(iter(model))) < head.index('<style>'), 'descărcarea pornește înaintea stilului'
 js, files = publish.sounds('a="data:audio/wav;base64,UklGRg==";b="data:audio/x-wav;base64,UklGRgA="')
 assert sorted(files.values()) == [b'RIFF', b'RIFF\0'] and 'base64' not in js and all(n in js for n in files)
 try:
@@ -190,4 +190,50 @@ try:
     raise SystemExit('o interfață fără sunete trebuia respinsă')
 except AssertionError as e:
     assert 'interfață schimbată' in str(e)
-print('publish.py OK •', len(cases), 'controale • versiuni și amprente • imagini separate • model comprimat, verificat și separat, ca sunetele')
+
+
+def cubes():
+    """Un cub închis într-altul: cel dinăuntru nu se vede, deci vine în etapa a doua."""
+    def cube(r):
+        v, f = [], []
+        for axis in range(3):
+            for side in (-1, 1):
+                n = [0, 0, 0]
+                n[axis] = side
+                at = len(v)
+                for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    p = [0, 0, 0]
+                    p[axis], p[axis-1], p[axis-2] = side*r, a*r, b*r
+                    v.append((p, n))
+                f += [at, at+1, at+2, at, at+2, at+3]
+        return v, f
+    blob, views, accessors, meshes, nodes = b'', [], [], [], [dict(name='Mașină', children=[1, 2])]
+    for name, r in (('Afară', 1), ('Înăuntru', .5)):
+        v, f = cube(r)
+        keys = []
+        for raw, fields in ((struct.pack('<72f', *[x for p, _ in v for x in p]), dict(componentType=5126, count=24, type='VEC3', min=[-r]*3, max=[r]*3)),
+                            (struct.pack('<72f', *[x for _, n in v for x in n]), dict(componentType=5126, count=24, type='VEC3')),
+                            (struct.pack('<36I', *f), dict(componentType=5125, count=36, type='SCALAR'))):
+            views.append(dict(buffer=0, byteOffset=len(blob), byteLength=len(raw)))
+            keys.append(len(accessors))
+            accessors.append(dict(bufferView=len(views)-1, **fields))
+            blob += raw
+        nodes.append(dict(name=name, mesh=len(meshes), translation=[0, .6, 0]))
+        meshes.append(dict(primitives=[dict(material=0, indices=keys[2], attributes=dict(POSITION=keys[0], NORMAL=keys[1]))]))
+    g = dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=[0])], buffers=[dict(byteLength=len(blob))], nodes=nodes,
+             materials=[dict(name='Vopsea')], meshes=meshes, bufferViews=views, accessors=accessors)
+    text = json.dumps(g).encode()
+    text += b' ' * (-len(text) % 4)
+    return struct.pack('<4sIIII', b'glTF', 2, 28 + len(text) + len(blob), len(text), 0x4e4f534a) + text + struct.pack('<I4s', len(blob), b'BIN\0') + blob
+
+
+report, stages = publish.compress({'glbz': base64.b64encode(zlib.compress(cubes())).decode()})
+parsed = [json.loads(b[20:20 + struct.unpack_from('<I', b, 12)[0]]) for b in map(zlib.decompress, stages)]
+assert (report['piese'], report['triunghiuri'], len(stages)) == (2, 24, 2), report
+names = [[n['name'] for n in g['nodes'] if 'mesh' in n] for g in parsed]
+assert sorted(names[0]) == ['Afară', 'Înăuntru'] and names[1] == ['Înăuntru'], names
+inner = next(n['mesh'] for n in parsed[0]['nodes'] if n.get('name') == 'Înăuntru')
+assert parsed[0]['asset']['extras']['asteapta'] == [[inner, 0]] and parsed[1]['asset']['extras']['locuri'] == [[0, 0, inner, 0]]
+box = parsed[0]['accessors'][parsed[0]['meshes'][inner]['primitives'][0]['attributes']['POSITION']]
+assert all(abs(x + .5) < 1e-4 for x in box['min']) and all(abs(x - .5) < 1e-4 for x in box['max']), 'gabaritul piesei care așteaptă'
+print('publish.py OK •', len(cases), 'controale • versiuni și amprente • imagini separate • model comprimat, verificat și separat pe etape, ca sunetele')

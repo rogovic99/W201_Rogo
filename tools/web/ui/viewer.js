@@ -43,6 +43,7 @@ function read() {
     section: s.on, axis: s.axis, cut: s.t, flip: s.flip, cutAt: s.on && Math.round(s.s * 1000),
     fov: Math.round(cam.fov), light: w.lights.mode, studio: w.studio.on, quality: w.gfx.quality, photo: w.gfx.pt.on, samples: w.gfx.pt.max,
     paint: $('paint').value, notice,
+    rest: w.rest.left ? { part: Math.max(0, w.rest.part), failed: w.rest.failed } : null,
     motor: motor.on && { view: motor.view, playing: motor.playing, rpm: motor.rpm, target: motor.target, fast: motor.target >= IDLE, sound: sound.on, cabin: sound.cabin, angle: Math.floor(mod(motor.q) * 180 / Math.PI + 1e-6), strokes: [0, 1, 2, 3, 4].map(k => stroke(k, motor.q)) },
   };
 }
@@ -71,7 +72,8 @@ const own = f => { ours = true; try { return f(); } finally { emit(); queueMicro
 export function connect() {
   w = window.__w201; ui = w.ui; cam = w.camera; controls = w.controls;
   Object.defineProperty(ui, 'changed', { value: emit });
-  setup(w);
+  // motorul își citește camele și lanțurile din forme, deci așteaptă modelul întreg, cu piesele la locul lor
+  w.rest.all.then(() => { const e = ui.explode; if (e) ui.explode = 0; setup(w); if (e) ui.explode = e; emit(); });
   onTick(emit);
   sound.failed = () => say('Sunetul nu s-a putut descărca');
   ui.dblclick = () => isolate(!state.isolated);
@@ -97,9 +99,25 @@ export function connect() {
     w.gfx.invalidate(0);
   });
   state = read();
-  addEventListener('hashchange', open);
-  open();
+  addEventListener('hashchange', () => later(open));
+  if (location.hash) { const hash = location.hash; later(() => location.hash === hash && open()); }
 }
+/** Face `f` când modelul este întreg; dacă între timp se alege altceva, renunță. */
+let turn = 0;
+function later(f) {
+  const own = ++turn, sel = w.sel;
+  if (!w.rest.left) return f();
+  say('Se încarcă restul pieselor…');
+  w.rest.all.then(() => own === turn && w.sel === sel && f());
+}
+/** Îi lipsește piesei forma, fiindcă nu s-a descărcat încă? */
+function absent(i, k) {
+  const { obj, subs } = w.parts[i], s = subs[k];
+  let found = false;
+  if (w.rest.left) (s && !s.whole ? s.obj : obj).traverse(m => { found ||= !!m.userData.wait; });
+  return found;
+}
+export const retry = () => { w.rest(); emit(); };
 const hood = v => { w.setHood(!!v); emit(); };
 
 // ——— camera ———
@@ -239,7 +257,8 @@ function reveal(i, k, dirs = directions(i, k)) {
 
 // ——— acțiuni ———
 /** Alege o piesă din listă sau din căutare și duce camera la ea. */
-export const go = (i, k) => own(() => {
+export const go = (i, k) => absent(i, k) ? later(() => show3D(i, k)) : (turn++, show3D(i, k));
+const show3D = (i, k) => own(() => {
   const from = snap(), lone = w.comp.on || ui.solo, iso = lone && !auto.solo; // izolarea aleasă de utilizator se păstrează
   if (lone) w.comp.set(false);
   auto.solo = false;
@@ -357,7 +376,7 @@ export const set = {
   studio: v => own(() => w.studio.set(v)),
   paint: v => own(() => ui.paint(v ?? ui.defaultPaint)),
   quality: v => own(() => w.gfx.setQuality(v ? 'high' : 'normal')),
-  photo: v => own(() => w.gfx.pt.set(v)),
+  photo: v => later(() => own(() => w.gfx.pt.set(v))),
   samples: v => own(() => { $('ptmax').value = v; $('ptmax').onchange({ target: { value: v } }); }),
   section: v => own(() => w.section.toggle(v)),
   cut: v => own(() => w.section.set(v)),
@@ -367,7 +386,7 @@ export const canPhoto = () => !$('pt').disabled;
 // ——— export ———
 export const openRenders = () => w.openGallery(0);
 export const savePNG = () => $('png').click();
-export const saveGLB = kind => w.exportGLB(kind);
+export const saveGLB = kind => { if (w.rest.left) say('Exportul pornește când sosesc toate piesele'); return w.exportGLB(kind); };
 export const resize = () => ui.resize();
 
 // ——— modificări pe versiuni, din tabelul dimensiunilor ———

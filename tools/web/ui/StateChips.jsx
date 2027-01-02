@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { FOV, isolate, leaveSystem, parts, run, set, showHidden, systemName, useViewer } from './viewer.js';
+import { FOV, isolate, leaveSystem, parts, retry, run, set, showHidden, systemName, useViewer } from './viewer.js';
 
 const many = n => `${n}${n % 100 > 19 || (n > 99 && n % 100 === 0) ? ' de' : ''} ansambluri ascunse`;
 
@@ -22,6 +22,9 @@ export function StateChips() {
   if (s.section) chips.push(['Secțiune', () => set.section(false)]);
   return (
     <div className="chips" role="group" aria-label="Stare activă">
+      {s.rest && (s.rest.failed
+        ? <button onClick={retry}><span>Restul pieselor nu s-a descărcat. Reîncearcă</span></button>
+        : <span className="chip">Se încarcă restul pieselor · {s.rest.part}%</span>)}
       {chips.map(([t, f]) => <button key={t} onClick={f} aria-label={'Anulează: ' + t}><span>{t}</span><X /></button>)}
     </div>
   );

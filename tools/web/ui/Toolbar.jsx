@@ -69,7 +69,8 @@ function Views({ s, close }) {
 
 function Display({ s, close }) {
   return <>
-    {canRun() && <Row label="Motor în mișcare" checked={!!s.motor} onCheckedChange={v => { if (v) { close(); run.start(); } else run.stop(); }} />}
+    {canRun() ? <Row label="Motor în mișcare" checked={!!s.motor} onCheckedChange={v => { if (v) { close(); run.start(); } else run.stop(); }} />
+      : s.rest && <Row label="Motor în mișcare" note="Se încarcă împreună cu restul pieselor" disabled checked={false} />}
     <Row label="Capotă deschisă" checked={s.hood} onCheckedChange={set.hood} />
     <Row label="Caroserie transparentă" checked={s.xray} onCheckedChange={set.xray} />
     <Range label="Dezasamblare" value={s.explode} text={s.explode + '%'} onChange={set.explode} />

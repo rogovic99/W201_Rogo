@@ -13,7 +13,7 @@ corespunde, versiunile dinaintea lui nu mai sunt necesare. Așa păstrează GitH
 numai ultimele două versiuni între publicări. Un atlas făcut direct cu
 rebuild.py nu are amprentă; la el contează data fișierelor.
 
-site/ conține index.html, vercel.json, robots.txt, modelul (model/), sunetele
+site/ conține index.html, vercel.json, robots.txt, modelul (model/, pe etape), sunetele
 motorului (sunet/, descărcate la prima pornire) și imaginile din atlas:
 galerie/ (randările, WebP, plus miniaturi) și epc/ (planșele PNG, neschimbate),
 descărcate doar când sunt deschise. Interfața din tools/web/ui se pune acum,
@@ -250,26 +250,26 @@ def sounds(js):
     return js, files
 
 
-def separate(head, data):
-    """Scoate modelul din pagină. Întoarce începutul paginii, care îl descarcă, și fișierul."""
-    raw = base64.b64decode(data.pop('glbz'))
-    name = f'model/{hashlib.sha256(raw).hexdigest()[:16]}.bin'
+def separate(head, stages):
+    """Întoarce începutul paginii, care descarcă modelul, și fișierele lui, în ordinea încărcării."""
+    files = {f'model/{hashlib.sha256(raw).hexdigest()[:16]}.bin': raw for raw in stages}
+    assert len(files) == len(stages), 'două etape identice'
     code = (WEB / 'incarcare.js').read_text(encoding='utf8')
-    code = swap(swap(code, "'__ADRESA__'", json.dumps(name)), '__OCTETI__);', f'{len(raw)});')
-    return swap(head, '<style>', f'<script>\n{code}</script>\n<style>'), {name: raw}
+    code = swap(code, '__FISIERE__', json.dumps([[name, len(raw)] for name, raw in files.items()]))
+    return swap(head, '<style>', f'<script>\n{code}</script>\n<style>'), files
 
 
 def compress(data):
-    """Comprimă modelul; optimize.mjs oprește publicarea dacă forma se abate."""
+    """Scoate modelul din date. Întoarce raportul și etapele comprimate; optimize.mjs oprește publicarea dacă forma se abate."""
     ui.install()
     node = shutil.which('node')
     with tempfile.TemporaryDirectory() as work:
-        source, target = Path(work) / 'in.glb', Path(work) / 'out.glb'
-        source.write_bytes(zlib.decompress(base64.b64decode(data['glbz'])))
+        source, target = Path(work) / 'in.glb', Path(work) / 'etape'
+        source.write_bytes(zlib.decompress(base64.b64decode(data.pop('glbz'))))
         done = subprocess.run([node, str(WEB / 'optimize.mjs'), str(source), str(target)],
                               check=True, stdout=subprocess.PIPE, encoding='utf8')
-        data['glbz'] = base64.b64encode(zlib.compress(target.read_bytes(), 9)).decode()
-    return json.loads(done.stdout)
+        report = json.loads(done.stdout)
+        return report, [zlib.compress((target / f'{k}.glb').read_bytes(), 9) for k in range(len(report['dupa']))]
 
 
 def clean(site):
@@ -296,8 +296,8 @@ def main():
     css, js = ui.build()
     js, wavs = sounds(js)
     head, tail = ui.dress(head, tail, css, js)
-    report = compress(data)
-    head, model = separate(head, data)
+    report, stages = compress(data)
+    head, model = separate(head, stages)
     pictures = len(files)
     files |= wavs | model
     page = head + MARK + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + tail
@@ -313,7 +313,7 @@ def main():
     total = weigh(SITE)
     print(f'site/ gata • V{version} din {path.relative_to(ROOT)} • index.html '
           f'{size/1e6:.1f} → {(SITE / "index.html").stat().st_size/1e6:.1f} MB • '
-          f'model {sum(map(len, model.values()))/1e6:.1f} MB • sunete {sum(map(len, wavs.values()))/1e6:.1f} MB • '
+          f'model {" + ".join(f"{len(raw)/1e6:.1f}" for raw in model.values())} MB • sunete {sum(map(len, wavs.values()))/1e6:.1f} MB • '
           f'{pictures} imagini separate')
     print(f'Model verificat: {report["piese"]} piese, {report["triunghiuri"]} triunghiuri, '
           f'abatere maximă {report["abatere_mm"]} mm și {report["normala_grade"]}° la normale')

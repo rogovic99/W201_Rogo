@@ -33,7 +33,7 @@ def swap(text, old, new, count=1):
 # Stările pe care codul compilat nu le expune. Numele scurte sunt cele din codul compilat:
 # Ss ansamblu izolat, In componentă izolată, lt și Pi selecția, zr transparență, Wo dezasamblare,
 # Gp ansambluri ascunse, qo grupe vizibile, di și Hr sistemul EPC, Ms și bs capota (țintă, acum).
-BRIDGE = '''ui:{changed(){},dblclick(){},posed(){},veil(){},stir(){ae.dirty=2;Fa()},
+BRIDGE = '''rest:w201more,ui:{changed(){},dblclick(){},posed(){},veil(){},stir(){ae.dirty=2;Fa()},
 get solo(){return Ss},set solo(v){Ss=!!v&&lt>=0;if(Ss)In=!1;vn()},
 hidden:Gp,groups:qo,refresh:vn,
 get xray(){return zr},set xray(v){zr=!!v;vn()},
@@ -71,6 +71,25 @@ G1("Se pregătește imaginea… "+Math.round(i/list.length*100)+"%");await wait(
 catch(e){console.warn("pregătirea imaginii:",e)}
 T?(T.scissor.set(0,0,T.width,T.height),T.scissorTest=!1):(Lt.setScissorTest(!1),Lt.setScissor(0,0,en.clientWidth,en.clientHeight));for(const[m,c]of list){m.visible=!0;m.frustumCulled=c}Fa();rr();Op();await wait();w201warm.done=!0}'''
 
+# Etapele următoare ale modelului (tools/web/etape.mjs). Prima are toate piesele, dar cele ascunse au în loc de formă
+# trei triunghiuri nedesenate, care le dau gabaritul. Aici formele vin în fundal și le iau locul, câteva pe rând.
+# `all` se împlinește când modelul este întreg; `left` spune câte forme lipsesc, iar `failed` că descărcarea s-a oprit.
+REST = '''function w201base(e){const at=new Map,wait=e.parser.json.asset.extras?.asteapta||[];
+e.parser.associations.forEach((v,o)=>{o.isMesh&&at.set(v.meshes+":"+(v.primitives||0),o)});
+w201more.at=at;w201more.left=wait.length;w201more.all=new Promise(f=>{w201more.done=f});
+for(const k of wait){const m=at.get(k.join(":"));m.userData.wait=!0;m.geometry.setDrawRange(0,0)}wait.length||w201more.done()}
+async function w201more(){const files=window.__w201files||[],size=files.slice(1).reduce((s,f)=>s+f[1],0),wait=()=>new Promise(f=>setTimeout(f,16));
+const tell=n=>{const p=Math.floor(n/size*100);p!==w201more.part&&(w201more.part=p,__w201.ui.changed())};w201more.failed=!1;w201more.part=-1;
+try{let had=0;for(let k=1;k<files.length;k++){const[,bytes]=files[k];if(!files[k].put){tell(had);const b=await window.__w201get(files[k],n=>tell(had+n));
+const raw=await new Response(b.stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer(),e=await new Promise((f,r)=>hA.parse(raw,"",f,r)),from=new Map;
+e.parser.associations.forEach((v,o)=>{o.isMesh&&from.set(v.meshes+":"+(v.primitives||0),o)});let n=0;
+for(const[a,b,c,d]of e.parser.json.asset.extras.locuri){const g=from.get(a+":"+b).geometry,m=w201more.at.get(c+":"+d),q=g.attributes.color;
+if(q&&!(q.array instanceof Float32Array&&q.itemSize===4)){const h=new Float32Array(q.count*4);for(let i=0;i<q.count;i++)for(let j=0;j<4;j++)h[i*4+j]=j<q.itemSize?q.getComponent(i,j):1;g.setAttribute("color",new Ne(h,4))}
+const old=m.geometry;m.geometry=g;old.dispose();delete m.userData.wait;w201more.left--;n+=g.attributes.position.count;
+if(n>4e5){n=0;w201more.draw=!0;await wait()}}files[k].put=!0;w201more.draw=!0}had+=bytes}
+w201more.at=null;ae.dirty=2;Fa();rr();w201more.done();__w201.ui.changed()}
+catch(e){console.warn("restul modelului:",e);w201more.failed=!0;__w201.ui.changed()}}'''
+
 # Planul apropiat al camerei era mereu la 6 mm. De la 18 m, cât stă camera pe telefon, adâncimea se rotunjea la
 # circa 3,4 mm, iar plăcile lipite pe dosul ușilor apăreau ca pete negre prin tablă. Acum planul se depărtează
 # odată cu camera, până la 30 cm; rotunjirea rămâne sub 0,1 mm. Lângă mașină și înăuntru rămâne la 6 mm.
@@ -81,15 +100,17 @@ PATCHES = [
     # încărcarea: modelul vine din fișierul separat, dacă pagina are unul (tools/web/incarcare.js)
     ('G1("Se decodeaz', 'window.__w201model||G1("Se decodeaz'),
     ('function fA(){return Rt.glbz?',
-     FLOAT + WARM + 'function fA(){const f=window.__w201model;if(f)return delete window.__w201model,f.then(b=>{'
-     '$("loading").classList.remove("bar");G1("Se decodează modelul…");'
+     FLOAT + WARM + REST + 'function fA(){const f=window.__w201model;if(f)return delete window.__w201model,f.then(b=>{'
+     '$("loading").classList.remove("progres");G1("Se decodează modelul…");'
      'return new Response(b.stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()});return Rt.glbz?'),
     ('e&&(e.textContent=n)}', 'e&&(e.textContent=n,window.__w201step())}'),
+    ('e=>{let t=e.scene,i=new Set;', 'e=>{w201base(e);let t=e.scene,i=new Set;'),
     ('for(let o of["normal","color","uv","uv1"])', 'for(let o of["color"])'),
     ('async function eA(){let n=$1(),e=ae.dirty>=2;', 'async function eA(){let n=$1(),e=ae.dirty>=2;e&&w201float(Ru);'),
-    ('let t=BA(n),i=await', 'let t=w201float(BA(n)),i=await'),
+    ('let t=BA(n),i=await', 'await w201more.all;let t=w201float(BA(n)),i=await'),
     ('Du(!1),yx()', 'w201near(),Du(!1),yx()'),
     ('function Op(){', NEAR + 'function Op(){'),
+    ('function Go(){return ae.on&&', 'function Go(){return ae.on&&!w201more.left&&'),
     ('zt.update(),tA()})()', 'zt.update(),w201warm.done&&tA()})()'),
     ('window.__w201={parts:Ce,', 'window.__w201={' + BRIDGE + 'parts:Ce,'),
     # motorul în mișcare: piesele se așază după fiecare revenire la locul de repaus, iar carcasele se ascund la urmă
@@ -102,7 +123,7 @@ PATCHES = [
      'return k===w201form.k?1:(w201form.k=k,2)}'
      # imaginea stă pe loc după ce s-au adunat cadrele de netezire
      'function w201busy(n){return Up!==w201busy.u?(w201busy.u=Up,w201busy.f=0,!0):++w201busy.f<48||n-Up<600}var fx='),
-    ('else ae.shown=!1,Op();iA()', 'else{const q=ae.shown;ae.shown=!1;(q||w201busy(n))&&Op()}iA()'),
+    ('else ae.shown=!1,Op();iA()', 'else{const q=ae.shown;ae.shown=!1;(q||w201busy(n)||w201more.draw)&&(w201more.draw=!1,Op())}iA()'),
     ('Fa=()=>{Lt.shadowMap.needsUpdate=!0}', 'Fa=()=>{Lt.shadowMap.needsUpdate=!0;Up=performance.now()}'),
     ('ci.phase=n;', 'ci.phase=n;rr();'),
     # componenta aleasă rămâne evidențiată într-un ansamblu izolat
@@ -121,7 +142,7 @@ PATCHES = [
     # Escape și dublu clic sunt tratate de interfața nouă
     ('addEventListener("keydown",n=>{n.key==="Escape"&&!$("epc").open&&$("reset").click()});', ''),
     ('en.addEventListener("dblclick",Cx)', 'en.addEventListener("dblclick",()=>__w201.ui.dblclick())'),
-    ('$("loading").remove(),Px()', 'w201warm().then(()=>{$("loading").remove();Px();setTimeout(()=>dispatchEvent(new Event("w201:gata")))})'),
+    ('$("loading").remove(),Px()', 'w201warm().then(()=>{$("loading").remove();Px();setTimeout(()=>{dispatchEvent(new Event("w201:gata"));w201more()})})'),
 ]
 
 
