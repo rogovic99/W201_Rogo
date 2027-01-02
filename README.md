@@ -2,9 +2,9 @@
 
 Mercedes Benz 190 D 2.5 din 1989 • 201.126 • OM602.911 • volan pe stânga • cutie manuală cu cinci trepte • ABS și ASD • fără climatizare.
 
-[Atlas interactiv V60](https://w201-atlas.vercel.app) · [Descrierea V60](docs/V60.md) · [Codul V60](src/v60) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
+[Atlas interactiv V61](https://w201-atlas.vercel.app) · [Descrierea V61](docs/V61.md) · [Codul V61](src/v61) · [Indexul pieselor](docs/Surse.csv) · [Greșeli cunoscute](docs/GRESELI.md)
 
-**V60** este versiunea curentă și include 1.355 de poziții, 214 ansambluri și 9.912.146 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
+**V61** este versiunea curentă și include 1.355 de poziții, 214 ansambluri și 9.916.970 de triunghiuri. Geometria este o reconstrucție vizuală cu dimensiuni parțial estimate. Folosește Chrome sau Edge cu WebGL 2 pentru atlas.
 
 De la V17 încoace, depozitul păstrează codul, nu și fișierele generate. Acestea se reconstruiesc local în `src/vN/generated`, exclus din Git ([comenzile](#colaborare)). Ultima versiune cu fișiere gata făcute în depozit este V16: [atlas](releases/v16/W201_V16.html) · [Blender](releases/v16/W201_V16.blend) · [iPhone](releases/v16/W201_V16.usdz) · [inventar](releases/v16/Geometrie_V16.csv). Descarcă-le înainte de a le deschide. Pe iPhone, USDZ se deschide din Fișiere.
 
@@ -97,6 +97,8 @@ Randări din livrările V13, V14 și V16:
 
 [V60 · Piesele care mai lipseau](docs/V60.md) adaugă 29 de poziții: termostatul de motorină cu capac, schimbător și furtunuri, garniturile și tampoanele capotei, foliile, plăcile și burdufurile ușilor, ornamentul de sub parbriz, cablul lunetei încălzite, supapa roții de rezervă, cheia și cutiile de rezervă.
 
+[V61 · Bancheta, baza parbrizului și panoul din spate](docs/V61.md) duce perna banchetei până sub spătar, adaugă flanșa pe care este lipit parbrizul și scoate dopurile de sub stopuri, pe care mașina proprietarului nu le are.
+
 ## Linkuri directe și motorul în mișcare
 
 Bara de adrese urmează piesa aleasă, de exemplu `#piesa=motor-om602-911/piston-1`. În fișa piesei, butonul cu lanț copiază linkul ei; Mai mult → Copiază linkul vederii păstrează și camera, secțiunea, piesele ascunse și restul stării. Numele din link vin din numele pieselor, deci o redenumire strică linkurile vechi.
@@ -109,22 +111,22 @@ Butoanele de turație sunt Lent, Ralanti (750 rot/min, valoare aproximativă), 1
 
 Citește [AGENTS.md](AGENTS.md), [jurnalul](docs/PROGRES.md), [metoda](docs/MODELARE.md) și [sursele](docs/SURSE.md). Instrucțiunile pentru Claude sunt în [CLAUDE.md](CLAUDE.md). Păstrează repo-ul privat. Modelul și datele EPC pot include identificatorul vehiculului.
 
-Din rădăcina proiectului poți verifica livrările V13–V16 și reconstrui V60. Ai nevoie de Python 3.12 sau mai nou și de Node 20 sau mai nou, fără Blender. `tools/publish.py` reconstruiește pe rând versiunile V17–V60 care lipsesc, apoi face `site/`. Atlasul `W201_V60.html` și inventarul `Geometrie_V60.csv` apar în `src/v60/generated`.
+Din rădăcina proiectului poți verifica livrările V13–V16 și reconstrui V61. Ai nevoie de Python 3.12 sau mai nou și de Node 20 sau mai nou, fără Blender. `tools/publish.py` reconstruiește pe rând versiunile V17–V61 care lipsesc, apoi face `site/`. Atlasul `W201_V61.html` și inventarul `Geometrie_V61.csv` apar în `src/v61/generated`.
 
 ```sh
 python -m pip install -r requirements.txt
 python tests/current.py
 python tools/publish.py
-python src/v60/check.py
+python src/v61/check.py
 ```
 
-Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiecare versiune, în ordine de la V17, fiindcă fiecare pornește de la fișierul versiunii precedente. Pentru V60, când fișierele V59 există deja în `src/v59/generated`:
+Fișierele USDZ și Blender se fac separat, cu `usd.py` și `studio.py` din fiecare versiune, în ordine de la V17, fiindcă fiecare pornește de la fișierul versiunii precedente. Pentru V61, când fișierele V60 există deja în `src/v60/generated`:
 
 ```sh
-python src/v60/usd.py
+python src/v61/usd.py
 python tools/iphone.py   # varianta ușoară, pentru telefon
-blender -b src/v59/generated/W201_V59.blend --disable-autoexec --python-exit-code 1 -P src/v60/studio.py
-blender -b src/v60/generated/W201_V60.blend --disable-autoexec --python-exit-code 1 -P src/v60/check_blender.py
+blender -b src/v60/generated/W201_V60.blend --disable-autoexec --python-exit-code 1 -P src/v61/studio.py
+blender -b src/v61/generated/W201_V61.blend --disable-autoexec --python-exit-code 1 -P src/v61/check_blender.py
 ```
 
 Reconstrucția V16 din V15, cu `python src/v16/rebuild.py`, a fost testată cu Python 3.12 și Blender 4.3.2. De la V17 încoace, jurnalul menționează Blender 5.3.1.
@@ -148,7 +150,7 @@ Proprietarul a aprobat ca datele din atlas să fie publice, dar nu și restul de
 
 ## Arhiva și instrumentele pentru V12
 
-Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v60 și [comenzile de mai sus](#colaborare).
+Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește src/v61 și [comenzile de mai sus](#colaborare).
 
 ## Structură
 
@@ -160,7 +162,7 @@ Secțiunea următoare descrie vechiul flux V12. Pentru lucrul curent folosește 
 | releases/v10 și v11 | Tabele de control și randări pentru reconstrucția incrementală |
 | src/common | Citirea atlasului și scrierea noilor primitive |
 | src/v10, v11, v12 | Geometrie, atlas, USD, Blender, verificări |
-| src/v13–v60 | Câte un director pentru fiecare versiune, cu geometria, reconstrucția și verificările ei |
+| src/v13–v61 | Câte un director pentru fiecare versiune, cu geometria, reconstrucția și verificările ei |
 | viewer | Interfața extrasă, lista componentelor, informațiile mașinii și dimensiunile |
 | references | 191 de planșe, texturi, galerie, desene și pachetul EPC inițial |
 | legacy | Codul inițial și V3 recuperat din arhive |

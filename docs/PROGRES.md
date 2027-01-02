@@ -1,5 +1,13 @@
 # Jurnal de predare
 
+## V61 • bancheta, baza parbrizului și panoul din spate • 2 ianuarie 2027
+
+Claude • claude/project-thread-7ljmxw • pornită din V60, de la da43182 (main după cererea 41). ID-uri schimbate: 131, 132, 929 și 1473. Fără ID-uri noi; următorul liber este tot 1538. Module: banca.py, flansa.py și dopuri61.py din src/v61. Sursele și estimările sunt în docs/V61.md, iar punctele 79–81 din docs/GRESELI.md sunt noi, toate reparate.
+
+Proprietarul a confirmat că mașina lui nu are dopuri sub stopuri. Pentru banchetă și parbriz nu există fotografii: proprietarul nu are, iar site-urile folosite până acum nu au putut fi deschise.
+
+Au trecut src/v61/check.py (1.355 de poziții, 9.916.970 de triunghiuri, 1.351 de noduri identice cu V60), tools/publish.py local și testele current, publish, ui, check și motor. În Chromium am comparat aceleași vederi înainte și după. usd.py, studio.py și check_blender.py nu au fost rulate. Netestat: iPhone și mașina.
+
 ## Încărcarea pe telefon, etapa 1 • 30 decembrie 2026
 
 Claude • claude/elegant-pascal-gchh8n • de la eb2e0a6 (V60 în main). Fără ID-uri rezervate, geometria nu se schimbă. La cererea proprietarului: pagina se încărca greu pe telefon. S-au schimbat tools/publish.py, tools/ui.py, tools/web/incarcare.js (nou), sound.js, viewer.js, style.css și build.mjs din tools/web/ui, tests/publish.py și publicare.yml.

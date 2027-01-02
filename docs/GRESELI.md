@@ -151,6 +151,14 @@ Proprietarul a arătat panoul de climatizare; defectele au fost găsite comparâ
 | 77 | 13 grupuri de materiale, numai în USDZ | Din V20 și V42, în fișierele pentru iPhone aceste grupuri stau cu 13–23 mm alături de restul mașinii | atlasul web | **reparat în V60**; pachetele vechi au rămas neschimbate |
 | 78 | 1518, 1200–1203 (numai afișarea) | De departe, plăcile amortizoare apăreau ca pete negre prin tabla ușilor, fiindcă planul apropiat al camerei era fix la 6 mm și adâncimea nu era destul de precisă | randări înainte și după, opt vederi | **reparat** în vizualizator (tools/ui.py); geometria era bună |
 
+## Găsite în V61
+
+| Nr. | ID | Problema | Sursa | Stare |
+| --- | --- | --- | --- | --- |
+| 79 | 1473 | Sub stopuri erau două dopuri de cauciuc pe care mașina proprietarului nu le are | captura și fotografia proprietarului | **reparat în V61** |
+| 80 | 131, 132 | Între perna banchetei și spătar rămânea un gol prin care se vedeau podeaua și cadrul | randare V60; planșa 92/015 | **reparat în V61**; cât intră perna sub spătar este estimat, fără fotografie |
+| 81 | 929 | Lipsea flanșa pe care se lipește parbrizul, iar de la volan se vedeau clemele ornamentului și axul ștergătorului | randare V60; planșa 67/015 | **reparat în V61**; forma flanșei este estimată, fără fotografie |
+
 ## Nesigure
 
 Nu sunt neapărat greșite, dar nu au o măsurătoare sau o a doua sursă.
